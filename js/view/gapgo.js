@@ -1,0 +1,34 @@
+// LỜI THOẠI VÀ HÌNH KHI HAI THIẾU NỮ GẶP NHAU (DOT_14, mục cuối). Chỉ để ngắm, không đổi luật, không cộng chỉ số.
+import { THREE, luoi, cau, tru, tien } from './toon.js';
+import { chatVat, nhan } from './danchung.js';
+const queBanh = () => luoi([[tru(0.014, 0.014, 0.62, 6), 0xe8c890, { r: [Math.PI / 2, 0, 0] }], ...[[0.04, 0x9ed070], [0.17, 0xfff6ee], [0.3, 0xff9ec0]].map(([z, c]) => [cau(0.075, 9, 8), c, { p: [0, 0, z] }])], chatVat(0xffe0d0));
+const tachTra = () => [[tien([[0, 0], [0.05, 0], [0.09, 0.06], [0.1, 0.12], [0.09, 0.12], [0, 0.09]], 14), 0xfff6ee], [tru(0.082, 0.082, 0.012, 14), 0x8a5220, { p: [0, 0.105, 0] }], [tru(0.15, 0.13, 0.016, 16), 0xfff6ee, { p: [0, 0.0, 0] }], [new THREE.TorusGeometry(0.045, 0.012, 5, 12), 0xffd86a, { p: [0.115, 0.06, 0] }]];
+const banTra = () => luoi([[tru(0.62, 0.62, 0.05, 24), 0xfff6ee, { p: [0, 0.5, 0] }], [tru(0.64, 0.64, 0.02, 24), 0xffd86a, { p: [0, 0.47, 0] }], [tru(0.05, 0.05, 0.46, 8), 0xffd86a, { p: [0, 0.24, 0] }], [tru(0.26, 0.3, 0.04, 14), 0xffd86a, { p: [0, 0.03, 0] }], ...[1, -1].flatMap(s => tachTra().map(([a, b, o = {}]) => [a, b, { ...o, p: [(o.p?.[0] || 0) + 0.34 * s, (o.p?.[1] || 0) + 0.54, 0.12] }]))], chatVat(0xffe8f2));
+const banhNho = () => luoi([[tru(0.2, 0.2, 0.12, 18), 0xfff4e2, { p: [0, 0.06, 0] }], [tru(0.21, 0.21, 0.04, 18), 0xff9ec8, { p: [0, 0.12, 0] }], [cau(0.06, 9, 8), 0xf04a5e, { p: [0, 0.19, 0] }]], chatVat(0xffd0ea));
+export class GapGo {
+  constructor() { this.dung(null); }
+  dung(tran) {
+    const tim = id => tran?.tuong.find(u => u.id === id); this.t = 0; this.xong = {}; this.co = !!tran && [['mira', 'seren'], ['rinne', 'kurena'], ['aurelia', 'mochi']].some(([a, b]) => tim(a) && tim(b));
+    this.b = this.co && { mira: tim('mira'), seren: tim('seren'), rinne: tim('rinne'), kurena: tim('kurena'), aurelia: tim('aurelia'), mochi: tim('mochi') };
+  }
+  /** Chạy fn một lần khi dk đúng */
+  mot(ten, dk, fn) { if (!this.xong[ten] && dk) { this.xong[ten] = true; fn(); } }
+  cap(dt, C) {
+    if (!this.co || !dt) return; this.t += dt; const { mira: M, seren: S, rinne: R, kurena: K, aurelia: A, mochi: B } = this.b, t = this.t;
+    if (M && S) {
+      const ca = M.dang === 'sao' && S.dang === 'sao'; if (ca) this.haiSao ??= t; const q = this.haiSao === undefined ? -1 : t - this.haiSao;
+      this.mot('ms1', q > 0.9, () => C.to(M, '“Cậu ở đây.”', '#fff4d8', 0.7)); this.mot('ms2', q > 2.3, () => { C.to(S, '“Tớ sẽ không để cậu đi nữa.”', '#e0ccff', 0.7); C.he.vet(M.x, M.z, Math.atan2(S.x - M.x, S.z - M.z), Math.hypot(S.x - M.x, S.z - M.z), 0.3, 0xffe8ff, { y: 1.1, song: 0.7 }); });
+    }
+    if (R && K) {
+      this.mot('rk1', t > 0.7, () => {
+        const m = queBanh(), x0 = K.x, z0 = K.z; C.keu('qua'); C.chu(K, 'Ăn không?', '#ffd08a', 1);
+        C.he.them(m, 0.7, p => { m.position.set(x0 + (R.x - x0) * p, 1.2 + 2.2 * p * (1 - p) * 2, z0 + (R.z - z0) * p); m.rotation.set(p * 9, p * 5, 0); }).xong = () => { if (R.mau <= 0) return; C.chu(R, '…Cảm ơn.', '#a8d8ff', 1); C.he.hinh('sao4', 0xffe0a0, R.x, 1.3, R.z, 0.8, { song: 0.35 }); };
+      });
+      this.mot('rk2', R.mau <= 0 || K.mau <= 0, () => { const u = R.mau <= 0 ? R : K, m = queBanh(); C.he.them(m, 40, (p, _) => { m.position.set(u.x + 0.75, 0.09, u.z + 0.55); m.rotation.set(0, 0.8, 0.2); }); });
+    }
+    if (A && B) this.mot('am1', t > 0.6, () => {
+      const g = new THREE.Group(), q = banTra(), b = banhNho(), x = (A.x + B.x) / 2, z = (A.z + B.z) / 2 - 1.6, h = [1, -1].map(s => { const n = nhan('sao4', 0xffffff, 0.2, 0.5); n.position.set(0.34 * s, 0.85, 0.12); return n; }); g.add(q, b, ...h); g.position.set(x, 0, z); C.chu(A, 'Trà đây.', '#ffe8a8', 1); C.keu('keng'); let da = false;
+      C.he.them(g, 4.2, p => { const T = p * 4.2, k = Math.min(1, T * 5, (4.2 - T) * 5), r = Math.min(1, Math.max(0, (T - 0.9) * 2.2)); q.scale.setScalar(Math.max(0.01, k)); b.visible = T > 0.9; b.position.set(0, 0.53 + 1.6 * (1 - r) ** 2, -0.18); b.scale.setScalar(Math.max(0.01, k)); h.forEach((n, i) => { n.position.y = 0.72 + ((T * 0.7 + i * 0.5) % 1) * 0.4; n.material.opacity = 0.5 * k * (1 - ((T * 0.7 + i * 0.5) % 1)); }); if (T > 0.9 && !da) { da = true; C.chu(B, 'Có bánh nè!', '#ffb0d4', 1); } });
+    });
+  }
+}

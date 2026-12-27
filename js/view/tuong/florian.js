@@ -1,0 +1,74 @@
+// FLORIAN: kiếm sĩ bạc hào hoa. Áo đuôi tôm trắng, nơ lụa, tóc dài buộc nơ, kiếm mảnh. Ấn cánh hoa vỡ như kính, nốt nhạc.
+import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
+import { ganMat } from '../mat.js';
+import { dungDai, HoatHinh } from '../rig.js';
+import { kho, CHAN } from '../bo.js';
+import { moNguoi, dauTran, tayChan, ganHet, hoaBay, danKhoi, chatVat, sang, nhan, kh } from '../danchung.js';
+const TR = 0xf2f0ff, B = 0xc3c8ea, XD = 0x3a4070, XT = 0x262a4e, DA = 0xf5d3ba, TOC = 0xf0d890, TH = 0xe8ecfa, V = 0xe9c766, HG = 0xff9ab8, M = 0xe0e0ff;
+const HOA = [0xffffff, 0xd8dcff, 0xffd0e0];
+doSang({ [TH]: 1, [V]: 1, [TOC]: 2 });
+const MAT = { p: [0, 0.232, 0.012], s: [0.222, 0.243, 0.227], matW: 0.235, matH: 0.24, trong: '#4a5fd0', trongSang: '#c8d8ff', no: '#e8f0ff', mayMau: '#b89a4a', may: 0.045, miengY: 0.6, miengW: 0.14, mi: true };
+const kiemManh = chat => luoi([[tam([[-0.017, 0], [0.017, 0], [0.004, 1.22], [-0.004, 1.22]], 0.014, 0.004), TH, { p: [0, -0.07, 0.1], r: [Math.PI / 2, 0, 0] }], [new THREE.SphereGeometry(0.095, 12, 8, 0, 6.3, 0, 1.3), V, { p: [0, -0.07, 0.03], r: [-Math.PI / 2, 0, 0] }], [tru(0.024, 0.024, 0.18, 8), XT, { p: [0, -0.07, -0.04], r: [Math.PI / 2, 0, 0] }], [new THREE.TorusGeometry(0.07, 0.012, 6, 12, Math.PI), V, { p: [0, -0.1, -0.03], r: [0, Math.PI / 2, Math.PI / 2] }], [cau(0.033, 8, 6), V, { p: [0, -0.07, -0.14] }]], chat);
+function dungFlorian() {
+  const { kh: K, k, chat, gan } = moNguoi({ hongY: 0.84, dui: 0.38, ong: 0.38, lung: 0.16, vaiX: 0.225, vaiY: 0.29, co: 0.35, tay: 0.28, cang: 0.26, chanX: 0.105 }, 0xd8dcff);
+  gan('hong', [[cau(0.18), XD, { s: [1, 0.8, 0.84] }], [tru(0.17, 0.176, 0.05, 12), XT, { p: [0, 0.09, 0], s: [1, 1, 0.84] }], [hop(0.06, 0.05, 0.03), V, { p: [0, 0.09, 0.15] }]]);
+  gan('nguc', [[tien([[0, -0.1], [0.145, -0.09], [0.15, 0.04], [0.2, 0.19], [0.195, 0.28], [0.1, 0.33], [0, 0.34]], 14), TR, { s: [1, 1, 0.76] }], [hop(0.11, 0.33, 0.03), XD, { p: [0, 0.07, 0.142], r: [0.1, 0, 0] }], ...[0, 1, 2].flatMap(i => [1, -1].map(s => [cau(0.017, 6, 5), V, { p: [0.075 * s, 0.17 - i * 0.09, 0.155 - i * 0.006] }])), ...[1, -1].map(s => [tam([[0, 0], [0.1 * s, 0.12], [0.075 * s, -0.12]], 0.025, 0.008), B, { p: [0.04 * s, 0.2, 0.145], r: [-0.05, 0.25 * s, 0] }]),
+    // khăn lụa bèo ở cổ, cài hoa hồng
+    [cau(0.07, 10, 8), 0xffffff, { p: [0, 0.29, 0.13], s: [1.25, 0.8, 0.8] }], [cau(0.06, 10, 8), 0xffffff, { p: [0, 0.225, 0.158], s: [1.3, 0.8, 0.6] }], [cau(0.048, 10, 8), 0xffffff, { p: [0, 0.17, 0.165], s: [1.2, 0.8, 0.5] }], [cau(0.03, 8, 6), 0x5a7fe0, { p: [0, 0.29, 0.195] }], [cau(0.04, 8, 6), HG, { p: [0.13, 0.22, 0.13] }], [non(0.03, 0.06, 4), 0x4f9a5a, { p: [0.155, 0.185, 0.13], r: [0, 0, -2.2] }], [tru(0.1, 0.14, 0.09, 12), TR, { p: [0, 0.345, -0.01] }]]);
+  gan('dau', [...dauTran(DA, { nu: true }), [cau(0.243, 16, 12), TOC, { p: [0, 0.28, -0.045], s: [1, 0.97, 1] }], [tam([[-0.2, -0.02], [-0.17, 0.12], [0.02, 0.17], [0.2, 0.11], [0.215, -0.05], [0.14, 0.05], [0.03, 0.06], [-0.05, -0.08], [-0.13, -0.13]], 0.05, 0.015), TOC, { p: [0, 0.335, 0.185], r: [-0.4, 0, 0] }], [nang(0.035, 0.24), TOC, { p: [-0.2, 0.17, 0.1], r: [0.08, 0, 0.14] }], [nang(0.03, 0.14), TOC, { p: [0.205, 0.2, 0.09], r: [0.08, 0, -0.12] }], ...[1, -1].map(s => [tam([[0, 0], [0.13 * s, 0.07], [0.12 * s, -0.07]], 0.03, 0.01), XD, { p: [0.01 * s, 0.33, -0.29], r: [0.2, 0, 0] }]), [cau(0.03, 6, 5), V, { p: [0, 0.33, -0.29] }], [cau(0.018, 6, 5), V, { p: [0.225, 0.155, 0.03] }]]);
+  const t = tayChan({ ao: TR, tay: TR, gang: 0xffffff, da: DA, quan: XD, ong: XT, giay: XT, vai: TR, to: 0.95, chanTo: 0.92 });
+  for (const s of ['t', 'p']) { t['k' + s].push([tru(0.072, 0.085, 0.09, 10), XD, { p: [0, -0.17, 0] }], [tru(0.088, 0.088, 0.02, 10), V, { p: [0, -0.13, 0] }], [cau(0.075, 10, 6), 0xffffff, { p: [0, -0.225, 0], s: [1, 0.55, 1] }]); t['g' + s].push([tru(0.1, 0.092, 0.05, 10), TR, { p: [0, -0.03, 0] }], [cau(0.025, 6, 5), V, { p: [0, -0.03, 0.09] }]); }
+  t.vt.push([cau(0.11, 10, 8), V, { p: [0.03, 0.02, 0], s: [1, 0.45, 1] }], ...[0, 1, 2, 3, 4].map(i => [nang(0.012, 0.08), V, { p: [0.05 + Math.sin(i * 1.05 - 2.1 + 1.57) * 0.09, -0.06, Math.cos(i * 1.05 - 2.1 + 1.57) * 0.09] }]));
+  ganHet(gan, t); const ki = kiemManh(chat); k.tp.add(ki);
+  const duoiAo = [1, -1].map(s => dungDai(k.hong, [0.09 * s, 0.08, -0.14], [0.16, 0.15, 0.12].map((r, i) => ({ dai: 0.2, luoi: luoi([[hop(r, 0.23, 0.03, 0.15), TR, { p: [0, -0.1, 0] }], [hop(r * 0.86, 0.2, 0.012), B, { p: [0, -0.1, 0.02] }], ...(i === 2 ? [[hop(r, 0.03, 0.036), V, { p: [0, -0.2, 0] }]] : [])], chat) })), chat, { cung: 55, can: 8, gio: 0.22, nghi: 0.16 })), toc = dungDai(k.dau, [0, 0.32, -0.29], [0.075, 0.08, 0.07, 0.05].map(r => ({ dai: 0.13, luoi: luoi([[cau(r, 8, 6), TOC, { p: [0, -0.06, 0], s: [1, 1.35, 0.75] }]], chat) })), chat, { cung: 52, can: 7, gio: 0.24, nghi: 0.3 });
+  const vai = dungDai(k.vt, [0.05, 0.03, -0.05], [0.22, 0.24, 0.24].map((r, i) => ({ dai: 0.19, luoi: luoi([[hop(r, 0.22, 0.028, 0.15), XD, { p: [0, -0.09, -0.03] }], [hop(r, 0.03, 0.034), V, { p: [0, -0.18, -0.03] }]].slice(0, i === 2 ? 2 : 1), chat) })), chat, { cung: 50, can: 8, gio: 0.24, nghi: 0.2 });
+  return { ...K, mat: ganMat(k.dau, MAT), dai: [...duoiAo, toc, vai], bo: BO, cao: 1.98, khoiVuKhi: ki, luonNhin: true };
+}
+const dung = { hong: [0, -58, 0], nguc: [-4, 2, 0], dau: [2, 54, 0], dt: [-22, 26, 10], gt: [26, 0, 0], bt: [-4, 0, 0], dp: [14, -28, -12], gp: [22, 0, 0], bp: [-32, 0, 4], 'than.p': [0, -0.06, 0], vp: [-46, 54, -10], kp: [-36, 0, 0], tp: [62, 0, 0], vt: [36, 0, 34], kt: [-96, 0, 0] };
+const K = kho(dung), { T } = K;
+const lao = T({ hong: [14, -66, 0], nguc: [8, 0, 0], dau: [-8, 64, 0], dt: [-74, 36, 6], gt: [52, 0, 0], bt: [10, 0, 0], dp: [48, -20, -8], gp: [8, 0, 0], bp: [-10, 0, 0], 'than.p': [0, -0.26, 0.34], vp: [-88, 66, 0], kp: [-2, 0, 0], tp: [88, 0, 0], vt: [54, 0, 50], kt: [-30, 0, 0] });
+const dam = [[0, dung], [0.7, T({ hong: [-6, -64, 0], nguc: [-8, 0, 0], dau: [4, 60, 0], ...CHAN.khuyu, vp: [-50, 40, -20], kp: [-104, 0, 0], tp: [74, 0, 0] }), 'ra'], [1, lao, 'giat'], [1.4, lao], [2, dung]];
+const the = T({ hong: [0, -8, 0], nguc: [-4, 0, 0], dau: [-2, 8, 0], ...CHAN.dang, vp: [-40, 22, 6], kp: [-124, 0, 0], tp: [10, 0, 0], vt: [40, 0, 30], kt: [-100, 0, 0] });
+const BO = {
+  ...K.chung, dung, quay: { kiemVu: 0.3 }, buoc: 1.1, nghieng: 8, nhipTho: 1.8, giuTay: true, danh: [dam, dam],
+  s1: [[0, dung], [0.7, T({ vt: [-60, 0, 20], kt: [-120, 0, 0], nguc: [-6, 20, 0], hong: [0, 10, 0], dau: [0, -30, 0] }), 'ra'], [1, T({ hong: [6, -20, 0], nguc: [8, -20, 0], dau: [-6, 40, 0], vt: [-90, 0, 8], kt: [-6, 0, 0] }), 'giat'], [1.5, T({ hong: [6, -20, 0], nguc: [8, -20, 0], dau: [-6, 40, 0], vt: [-88, 0, 10], kt: [-10, 0, 0] })], [2, dung]],
+  s2: [[0, dung], [0.8, T({ hong: [10, -20, 0], nguc: [34, 0, 0], dau: [-10, 20, 0], vp: [10, 0, -60], kp: [-20, 0, 0], vt: [-30, -40, 0], kt: [-100, 0, 0], ...CHAN.khuyu }), 'ra'], [1, dam[2][1], 'giat'], [2, dung]], s3: [[0, the], [1, the], [1.2, lao, 'giat'], [2, dung]],
+  s4: [[0, dung], [0.5, T({ ...CHAN.dang, nguc: [-14, 0, 0], dau: [-16, 0, 0], vp: [-172, 0, -10], kp: [-6, 0, 0], tp: [84, 0, 0], vt: [-10, 0, 74], kt: [-20, 0, 0] }), 'ra'], [1, T({ ...CHAN.dang, nguc: [-16, 0, 0], dau: [-18, 0, 0], vp: [-176, 0, -10], kp: [-4, 0, 0], tp: [84, 0, 0], vt: [-20, 0, 80], kt: [-14, 0, 0] })], [2, dung]], p: K.lao,
+  matChieu: { s1: ['tuTin', 'tuTin'], s2: ['quyet', 'thet'], s3: ['lanh', 'quyet'], s4: ['tuTin', 'quyet'] }, thangMat: [[1.2, 'tuTin'], [9e9, 'thang']],
+  thangDong: () => [[0, dung], [0.5, T({ hong: [0, 0, 0], ...CHAN.dang, vp: [-120, 0, -30], kp: [-10, 0, 0], tp: [60, 0, 0], nguc: [-10, 0, 0] }), 'ra'], [1.2, T({ hong: [14, 0, 0], nguc: [44, 0, 0], dau: [-14, 0, 0], ...CHAN.dang, vp: [20, 0, -70], kp: [-10, 0, 0], tp: [60, 0, 0], vt: [-40, -50, 0], kt: [-100, 0, 0] }), 'em'], [1.75, T({ hong: [14, 0, 0], nguc: [42, 0, 0], dau: [-14, 0, 0], ...CHAN.dang, vp: [20, 0, -70], kp: [-10, 0, 0], tp: [60, 0, 0], vt: [-40, -50, 0], kt: [-100, 0, 0] })]],
+  thang: T({ hong: [0, -10, 0], nguc: [-6, 0, 0], dau: [-4, 10, 8], ...CHAN.dang, vp: [-40, 22, 6], kp: [-124, 0, 0], tp: [10, 0, 0], vt: [36, 0, 34], kt: [-104, 0, 0] }),
+};
+const net = (C, x, z, g, l, r = 0.3) => { C.he.vet(x, z, g, l, r, 0xaab2f0, { y: 1.05, song: 0.26 }); C.he.vet(x, z, g, l, r * 0.45, 0xffffff, { y: 1.08, song: 0.22 }); };
+const cHoa = () => tam([[0, 0], [0.14, 0.12], [0.16, 0.3], [0, 0.44], [-0.16, 0.3], [-0.14, 0.12]], 0.03, 0.01);
+const not = (() => { let t; return () => { if (!t) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.font = '900 52px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.strokeStyle = '#14121f'; g.lineWidth = 6; g.strokeText('♪', 32, 34); g.fillText('♪', 32, 34); t = new THREE.CanvasTexture(c); } return t; }; })();
+export default {
+  dung: dungFlorian, bong: ['canh', 0xd8dcff], tieng: { vung: 'dam', trung: 'chemTrung' }, khung: { phanAnh: 0.05, theThuF: 0.09 }, chup: { y: 0.03 },
+  icon: {
+    tuAnF: '<g fill="#fff" stroke="#14121f" stroke-width="2.5"><path d="M24 22C16 14 18 4 24 3c6 1 8 11 0 19zM24 26c-8 8-6 18 0 19 6-1 8-11 0-19zM22 24C14 16 4 18 3 24c1 6 11 8 19 0zM26 24c8-8 18-6 19 0-1 6-11 8-19 0z"/></g><circle cx="24" cy="24" r="5" fill="#ff9ab8" stroke="#14121f" stroke-width="2"/>',
+    phanAnh: '<path d="M4 24h30l-8-9M44 24H14l8 9" fill="none" stroke="#fff" stroke-width="5"/><path d="M14 6l7 9M34 42l-7-9" stroke="#aab2f0" stroke-width="4"/>',
+    theThuF: '<path d="M22 4h4l1 28h-6z" fill="#e8ecfa" stroke="#14121f" stroke-width="2.5"/><path d="M13 32h22v5H13z" fill="#e9c766" stroke="#14121f" stroke-width="2.5"/><path d="M22 37h4v8h-4z" fill="#3a4070"/><path d="M9 26A17 17 0 0 1 14 9M39 26A17 17 0 0 0 34 9" fill="none" stroke="#aab2f0" stroke-width="4"/>',
+    kiemThe: '<path d="M4 4c6 14 6 26 0 40M44 4c-6 14-6 26 0 40" stroke="#fff" stroke-width="5" fill="none"/><path d="M24 6l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#e0e0ff" stroke="#14121f" stroke-width="2.5"/><circle cx="24" cy="24" r="4" fill="#ff9ab8"/>',
+    luotF: '<path d="M8 36C16 20 26 14 42 12l-8 7 3 7C26 26 18 30 8 36z" fill="#fff" stroke="#14121f" stroke-width="2.5"/><path d="M4 22h10M2 30h6" stroke="#aab2f0" stroke-width="3.5"/>',
+  },
+  tien: { theThuF: (g, C) => g.pha === 'thu' ? 1 + g.t / C.thu : 1 },
+  dans: { hoaBac: Object.assign(C => { const m = luoi([0, 1, 2, 3].map(i => [cHoa(), i % 2 ? 0xffffff : 0xd8dcff, { r: [-Math.PI / 2 + 0.2, 0, i * 1.571] }]).concat([[cau(0.09, 8, 6), HG]]), chatVat()); return danKhoi(C, m, { xoay: [0, 0.35, 0], duoi: 0xd8dcff, rong: 0.24 }); }, { tieng: 'phepBan' }) },
+  vat: {
+    /** Bốn ấn quanh chân địch: mỗi ấn một cánh hoa đứng nghiêng trên cung sáng rộng, nhìn là biết đứng phía nào cũng phá được */
+    tuAn(C, v, u) {
+      const g = new THREE.Group(), P = (geo, c, o) => { geo.userData.rieng = true; return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, side: 2 })); }, ca = [0, 1, 2, 3].map(i => { const q = new THREE.Group(), a = i * Math.PI / 2, s = P(new THREE.RingGeometry(0.72, 1.22, 18, 1, Math.PI / 2 - 0.62, 1.24), 0x7f8cff, 0.75), t = P(new THREE.RingGeometry(1.1, 1.22, 18, 1, Math.PI / 2 - 0.62, 1.24), 0xffffff, 1), m = P(cHoa(), 0xffffff, 1), n = P(cHoa(), 0x5f6ae0, 0.9); for (const x of [s, t]) { x.rotation.x = Math.PI / 2; x.position.y = 0.05; } n.scale.setScalar(1.35); n.position.set(0, -0.05, -0.03); const c = new THREE.Group(); c.add(n, m); c.position.set(0, 0.22, 1.02); c.rotation.x = -0.75; m.renderOrder = 6; q.add(s, t, c); q.rotation.y = a; g.add(q); return { q, s, t, c, m, n }; });
+      return { g, cap(dt, w) { const sap = w.song - w.t < 1 && Math.floor(w.t * 8) % 2; ca.forEach((c, i) => { const con = w.an.con[i]; c.q.visible = !!con; if (!con) return; const k = Math.min(1, w.t * 6), n = 1 + 0.1 * Math.sin(w.t * 7 + i); c.q.scale.setScalar(k); c.c.scale.setScalar(1.15 * n); c.c.position.y = 0.24 + 0.06 * Math.sin(w.t * 4 + i); c.s.material.opacity = sap ? 0.3 : 0.55 + 0.25 * Math.sin(w.t * 7); c.t.material.opacity = sap ? 0.4 : 1; }); } };
+    },
+  },
+  chieu: { kiemThe(e, u, d, C) { C.toi(1.2); C.keu('chuong'); } },
+  xl: {
+    flLao(e, u, d, C) { C.keu('lao'); C.hinh[u.ben].luotMuot(e.x, e.z, e.x1, e.z1, 0.1 + 0.02 * e.dai); net(C, e.x, e.z, e.huong, e.dai + 0.4, 0.36); C.he.chem(e.x1, e.z1, u.g, 1.7, 1.5, -1.5, 0xd8dcff, { y: 1, day: 0.4, song: 0.24 }); hoaBay(C, d.x, 1.1, d.z, 4, HOA); },
+    flAn(e, u, d, C) { C.keu('chuong'); C.he.vong(d.x, d.z, 1.3, 0xd8dcff, { song: 0.4 }); hoaBay(C, d.x, 0.8, d.z, e.le ? 4 : 10, HOA); },
+    flPha(e, u, d, C) { const x = d.x + Math.sin(e.huong) * 0.7, z = d.z + Math.cos(e.huong) * 0.7; C.keu('vo'); C.khung(0.045); C.he.hinh('sao4', 0xffffff, x, 0.9, z, 1.4, { song: 0.2 }); hoaBay(C, x, 0.9, z, 9, [0xffffff, 0xd8dcff, 0xaab2f0], { hx: Math.sin(e.huong), hz: Math.cos(e.huong), toa: 2 }); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: not(), color: [0xffd0e0, 0xd8dcff, 0xffe9a8, 0xffffff][e.con], transparent: true, depthWrite: false })); s.scale.setScalar(0.6); s.position.set(x, 1.4, z); C.he.them(s, 0.8, p => { s.position.y = 1.4 + p * 1.1; s.material.opacity = 1 - p * p; }); },
+    flAnh(e, u, d, C) { const m = dungFlorian(), hh = new HoatHinh(m, m.bo); m.chat.transparent = true; m.chat.opacity = 0.6; m.goc.scale.setScalar(0.86); m.goc.rotation.y = e.huong; hh.capNhat(0.2, lao, { nhanh: 999, giuChan: true }); C.keu('gio'); C.he.them(m.goc, 0.36, p => { const l = Math.min(1, p * 2.4) * e.dai; m.goc.position.set(e.x + Math.sin(e.huong) * l, 0, e.z + Math.cos(e.huong) * l); m.chat.opacity = 0.65 * (1 - p); }); net(C, e.x, e.z, e.huong, e.dai, 0.32); },
+    flNo(e, u, d, C) { C.he.no(e.x, 1, e.z, 0xd8dcff, 1.7); hoaBay(C, e.x, 1, e.z, 14, HOA); C.keu('phepTrung'); },
+    flDo(e, u, d, C) { C.keu('goKhien'); C.keu('chuong'); C.khung(0.1); C.cham(0.18); C.to(u, 'ĐỠ!', '#e0e6ff', 0.9); C.he.no(u.x + Math.sin(e.huong) * 0.6, 1.2, u.z + Math.cos(e.huong) * 0.6, 0xffffff, 1.7); net(C, u.x, u.z, e.huong, 2.6, 0.4); },
+    flKich(e, u, d, C) { C.he.vong(u.x, u.z, 5, 0xffffff, { song: 0.6 }); hoaBay(C, u.x, 1.6, u.z, 30, HOA, { toa: 5, song: 1.6 }); C.san.hoReo(1.2); },
+    flXuyen(e, u, d, C) { C.toi(0.25); C.khung(0.12); C.rung(7, 0.2); C.rungMay(35); C.keu('trungThan'); C.keu('chuong'); const l = Math.min(e.dai, C.mep(u.x, u.z, e.huong)); net(C, u.x, u.z, e.huong, l, 1); hoaBay(C, d.x, 1.2, d.z, 28, HOA, { toa: 4, len: 5, song: 1.4 }); C.to(d, 'TỨ ẤN!', '#e8ecff', 1); },
+  },
+  thang(he, { a, b, x, z, qua }) { if (b > 0.9 && b < 6 && Math.floor(a / 0.1) !== Math.floor(b / 0.1)) he.vun(x + kh(-1.8, 1.8), 2.8, z + kh(-1, 1), 1, HOA, { toa: 0.6, len: 0.2, co: 0.09, song: 1.7, dep: 0.25 }); },
+};

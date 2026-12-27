@@ -1,0 +1,83 @@
+// MÀN CHUẨN BỊ giữa hai hiệp: mua đồ, chọn nhánh, phép bổ trợ, lối đánh, mệnh lệnh. Vẽ lại cả bảng mỗi lần bấm cho đơn giản.
+import { MON, LOAI_MON, PHEP, NHANH, LOI_DANH, LENH, LENH_RIENG, HINH_DO, moTaChiSo, conCho, DO_MAY, NHOM_MON } from '../sim/do.js';
+import { VAI, vaiCua } from '../sim/vaitro.js';
+import { TUONG } from '../sim/data.js';
+import { MA } from '../sim/tuong/index.js';
+import { GIAY_CHUAN_BI } from '../sim/solo.js';
+import { VD } from '../sim/vodai.js';
+import { LOI_NC, TEN_BAC } from '../sim/loinc.js';
+import { CHIEN_THUAT, LENH_DOI, diemCT, LUOT_DOI, CACH_DOI } from '../sim/naodoi.js';
+import { bangDoi, veCD } from './ketvong.js';
+const so = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+export const lenhCua = (id, k) => k === 'rieng' ? { ...LENH.rieng, ...LENH_RIENG[id] } : LENH[k] || LENH_DOI[k];
+
+export class ChuanBi {
+  /** xong(): bắt đầu hiệp; keu(tên): phát tiếng */
+  constructor(goc, { xong, keu }) {
+    this.e = goc; this.xong = xong; this.keu = keu; this.the = 'do'; this.loai = 'hop'; this.gio = 0; this.demGio = true;
+    goc.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b || b.disabled) return; const { l, v } = b.dataset; this.lam(l, v); });
+  }
+  mo(solo, hlv, anh = {}) {
+    this.s = solo; this.hlv = hlv; this.anh = anh; this.vd = !!solo.voDai; this.gio = this.vd ? VD.giay : GIAY_CHUAN_BI; this.i = 0;
+    for (const b of this.vd ? solo.doi[0].ben : [solo.ben[0]]) { b.phep ??= DO_MAY[b.id].phep[0]; if (MA[b.id]?.phai) b.phai ??= Object.keys(MA[b.id].phai)[0]; }
+    this.doi(0); this.e.hidden = false; this.ve();
+  }
+  /** Chuyển sang tướng thứ i của đội mình; mở đúng thẻ còn việc phải làm */
+  doi(i) { const s = this.s, b = this.b = s.ben[i]; this.i = i; this.the = b.moiLoi ? 'loiNC' : s.nhanhCho(b).length || (!this.vd && s.hiep < 4) || MA[b.id]?.phai ? 'nhanh' : 'do'; this.loai = 'hop'; }
+  /** Số việc chưa chọn của một tướng */
+  viec(b) { return this.s.nhanhCho(b).length + (b.moiLoi ? 1 : 0); }
+  dong() { this.e.hidden = true; this.s = null; }
+  tick(dt) { if (!this.s || !this.demGio) return; const c = Math.ceil(this.gio); this.gio -= dt; if (this.gio <= 0) return this.xong(); if (Math.ceil(this.gio) !== c) { const d = this.e.querySelector('.gio'); d.textContent = Math.ceil(this.gio) + 's'; d.classList.toggle('gap', this.gio < 6); } }
+  lam(l, v) {
+    const { s, b } = this; this.keu('bam');
+    if (l === 'the') this.the = v; else if (l === 'tuong') this.doi(+v); else if (l === 'loiNC') { s.chonLoi(b, +v); this.the = s.nhanhCho(b).length ? 'nhanh' : 'do'; } else if (l === 'doiLoi') s.doiLoi(b); else if (l === 'phep2') b.phep2 = v; else if (l === 'loai') this.loai = v; else if (l === 'mua') s.mua(b, v); else if (l === 'ban') s.ban(b, v); else if (l === 'goiy') { for (const c of s.nhanhCho(b)) s.chonNhanh(b, c, DO_MAY[b.id].nhanh[c][0]); for (const id of s.nenMua(b)) s.mua(b, id); }
+    else if (l === 'nhanh') { const [c, i] = v.split(':'); s.chonNhanh(b, +c, +i); } else if (l === 'phep') b.phep = v; else if (l === 'phai') b.phai = v; else if (l === 'loi') b.loi = v; else if (l === 'ct') s.doi[0].chienThuat = v === 'tu' ? null : v; else if (l === 'lenhD') s.doiLenh(s.doi[0], v); else if (l === 'lenh') { if (b.lenh.includes(v)) { if (b.lenh.length > 1) b.lenh = b.lenh.filter(x => x !== v); } else b.lenh = [...b.lenh, v].slice(-3); } else if (l === 'xong') return this.xong();
+    const c = this.e.querySelector('.than'), y = c?.scrollTop, x = this.e.querySelector('.cuon')?.scrollLeft; this.ve(); { const q = this.e.querySelector('.cuon'); if (q && x !== undefined) q.scrollLeft = x; } if (!['the', 'loai', 'tuong', 'loiNC', 'doiLoi'].includes(l)) this.e.querySelector('.than').scrollTop = y;
+  }
+  ve() {
+    if (this.vd) return this.veVD(); const { s, b } = this, d = s.ben[1], cho = s.nhanhCho(b).length, pips = i => [0, 1, 2].map(k => `<i class="${k < s.thang[i] ? 'co' : ''}"></i>`).join('');
+    const THE = [['nhanh', 'Nhánh', cho ? `<mark>${cho}</mark>` : ''], ['do', 'Mua đồ', ''], ['phep', 'Phép bổ trợ', ''], ...(this.hlv ? [['loi', 'Lối đánh, lệnh', '']] : [])];
+    const o = (k, i) => { const co = b.tui.filter(x => { const l = MON[x].loai; return k === 'thuong' ? l !== 'giay' && l !== 'tb' : l === k; })[i]; return co ? `<button class="oo" data-l="ban" data-v="${co}" title="Bán ${MON[co].ten}">${HINH_DO[co]}<small>bán ${so(s.gia(b, co))}</small></button>` : `<span class="oo trong">${{ giay: 'giày', tb: 'kích hoạt' }[k] || ''}</span>`; };
+    this.e.innerHTML = `<div class="hop cb">
+      <header><h2>Hiệp ${s.hiep + 1}</h2><span class="mo">cấp ${s.cap}${s.san ? ` · ${s.san.vuc ? '🕳' : '🧱'} ${s.san.ten}` : ''}</span><span class="tiso2"><span class="ban">${pips(0)}</span><span class="dich">${pips(1)}</span></span><b class="vang">${so(b.vang)} vàng</b>${this.demGio ? `<b class="gio">${Math.ceil(this.gio)}s</b>` : ''}<button class="chinh" data-l="xong">Vào hiệp</button></header>
+      <aside><div class="tuihang">${o('giay', 0)}${[0, 1, 2, 3].map(i => o('thuong', i)).join('')}${o('tb', 0)}</div><button data-l="goiy">Mua theo gợi ý</button>
+        <p class="mo doithu">${TUONG[d.id].ten} đối thủ: ${d.daThay?.length ? d.daThay.map(x => `<span title="${MON[x].ten}">${HINH_DO[x]}</span>`).join(' ') : 'chưa có đồ'}</p></aside>
+      <nav>${THE.map(([k, t, m]) => `<button data-l="the" data-v="${k}" aria-pressed="${this.the === k}">${t}${m}</button>`).join('')}</nav>
+      <div class="than">${this['ve_' + this.the]()}</div></div>`;
+  }
+  /** Bản Võ Đài: hai tướng, Lõi nâng cấp, bốn đội */
+  veVD() {
+    const { s, b } = this, cho = s.nhanhCho(b).length, c = s.tranToi, D = s.doi[c.b], so2 = b.loiNC.includes('haiBaoVat') ? 2 : 1;
+    const THE = [...(b.moiLoi ? [['loiNC', 'Lõi', '<mark>!</mark>']] : []), ['nhanh', 'Nhánh', cho ? `<mark>${cho}</mark>` : ''], ['do', 'Mua đồ', ''], ['phep', 'Phép', ''], ...(this.hlv ? [['loi', 'Lối đánh', '']] : []), ['doi', 'Chiến thuật đội', '']];
+    const o = (k, i) => { const co = b.tui.filter(x => { const l = MON[x].loai; return k === 'thuong' ? l !== 'giay' && l !== 'tb' : l === k; })[i]; return co ? `<button class="oo" data-l="ban" data-v="${co}" title="Bán ${MON[co].ten}">${HINH_DO[co]}<small>bán ${so(s.gia(b, co))}</small></button>` : `<span class="oo trong">${{ giay: 'giày', tb: 'kích hoạt' }[k] || ''}</span>`; };
+    this.e.innerHTML = `<div class="hop cb vdai">
+      <header><h2>Vòng ${s.vong + 1}</h2><span class="mo">cấp ${s.cap} · ${s.san.vuc ? '🕳' : '🧱'} ${s.san.ten}</span><span class="gapd">gặp <b style="color:${D.mau}">${c.ma ? '👻 Bóng Ma ' : ''}${D.ten}</b></span><b class="vang">${so(b.vang)} vàng</b>${this.demGio ? `<b class="gio">${Math.ceil(this.gio)}s</b>` : ''}<button class="chinh" data-l="xong">Vào vòng</button></header>
+      <aside><div class="hait">${s.doi[0].ben.map((x, i) => `<button data-l="tuong" data-v="${i}" aria-pressed="${i === this.i}"><canvas data-cd="${x.id}"></canvas><span><b>${TUONG[x.id].ten}</b><i>${so(x.vang)} vàng</i></span>${this.viec(x) ? `<mark>${this.viec(x)}</mark>` : ''}</button>`).join('')}</div>
+        <div class="tuihang">${o('giay', 0)}${[0, 1, 2, 3].map(i => o('thuong', i)).join('')}${o('tb', 0)}${so2 > 1 ? o('tb', 1) : ''}</div><button data-l="goiy">Mua theo gợi ý</button>
+        ${b.loiNC.length ? `<p class="loico">${b.loiNC.map(k => `<span class="bac${LOI_NC[k].bac}" title="${LOI_NC[k].mota}">${LOI_NC[k].hinh} ${LOI_NC[k].ten}</span>`).join('')}</p>` : ''}
+        ${bangDoi(s, { gon: true })}<p class="mo doithu">${D.ben.map(d => `${TUONG[d.id].ten}: ${d.daThay?.length ? d.daThay.map(x => `<span title="${MON[x].ten}">${HINH_DO[x]}</span>`).join(' ') : 'chưa rõ đồ'}`).join('<br>')}</p></aside>
+      <nav>${THE.map(([k, t, m]) => `<button data-l="the" data-v="${k}" aria-pressed="${this.the === k}">${t}${m}</button>`).join('')}</nav>
+      <div class="than">${this['ve_' + this.the]()}</div></div>`; veCD(this.e, this.anh);
+  }
+  ve_loiNC() {
+    const M = this.b.moiLoi; if (!M) return this.ve_do(); return `<h3>Chọn 1 trong 3 Lõi ${TEN_BAC[M.bac]} cho ${TUONG[this.b.id].ten} <small>giữ tới hết Võ Đài</small></h3><div class="luoi ba loinc bac${M.bac}">${M.ds.map((k, i) => { const L = LOI_NC[k]; return `<button class="the lnc" data-l="loiNC" data-v="${i}"><em>${L.hinh}</em><span><b>${L.ten}</b><small>${L.mota}</small></span></button>`; }).join('')}</div><button class="doiloi" data-l="doiLoi" ${M.doi ? '' : 'disabled'}>🎲 ${M.doi ? 'Đổi 3 Lõi khác (1 lượt)' : 'Đã hết lượt đổi'}</button>`;
+  }
+  the_(l, v, { hinh, ten, phu = '', mota, chon = false, tat = false }) { return `<button class="the" data-l="${l}" data-v="${v}" aria-pressed="${chon}" ${tat ? 'disabled' : ''}><em>${hinh}</em><span><b>${ten}</b>${phu ? `<i>${phu}</i>` : ''}<small>${mota}</small></span></button>`; }
+  ve_do() {
+    const { s, b } = this;
+    const hop = this.loai === 'hop', ds = hop ? [...new Set([...b.tui, ...s.nenMua(b)])].map(id => [id, MON[id]]) : Object.entries(MON).filter(([, m]) => m.loai === this.loai);
+    return `<div class="loc cuon">${[['hop', '⭐ Hợp vai'], ...Object.entries(LOAI_MON)].map(([k, t]) => `<button data-l="loai" data-v="${k}" aria-pressed="${k === this.loai}">${t}</button>`).join('')}</div>${hop ? `<p class="mo hopvai">Bộ gợi ý cho vai <b>${VAI[vaiCua(b.id, b.phai)].ten}</b>, xếp theo thứ tự nên mua, đã tính cả đối thủ.</p>` : ''}<div class="luoi">${ds.map(([id, m]) => { const co = b.tui.includes(id), het = !co && !conCho(b.tui, id, b.loiNC?.includes('haiBaoVat') ? 2 : 1), gia = s.giaMua(b, id), thieu = b.vang < gia; return this.the_(co ? 'ban' : 'mua', id, { hinh: HINH_DO[id], ten: m.ten, phu: co ? 'Đang mang, bấm để bán' : het ? (m.nhom && b.tui.some(x => MON[x].nhom === m.nhom) ? `Trùng nhóm ${NHOM_MON[m.nhom]}` : 'Hết ô') : `${so(gia)} vàng${thieu ? ', chưa đủ' : ''}`, mota: moTaChiSo(m.cs) + (m.mota ? `. ${m.mota}` : '') + (m.tich && b.nhoTran?.tich?.[id] ? ` <b>(đang tích ${Math.round(b.nhoTran.tich[id] * 10) / 10})</b>` : ''), chon: co, tat: !co && (het || thieu) }); }).join('')}</div>`;
+  }
+  ve_nhanh() {
+    const { s, b } = this, P = MA[b.id]?.phai;
+    return (P ? `<h3>${(MA[b.id].chuPhai || ['Nhẫn đạo hiệp này', 'đổi được mỗi hiệp, đổi cả bốn chiêu'])[0]} <small>${(MA[b.id].chuPhai || ['', 'đổi được mỗi hiệp, đổi cả bốn chiêu'])[1]}</small></h3><div class="luoi ba">${Object.entries(P).map(([k, p]) => this.the_('phai', k, { hinh: p.hinh, ten: p.ten, mota: p.mota, chon: b.phai === k })).join('')}</div>` : '') + Object.entries(NHANH[b.id]).map(([c, ds]) => { if (!s.moCay(b, +c)) return ''; const cap = c % 100, cay = Math.floor(c / 100), mo = cap <= s.cap, xong = b.nhanh[c] !== undefined, khoa = xong && cap !== s.cap, TC = MA[b.id]?.tenCay; return `${cay && cap === 6 ? `<h2 class="cay cay${cay}">${cay === 2 ? '🌅' : '🔮'} Cây ${TC[cay][0].toLowerCase()}: ${TC[cay][1]} <small>${cay === 2 ? 'thay cho cây phù thủy vì bạn đã chọn nhánh ⭐ ở cấp 3' : 'chỉ có tác dụng sau khi hóa phù thủy'}</small></h2>` : ''}${c === '3' && TC ? '<h2 class="cay">🎀 Cây thiếu nữ</h2>' : ''}<h3>Cấp ${cap}${mo ? khoa ? ' <small>đã chốt</small>' : xong ? '' : ' <small>chọn 1 trong 3</small>' : ' <small>chưa mở</small>'}</h3><div class="luoi ba">${ds.map((n, i) => this.the_('nhanh', `${c}:${i}`, { hinh: ['Ⅰ', 'Ⅱ', 'Ⅲ'][i], ten: n.ten, mota: (this.vd && n.motaVD) || n.mota + (n.chiVoDai && !this.vd ? ' (chỉ có ích ở Võ Đài)' : ''), chon: b.nhanh[c] === i, tat: !mo || khoa || (n.chiVoDai && !this.vd) })).join('')}</div>`; }).join('');
+  }
+  ve_phep() { const { s, b } = this, khoa = this.vd ? s.vong > 0 : s.hiep > 0, hai = b.loiNC?.includes('haiPhep'); return (hai ? `<h3>Phép thứ hai <small>nhờ Lõi Hai Phép, đổi được mỗi vòng</small></h3><div class="luoi">${Object.entries(PHEP).filter(([k]) => k !== b.phep).map(([k, p]) => this.the_('phep2', k, { hinh: HINH_DO[k], ten: p.ten, phu: `hồi ${p.hoi} giây`, mota: p.mota, chon: b.phep2 === k })).join('')}</div><h3>Phép thứ nhất</h3>` : '') + `<p class="mo">${khoa ? 'Phép đã chọn từ đầu trận, không đổi được nữa.' : 'Chọn 1 phép cho cả trận.'}</p><div class="luoi">${Object.entries(PHEP).map(([k, p]) => this.the_('phep', k, { hinh: HINH_DO[k], ten: p.ten, phu: `hồi ${p.hoi} giây`, mota: p.mota, chon: b.phep === k, tat: khoa && b.phep !== k })).join('')}</div>`; }
+  ve_loi() { const { b } = this; return `<h3>Lối đánh hiệp này</h3><div class="luoi">${Object.entries(LOI_DANH).map(([k, p]) => this.the_('loi', k, { hinh: { canBang: '⚖️', laoVao: '🐂', thaDieu: '🪁', rinhRap: '👁️', sanMep: '🧱' }[k], ten: p.ten, mota: p.mota, chon: b.loi === k })).join('')}</div>` + (this.vd ? '' : `<h3>Mang 3 mệnh lệnh <small>mỗi hiệp 4 lượt, cách nhau 6 giây</small></h3><div class="luoi">${Object.keys(LENH).map(k => { const p = lenhCua(b.id, k); return this.the_('lenh', k, { hinh: p.hinh, ten: p.ten, mota: p.mota, chon: b.lenh.includes(k) }); }).join('')}</div>`); }
+  /** Võ Đài: chiến thuật của cả đội và 4 lệnh mang vào vòng */
+  ve_doi() {
+    const { s } = this, D = s.doi[0], A = diemCT(D.ben.map(b => ({ id: b.id, phai: b.phai, gt: TUONG[b.id], mon: b.tui.map(k => MON[k]) }))), hop = Object.keys(A).sort((x, y) => A[y] - A[x])[0], c = s.tranToi, thua = D.nho[c.b]?.thua || {};
+    return `<h3>Chiến thuật vòng này <small>đổi được mỗi vòng</small></h3><div class="luoi">${this.the_('ct', 'tu', { hinh: '🤝', ten: 'Tự bàn nhau', mota: 'Hai tướng tự chọn theo vai và theo đối thủ, thua cách nào thì lần sau tránh', chon: !D.chienThuat })}${Object.entries(CHIEN_THUAT).map(([k, p]) => this.the_('ct', k, { hinh: p.hinh, ten: p.ten, phu: [k === hop ? '⭐ hợp cặp này' : '', thua[k] ? `đã thua đội này ${thua[k]} lần` : ''].filter(Boolean).join(' · '), mota: `${p.mota}. Ngại ${p.bi.map(x => CHIEN_THUAT[x].ten).join(', ')}`, chon: D.chienThuat === k })).join('')}</div>
+      <h3>Mang 4 lệnh, ít nhất 2 lệnh đội <small>mỗi vòng ${LUOT_DOI} lượt, cách nhau ${CACH_DOI} giây</small></h3><div class="luoi">${Object.entries(LENH_DOI).map(([k, p]) => this.the_('lenhD', k, { hinh: p.hinh, ten: p.ten, mota: p.mota, chon: D.lenh.includes(k) })).join('')}</div>${this.hlv ? `<h3>Lệnh cho một tướng <small>tướng nào đang chọn thì tướng đó nghe</small></h3><div class="luoi">${Object.entries(LENH).map(([k, p]) => this.the_('lenhD', k, { hinh: p.hinh, ten: p.ten, mota: p.mota || 'Mỗi tướng một lệnh riêng', chon: D.lenh.includes(k) })).join('')}</div>` : ''}`;
+  }
+}

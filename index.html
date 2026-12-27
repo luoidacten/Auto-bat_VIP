@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1f1d30">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Auto Battle</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M24 4 42 10v13c0 11-7 18-18 22C13 41 6 34 6 23V10z' fill='%235aa9ff' stroke='%2314121f' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/"}}</script>
+</head>
+<body>
+<canvas id="canh"></canvas><canvas id="ve"></canvas>
+<div id="hud"></div>
+<div id="cham" hidden></div><p id="ngang">Xoay ngang điện thoại để dễ chơi hơn</p>
+<nav id="nut"><button id="ndung">Tạm dừng</button><button id="ntoc">Tốc độ 1×</button><button id="nlai">Đánh lại</button><button id="nmenu">Đổi chế độ</button></nav>
+
+<section id="menu" class="phu">
+  <div class="hop">
+    <h1>Auto Battle</h1><p class="mo">Trận 5 hiệp, thắng 3 là thắng trận, hoặc <b>Võ Đài</b> 4 đội 2 đấu 2. Giữa các hiệp bạn mua đồ và chọn nhánh. Sân 🧱 có tường để đập, sân 🕳 bị đẩy ra ngoài là rớt!</p>
+    <div class="chont"><aside><div class="doidau"><button class="ochon ban" id="oban" aria-pressed="true"></button><b>VS</b><button class="ochon dich" id="odich" aria-pressed="false"></button></div><div id="bochieu"></div></aside>
+      <div class="khot"><div class="loc" id="locvai"></div><div class="lon chontuong" id="luoitu"></div></div></div>
+    <div class="hang"><span>Cách chơi</span><div class="nhom" data-chon="che"><button value="solo" aria-pressed="true">Huấn luyện viên</button><button value="tay" aria-pressed="false">Tự điều khiển</button><button value="vodai" aria-pressed="false">⚔️ Võ Đài 2 đấu 2</button><button value="thu" aria-pressed="false">Đấu thử 1 hiệp</button></div></div>
+    <div class="hang" id="hangvd" hidden><span>Ai đánh</span><div class="nhom" data-chon="vd"><button value="hlv" aria-pressed="true">Máy đánh, bạn chỉ đạo cả hai</button><button value="tay" aria-pressed="false">Tôi đánh tướng thứ nhất</button></div></div>
+    <div class="hang" id="hangai" hidden><span>Ai đánh</span><div class="nhom" data-chon="ai"><button value="choi" aria-pressed="true">Tôi đánh</button><button value="xem" aria-pressed="false">Xem máy đánh</button></div></div>
+    <div class="hang" id="hangdoi" hidden><span>Kiểu địch</span><div class="nhom" data-chon="doi"><button value="may" aria-pressed="true">Máy đánh</button><button value="yen" aria-pressed="false">Đứng yên cho tập</button></div></div>
+    <div class="hang"><span>Sân</span><div class="nhom" data-chon="san"><button value="ngau" aria-pressed="true">Ngẫu nhiên</button><button value="dau_truong_da" aria-pressed="false">🧱 Đấu Trường</button><button value="den_sam_set" aria-pressed="false">🧱 Đền Sấm</button><button value="dao_thien_khong" aria-pressed="false">🕳 Đảo Mây</button><button value="mieng_hoa_son" aria-pressed="false">🕳 Hỏa Sơn</button><button value="ben_cang_bao_to" aria-pressed="false">🕳 Bến Cảng</button><button value="rung_co_thu" aria-pressed="false">🧱 Rừng Cổ Thụ</button><button value="me_cung_nguyet" aria-pressed="false">🧱 Mê Cung</button><button value="ngai_vo_than" aria-pressed="false" class="chivd" hidden>🧱🕳 Ngai Võ Thần</button></div></div>
+    <div class="hang" id="hangcam"><span>Cấm sân</span><div class="nhom" data-chon="cam"><button value="" aria-pressed="true">Không</button><button value="dau_truong_da" aria-pressed="false">Đấu Trường</button><button value="den_sam_set" aria-pressed="false">Đền Sấm</button><button value="dao_thien_khong" aria-pressed="false">Đảo Mây</button><button value="mieng_hoa_son" aria-pressed="false">Hỏa Sơn</button><button value="ben_cang_bao_to" aria-pressed="false">Bến Cảng</button><button value="rung_co_thu" aria-pressed="false">Rừng Cổ Thụ</button><button value="me_cung_nguyet" aria-pressed="false">Mê Cung</button><button value="ngai_vo_than" aria-pressed="false" class="chivd" hidden>Ngai Võ Thần</button></div></div>
+    <div class="hang" id="hangkho"><span>Độ khó</span><div class="nhom" data-chon="kho"><button value="de" aria-pressed="false">Dễ</button><button value="vua" aria-pressed="true">Vừa</button><button value="kho" aria-pressed="false">Khó</button></div></div>
+    <div class="hang" id="hangcap" hidden><span>Cấp</span><div class="nhom" data-chon="cap"><button value="3" aria-pressed="false">3</button><button value="9" aria-pressed="true">9</button><button value="15" aria-pressed="false">15</button></div></div>
+    <p id="phimtat"></p>
+    <button id="vao" class="chinh">Vào trận</button>
+    <details><summary>Cài đặt</summary><div class="tuy"><label><input type="checkbox" data-tuy="am" checked> Âm thanh</label><label><input type="checkbox" data-tuy="rung" checked> Rung màn hình</label><label><input type="checkbox" data-tuy="chop" checked> Chớp sáng</label><label><input type="checkbox" data-tuy="day" checked> Đủ hiệu ứng</label><label><input type="checkbox" data-tuy="gio" checked> Đếm 30 giây chuẩn bị</label><label>Góc nhìn điện thoại <select id="gocnhin"><option value="gan">Gần</option><option value="vua" selected>Vừa</option><option value="xa">Xa</option></select></label></div></details>
+  </div>
+</section>
+<div id="lenh" hidden></div>
+<section id="chuanbi" class="phu" hidden></section>
+<section id="dung" class="phu" hidden><div class="hop nho"><h2>Tạm dừng</h2><button id="ntiep" class="chinh">Tiếp tục</button><button id="dlai">Đánh lại</button><button id="dtoc">Tốc độ 1×</button><button id="dmenu">Đổi chế độ</button></div></section>
+<section id="ket" class="phu" hidden><div class="hop nho"><h2></h2><table></table><button id="klai" class="chinh">Đánh lại</button><button id="kmenu">Đổi chế độ</button></div></section>
+<noscript>Game cần bật JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

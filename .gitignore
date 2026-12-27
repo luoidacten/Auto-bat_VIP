@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.claude/settings.local.json
+Thumbs.db
+tools/may/*.json
+tools/may/*.jpg
+tools/may/hs_*/
+tools/may/__pycache__/
+tools/may/*.txt
+# ảnh gốc nặng, để ở máy
+Ảnh chung/
+*.url

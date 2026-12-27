@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf8"><title>Dò cân bằng</title>
+<p>Mở bảng điều khiển rồi gõ: <code>__cb([['valerius','elara',9]], 60, { valerius: { 'chiso.tocChay': 3.6 } })</code></p>
+<script type="module">
+// Đấu thử nhiều trận với số liệu sửa tạm, không ghi vào data.js
+import { TranDau } from '../js/sim/sim.js'; import { taoMay } from '../js/sim/ai.js'; import { TUONG } from '../js/sim/data.js';
+const goc = structuredClone(TUONG);
+window.__cb = (cap, n, sua = {}) => {
+  for (const id in goc) TUONG[id] = structuredClone(goc[id]);
+  for (const id in sua) for (const k in sua[id]) { const p = k.split('.'), c = p.pop(); let o = TUONG[id]; for (const x of p) o = o[x]; o[c] = sua[id][k]; }
+  return cap.map(([a, b, c]) => { let w = 0, h = 0; const g = []; for (let i = 0; i < n; i++) { const doi = i % 2, t = new TranDau({ ben: (doi ? [b, a] : [a, b]).map(id => ({ id, cap: c })), dieuKhien: [taoMay(), taoMay()], hat: 5000 + i * 13 }); while (!t.xong && t.t < 150) { t.suKien.length = 0; t.buoc(); } g.push(t.t); if (t.xong?.thang == null) h++; else if (t.xong.thang === doi) w++; } g.sort((x, y) => x - y); return `${a}-${b} c${c}: ${Math.round(w / n * 100)}%${h ? ` hòa ${h}` : ''} ${g[n >> 1].toFixed(0)}s`; }).join(' | ');
+};
+import { Solo } from '../js/sim/solo.js'; import { DO_MAY, MON } from '../js/sim/do.js';
+// Đấu theo từng hiệp với đồ máy tự mua: __so(80, { valerius: { mon: [...] } }, { valerius: {...số} }) → % Valerius thắng mỗi hiệp
+const gocDo = structuredClone(DO_MAY);
+window.__so = (n, do_ = {}, so = {}, mon = {}, lech = 0) => {
+  for (const id in goc) { TUONG[id] = structuredClone(goc[id]); Object.assign(DO_MAY[id], structuredClone(gocDo[id]), do_[id]); }
+  for (const id in so) for (const k in so[id]) { const p = k.split('.'), c = p.pop(); let o = TUONG[id]; for (const x of p) o = o[x]; o[c] = so[id][k]; }
+  const giu = {}; for (const id in mon) { giu[id] = MON[id].cs; MON[id].cs = { ...MON[id].cs, ...mon[id] }; }
+  const w = [0, 0, 0, 0, 0], g = [[], [], [], [], []], thua = [0, 0, 0, 0, 0];
+  for (let i = 0; i < n; i++) { const doi = i % 2, S = new Solo((doi ? ['elara', 'valerius'] : ['valerius', 'elara']).map(id => ({ id, may: true })), (s => () => (s = s * 16807 % 2147483647) / 2147483647)(1000 + lech + i * 7919));
+    for (let h = 0; h < 5; h++) { const t = new TranDau({ ben: S.benDau(), dieuKhien: [taoMay(), taoMay()], hat: 9000 + lech + i * 31 + h }); while (!t.xong && t.t < 150) { t.suKien.length = 0; t.buoc(); } if ((t.xong?.thang ?? -1) === doi) w[h]++; g[h].push(t.t); S.thang = [0, 0]; if (h < 4) { t.xong = { thang: i % 4 < 2 ? 0 : 1 }; S.ketHiep(t); S.thang = [0, 0]; } } }
+  for (const id in giu) MON[id].cs = giu[id];
+  return w.map((x, h) => `H${h + 1} ${Math.round(x / n * 100)}% ${g[h].sort((a, b) => a - b)[n >> 1].toFixed(0)}s`).join(' | ');
+};
+window.__kq = 1;
+// đấu trên Đảo Thiên Không: __dao(100, 9, { giu: 2 }) ; trả về tỉ lệ thắng và ai rớt
+window.__dao = async (n = 100, cap = 9, mep = {}, so = {}, idSan = 'dao_thien_khong', sanSua = {}) => {
+  const A = await import('../js/sim/ai.js'), D = await import('../js/sim/data.js'), { TranDau } = await import('../js/sim/sim.js'); Object.assign(A.MEP, mep); Object.assign(D.LUAT, so);
+  const w = { valerius: 0, elara: 0 }, rot = { valerius: 0, elara: 0 }, may = { valerius: 0, elara: 0 }, g = []; let vo = 0;
+  for (let i = 0; i < n; i++) { const t = new TranDau({ ben: (i % 2 ? ['elara', 'valerius'] : ['valerius', 'elara']).map(id => ({ id, cap, phep: ['neo', 'tocBien', 'laChan'][i % 3] })), dieuKhien: [A.taoMay(), A.taoMay()], hat: 300 + i * 11, san: { ...D.SAN[idSan], ...sanSua } });
+    while (!t.xong && t.t < 150) { t.suKien = []; t.buoc(); for (const e of t.suKien) { if (e.k === 'bat') may[t.tuong[e.u].id]++; if (e.k === 'trung' && e.chieu === 'vo') vo++; } }
+    if (t.xong?.thang != null) w[t.tuong[t.xong.thang].id]++; for (const u of t.tuong) if (u.rot) rot[u.id]++; g.push(t.t); }
+  g.sort((a, b) => a - b); return `c${cap} V ${w.valerius}/${n}, rớt V ${rot.valerius} E ${rot.elara}, bật mây V ${may.valerius} E ${may.elara}, mảng vỡ ${vo}, ${g[n >> 1].toFixed(0)}s`;
+};
+</script>

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "auto-battle", "runtimeExecutable": "python", "runtimeArgs": ["server.py", "8771"], "port": 8771 }
+  ]
+}
