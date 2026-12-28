@@ -4,7 +4,7 @@ import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, dayXich, kh } from '../danchung.js';
-const DA = 0xa9836a, DD = 0x80604e, SAT = 0x6e7280, SD = 0x454a58, RI = 0xa0582a, RID = 0x6e3818, DAY = 0x4a3630, DAD = 0x332622, VAI = 0x5a4a52, CAM = 0xff8a3a, VC = 0xffc36a, XG = 0xb9bfcc, MUC = 0x14121f;
+const DA = 0xb88a6c, DD = 0x8c6650, SAT = 0x5e5a5e, SD = 0x3c3a40, RI = 0x7a4428, RID = 0x50301e, DAY = 0x4a3426, DAD = 0x30241c, VAI = 0x55483e, CAM = 0xff8a3a, VC = 0xffc36a, XG = 0xb9bfcc, MUC = 0x14121f;
 doSang({ [SAT]: 0.9, [SD]: 0.7, [RI]: 0.5, [XG]: 1 });
 const MAT = { p: [0, 0.236, 0.02], s: [0.232, 0.246, 0.24], matW: 0.2, matH: 0.17, trong: '#8a2a10', trongSang: '#ffb04a', no: '#ffd08a', mayMau: '#454a58', may: 0.02, miengY: 0.66, miengW: 0.2, nen(g) { g.fillStyle = '#6e7280'; g.beginPath(); g.moveTo(-1.1, -1.1); g.lineTo(1.1, -1.1); g.lineTo(1.1, 0.3); g.lineTo(0.62, 0.42); g.lineTo(0.2, 0.36); g.lineTo(0, 0.46); g.lineTo(-0.2, 0.36); g.lineTo(-0.62, 0.42); g.lineTo(-1.1, 0.3); g.fill(); g.strokeStyle = '#2c2f3a'; g.lineWidth = 0.045; g.stroke(); g.fillStyle = '#1c1520'; for (const s of [1, -1]) { g.beginPath(); g.ellipse(s * 0.4, 0, 0.31, 0.27, 0, 0, 7); g.fill(); } g.fillStyle = '#a0582a'; g.fillRect(0.12, -0.78, 0.5, 0.12); g.fillRect(-0.72, 0.18, 0.2, 0.1); g.fillStyle = '#2c2f3a'; for (const [x, y] of [[-0.78, -0.36], [0.78, -0.36], [-0.12, -0.62], [0.12, -0.36], [-0.85, 0.12], [0.85, 0.12]]) { g.beginPath(); g.ellipse(x, y, 0.045, 0.045, 0, 0, 7); g.fill(); } } };
 /** Móc câu sắt chĩa theo +Z */

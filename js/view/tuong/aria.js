@@ -74,6 +74,8 @@ export default {
     danDi: () => ({ g: new THREE.Group(), cap() {} }),
   },
   xl: {
+    /** Cao Trào: cả dàn nốt nhạc bung ra quanh Aria */
+    arDay(e, u, d, C) { C.keu('chuong'); C.keu('hoi'); C.toi(0.3); C.to(u, 'CAO TRÀO!', '#ffe48a', 1.15); C.san.hoReo?.(1); for (let i = 0; i < 3; i++) C.he.vong(u.x, u.z, 1.4 + i * 0.9, [0xff8a94, 0x8fd0ff, 0xffe48a][i], { song: 0.5, tre: i * 0.08 }); [0xff8a94, 0x8fd0ff, 0xffe48a].forEach(c => notBay(C, u.x, 1.2, u.z, c, 5)); },
     arNot(e, u, d, C) { C.keu({ D: 'chuong', X: 'keng', V: 'hoi' }[e.not]); const c = MAUNOT[e.not]; C.he.hinh('sao4', c, u.x, 1.75, u.z, 1, { song: 0.25 }); notBay(C, u.x, 1.4 + (u.cao || 0), u.z, c, 3); khuong(C, u.x - Math.sin(u.g) * 0.4, u.z - Math.cos(u.g) * 0.4, u.g, c, 1.4, 1.5 + (u.cao || 0)); },
     arHoa(e, u, d, C) { const [chu, mau] = { DDD: ['DẬM VANG!', '#ff8a94'], XXX: ['KHÚC GIÓ', '#8fd0ff'], VVV: ['KHÚC HỘ VỆ', '#ffe48a'], ME: ['MÊ KHÚC', '#ffa0cc'], NGU: ['RU NGỦ', '#c0b0ff'], LAC: ['lạc điệu', '#a8b0b8'] }[e.loai]; C.to(u, chu, mau, e.loai === 'LAC' ? 0.75 : 1.1); if (e.loai === 'LAC') return void C.keu('cach'); C.keu('chuong'); C.keu('saoRoi'); C.toi(0.25); const m = hoaVan('thamNhac', 1.7, thamNhac); C.he.them(m, 0.9, p => { m.position.set(u.x, 0.05, u.z); m.rotation.z = p * 2; m.scale.setScalar(0.4 + 0.6 * Math.min(1, p * 5)); m.material.opacity = 1 - p * p; }); notBay(C, u.x, 1, u.z, [DO, VA, XA], 7, { toa: 1.3, len: 1.8 }); if (e.loai === 'VVV') voKhien(C, u, 4, VA, () => u.khien.length > 0, { luoi: 1, vien: 0xfff4c0 }); },
     arAm(e, u, d, C) { C.keu('saoRoi'); C.he.hinh('sao4', 0xffe9a8, u.x, 1.95 + (u.cao || 0), u.z, 1.1, { song: 0.28 }); C.he.vong(u.x, u.z, 1.1, 0xffe9a8, { song: 0.3 }); C.chu(u, 'LÀM MỚI', '#ffe9a8', 0.8); },

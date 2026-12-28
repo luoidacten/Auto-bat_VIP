@@ -51,6 +51,7 @@ const S2 = [null,
 
 export default {
   id: 'cassia',
+  tap: [{ ten: 'Quỷ Máu, bể đầy', hinh: '👹', dang: u => laQuy(u) && !!u.nho.quy?.day, lam(tr, u) { if (laQuy(u)) { const cu = !!u.nho.quy?.day; raQuy(tr, u, 'gio'); if (cu) return; } u.mana = u.manaMax; vaoQuy(tr, u, true); } }, { ten: 'Quỷ Máu, bể chưa đầy', hinh: '🩸', dang: u => laQuy(u) && !u.nho.quy?.day, lam(tr, u) { if (laQuy(u)) { const cu = !u.nho.quy?.day; raQuy(tr, u, 'gio'); if (cu) return; } u.mana = 0.4 * u.manaMax; vaoQuy(tr, u, false); } }, { ten: 'Đầy Bể Máu', hinh: '🫙', lam(tr, u) { u.mana = u.manaMax; } }],      // nút ở Đấu Tập
   so: {
     ten: 'Cassia', mau: 0xb3122e, mauChu: '#ff8a9a', nl: { ten: 'Bể Máu', mau: '#d01a38' },
     chiso: { mau: [1550, 170], smvl: [54, 2.9], giap: [28, 3.8], khang: [31, 1.8], tocDanh: [0.68, 2.5], tocChay: 3.45, tam: 2.2, mana: [465, 0], hoiNL: 0, nlDau: 0 },
@@ -59,7 +60,7 @@ export default {
       s1: { kieu: 'huyetTram', ten: 'Huyết Trảm', phim: 'Q', loai: 'phep', hoi: bac(9, 7), mana: 0, tung: 0.12, dai: 5, rong: 0.16, tocDan: 15, goc: 64, st: bac(35, 95), smpt: 0.25, cham: 0.3, chamGiay: 1.5, thu: 0.1, di: 0.8 },
       s2: { ...S2[1], hoi: bac(13, 10) },
       s3: { kieu: 'thuongMorvath', ten: 'Thương Morvath', phim: 'F', loai: 'phep', hoi: bac(14, 11), mana: 0, giu: true, haiKieu: 'chạm: đâm; giữ: ném thương', tich: 0.4, cham: 0.4, tung: 0.13, dai: 3.5, daiNem: 8, rong: 0.5, tocDan: 20, st: bac(60, 160), smpt: 0.45, stNem: bac(50, 140), smptNem: 0.4, choang: 0.6, thu: 0.18 },
-      s4: { kieu: 'quyChien', ten: 'Tiếng Gọi Chiến Tranh', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 0, tung: 0.5, vungR: 3, tuThan: true, liLuc: true, st: [150, 225, 300], smpt: 0.5, thu: 0.2 },
+      s4: { kieu: 'quyChien', ten: 'Tiếng Gọi Chiến Tranh', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 0, tung: 0.5, vungR: 3.5, tuThan: true, liLuc: true, st: [280, 420, 560], smpt: 0.95, thu: 0.2 },
       p: { kieu: 'hienTe', ten: 'Hiến Tế', phim: 'Shift', hoi: [10], mana: 0, tung: 0.2, thu: 0.12, tuThan: true, di: 0.6 },
     },
   },
@@ -105,7 +106,7 @@ export default {
       if (hetDa(g)) {
         const L = g.L2 = lan === 4 ? { k: null, h: true, mat: 0 } : traGia(tr, u, lan === 3 ? 's2c' : 's2'); L.nap = NAP[lan] || 0; const st = g.st = cap(u, 's2', c.st, c.smpt) * (L.h && lan < 4 ? HUYET : 1); if (lan === 1) n.s2Dem = 0; g.co = false;
         const trung = d => { if (tr.satThuong(u, d, st, 'phep', { chieu: 's2', huong: lan === 1 ? u.g : goc(u, d) })) { if (!g.co) { g.co = true; n.s2Dem++; } trungTuong(tr, u, L, d); if (lan === 3) { tr.hatTung(d, 0.6); if (u.n.uongCan && tuongD(d)) hoiTra(tr, u, 0.04, 0); } } }; g.trung = trung;
-        if (lan === 1) { tr.bao('csDam', { u: u.ben, x: u.x, z: u.z, huong: u.g, dai: c.dai, h: L.h }); const k = kc(u, d) - d.r - u.r - 0.2; for (const e of tr.quetTrung(u, vung(u, { dai: c.dai, rong: c.rong }), st) || []) trung(e); if (!(u.troi > 0)) tr.luot(u, u.g, Math.max(0, Math.min(1.5, k))); }
+        if (lan === 1) { tr.bao('caDam', { u: u.ben, x: u.x, z: u.z, huong: u.g, dai: c.dai, h: L.h }); const k = kc(u, d) - d.r - u.r - 0.2; for (const e of tr.quetTrung(u, vung(u, { dai: c.dai, rong: c.rong }), st) || []) trung(e); if (!(u.troi > 0)) tr.luot(u, u.g, Math.max(0, Math.min(1.5, k))); }
         else if (lan === 3) { const xa = Math.min(c.xa, Math.max(0.3, y.keo || u.nguoi ? g.xa : kc(u, d) - 0.4)); g.den = trongSan(tr, diem(u, u.g, u.troi > 0 ? 0.05 : xa)); g.pha = 'nhay'; g.t = 0; g.R = c.vungXa * (laQuy(u) && u.n.chanThan ? 1.5 : 1); baoVung(tr, u, g.den, g.R, c.bay, 1.5); tr.bao('csNhay', { u: u.ben, x: g.den.x, z: g.den.z, giay: c.bay }); return; }
         else { tr.bao('csXoay', { u: u.ben, x: u.x, z: u.z, r: c.vungR, h: L.h, bon: lan === 4 }); for (const e of tr.quetTrung(u, { x: u.x, z: u.z, r: c.vungR }, st) || []) trung(e); }
         return ketS2(tr, u, g, lan);
@@ -116,7 +117,7 @@ export default {
       const c = g.c, n = u.nho; if (y.ngam !== undefined && g.pha !== 'thu') u.g = xoayToi(u.g, y.ngam, 9 * DT);
       if (g.pha === 'tich') { if (y.huy) { u.gay = null; u.hoi.s3 *= 0.5; return tr.bao('huy', { u: u.ben, ten: 's3' }); } if (y.giu && g.t < 1.5) { if (g.t >= 0.25 && !g.the) { g.the = true; tr.bao('csTheNem', { u: u.ben }); } return; } g.nem = g.t >= 0.25; g.pha = g.nem ? 'nem' : 'dam'; g.t = g.nem ? c.tung - 0.06 : 0; return; }
       if (g.pha === 'dam' && g.t >= c.tung) {
-        const L = traGia(tr, u, 's3'); L.nap = 0.08; const st = tr.stChieu(u, 's3') * (L.h ? HUYET : 1); tr.bao('csDamTo', { u: u.ben, x: u.x, z: u.z, huong: u.g, dai: c.dai, h: L.h }); const ds = tr.quetTrung(u, vung(u, { dai: c.dai, rong: c.rong }), st) || [];
+        const L = traGia(tr, u, 's3'); L.nap = 0.08; const st = tr.stChieu(u, 's3') * (L.h ? HUYET : 1); tr.bao('caDamTo', { u: u.ben, x: u.x, z: u.z, huong: u.g, dai: c.dai, h: L.h }); const ds = tr.quetTrung(u, vung(u, { dai: c.dai, rong: c.rong }), st) || [];
         for (const e of (L.h ? ds : ds.sort((a, b) => kc(u, a) - kc(u, b)).slice(0, 1))) if (tr.satThuong(u, e, st, 'phep', { chieu: 's3', huong: u.g })) { tr.choang(e, c.choang); trungTuong(tr, u, L, e); } return tr.thuChieu(u, g);
       }
       if (g.pha === 'nem' && g.t >= c.tung) {

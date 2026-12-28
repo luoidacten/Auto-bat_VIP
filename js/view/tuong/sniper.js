@@ -1,4 +1,5 @@
 // SNIPER: xạ thủ bám tường. Áo ngụy trang kết lá, mũ trùm có tai lá, tóc hung thò mái, kính tròn đẩy lên trán, vệt sơn xanh trên má; súng trường nòng dài quấn vải, sau lưng đeo hộp bê tông gấp sọc vàng đen.
+import { laDich } from '../hieuung.js';
 import { THREE, luoi, toon, doSang, hop, cau, tru, nang, tam, non } from '../toon.js';
 import { ganMat } from '../mat.js';
 import { kho, CHAN } from '../bo.js';
@@ -84,7 +85,7 @@ export default {
   },
   dans: { danSn: danVach(0xe8f4a8, { dai: 0.8, rong: 0.12, nong: 1.45, co: 1.15, duoi: 1.3 }) }, vat: { dauCong: hinhDauCong, buiLumS: hinhBui },
   xl: {
-    snBam(e, u, d, C) { C.keu('bam'); C.he.vong(e.x, e.z, 0.95, 0xd4f08a, { song: 0.3 }); C.he.vun(e.x, 0.6, e.z, 5, LA, { toa: 1.4, len: 2, co: 0.08, song: 0.6, dep: 0.3 }); if (u.ben === 0 || C.tran.dich(u).phe !== 0) C.chu(u, 'HÒA VÀO TƯỜNG', '#c8e8a0', 0.8); },
+    snBam(e, u, d, C) { C.keu('bam'); C.he.vong(e.x, e.z, 0.95, 0xd4f08a, { song: 0.3 }); C.he.vun(e.x, 0.6, e.z, 5, LA, { toa: 1.4, len: 2, co: 0.08, song: 0.6, dep: 0.3 }); if (!laDich(u.ben) || C.hinh[0].nhinPhe === null) C.chu(u, 'HÒA VÀO TƯỜNG', '#c8e8a0', 0.8); },
     /** Lộ ra: lá rơi lả tả */
     snHien(e, u, d, C) { C.keu('khoi'); C.he.vun(e.x, 1.2, e.z, 16, LA, { toa: 1.6, len: 2, co: 0.1, song: 1.1, dep: 0.2 }); C.he.vong(e.x, e.z, 1.1, 0xd4f08a, { song: 0.3 }); },
     snHat(e, u, d, C) { C.keu('gio'); const m = luoi([[cau(0.12, 8, 6), 0x6a4a2a], [cau(0.06, 6, 5), OLS, { p: [0, 0.12, 0] }]], chatVat(0xf4f0d8), { bong: false }); C.he.them(m, e.giay, p => { m.position.set(e.x0 + (e.x - e.x0) * p, 1.1 * (1 - p) + 1.3 * Math.sin(p * 3.14), e.z0 + (e.z - e.z0) * p); m.rotation.x = p * 14; }); C.he.vong(e.x, e.z, e.r, 0xa4d078, { song: e.giay }); },

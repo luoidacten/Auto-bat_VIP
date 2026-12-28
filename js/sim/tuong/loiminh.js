@@ -32,7 +32,7 @@ export default {
       s1: { kieu: 'loiToc', ten: 'Lôi Tốc · Phi Thương', phim: 'Q', giu: true, haiKieu: 'chạm nhanh là hóa sét chạy qua các thương đang cắm, giữ rồi thả là ném thương', luot: 2, hoi: bac(8, 6), mana: 35, tich: 0.2, cham: 0.2, bao: 0.35, toc: 32, tamGoi: 10, st: bac(70, 190), smvl: 0.55, dai: 8, rong: 0.28, tocDan: 21, stNem: bac(65, 185), smvlNem: 0.6, thu: 0.16, tuThan: true, sang: true, di: 0.3 },
       s2: { kieu: 'loiBo', ten: 'Lôi Bộ', phim: 'E', luotDi: true, hoi: bac(11, 8), mana: 45, tung: 0.03, dai: 4, rong: 0.35, toc: 19, dam: 2, st: bac(70, 200), smvl: 0.6, thu: 0.12, tuThan: true },
       s3: { kieu: 'loiVu', ten: 'Lôi Vũ', phim: 'F', hoi: bac(14, 10), mana: 55, tung: 0.18, xa: 7, vungXa: 2, giay: 0.5, choang: bac(0.7, 1), st: bac(80, 220), smvl: 0.65, thu: 0.14, di: 0.4 },
-      s4: { kieu: 'thienLoi', ten: 'Thiên Lôi Giáng Thế', phim: 'R', hoi: [100, 85, 70], mana: 100, tung: 0.16, xa: 8, vungXa: 2.5, giay: 1.2, khoa: 0.4, choang: 0.9, st: [400, 575, 750], smvl: 1.4, thu: 0.3 },
+      s4: { kieu: 'thienLoi', ten: 'Thiên Lôi Giáng Thế', phim: 'R', hoi: [100, 85, 70], mana: 100, tung: 0.16, xa: 8, vungXa: 2.5, giay: 1.2, khoa: 0.4, choang: 0.9, st: [550, 800, 1050], smvl: 1.85, thu: 0.3 },
       p: { kieu: 'thuThuong', ten: 'Thu Thương', phim: 'Shift', hoi: [8], mana: 0, tung: 0.25, st0: 35, stCap: 7, smvl: 0.3, toc: 21, thu: 0.1, tuThan: true, di: 0.5 },
     },
   },

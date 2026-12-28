@@ -20,6 +20,7 @@ function banBong(tr, u, tu, huong, st, lai = false) {
 }
 export default {
   id: 'batter',
+  tap: [{ ten: 'Đủ 5 Lực', hinh: '⚾', lam: (tr, u) => themLuc(tr, u, 5) }],      // nút ở Đấu Tập
   so: {
     ten: 'Batter', mau: 0x1f3fa8,
     chiso: { mau: [1550, 172], smvl: [63, 3.5], giap: [32, 3.9], khang: [31, 1.7], tocDanh: [0.62, 2], tocChay: 3.45, tam: 2, mana: [0, 0] },
@@ -28,7 +29,7 @@ export default {
       s1: { kieu: 'vungGayB', ten: 'Vung Gậy', phim: 'Q', giu: true, hoi: bac(8, 6), mana: 0, tich: 1.5, cham: 0.3, tam: 3, goc: 110, day: 2, st: bac(90, 250), smvl: 0.9, thu: 0.24 },
       s2: { kieu: 'tuNemB', ten: 'Tự Ném Tự Đánh', phim: 'E', hoi: bac(9, 7), mana: 0, tung: 0.26, dai: 8, rong: 0.22, tocDan: 17, st: bac(70, 190), smvl: 0.6, thu: 0.16, di: 0.4 },
       s3: { kieu: 'danhBatB', ten: 'Đánh Bật', phim: 'F', hoi: bac(13, 10), mana: 0, tung: 0.03, giay: 0.8, day: 1.5, tiLe: 0.7, theoCap: { tiLe: bac(0.7, 1) }, st: bac(0, 0), thu: 0.1, tuThan: true, di: 0.6, theThu: true },
-      s4: { kieu: 'homeRunB', ten: 'Home Run', phim: 'R', hoi: [90, 75, 60], mana: 0, tung: 0.8, tam: 3.5, goc: 140, day: 6, st: [325, 475, 625], smvl: 1.3, thu: 0.35, ne: true },
+      s4: { kieu: 'homeRunB', ten: 'Home Run', phim: 'R', hoi: [90, 75, 60], mana: 0, tung: 0.8, tam: 3.5, goc: 140, day: 6, tuong: 0.12, st: [520, 760, 1000], smvl: 1.9, thu: 0.35, ne: true },
     },
   },
   tn: u => [{ n: luc(u), max: 5, mau: luc(u) >= 5 ? '#ffe14a' : '#7fb0ff' }],
@@ -40,7 +41,7 @@ export default {
       const g = u.gay; if (g?.pha !== 'bat' || !(chieu === 'danh' || chieu in tu.gt.chieu) || kc(u, tu) > 4.2) return false; if (!g.hat) { g.hat = true; themLuc(tr, u, u.n.batBongB ? 3 : 1); const h = goc(u, tu); u.g = h; tr.bao('baBat', { u: u.ben, x: tu.x, z: tu.z, huong: h, gan: true }); tr.day(tu, h, g.c.day, u); } return true;
     },
     biTrung(tr, u, tu, ca, chieu) { const n = u.nho; if (!tu || !(chieu === 'danh' || chieu in tu.gt.chieu) || tr.t < n.lucT || u.mau <= 0) return; n.lucT = tr.t + 0.25; themLuc(tr, u, 1); },
-    dapTuong(tr, u, d) { if (tr.t - u.nho.homeT < 1.4) { u.nho.homeT = -9; tr.bao('baDap', { u: u.ben, x: d.x, z: d.z }); tr.satThuong(u, d, 0.08 * d.mauMax, 'vl', { chieu: 'mon' }); } },
+    dapTuong(tr, u, d) { if (tr.t - u.nho.homeT < 1.4) { u.nho.homeT = -9; tr.bao('baDap', { u: u.ben, x: d.x, z: d.z }); tr.satThuong(u, d, u.gt.chieu.s4.tuong * d.mauMax, 'vl', { chieu: 'mon', cuoi: true }); } },
   },
   kieu: {
     vungGayB(tr, u, g, y) {

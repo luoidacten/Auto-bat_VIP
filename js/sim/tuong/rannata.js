@@ -28,7 +28,7 @@ export default {
       s1: { kieu: 'datRay', ten: 'Đặt Ray', phim: 'Q', hoi: bac(5, 3.5), mana: 10, tung: 0.12, xa: 6, doan: 4, st: bac(0, 0), thu: 0.1, di: 0.7 },
       s2: { kieu: 'goiTau', ten: 'Gọi Tàu', phim: 'E', loai: 'phep', hoi: bac(8, 5.5), mana: 25, tung: 0.12, bao: 0.4, st: bac(95, 255), smpt: 0.65, thu: 0.14, tuThan: true, di: 0.6 },
       s3: { kieu: 'beGhi', ten: 'Bẻ Ghi', phim: 'F', loai: 'phep', hoi: bac(12, 9), mana: 25, tung: 0.14, dai: 7, rong: 0.28, tocDan: 17, troi: 0.8, st: bac(85, 235), smpt: 0.45, thu: 0.14, di: 0.3 },
-      s4: { kieu: 'tauTocHanh', ten: 'Tàu Siêu Tốc', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 40, tung: 0.2, xa: 8, bao: 0.9, rong: 1.25, day: 4.5, st: [350, 525, 700], smpt: 1.1, thu: 0.2 },
+      s4: { kieu: 'tauTocHanh', ten: 'Tàu Siêu Tốc', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 40, tung: 0.2, xa: 8, bao: 0.9, rong: 1.25, day: 4.5, st: [550, 825, 1100], smpt: 1.65, thu: 0.2 },
       p: { kieu: 'lenTau', ten: 'Lên Tàu', phim: 'Shift', luotDi: true, hoi: [16], mana: 0, tung: 0.03, thu: 0.05, tuThan: true },
     },
   },

@@ -20,7 +20,7 @@ export default {
       s1: { kieu: 'bongBong', ten: 'Bong Bóng Nước', phim: 'Q', loai: 'phep', hoi: bac(6, 4), mana: 50, tung: 0.18, dai: 8, rong: 0.3, tocDan: 15, st: bac(70, 210), smpt: 0.55, choang: 0.7, thu: 0.16 },
       s2: { kieu: 'songDang', ten: 'Sóng Dâng', phim: 'E', loai: 'phep', hoi: bac(11, 8), mana: 60, tung: 0.24, dai: 7, rong: 0.7, tocDan: 10, st: bac(60, 180), smpt: 0.45, day: bac(1.5, 3), theoCap: { day: bac(1.5, 3) }, thu: 0.18 },
       s3: { kieu: 'dongChay', ten: 'Dòng Chảy', phim: 'F', hoi: bac(14, 10), mana: 60, tung: 0.06, giay: 2.5, st: bac(90, 260), smpt: 0.45, mauNhan: 0.08, thu: 0.08, tuThan: true, di: 0.8 },
-      s4: { kieu: 'hongThuy', ten: 'Đại Hồng Thủy', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 100, tung: 0.25, xa: 9, vungXa: 3.5, bao: 0.8, giay: 4, st: [280, 420, 560], smpt: 0.9, thu: 0.2 },
+      s4: { kieu: 'hongThuy', ten: 'Đại Hồng Thủy', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 100, tung: 0.25, xa: 9, vungXa: 3.5, bao: 0.8, giay: 4, st: [430, 640, 850], smpt: 1.35, hoiM: [0.03, 0.04, 0.05], thu: 0.2 },
     },
   },
   tn: () => [],
@@ -48,7 +48,7 @@ export default {
       if (!hetDa(g)) return; const c = g.c, p = diemNgam(tr, u, g), r = u.n.daiDuong ? 5 : c.vungXa, st = tr.stChieu(u, 's4'); if (u.n.niemChu) tr.taoKhien(u, 0.2 * u.mauMax, 2.5); baoVung(tr, u, p, r, c.bao, 2); tr.bao('lyGoi', { u: u.ben, x: p.x, z: p.z, r, giay: c.bao }); u.no = c.bao + 0.4;
       if (u.n.thuyTru) tr.themVat({ loai: 'truNuoc', u: u.ben, x: u.x, z: u.z, r: 2.2, song: 4, dat: false, buoc(t, v) { v.x = u.x; v.z = u.z; if (u.mau <= 0) v.het = 'tan'; else if (!(v.nghi > t.t)) for (const d of t.dichs(u)) if (!(d.vang > 0) && kc(d, u) < v.r + d.r) { v.nghi = t.t + 1; v.day = (v.day || 0) + 1; t.bao('lyCot', { u: u.ben, x: d.x, z: d.z }); t.day(d, goc(u, d), 2, u); } } });
       hen(tr, u, c.bao, t => { t.bao('lyDang', { u: u.ben, x: p.x, z: p.z, r }); noTron(t, u, p.x, p.z, r, st, { chieu: 's4', sau: d => t.hatTung(d, 0.8) });
-        t.themVat({ loai: 'xoayL', u: u.ben, x: p.x, z: p.z, r, nguy: r + 0.2, nguyNang: 1.2, song: c.giay, dat: false, moc: 1, buoc(q, v) { const d = q.dich(u), k = kc(d, v); v.moc -= DT; const trong = d.mau > 0 && !(d.vang > 0) && !q.mien(d) && k < r + d.r * 0.5; if (trong) { d.cham.push({ m: 0.35, t: 0.03 }); if (u.n.tuDia) d.camLuot = Math.max(d.camLuot, 0.05); if (k > 0.4 && !d.bay && !(d.neo > 0) && !d.khongDay) q.nhich(d, (v.x - d.x) / k * 1.1 * DT, (v.z - d.z) / k * 1.1 * DT); } if (v.moc <= 0) { v.moc = 1; if (trong) { d.nho.chamL = q.t + 1.2; gan(q, u, d); } } } }); });
+        t.themVat({ loai: 'xoayL', u: u.ben, x: p.x, z: p.z, r, nguy: r + 0.2, nguyNang: 1.2, song: c.giay, dat: false, moc: 1, buoc(q, v) { const d = q.dich(u), k = kc(d, v); v.moc -= DT; const trong = d.mau > 0 && !(d.vang > 0) && !q.mien(d) && k < r + d.r * 0.5; if (trong) { d.cham.push({ m: 0.35, t: 0.03 }); if (u.n.tuDia) d.camLuot = Math.max(d.camLuot, 0.05); if (k > 0.4 && !d.bay && !(d.neo > 0) && !d.khongDay) q.nhich(d, (v.x - d.x) / k * 1.1 * DT, (v.z - d.z) / k * 1.1 * DT); } if (v.moc <= 0) { v.moc = 1; for (const b of [u, ...q.bans(u)]) if (b.mau > 0 && kc(b, v) < r + b.r * 0.5) { q.hoiMau(b, c.hoiM[Math.max(0, u.capC.s4 - 1)] * b.mauMax, 'chieu'); q.bao('lyHoi', { u: b.ben }); } if (trong) { d.nho.chamL = q.t + 1.2; gan(q, u, d); } } } }); });
       tr.thuChieu(u, g);
     },
   },

@@ -15,7 +15,7 @@ export default {
       s1: { kieu: 'riuPhao', ten: 'Song Rìu Phi Phao', phim: 'Q', ne: true, hoi: bac(12, 9), mana: 0, tung: 0.2, nhip: 0.24, dai: 8, rong: 0.3, tocDan: 17, st: bac(45, 125), smvl: 0.4, cham: 0.35, choang: 0.7, lai: 2.5, thu: 0.16 },
       s2: { kieu: 'cuongPhongB', ten: 'Cuồng Phong', phim: 'E', hoi: bac(11, 8), mana: 0, tung: 0.12, so: 6, nhip: 0.32, vungR: 2.5, di: 0.85, st: bac(20, 48), smvl: 0.18, thu: 0.16 },
       s3: { kieu: 'tuyetLo', ten: 'Tuyết Lở', phim: 'F', luotDi: true, hoi: bac(14, 10), mana: 0, tung: 0.5, xa: 6, vungXa: 2.5, st: bac(80, 220), smvl: 0.6, tungLen: 0.6, cham: 0.3, thu: 0.25 },
-      s4: { kieu: 'bangMa', ten: 'Băng Ma', phim: 'R', hoi: [90, 75, 60], mana: 50, tung: 0.5, giay: 8, st: [0, 0, 0], xuyen: [0.2, 0.3, 0.4], mauThem: [150, 300, 450], thu: 0.12, tuThan: true, liLuc: true },
+      s4: { kieu: 'bangMa', ten: 'Băng Ma', phim: 'R', hoi: [90, 75, 60], mana: 50, tung: 0.5, giay: 9, vungXa: 3.5, st: [200, 300, 400], smvl: 0.8, xuyen: [0.25, 0.35, 0.45], mauThem: [300, 550, 800], phanMau: 0.03, thu: 0.12, tuThan: true, liLuc: true },
     },
   },
   dau(u) { Object.assign(u.nho, { td0: u.cs.tocDanh, chemLuc: 0, thu: 0, nong: false }); },
@@ -27,7 +27,12 @@ export default {
       if (n.hoa && !thu(u, tr)) { hetHoa(tr, u); tr.bao('boHet', { u: u.ben }); }
     },
     danh(tr, u) { u.nho.nong = u.mana >= 100; },
-    trungDanh(tr, u, d, ca) { if (u.nho.nong) { tr.satThuong(u, d, ca * 0.1, 'chuan', { chieu: 'mon' }); tr.hoiMau(u, ca * (u.n.khatMau ? 0.2 : 0.1), true); } no(u, NO(u)); },
+    trungDanh(tr, u, d, ca) {
+      if (thu(u, tr)) {                                                                   // Băng Ma: đòn thường quét cung và cắn thêm máu tối đa của địch
+        tr.satThuong(u, d, u.gt.chieu.s4.phanMau * d.mauMax, 'vl', { chieu: 'mon' }); tr.bao('boQuet', { u: u.ben, huong: goc(u, d) });
+        for (const e of tr.quetTrung(u, vung(u, { tam: u.cs.tam + 0.7, goc: 150 }), u.cs.smvl) || []) if (e !== d) tr.satThuong(u, e, u.cs.smvl + u.gt.chieu.s4.phanMau * e.mauMax, 'vl', { chieu: 'mon', huong: goc(u, e) });
+      }
+      if (u.nho.nong) { tr.satThuong(u, d, ca * 0.1, 'chuan', { chieu: 'mon' }); tr.hoiMau(u, ca * (u.n.khatMau ? 0.2 : 0.1), true); } no(u, NO(u)); },
     trungChieu(tr, u, d, k) { no(u, k === 's2' ? 3 : NO(u)); },
     biTrung(tr, u, tu, ca, chieu) { if (tu && !['dot', 'mon', 'lua'].includes(chieu)) u.mana = Math.min(u.manaMax, u.mana + 4); },
     chet(tr, u) { const n = u.nho; if (!u.n.coMa || !thu(u, tr) || n.daMa) return false; n.daMa = true; u.khoaMau = 2.5; tr.bao('boBatTu', { u: u.ben }); return true; },
@@ -51,7 +56,7 @@ export default {
     },
     bangMa(tr, u, g) {
       if (!hetDa(g)) return; const c = g.c, i = u.capC.s4 - 1, n = u.nho; u.mana = 0; if (n.hoa) { n.thu = 0; hetHoa(tr, u); } Object.assign(n, { thu: tr.t + c.giay, hoa: true, xg: c.xuyen[i], mt: c.mauThem[i] });
-      u.cs.xuyenGiap += n.xg; u.mauMax += n.mt; u.mau += n.mt; u.cs.tam += 0.5; u.mienCung = c.giay; u.no = c.giay; tr.bao('boMa', { u: u.ben, giay: c.giay }); tr.thuChieu(u, g);
+      u.cs.xuyenGiap += n.xg; u.mauMax += n.mt; u.mau += n.mt; u.cs.tam += 0.5; u.mienCung = c.giay; u.no = c.giay; tr.bao('boMa', { u: u.ben, giay: c.giay, r: c.vungXa }); quat(tr, u, g, { x: u.x, z: u.z, r: c.vungXa }, { quaCot: true }); tr.thuChieu(u, g);
     },
   },
   nhanh: {

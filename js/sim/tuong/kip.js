@@ -7,7 +7,12 @@ import { nghiChung, dangRaChieu, huongThoat, xaTuong } from '../maychung.js';
 /** Dịch chuyển tới p, mọi chiêu của Kip đều đi qua đây */
 function dich(tr, u, p) {
   const n = u.nho, cu = { x: u.x, z: u.z }; u.x = p.x; u.z = p.z; tr.nhich(u, 0, 0); u.x0 = u.x; u.z0 = u.z; n.gia = tr.t + 4; u.nhanh.push({ m: 0.15, t: 2 }); if (u.n.doiPha) u.cham = []; u.hoi.danh = Math.min(u.hoi.danh, 0.08); tr.bao('kiDich', { u: u.ben, x: cu.x, z: cu.z, x1: u.x, z1: u.z });
-  const K = n.gioi; if (K && !K.het) { const st = [60, 90, 120][u.capC.s4 - 1] + 0.25 * u.cs.smvl; K.dem = (K.dem || 0) + 1; const so = (K.dem - 1) % 3 + 1; tr.themVat({ loai: 'tanAnhK', so, u: u.ben, x: cu.x, z: cu.z, r: 1.5, nguy: 1.6, nguyNang: 0.8, song: 0.5, dat: false, tan(t, v) { t.bao('kiNo', { u: u.ben, x: v.x, z: v.z, r: 1.7 }); noTron(t, u, v.x, v.z, 1.7, st, { loai: 'vl', chieu: 's4' }); } }); }
+  const K = n.gioi; if (K && !K.het) { const st = tr.stChieu(u, 's4'); K.dem = (K.dem || 0) + 1; const so = (K.dem - 1) % 3 + 1; tr.themVat({ loai: 'tanAnhK', so, u: u.ben, x: cu.x, z: cu.z, r: 1.5, nguy: 1.6, nguyNang: 0.8, song: 0.5, dat: false, tan(t, v) { t.bao('kiNo', { u: u.ben, x: v.x, z: v.z, r: 1.7 }); noTron(t, u, v.x, v.z, 1.7, st, { loai: 'vl', chieu: 's4' }); } }); }
+}
+/** Trốn Tìm chạy hết giờ mà Kip còn ở trong: hiện sau lưng kẻ gần nhất, chém một nhát */
+function chemKet(tr, u, K) {
+  if (u.mau <= 0 || u.choang > 0 || u.bay || u.bat) return; const d = tr.dichs(u).filter(e => e.mau > 0 && !(e.vang > 0) && kc(e, K) < K.r + e.r).sort((a, b) => kc(a, u) - kc(b, u))[0]; if (!d) return; const c = u.gt.chieu.s4;
+  dich(tr, u, trongSan(tr, diem(d, d.g + Math.PI, 1.2), 0.45)); u.g = goc(u, d); tr.bao('kiKet', { u: u.ben, x: d.x, z: d.z, huong: u.g }); tr.satThuong(u, d, c.ket[u.capC.s4 - 1] + c.ketSmvl * u.cs.smvl, 'vl', { chieu: 's4', huong: u.g });
 }
 const chiPhi = u => u.nho.gioi && !u.nho.gioi.het ? 0 : 1;
 export default {
@@ -20,14 +25,14 @@ export default {
       s1: { kieu: 'vetNut', ten: 'Vết Nứt', phim: 'Q', luotDi: true, hoi: [1.5], mana: 1, tung: 0.05, xa: 5, giay: 3, thu: 0.04, tuThan: true },
       s2: { kieu: 'daoToaDo', ten: 'Phi Đao Tọa Độ', phim: 'E', hoi: bac(10, 7), mana: 0, tung: 0.16, dai: 9, rong: 0.2, tocDan: 24, st: bac(70, 190), smvl: 0.6, st1: bac(40, 100), smvl1: 0.4, thu: 0.14 },
       s3: { kieu: 'vomXoay', ten: 'Vòm Xoáy', phim: 'F', hoi: bac(14, 10), mana: 1, tung: 0.08, giay: 1.8, vungR: 2.5, day: 2.5, st: bac(70, 190), smvl: 0.5, thu: 0.08, tuThan: true, di: 0.6 },
-      s4: { kieu: 'tronTim', ten: 'Trốn Tìm', phim: 'R', hoi: [100, 85, 70], mana: 0, tung: 0.25, vungR: 7, giay: 6, st: [0, 0, 0], thu: 0.08, tuThan: true, di: 0.4 },
+      s4: { kieu: 'tronTim', ten: 'Trốn Tìm', phim: 'R', hoi: [100, 85, 70], mana: 0, tung: 0.25, vungR: 7, giay: 6, st: [85, 125, 165], smvl: 0.35, ket: [200, 300, 400], ketSmvl: 0.8, thu: 0.08, tuThan: true, di: 0.4 },
     },
   },
   tn: u => [{ n: Math.floor(u.mana + 0.001), max: u.manaMax, mau: '#9a8aff' }],
   dau(u) { Object.assign(u.nho, { gia: 0, gioi: null, nut: null, choDan: 0, phanXaK: !!u.n.phanXaK }); },
   noi: {
     buoc(tr, u) {
-      const n = u.nho, c = u.gt.chieu.s1, K = n.gioi; if (K && (K.het || kc(u, K) > K.r + 0.6)) { K.het ??= 'tan'; n.gioi = null; u.no = 0; tr.bao('kiHet', { u: u.ben }); } const m = chiPhi(u); if (c.mana !== m) { c.mana = m; c.hoi = [m ? 1.5 : 1]; if (!m) u.hoi.s1 = Math.min(u.hoi.s1, 0.2); }
+      const n = u.nho, c = u.gt.chieu.s1, K = n.gioi; if (K && (K.het || kc(u, K) > K.r + 0.6)) { const het = K.het === 'tan' && kc(u, K) <= K.r + 0.6; K.het ??= 'roi'; n.gioi = null; u.no = 0; tr.bao('kiHet', { u: u.ben }); if (het) chemKet(tr, u, K); } const m = chiPhi(u); if (c.mana !== m) { c.mana = m; c.hoi = [m ? 1.5 : 1]; if (!m) u.hoi.s1 = Math.min(u.hoi.s1, 0.2); }
       const v = n.vom; if (v && v.het) n.vom = null;
     },
     danh(tr, u, d, o) { const n = u.nho; if (n.gia > tr.t) { n.gia = 0; o.st *= 1 + u.gt.noiTai.them; if (u.n.vetCat) o.boGiap = 0.4; tr.bao('kiChem', { u: u.ben, x: d.x, z: d.z, huong: u.g }); } },

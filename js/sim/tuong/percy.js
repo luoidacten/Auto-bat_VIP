@@ -12,6 +12,7 @@ function gapGia(tr, u) {
 }
 export default {
   id: 'percy',
+  tap: [{ ten: 'Đủ 8 tầng', hinh: '🏹', lam: (tr, u) => tangD(u, tr, 8) }],      // nút ở Đấu Tập
   so: {
     ten: 'Percy', mau: 0x4ae0d0,
     chiso: { mau: [1400, 160], smvl: [48, 2.8], giap: [26, 3.8], khang: [30, 1.4], tocDanh: [0.8, 3], tocChay: 3.6, tam: 6, mana: [320, 40] },
@@ -20,7 +21,7 @@ export default {
       s1: { kieu: 'tranNo', ten: 'Trận Địa Nỏ', phim: 'Q', hoi: bac(12, 8), mana: 50, tung: 0.3, tam: 7, nhip: 0.2, st: bac(4, 10), theoCap: { smvl: bac(0.14, 0.22), giay: bac(4, 6) }, smvl: 0.14, giay: 4, thu: 0.05, tuThan: true },
       s2: { kieu: 'mocDap', ten: 'Móc & Đạp', phim: 'E', ne: true, hoi: bac(15, 11), mana: 60, tung: 0.2, dai: 7, rong: 0.32, tocDan: 22, choang: 0.6, day: 3.5, st: bac(60, 180), smvl: 0.5, thu: 0.2 },
       s3: { kieu: 'luotTran', ten: 'Lướt Chiến Thuật', phim: 'F', luotDi: true, hoi: bac(10, 7), mana: 35, tung: 0.03, xa: 4, thu: 0.04, di: 0 },
-      s4: { kieu: 'lienChau', ten: 'Liên Châu', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.2, giay: 4, phu: [0.35, 0.45, 0.55], st: [0, 0, 0], thu: 0.08, tuThan: true },
+      s4: { kieu: 'lienChau', ten: 'Liên Châu', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.2, giay: 5, phu: [0.55, 0.7, 0.85], dung: 0.2, st: [0, 0, 0], thu: 0.08, tuThan: true },
     },
   },
   tn: u => [{ n: Math.floor(u.nho.tang), max: 8, mau: '#4ae0d0' }],
@@ -29,11 +30,11 @@ export default {
   banDanh(tr, u, g, d) { const h = g.khoa ? goc(u, d) : u.g, dich = g.khoa && !(d.tang > 0) ? d : null; tr.banTen(u, { loai: 'thuong', hinh: 'tenNo', huong: h, st: u.cs.smvl, dich, toc: u.gt.danh.tocDan, dai: u.cs.tam + (g.khoa ? 5 : 0.5), rong: 0.12 }); phu(tr, u, u, h, u.cs.smvl, dich); },
   noi: {
     buoc(tr, u) {
-      const n = u.nho, T = n.tran; if (n.tang && tr.t > n.tangHet) { n.tang = 0; tr.bao('peMat', { u: u.ben }); } if (!T) return; const v = T.v, d = tr.dich(u), c = u.gt.chieu.s1;
+      const n = u.nho, T = n.tran; if (n.lien > tr.t && !(u.vx || u.vz)) tr.tangTocDanh(u, 'lienChau', u.gt.chieu.s4.dung, 0.05); if (n.tang && tr.t > n.tangHet) { n.tang = 0; tr.bao('peMat', { u: u.ben }); } if (!T) return; const v = T.v, d = tr.dich(u), c = u.gt.chieu.s1;
       if (u.choang > 0 || u.bay || u.bat || tr.t >= T.het) return gapGia(tr, u);
       if (!T.roi && tr.t > T.an && (u.vx || u.vz) && !u.n.bienHoa) { if (!u.n.giaCo) return gapGia(tr, u); T.roi = true; T.het = Math.min(T.het, tr.t + 1.5); }
       if (!T.roi) { v.x = u.x; v.z = u.z; } const di = u.n.bienHoa && (u.vx || u.vz); if ((T.hoi -= DT) > 0 || d.mau <= 0 || d.vang > 0 || !tr.thay(u, d) || kc(v, d) - d.r > c.tam || tr.biChan(v, d)) return;
-      T.hoi = c.nhip * 0.8 / Math.max(0.8, u.cs.tocDanh) * (di ? 1.25 : 1);                 // đồ tăng tốc đánh cũng làm nỏ bắn nhanh hơn
+      T.hoi = c.nhip * 0.8 / Math.max(0.8, u.cs.tocDanh * tr.heDanh(u)) * (di ? 1.25 : 1);                 // đồ tăng tốc đánh cũng làm nỏ bắn nhanh hơn
       const h = goc(v, d), st = tr.stChieu(u, 's1') * (u.n.xuyenPha ? 1.05 : 1); v.g = h; if (!T.roi && !u.gay) u.g = h; T.ban = tr.t;
       tr.banTen(u, { tu: v, loai: 's1', hinh: 'tenNo', huong: h, st, dich: d, toc: 26, dai: 9, rong: 0.12, boGiap: u.n.xuyenPha ? 0.3 : 0, khiTrung: u.n.giSet ? (t, _, d2) => { if (d2.cham.length < 4) t.lamCham(d2, 0.25, 0.8); } : null }); phu(tr, u, v, h, st, d);
     },

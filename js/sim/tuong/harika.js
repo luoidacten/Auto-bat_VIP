@@ -20,7 +20,7 @@ export default {
       s1: { kieu: 'tramH', ten: 'Trảm', phim: 'Q', hoi: bac(9, 7), mana: 0, tung: 1, tam: 3.5, goc: 100, day: 3.5, st: bac(130, 350), smvl: 1.3, thu: 0.42, di: 0.45, ne: true },
       s2: { kieu: 'thamDo', ten: 'Nhát Thăm Dò', phim: 'E', hoi: bac(8, 6), mana: 0, tung: 0.16, dai: 3, rong: 0.3, st: bac(50, 150), smvl: 0.5, thu: 0.2, di: 0.4 },
       s3: { kieu: 'yChiH', ten: 'Ý Chí Đao Phủ', phim: 'F', hoi: bac(15, 11), mana: 0, tung: 0.03, giay: 2, st: bac(0, 0), thu: 0.04, tuThan: true, di: 1 },
-      s4: { kieu: 'phanQuyetH', ten: 'Phán Quyết Định Mệnh', phim: 'R', hoi: [100, 85, 70], mana: 0, tung: 1.2, dai: 14, rong: 1, day: 5, st: [400, 600, 800], smvl: 1.5, thu: 0.5, ne: true },
+      s4: { kieu: 'phanQuyetH', ten: 'Phán Quyết Định Mệnh', phim: 'R', hoi: [100, 85, 70], mana: 0, tung: 1.2, dai: 14, rong: 1, day: 5, st: [650, 950, 1250], smvl: 2.2, thu: 0.5, ne: true },
       p: { kieu: 'chinhBuocH', ten: 'Chỉnh Bước', phim: 'Shift', luotDi: true, hoi: [6], mana: 0, tung: 0.02, dai: 1.5, thu: 0.05, tuThan: true, di: 0 },
     },
   },

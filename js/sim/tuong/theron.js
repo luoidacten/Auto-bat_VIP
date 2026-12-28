@@ -1,6 +1,6 @@
 // THERON, thương binh ủi tường. Luật theo DOT_2.md mục 1.
 import { goc, kc, diem } from '../toan.js';
-import { hetDa, vung, quat, bac, canPha, khuat, nhieuNhat } from '../chieuchung.js';
+import { hetDa, vung, quat, bac, canPha, khuat, nhieuNhat, satTuong } from '../chieuchung.js';
 import { nghiChung, xaTuong } from '../maychung.js';
 import { DT } from '../data.js';
 
@@ -16,7 +16,7 @@ export default {
       s1: { kieu: 'lienDam', ten: 'Liên Hoàn Đâm', phim: 'Q', hoi: bac(8, 6), mana: 45, tung: 0.12, so: 3, nhip: 0.17, dai: 4.5, rong: 0.35, st: bac(28, 76), smvl: 0.3, di: 0.35, thu: 0.16 },
       s2: { kieu: 'xungPhong', ten: 'Xung Phong', phim: 'E', luotDi: true, ne: true, hoi: bac(14, 10), mana: 60, tung: 0.25, dai: 7, rong: 0.5, toc: 17, st: bac(80, 220), smvl: 0.7, ghim: 1.3, hat: 0.4, thu: 0.28 },
       s3: { kieu: 'thuongNhay', ten: 'Chống Thương Nhảy', phim: 'F', hoi: bac(13, 9), mana: 50, tung: 0.08, bay: 1, tam: 2.5, st: bac(60, 180), smvl: 0.4, cham: 0.4, chamGiay: 1.5, di: 0.75, thu: 0.18, tuThan: true },
-      s4: { kieu: 'muaThuong', ten: 'Mưa Thương', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.4, xa: 7, vungXa: 3.4, giay: 3, st: [300, 450, 600], smvl: 1.2, troi: 0.75, thu: 0.25 },
+      s4: { kieu: 'muaThuong', ten: 'Mưa Thương', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.4, xa: 7, vungXa: 4, giay: 3, st: [480, 720, 960], smvl: 1.55, tuong: 1.2, troi: 0.75, thu: 0.25 },
       p: { kieu: 'quetChan', ten: 'Quét Chân', phim: 'Shift', hoi: [11], mana: 30, tung: 0.14, tam: 2.6, st0: 35, stCap: 7, smvl: 0.4, nga: 0.4, thu: 0.2, tuThan: true },
     },
   },
@@ -50,7 +50,7 @@ export default {
     },
     muaThuong(tr, u, g) {
       if (!hetDa(g)) return; const c = g.c, p = diem(u, u.g, g.xa), st = tr.stChieu(u, 's4') / 10; let nhip = 0.2, dau = 0; u.no = 1.4; const troi = u.n.tranDia ? 1.25 : c.troi;
-      tr.themVat({ loai: 'muaThuong', u: u.ben, x: p.x, z: p.z, r: c.vungXa, nguy: c.vungXa, nguyNang: 1.6, song: c.giay + 0.1, dat: false, buoc(t, v) { if ((nhip += DT) < 0.3) return; nhip = 0; for (const d of t.quetTrung(u, { x: v.x, z: v.z, r: c.vungXa }, st, { quaCot: true }) || []) { t.satThuong(u, d, st, 'vl', { chieu: 's4', huong: goc(v, d) }); if (!(dau & 1 << d.ben)) { dau |= 1 << d.ben; t.troiChan(d, troi); } } } }); tr.thuChieu(u, g);
+      tr.themVat({ loai: 'muaThuong', u: u.ben, x: p.x, z: p.z, r: c.vungXa, nguy: c.vungXa, nguyNang: 1.6, song: c.giay + 0.1, dat: false, buoc(t, v) { if ((nhip += DT) < 0.3) return; nhip = 0; for (const d of t.quetTrung(u, { x: v.x, z: v.z, r: c.vungXa }, st, { quaCot: true }) || []) { t.satThuong(u, d, satTuong(t, d) ? st * c.tuong : st, 'vl', { chieu: 's4', huong: goc(v, d) }); if (!(dau & 1 << d.ben)) { dau |= 1 << d.ben; t.troiChan(d, troi); } } } }); tr.thuChieu(u, g);
     },
     quetChan(tr, u, g) { if (!hetDa(g)) return; const c = g.c; tr.bao('thQuet', { u: u.ben, r: c.tam, trung: quat(tr, u, g, { x: u.x, z: u.z, r: c.tam }, { sau: d => tr.choang(d, c.nga) }) }); tr.thuChieu(u, g); },
   },

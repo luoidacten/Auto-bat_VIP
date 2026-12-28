@@ -8,6 +8,7 @@ const DAY = 30, them = (tr, u, k = 1) => { const n = u.nho; n.nhipLuc = tr.t; co
 function nhat(tr, u, d) { const n = u.nho; them(tr, u); if (u.n.cuongKiem) tr.hoiMau(u, 3 + 0.5 * u.cap, true); if (u.n.chemXe && ++n.xe >= 8) { n.xe = 0; tr.dot(u, d, 'chemXe', 20 / 3 + 4 / 3 * u.cap, 3, 'vl'); tr.bao('hkXe', { u: u.ben, x: d.x, z: d.z }); } if (n.voTan > tr.t && u.n.voTanH && n.keo < 3 && ++n.demV >= 8) { n.demV = 0; n.keo += 0.3; n.voTan += 0.3; u.no += 0.3; } }
 export default {
   id: 'hakari',
+  tap: [{ ten: 'Đủ 30 Nhịp', hinh: '🎵', lam: (tr, u) => them(tr, u, DAY) }],      // nút ở Đấu Tập
   so: {
     ten: 'Hakari', mau: 0x4ad8ff,
     chiso: { mau: [1450, 165], smvl: [56, 3.1], giap: [29, 3.7], khang: [31, 1.6], tocDanh: [0.8, 3], tocChay: 3.65, tam: 1.7, mana: [0, 0] },
@@ -16,7 +17,7 @@ export default {
       s1: { kieu: 'lienTram', ten: 'Liên Trảm', phim: 'Q', hoi: bac(8, 6), mana: 0, tung: 0.06, nhip: 0.125, so: 12, tam: 2.4, goc: 100, st: bac(9, 25), smvl: 0.11, thu: 0.08, di: 0.85 },
       s2: { kieu: 'apSat', ten: 'Áp Sát', phim: 'E', luotDi: true, hoi: bac(10, 7), mana: 0, tung: 0.03, dai: 4, st: bac(40, 120), smvl: 0.4, thu: 0.08 },
       s3: { kieu: 'gatDan', ten: 'Gạt Đạn', phim: 'F', hoi: bac(14, 10), mana: 0, tung: 0.03, giay: 1.5, tam: 2.4, goc: 170, st: bac(0, 0), thu: 0.08, tuThan: true, di: 0.9 },
-      s4: { kieu: 'voTanTram', ten: 'Vô Tận Trảm', phim: 'R', hoi: [90, 75, 60], mana: 0, tung: 0.2, giay: 5, bong: [0.25, 0.35, 0.45], st: [0, 0, 0], thu: 0.05, tuThan: true, di: 0.5 },
+      s4: { kieu: 'voTanTram', ten: 'Vô Tận Trảm', phim: 'R', hoi: [90, 75, 60], mana: 0, tung: 0.2, giay: 6, hut: 0.15, bong: [0.4, 0.55, 0.7], st: [0, 0, 0], thu: 0.05, tuThan: true, di: 0.5 },
     },
   },
   tn: u => [{ n: u.nho.nhip || 0, max: DAY, mau: u.nho.voTan > 0 || u.nho.nhip >= 20 ? '#ffffff' : '#4ad8ff' }],
@@ -29,7 +30,7 @@ export default {
     trungDanh(tr, u, d) {
       nhat(tr, u, d); const so = u.nho.nhip >= 20 ? 2 : u.nho.nhip >= 10 ? 1 : 0; if (so) tr.bao('hkPhu', { u: u.ben, x: d.x, z: d.z, so, day: u.nho.nhip >= DAY });
       for (let i = 0; i < so && d.mau > 0; i++) if (tr.satThuong(u, d, u.gt.noiTai.phu * u.cs.smvl, 'vl', { chieu: 'mon', huong: goc(u, d) })) nhat(tr, u, d);
-      if (u.nho.voTan > tr.t && d.mau > 0) { const st = u.gt.chieu.s4.bong[Math.max(0, u.capC.s4 - 1)] * u.cs.smvl; tr.bao('hkBong', { u: u.ben, x: d.x, z: d.z }); const ca = tr.satThuong(u, d, st, 'vl', { chieu: 'mon', huong: goc(u, d) }); tr.hoiMau(u, (ca + u.cs.smvl) * 0.1, true); if (u.n.voTanH) nhat(tr, u, d); }
+      if (u.nho.voTan > tr.t && d.mau > 0) { const st = u.gt.chieu.s4.bong[Math.max(0, u.capC.s4 - 1)] * u.cs.smvl; tr.bao('hkBong', { u: u.ben, x: d.x, z: d.z }); const ca = tr.satThuong(u, d, st, 'vl', { chieu: 'mon', huong: goc(u, d) }); tr.hoiMau(u, (ca + u.cs.smvl) * u.gt.chieu.s4.hut, true); if (u.n.voTanH) nhat(tr, u, d); }
     },
     giam(tr, u, tu, { chieu }) { return (u.gay?.pha === 'gat' && chieu === 'danh' && tu && !tu.gt.danh.xa ? 0.75 : 1) * (u.n.tamTinh && u.nho.nhip >= 20 ? 0.85 : 1); },
   },

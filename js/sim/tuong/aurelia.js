@@ -13,7 +13,8 @@ function vienSung(tr, u, tu, d, st, chieu, dem) {
 }
 const day = (tr, u) => tr.vat.find(v => v.loai === 'nutDay' && v.u === u.ben && !v.het), DAY = u => u.n.dayNgan ? { xa: 5, keo: 2 } : { xa: 6, keo: 1.5 }, thiNuCua = (tr, u) => tr.vat.filter(v => v.loai === 'thiNu' && v.u === u.ben && !v.het);
 export default thieuNu({
-  id: 'aurelia', ngoc: 35,
+  id: 'aurelia',
+  tap: [{ ten: 'Đủ súng hoa mai', hinh: '🌼', lam(tr, u) { if (!u.dang) while (sung(tr, u).length < maxSung(u)) datSung(tr, u); } }],      // nút ở Đấu Tập ngoc: 35,
   so: {
     ten: 'Aurelia', mau: 0xffcf5a,
     chiso: { mau: [1400, 160], smvl: [54, 2.9], giap: [25, 3.6], khang: [31, 1.5], tocDanh: [0.66, 2.3], tocChay: 3.35, tam: 5.5, mana: [320, 40] },
@@ -22,7 +23,7 @@ export default thieuNu({
       s1: { kieu: 'ruyBang', ten: 'Ruy Băng Trói', phim: 'Q', loai: 'phep', hoi: bac(11, 8), mana: 50, tung: 0.18, dai: 7, rong: 0.24, tocDan: 16, st: bac(70, 190), smpt: 0.5, theoCap: { troi: bac(0.9, 1.2) }, thu: 0.18 },
       s2: { kieu: 'loatSung', ten: 'Loạt Đạn', phim: 'E', loai: 'phep', hoi: bac(9, 7), mana: 50, tung: 0.22, tamXa: 8, st: bac(45, 125), smpt: 0.25, thu: 0.2, tuThan: true, di: 0.4 },
       s3: { kieu: 'duRuyBang', ten: 'Đu Ruy Băng', phim: 'F', luotDi: true, hoi: bac(13, 10), mana: 45, tung: 0.06, dai: 5, st: bac(60, 180), smpt: 0.3, giay: 2, thu: 0.08, tuThan: true },
-      s4: { kieu: 'phaoRuyBang', ten: 'Đại Pháo Ruy Băng', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 100, tung: 0.8, dai: 14, rong: 1, day: 3, st: [375, 550, 725], smpt: 1.15, thu: 0.4, ne: true },
+      s4: { kieu: 'phaoRuyBang', ten: 'Đại Pháo Ruy Băng', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 100, tung: 0.8, dai: 14, rong: 1, day: 3, st: [550, 825, 1100], smpt: 1.7, thu: 0.4, ne: true },
     },
   },
   tn: u => [{ n: u.nho.soSung || 0, max: maxSung(u), mau: '#ffcf5a' }],
@@ -68,7 +69,7 @@ export default thieuNu({
       s1: { kieu: 'moiTra', ten: 'Mời Trà', phim: 'Q', loai: 'phep', hoi: [5], tung: 0.16, xa: 6, vungXa: 1.3, thieu: 3, st: bac(80, 220), smpt: 0.55, thu: 0.16 },
       s2: { kieu: 'thiNu', ten: 'Thị Nữ', phim: 'E', loai: 'phep', hoi: [10], tung: 0.2, so: 3, st: bac(40, 110), smpt: 0.15, thu: 0.18, tuThan: true, di: 0.5 },
       s3: { kieu: 'thatNo', ten: 'Thắt Nơ', phim: 'F', loai: 'phep', hoi: [13], tung: 0.3, troi: 1.2, st: bac(100, 280), smpt: 0.6, thu: 0.2, tuThan: true },
-      s4: { kieu: 'khongVe', ten: 'Không Ai Được Về', phim: 'R', loai: 'phep', hoi: [30], tung: 0.7, xa: 7, vungXa: 4, giay: 3, st: [80, 120, 160], smpt: 0.25, stUp: [120, 180, 240], smptUp: 0.35, choang: 0.8, thu: 0.2 },
+      s4: { kieu: 'khongVe', ten: 'Không Ai Được Về', phim: 'R', loai: 'phep', hoi: [30], tung: 0.7, xa: 7, vungXa: 4, giay: 3, st: [90, 135, 180], smpt: 0.28, stUp: [260, 390, 520], smptUp: 0.8, choang: 0.8, thu: 0.2 },
       p: { kieu: 'tronAm', ten: 'Trốn Vào Ấm', phim: 'Shift', hoi: [10], tung: 0.05, giay: 1.2, dai: 3, thu: 0.08, tuThan: true, luotDi: true, liLuc: true },
     },
     tn: u => [{ n: Math.max(0, Math.round(u.nho.dayCon || 0)), max: u.n.dayBen ? 8 : 5, mau: '#ffcf5a' }],

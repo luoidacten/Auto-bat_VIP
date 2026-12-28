@@ -10,13 +10,18 @@
 - **`DOT_14.md` thay hoàn toàn `DOT_8.md`** (sáu thiếu nữ phép thuật, cảm hứng từ Madoka Magica, người dùng cho Claude tự chỉnh chiêu nào nhạt). Tên, trang phục, tạo hình phải là của riêng game, không chép dáng nữ thần hay ác quỷ của phim nào. Chỗ nào làm khác thì ghi ở đây.
 - **`THAY_DOI_1.md` (26/12/2026) là bản mới nhất** của hồi máu, khiên, Lôi Minh, Chrono, Alice, Luca, Khan, Harika, Hakari, Yuki, Sniper, Olivia và 12 món đồ; các file `DOT` đã được người dùng sửa số theo nó. **Riêng Skill 1 của Olivia giữ bản đang có trong game** (chuỗi hạt, Thánh Cầu, Liên Kết), người dùng dặn bỏ qua phần S1 trong tài liệu.
 - **Không dùng Tripo.** Người dùng đã duyệt tướng dựng bằng code (25/12/2026). Việc còn lại là chỉnh độ bóng, tiểu tiết, và **quan trọng nhất là ánh mắt, cảm xúc**.
-- **Avatar Gemini vẽ bị chê xấu, quá AI: không dùng.** Đang chụp chân dung từ mẫu 3D (6 biến thể: 3 mức máu × thường/nộ).
+- **Ảnh vẽ dùng bộ của người dùng trong `Ảnh chung`** (27/12/2026: avatar, ô chiêu, splash art), đè lên quy tắc cũ "không dùng avatar vẽ". `tools/anh.py` thu nhỏ vào `anh/`. Đủ 66/66 tướng. Bảng ô chiêu nào không theo lưới chuẩn thì khai ở `GHEP`, `TAY` trong `tools/anh.py`.
+- **Không đo, không dò cân bằng nữa cho tới khi người dùng bảo** (28/12/2026: "rất tốn token, tôi tự chơi tự cảm nhận"). Tức là không chạy `can.py`, `tl2.py`, `vai.py`, `nh3.py`.
+- **Thiếu hình gì thì vẽ bằng Gemini trong Chrome của người dùng**, đúng phong cách bộ có sẵn (xem mục "Icon vẽ").
+- **Mẫu 3D phải giống splash art**: Zero cầm súng lục, Koda là người sói. Sửa tướng nào thì đặt cạnh `anh/splash/<id>.webp` mà so.
+- **`THAY_DOI_2.md` (27/12/2026) là bản mới nhất**, đè lên `THAY_DOI_1.md` ở chỗ nào khác nhau. Các file `DOT` đã có số mới. Không tự sửa file này.
 - **Đây cũng là game điện thoại.** Tính năng nào mới cũng phải bấm được bằng chạm, thử ở khung 844×390. Camera và cách xếp nút điện thoại học theo Liên Quân (người dùng yêu cầu 25/12/2026), xem mục "Màn hình điện thoại".
 
 ## Chạy và kiểm tra
 - Chơi: bấm đúp `CHOI_GAME.bat` (cần Python), hoặc `python server.py` rồi mở http://localhost:8771.
+- **Chơi mạng:** `CHOI_VOI_BAN.bat` (`server.py 8772 --mang --mo`), mọi người mở địa chỉ hiện trong phòng rồi gõ mã 4 số. Chỉ trong cùng mạng Wi-Fi; muốn chơi qua internet thì cần đưa `server.py` lên một máy chủ có địa chỉ công khai, chưa làm. Máy chủ mở từ trước khi có `mang.py` thì không có `/phong`, phải mở lại.
 - Điện thoại: `CHOI_DIEN_THOAI.bat` (cổng 8772, mở ra mạng Wi-Fi nhà). `server.py` chỉ đưa ra thư mục trong `CHO_PHEP`, thêm thư mục mới thì phải khai vào đó.
-- Kiểm tra luật: http://localhost:8771/tools/kiem_tra.html. Phải xanh hết (376 bài), bên dưới có thống kê máy đấu máy. Trang nặng, muốn nhanh thì mở nhiều trang song song với `?phan=luat1|luat2|luat3|moi|solo|dao|cap1|cap2` (`luat` là cả ba phần luật, `moi` là địa hình, tướng làm lại, Võ Đài, Lõi); hai bài "chiêu nào cũng được dùng" và "gục chưa dùng chiêu cuối" cần gộp số `thieu`, `uCuoi` của cap1 và cap2.
+- Kiểm tra luật: http://localhost:8771/tools/kiem_tra.html. Phải xanh hết (419 bài), bên dưới có thống kê máy đấu máy. Trang nặng, muốn nhanh thì mở nhiều trang song song với `?phan=luat1|luat2|luat3|moi|solo|dao|cap1|cap2` (`luat` là cả ba phần luật; `luatI.N` là phần I trong N phần, ví dụ `luat2.6`; `moi` là địa hình, tướng làm lại, Võ Đài, Lõi); hai bài "chiêu nào cũng được dùng" và "gục chưa dùng chiêu cuối" cần gộp số `thieu`, `uCuoi` của cap1 và cap2.
 - Máy không có Node nên code là JS module thuần, không có bước dựng. Three.js 0.188.0 nằm sẵn trong `lib/three` (MIT).
 - Trình duyệt trong app Claude tắt WebGL, chỉ chạy được trang kiểm tra luật. Muốn chụp hình game: mở Chrome `--headless=new --use-angle=d3d11 --remote-debugging-port` với hồ sơ tạm.
 - `window.__thu`: `tay = true` để dừng vòng lặp, `toi(giây, (tran, tuong) => điều_kiện)` để tua tới một khoảnh khắc. `window.__g` là trận hiện tại.
@@ -39,6 +44,11 @@
 | `js/sim/vodai.js`, `loinc.js`, `sandoi.js`, `maydoi.js` | Võ Đài: 4 đội, máu đội, ghép cặp, Bóng Ma; 18 Lõi; vòng hồn, hoa, Ấn trong trận 2 đấu 2; máy đánh theo cặp |
 | `js/view/doivat.js`, `ketvong.js`, `rung.js`, `ngai.js` | Hình vòng hồn, hoa, Ấn; bảng kết quả vòng; sân Rừng Cổ Thụ, Ngai Võ Thần |
 | `js/view/dao.js` | Ba sân vực (Đảo Mây, Hỏa Sơn, Bến Cảng), chỉ khác bảng màu `SAC` |
+| `mang.py`, `js/mang.js` | Phòng chơi. `mang.py` là máy chủ WebSocket viết bằng thư viện có sẵn của Python: giữ phòng, đánh số và phát lại phím, ghi nhật ký hiệp. **Không biết gì về luật đấu.** `js/mang.js` nối, tự nối lại, đo độ trễ |
+| `js/dongbo.js` | Ván qua mạng (`VanMang`): mọi máy cùng chạy một trận từ cùng hạt giống và cùng dãy phím, 30 khung phím mỗi giây. `Kenh` là một trận, `tre` là số khung để dành, so dấu vân tay mỗi vài giây |
+| `js/sim/chac.js`, `goi.js` | Hàm toán ra kết quả giống hệt trên mọi máy; đóng gói trạng thái Solo, Võ Đài giữa hai hiệp |
+| `js/view/phong.js` | Sảnh phòng: tạo, vào bằng mã, chọn ghế, tướng, sẵn sàng |
+| `js/sim/tap.js`, `js/view/tap.js` | **Đấu Tập**: `BanTap`, các nút biến hình (`dsBien`), ép chiêu (`epChieu`), công tắc của hai bên; bảng 🎯 bên trái |
 | `js/view/toon.js` | Chất 2 tông, viền mực, khối dựng hình |
 | `js/view/rig.js` | Khớp xương, nội suy tư thế, bước chạy, vải và tóc lò xo |
 | `js/view/valerius.js`, `elara.js` | Mẫu tạm và tư thế |
@@ -69,7 +79,13 @@
 | `tools/may/pd.py n '{"guong":1}' …` | Bộ não đội có ích không: mỗi cặp đấu hai lượt đổi bên, `A`/`B` là `true` (bộ não), `false` (ai lo thân nấy), `"cu"` (máy đợt 13); `guong` là hai đội giống hệt, `thu` tắt bớt từng phần, `mauA` nhân máu để hiệu chuẩn (+15% máu = thắng 76%). In cả số đo của mục "Bài thử cho AI đội". Bị dừng giữa chừng thì chạy `dung_pd.ps1` để tắt Chrome còn sót |
 | `tools/may/cbt.py cấp n [id…]` | Combo thuộc lòng có giúp thắng hơn không |
 | `tools/may/tieng.py` | Tìm tên tiếng gọi nhầm |
+| `tools/may/tentrong.py [file…]` | Tìm tên dùng mà chưa khai báo (vài giây). **Chạy mỗi khi sửa phần hình**: lỗi kiểu `to is not defined` chỉ nổ lúc hình chạy tới, `kt.py` không bắt được |
 | `tools/may/cham.py [id…]` | Khung 844×390, giả ngón tay kéo từng nút chiêu, báo chiêu không ra hoặc sai hướng |
+| `tools/may/mangthat.py solo\|vodai\|rot [trễ] [anh] [chung] [hlv] [ngan] [dai]` | Hai trình duyệt thật chơi với nhau qua máy chủ riêng, mạng chậm giả lập; `rot` là rút dây rồi tải lại trang. Đồ nghề ở `haimay.py`. `chupphong.py` chụp sảnh phòng |
+| `tools/may/thu_phong.py`, `luat.py mang`, `luat.py tap` | Thử máy chủ phòng bằng máy khách giả; thử hai máy không lệch; thử Đấu Tập |
+| `tools/may/tap.py [cấp] [id…]` | Bấm mọi nút biến hình của mọi tướng trong Đấu Tập, có hình |
+| `tools/may/giat.py`, `prof.py id1,id2 [cấp] [giây]` | Tìm chỗ đứng hình trong trận: khung nào lâu, hàm nào chiếm thời gian |
+| `tools/may/don.ps1` | Tắt Chrome ẩn và máy chủ thử còn sót (chỉ những cái có hồ sơ `tools/may/hs_*`) |
 | `tools/may/ben.py cấp lệch [id…]` | Có id thì mỗi tướng đó đấu một trận trên cả 8 sân. Không có thì mỗi tướng đấu trọn một trận có hình, luân phiên 8 sân, bắt lỗi, số hỏng, hiệu ứng sót |
 | `tools/may/chandung.py` | Chụp lại `anh/chandung.webp` cho menu. **Chạy lại khi thêm tướng hoặc sửa đầu tóc** |
 | `tools/vong.html` | Đấu vòng tròn mọi tướng: `__vong`, `__dau`, `__sua` |
@@ -78,6 +94,11 @@
 | `tools/can_bang.html` | Đấu thử hàng loạt với số sửa tạm. `__so(n, đồ, số, món, lệch)`: từng hiệp có đồ. `__dao(n, cấp, MEP, LUAT, idSân, sửaSân)`: trên một sân. Chạy nhiều trang song song cho nhanh. `__cb([['valerius','elara',9]], 60, { valerius: { 'chiso.tocChay': 3.6 } })` |
 | `js/view/san.js` | Hai sân có tường (Đấu Trường, Đền Sấm), khác bảng màu `SAC` |
 | `js/view/hieuung.js`, `am.js`, `giaodien.js` | Hiệu ứng, sân, tiếng, giao diện |
+| `js/view/anh.js`, `boanh.js`, `mota.js`, `manvs.js` | Tải ảnh vẽ; bảng ô chiêu nào ứng với `kieu` nào (**tự sinh** bởi `tools/anh.py`); mô tả chiêu (**tự sinh** bởi `tools/mota.py` từ các file `DOT`); màn VS. Đổi tên `kieu` thì sửa danh sách trong `tools/anh.py` rồi chạy lại |
+| `js/view/sanh.js` | Thẻ chế độ, thẻ sân, nhóm vai trò dễ đọc (`vaiRo`, `nhomVai`, `HINH_VAI`) cho sảnh |
+| `js/tuychinh.js`, `js/view/caidat.js` | Tùy chỉnh của người chơi: chỗ, cỡ, độ rõ nút chạm (riêng ngang, dọc), phím bấm; màn Cài đặt và màn kéo nút |
+| `js/view/icon.js`, `bodo.js` | Icon vẽ của đồ, phép, Lõi, lệnh. `bodo.js` **tự sinh** bởi `tools/icondo.py` |
+| `tools/may/anhsan.py` | Chụp ảnh nhỏ của các sân vào `anh/san`. **Chạy lại khi thêm hoặc sửa sân** |
 | `js/main.js` | Vòng lặp, camera, phím chuột, xử lý sự kiện |
 
 Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam, danh, chieu, giu}` → `TranDau.buoc()` → danh sách `suKien` → bảng `XL` trong `main.js` gọi hình và tiếng. Mỗi chiêu có `kieu` trong `data.js`, trùng tên hàm trong `sim.js` và tên hình trong `HINH`. Thêm chiêu thì sửa: `data.js`, `sim.js`, `ai.js`, tư thế trong file tướng, `XL`, và thêm bài kiểm tra.
@@ -102,6 +123,7 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
   - Chọn trước hiệp mà không phải nhẫn đạo: `phai` + `chonPhai` + `chuPhai: [tiêu đề, ghi chú]` (Alice). `u.gt.chieu[k]` đổi được ngay giữa trận, ô chiêu tự đổi hình theo `kieu`.
   - Luca mặc bộ của ai thì gọi `nhuDang(tr, u, {dang, the})` để lấy đúng dạng, `duTN(u)` mỗi bước để tài nguyên riêng luôn đủ. Tướng mới có đòn đánh cường hóa bằng chiêu thì khai thêm vào `KEM` trong `luca.js`, không thì Luca mượn chiêu ấy sẽ vô dụng.
 - **Móc luật từ Helsa (26/12/2026):** `tr.giamTaoKhien(d, m, giây)` cắt khiên mới (lấy mức cao nhất cùng Phá Khiên); `tr.khoaToiDa(d, m, giây, trần)` khóa máu tối đa cộng dồn (`d.khoaTD`); `d.dietQ` là phần **cộng thêm** vào mọi nguồn cắt hồi, cắt khiên, khóa máu. Muốn biết tổng thì gọi `tr.catHoi(u)`, `tr.catKhien(u)`, `tr.khoaMax(u)`, đừng đọc `u.giamHoi` trực tiếp. Thanh máu trên đầu và bảng máu tự vẽ phần bị khóa bằng sọc đỏ rượu.
+- **Móc luật thêm ở đợt THAY_DOI_2:** `tr.lap` với `lapVuc(o)`, `trenLap`, `donLap` là mảng sàn lấp vực (`o` là vòng `{v}`, đoạn `{v, doan, nua, phe}` hoặc cả sân `{v, toan: true}`), máy không coi chỗ đã lấp là mép vực; đạn có `p.hamHet > t` bay chậm còn 60%; `ghiNo` và sự kiện `phanPhan`; `dangO(u, k)`, `mauO`, `ghepPhai` đổi hình, màu ô chiêu và chọn ghép trước hiệp (Tsukiyo); `y.dangGiu`, `y.chuaKeo`, `y.ngamTia` là trạng thái ngón tay đang giữ chiêu.
 - **Dấu nổi trên đầu**: tướng khai `dauMinh(tr,u)` (trên đầu mình) hoặc `dauDich(tr,u,d)` (trên đầu địch), trả về `[{ hinh, … }]`; `hinh` vẽ ở `VE_DAU` trong `giaodien.js`. `nl.vach` là vạch mốc trên thanh tài nguyên.
 - `BO.chon(u, tran)` trả về `[tư thế, tốc độ, giữ cả lúc choáng?]` để đổi dáng đứng, dáng chạy theo tình trạng (Khan vác kiếm, Lan ghi chép và lục túi). `mucMau(màu)` trong `toon.js` là viền mực có màu.
 - **Thêm từ DOT_14:** nét mặt `nham` (nhắm mắt dịu dàng); `chon.nhanhThu` trong `main.js` để thử nhánh ngoài Solo; vật `giaoDung`, `xacRan` là vật cản tạm có `can`. Vật cần theo dõi người khác thì ghi `d` (số bên) vào vật.
@@ -118,6 +140,30 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - Mẫu 3D có `nhip(u, dt, h, C)` chạy mỗi khung (`C` có khi trống). `BO.tua` là tư thế nép tường. Mặt nạ hai chấm mắt: `cham: true` trong `MAT`.
 - `tn(u)` (huy hiệu cạnh thanh máu): `chu` chỉ nên một, hai ký tự, dài hơn sẽ đè lên thanh máu.
 - `nhoTran.vangThem` là vàng trả thêm ở lần mua đồ kế tiếp (Aurum); nhánh có `vang` thì cộng đều mỗi hiệp (Joker).
+
+## Menu, HUD, tùy chỉnh (28/12/2026)
+- Sảnh có ba bước ở `#menu[data-buoc]`: `bia` (màn mở đầu: tranh lớn đổi mỗi 9 giây, logo, Chơi, Cài đặt), `nha` (thẻ chế độ), `chon` (chọn tướng). Đổi bằng `buocSanh()`. Hết trận về thẳng `chon`. Người dùng gửi ảnh God of War **chỉ để lấy cách bố trí**, không lấy đồ họa.
+- HUD: máu của mình xanh lá, đồng đội xanh dương, địch đỏ. Dòng báo nguy hiểm ở `canhBao` trong `giaodien.js`.
+- **Chỗ nút chạm không khai trong CSS nữa**: mặc định ở `CHO`, `MAC_DINH` của `tuychinh.js`, người chơi đè lên bằng `ab_nut` trong trình duyệt, `ChamTay.xep()` đặt lên màn. Thêm nút chạm mới thì thêm vào `MAC_DINH`, `TEN_NUT`, `HINH_NUT` (`caidat.js`).
+- **Phím:** mọi chỗ xử lý phím vẫn đọc mã gốc (`KeyQ`, `Space`…); `maGoc()` đổi phím người chơi gán về mã gốc. Hiện tên phím thì dùng `tenPhim()`, đừng viết cứng chữ "Q". Thêm phím mới thì khai vào `VIEC`. Riêng Z X V B của lệnh đội chưa đổi được.
+- Người chơi đổi nút, phím được cả giữa trận từ màn Tạm dừng.
+
+## Icon vẽ (đồ, phép, Lõi, lệnh, chiến thuật)
+- Danh sách và lời tả ở `tools/icondo.json`, mỗi bảng 5 × 3 = 15 hình. `python tools/icondo.py loi do1` in lời dặn đầy đủ cho Gemini, mỗi bảng một cuộc trò chuyện mới; lời dặn giống nhau nên phong cách vẫn đồng nhất.
+- Ảnh gốc để ở `Ảnh chung/icon_do/do1.png`…, rồi `python tools/icondo.py cat` ra `anh/do.webp` và `js/view/bodo.js`. Món nào chưa có hình thì tự dùng emoji cũ.
+- Thêm món mới: thêm một bảng `do10` (đủ 15 ô, thiếu thì vẽ thừa) rồi cắt lại.
+
+## Chơi mạng: những điều phải giữ
+- **Trong `js/sim` không dùng `Math.random` và những hàm toán chưa có trong `CHAC`** (`Math.exp`, `Math.pow`, `Math.log`, `**` với số lẻ…): mỗi trình duyệt ra số lẻ khác nhau là hai máy lệch. `chac.js` đã đè bản riêng lên `Math.sin`, `cos`, `tan`, `atan2`, `asin`, `hypot` nên các hàm này gọi như thường, và nó phải là dòng import đầu tiên. Ngẫu nhiên thì dùng `tr.rnd`. `luat.py mang` có bài bắt lỗi này.
+- Phần hình không được gọi `tr.rnd`, không được sửa gì trong trận.
+- Người chơi có thể ngồi phe 1. Phần hình **không được coi phe 0 là "mình"**: màu lấy từ `BAN`, `DICH` (đổi theo `datPhe`), hỏi địch bằng `laDich(i)`, màu chữ bằng `mauPhe(i)`; trong `main.js` phe mình là `ta`, đội mình là `doiTa()`.
+- Bấm chiêu gửi kèm `lanBam` (mỗi lần bấm một số), để phím còn trên đường không bị tính hai lần. Lệnh huấn luyện viên đi qua `van.raLenh`.
+- Ai rớt mạng thì máy đánh thay; nối lại thì tính bù rồi tự cầm lại. Thẻ bị ẩn 3 giây cũng coi như rớt. Hai máy ra khác nhau thì đánh lại hiệp đó.
+- Hai người chung đội Võ Đài: mỗi người lo tướng của mình, mỗi người 3 lượt lệnh riêng, người ngồi ghế đầu chọn chiến thuật. Ngồi một mình thì lo luôn đồng đội máy.
+
+## Đấu Tập: thêm tướng mới
+- Tướng có dạng khác hoặc phải tích gì đó thì khai `tap: [{ ten, hinh, lam(tr,u) hoặc chieu, dang: u => … }]` trong file tướng. Chiêu cần điều kiện riêng mới bấm được thì thêm vào `DIEU_KIEN` trong `tap.js`. Chạy `tap.py` và `cham.py` (nó bấm cả trong các dạng).
+- Địch có ba kiểu: đứng yên, chạy vòng, đánh lại. Hết trận tự dựng lại sau 3,4 giây.
 
 ## Quy ước tự chọn vì tài liệu chưa nói
 - 1 đv = 1 đơn vị 3D. Tầm tính từ tâm người đánh tới mép người bị đánh.
@@ -193,7 +239,7 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - **Màn hình điện thoại (học Liên Quân, 25/12/2026):**
   - Camera (`camKhoa` trong `main.js`) chỉ dùng khi cầm máy ngang và **tự chơi**: khóa vào tướng của mình, độ xa cố định (`KHUNG`: Gần 14,4, Vừa 16,4, Xa 18,8; Võ Đài xa thêm 10%), ngả về phía địch một phần, chỉ lùi thêm tối đa 20% khi địch sắp ra khỏi khung. Chọn ở Cài đặt, mục "Góc nhìn điện thoại". Ngồi xem, huấn luyện viên, lúc kết thúc và máy tính vẫn dùng khung ôm cả hai người.
   - Địch ở ngoài khung thì có ảnh tròn ở mép màn chỉ hướng (`veMep` trong `giaodien.js`).
-  - Bảng `CHO` trong `chamtay.js`: bốn chiêu ôm cung tròn quanh nút đánh, **mọi nút phụ đứng tách hẳn khỏi cụm** (người dùng chê dính vào nút chiêu nên đã dời lên trên, sang trái): nội tại bấm được ở phía trên bên trái, phép bổ trợ thành cột phía trên, đồ kích hoạt và Liên Kết nằm hàng dưới bên trái S1. Màn dọc có chỗ đặt riêng cho nút phụ, khai trong `@media(orientation:portrait)` của `style.css`. Dưới mỗi nút có tên chiêu. Cần chạy mờ, chạm vào mới rõ.
+  - **Cụm nút (người dùng gửi ảnh, 28/12/2026): càng ít che sân càng tốt.** Bảng `CHO` trong `tuychinh.js`: vòng trong là bốn chiêu ôm sát nút đánh (74 điểm), vòng ngoài là nút phụ, mỗi nút nằm ở kẽ giữa hai chiêu, cách chúng 8–9 điểm (gần nhưng không dính, vì lần trước bị chê dính). **Không ghi tên chiêu dưới nút.** Cả cụm nằm gọn trong 223×222 điểm, màn dọc dùng chung một cách xếp. Cần chạy nhỏ và mờ, chạm vào mới rõ. Nút lệnh huấn luyện viên một hàng thấp.
   - Bảng máu gọn lại hai bên đồng hồ, nút dừng ở góc phải trên, thanh máu trên đầu có huy hiệu cấp.
   - Vùng ✕ hủy phải cách tâm mọi nút chiêu ít nhất 55 điểm, không thì kéo ngắm về phía đó là bị hủy. Dời nút nào cũng chạy lại `cham.py`, nó tự báo "SÁT NÚT HỦY".
   - Cỡ nút theo biến `--u`, khai ở cả `body.cham` và `#cham`. Màn dọc: nút dừng xuống giữa mép phải, cần chạy dịch sang trái.
@@ -321,3 +367,20 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - Đã kiểm: 376 bài luật (`kt.py`); `trung.py`, `tieng.py`, `tuthe.py` cho tám tướng DOT_13, DOT_14; chụp cận mặt và cảnh chiêu của sáu thiếu nữ, cả phù thủy và dạng ⭐; tab hai cây ở máy tính và 844×390. Người dùng cũng đã tự chơi thử.
 - **Chưa chạy từ sau DOT_13:** `cham.py` (nút chạm của tám tướng), `ben.py` (trận trọn có hình trên 8 sân), `vd.py`, `tl2.py`, `cbt.py` (combo của Rinne, Aurelia, Kurena viết cho bộ chiêu cũ), `kc_an.py` sau khi sửa, `chandung.py` (ảnh menu của tám tướng), `van.py ghi` (dấu vân tay). Chưa ngắm: kiếm cắm của nhánh Kiếm Sắc (Rinne), Aurelia trốn trong ấm.
 - Chưa kiểm: điện thoại thật, Wi-Fi, Edge, Firefox, nghe tiếng bằng tai.
+
+### THAY_DOI_2, ảnh vẽ, giao diện mới, mẫu 3D theo splash (27/12/2026). **Chưa soát xong**
+- Xong luật và số của `THAY_DOI_2.md`; gắn avatar, ô chiêu, splash cho 65 tướng; làm lại sảnh, màn VS, màn chuẩn bị, HUD, bảng kết quả ở máy tính, 844×390 và 390×844.
+- Mẫu 3D: Zero cầm súng lục giảm thanh, bắn một tay; Koda dựng lại thành người sói. Đổi màu và chi tiết theo splash cho khoảng 35 tướng, rõ nhất là Valerius (giáp thép, khiên ngôi sao), Gideon, Boran, Tsukiyo (khăn tím; màu nhẫn đạo nằm ở thắt lưng, đuôi khăn, viên ngọc trên trán), Gorm (miệng bụng luôn lộ), Lôi Minh (vòng trống lớn), Elara, Kurena, Victoria.
+- Tự chọn: Regina trong Võ Đài ×0,5; Phản Phán là sát thương chuẩn; Gorm kết liễu tối đa 20%; Kip nhát cuối hiện sau lưng; Dahlia S2 ưu tiên cướp vật; bỏ Phong Hoa của Phong; Borg dựng võ đài thì cột giữ nguyên, người ngoài kể cả đồng đội bị đẩy ra; Mira Cầu Vồng chạm là màn chắn ngang, giữ là cầu dọc; Seren lật chỉ đạn và vật của địch, chạm là tự tới, giữ là kéo địch, bấm lại S4 để nghiêng sàn.
+- Lỗi đã sửa: Seren và Mirage trùng `kieu` `bungTay` (Seren giờ là `buongTay`); Cassia và Classic trùng sự kiện `csDam` (Cassia là `caDam`); bảng kết quả Võ Đài trên điện thoại bị nút che vì `veBia` gỡ mất lớp `vd`.
+- Đã kiểm: 395 bài luật xanh (`kt.py`, chạy lại sau mọi thay đổi); `tuthe.py`, `tieng.py`; ảnh chụp giao diện ba khung.
+- Lỗi người dùng báo, đã sửa: Phản Phán của Valerius gọi `to` thay vì `C.to` nên hỏng khung hình. Sau đó `ben.py 9 7` chạy đủ 66 tướng và Valerius trên 8 sân, không lỗi. `ben.py` giờ chia khúc 3 trận để không chạm giới hạn 90 giây.
+- **Chưa làm:** ngắm hình chiêu mới (dạng ⭐ của Mira, Seren, vòng nguyên tố Aurum, màn ghép nhẫn đạo Tsukiyo, các tướng làm lại); `cham.py`, `vd.py`, `tl2.py`, `cbt.py`, `kc_an.py`, `chandung.py`, `van.py ghi`; dò cân bằng.
+- **Cân bằng lệch** (đấu nhanh cấp 9, 8 trận mỗi cặp với 4 tướng mẫu): Borg, Aurum, Justus, Galo quá mạnh (có cặp 8–0), Tsukiyo, Mira, Seren yếu. Hệ số trong `canbang.js` vẫn là của bộ chiêu cũ.
+
+### Đợt 14 (27–28/12/2026): chơi mạng, Đấu Tập, menu, HUD, tự chỉnh nút, icon vẽ
+- Xong chơi mạng (phòng, mã 4 số, Solo và Võ Đài tới 8 người, rớt mạng thì máy đánh thay), Đấu Tập, cụm nút điện thoại gọn, đủ ảnh 66 tướng, màn mở đầu, chọn chế độ bằng thẻ, HUD mới, tự chỉnh nút và phím, icon vẽ thay emoji.
+- Cân bằng dò xong một lượt (phần lớn tướng 40–60%) rồi **ngừng theo lời người dùng**. Valerius – Elara vẫn lệch: có đồ Valerius 36–4, không đồ cấp 9 Elara 55–5.
+- Đã kiểm: 419 bài luật (`kt.py`), hai trình duyệt chơi mạng qua mạng chậm (`mangthat.py solo ngan`) sau khi đổi menu, nút chạm của 8 tướng, soát tên thiếu, tên trùng, tên tiếng; chụp mọi màn ở máy tính, 844×390 và 390×844, cả khi đã dời nút và đổi phím.
+- Bẫy: Gemini hay lỗi khi bảo vẽ tiếp nhiều bảng trong một cuộc trò chuyện; mở cuộc mới với lời dặn đầy đủ (`icondo.py loi`) thì nhanh và vẫn đồng nhất. `location.reload()` trong trang đang thử làm lệnh chụp hình treo.
+- Chưa kiểm: điện thoại thật, Wi-Fi thật, Edge, Firefox, nghe tiếng bằng tai. Chưa chạy từ sau `THAY_DOI_2`: `vd.py`, `cbt.py`, `kc_an.py`, `van.py ghi`.

@@ -4,7 +4,7 @@ import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN, lat } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, chuSan, sang, kh, noLon } from '../danchung.js';
-const LONG = 0xc98a3c, LD = 0x8a5526, KEM = 0xf3cf9a, DA = 0xf0b894, V = 0xffcf4a, VD = 0xb87a1e, DEN = 0x2c2536, DO = 0xd6382e, DOD = 0x8a1f2c, HO = 0xf0a23c, THAN = 0x3a3044, C1 = 0xffc94a, C2 = 0xfff0b0;
+const LONG = 0xb9812f, LD = 0x7c4a20, KEM = 0xf3cf9a, DA = 0xe8a07c, V = 0xffcf4a, VD = 0xa8701e, DEN = 0x2c2536, DO = 0xd6382e, DOD = 0x8a1f2c, HO = 0xf0a23c, THAN = 0x3a3044, C1 = 0xffc94a, C2 = 0xfff0b0;
 doSang({ [V]: 1, [VD]: 0.7, [DEN]: 0.3, [LONG]: 1.4 });
 const MAT = { p: [0, 0.236, 0.012], s: [0.228, 0.246, 0.232], matW: 0.245, matH: 0.23, trong: '#c0471a', trongSang: '#ffd23a', no: '#ffe86a', mayMau: '#5a3214', may: 0.085, miengY: 0.6, miengW: 0.21, nen(g) { g.fillStyle = '#f0b894'; g.beginPath(); g.moveTo(0, -0.42); g.bezierCurveTo(0.3, -0.85, 0.95, -0.6, 0.8, 0.05); g.bezierCurveTo(0.72, 0.4, 0.6, 0.95, 0, 1); g.bezierCurveTo(-0.6, 0.95, -0.72, 0.4, -0.8, 0.05); g.bezierCurveTo(-0.95, -0.6, -0.3, -0.85, 0, -0.42); g.fill(); g.fillStyle = 'rgba(214,56,46,.55)'; for (const s of [1, -1]) { g.beginPath(); g.ellipse(s * 0.42, 0.02, 0.33, 0.34, 0, 0, 7); g.fill(); } } };
 const DAI_CON = 1.9;

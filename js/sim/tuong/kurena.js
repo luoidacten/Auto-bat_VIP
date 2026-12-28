@@ -16,7 +16,7 @@ export default thieuNu({
       s1: { kieu: 'mocXich', ten: 'Móc Xích', phim: 'Q', luotDi: true, hoi: bac(11, 8), mana: 45, tung: 0.16, dai: 7, rong: 0.28, tocDan: 17, choang: 0.4, st: bac(70, 190), smvl: 0.6, thu: 0.16 },
       s2: { kieu: 'thuongTran', ten: 'Thương Trận', phim: 'E', hoi: bac(9, 7), mana: 50, tung: 0.14, xa: 6, vungXa: 2.5, bao: 0.5, cham: 0.35, st: bac(80, 220), smvl: 0.65, thu: 0.16 },
       s3: { kieu: 'raoXich', ten: 'Rào Xích', phim: 'F', hoi: bac(15, 11), mana: 55, tung: 0.08, r: 2.5, giay: 2, day: 2, st: bac(50, 150), thu: 0.12, tuThan: true, di: 0.6 },
-      s4: { kieu: 'hongLien', ten: 'Đại Thương Hồng Liên', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.8, xa: 7, vungXa: 2.5, tungLen: 0.9, st: [325, 475, 625], smvl: 1.2, thu: 0.25, ne: true },
+      s4: { kieu: 'hongLien', ten: 'Đại Thương Hồng Liên', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.8, xa: 7, vungXa: 2.5, tungLen: 0.9, st: [530, 780, 1030], smvl: 1.8, thu: 0.25, ne: true },
     },
   },
   tn: u => [{ n: u.nho.dem || 0, max: cuoiRoi(u) + 1, mau: '#ffb35a' }],
@@ -68,7 +68,7 @@ export default thieuNu({
       s1: { kieu: 'xungPhongK', ten: 'Xung Phong', phim: 'Q', luotDi: true, hoi: [6], tung: 0.24, dai: 8, rong: 0.7, toc: 17, day: 3, st: bac(110, 290), smvl: 0.9, thu: 0.16, ne: true },
       s2: { kieu: 'phanAnhKy', ten: 'Phân Ảnh Kỵ', phim: 'E', hoi: [11], tung: 0.2, st: bac(60, 160), smvl: 0.3, thu: 0.16, tuThan: true, di: 0.8 },      // tài liệu không ghi % SMVL của W2, thêm 30% để chiêu còn lớn theo đồ
       s3: { kieu: 'denLongDo', ten: 'Đèn Lồng Đỏ', phim: 'F', loai: 'phep', hoi: [13], tung: 0.18, xa: 7, vungXa: 3, giay: 4, st: bac(120, 320), smvl: 0.4, thu: 0.16 },
-      s4: { kieu: 'doanKyDo', ten: 'Đoàn Kỵ Binh Đỏ', phim: 'R', hoi: [30], tung: 0.9, dai: 14, rong: 2.5, day: 3, st: [330, 490, 650], smvl: 1.2, thu: 0.2 },
+      s4: { kieu: 'doanKyDo', ten: 'Đoàn Kỵ Binh Đỏ', phim: 'R', hoi: [30], tung: 0.9, dai: 14, rong: 2.5, day: 3, st: [500, 740, 980], smvl: 1.75, thu: 0.2 },
       p: { kieu: 'dungVo', ten: 'Dựng Vó', phim: 'Shift', hoi: [8], tung: 0.16, r: 2, choang: 0.5, thu: 0.12, tuThan: true },
     },
     tieu: (tr, u) => u.n.demHoiTan ? 0.012 : HOA.tieu,

@@ -24,7 +24,7 @@ export default {
       s1: { kieu: 'caoLoan', ten: 'Cào Loạn Xạ', phim: 'Q', hoi: bac(6, 4), mana: 0, tung: 0.1, so: 2, nhip: 0.17, tam: 2, goc: 120, st: bac(40, 100), smvl: 0.4, di: 0.6, thu: 0.14 },
       s2: { kieu: 'xeToac', ten: 'Xé Toạc', phim: 'E', hoi: bac(9, 7), mana: 0, tung: 0.2, tam: 2.1, goc: 130, st: bac(40, 120), smvl: 0.2, tang: 0.15, thu: 0.24 },
       s3: { kieu: 'voMoi', ten: 'Vồ Mồi', phim: 'F', luotDi: true, hoi: bac(12, 8), mana: 0, tung: 0.1, dai: 5, rong: 0.5, toc: 15, st: bac(60, 160), smvl: 0.5, troi: 0.5, thu: 0.16 },
-      s4: { kieu: 'thuTinh', ten: 'Thú Tính', phim: 'R', hoi: [90, 75, 60], mana: 0, tung: 0.3, giay: 5, tam: 1.6, st: [60, 90, 120], smvl: 0.3, thu: 0.05, tuThan: true },
+      s4: { kieu: 'thuTinh', ten: 'Thú Tính', phim: 'R', hoi: [90, 75, 60], mana: 0, tung: 0.3, giay: 6, hut: 0.2, tam: 1.6, st: [85, 125, 165], smvl: 0.4, thu: 0.05, tuThan: true },
       p: { kieu: 'bamTuong', ten: 'Bám Tường', phim: 'Shift', luotDi: true, hoi: [8], mana: 0, tung: 0.03, dai: 7, rong: 0.5, st0: 60, stCap: 6, smvl: 0.5, thu: 0.16 },
     },
   },
@@ -33,10 +33,11 @@ export default {
   duoc: (tr, u, k) => k !== 'p' || ganTuong(tr, u).k < 1.4,
   noi: {
     trungDanh(tr, u, d) { cao(tr, u, d); }, trungChieu(tr, u, d, k) { if (k === 's1' || k === 's3' || k === 's4') cao(tr, u, d); },
+    daGay(tr, u, d, ca) { if (u.nho.thuT > tr.t && d !== u) tr.hoiMau(u, u.gt.chieu.s4.hut * ca, true); },
     nhan: (tr, u, d, { chieu }) => chieu === 's1' && u.nho.manh > tr.t ? 1.4 : 1,
     buoc(tr, u) {
       const n = u.nho, d = tr.dich(u); n.vet = tang(tr, d); if (u.n.danhHoi && n.vet >= 3) u.nhanh.push({ m: 0.25, t: 0.01 }); if (!(n.thuT > tr.t)) { if (n.thuBat) { n.thuBat = false; u.xuyen = false; u.dang = null; } return; }
-      u.xuyen = true; if (u.n.thuBatDiet) u.cham = []; if (kc(u, d) < 1.25 && d.mau > 0 && !(d.vang > 0) && tr.t >= n.lan) { n.lan = tr.t + 0.6; tr.bao('koLuot', { u: u.ben, huong: Math.atan2(u.vx, u.vz) }); tr.gay(u, d, 's4', goc(u, d)); }
+      u.xuyen = true; if (u.n.thuBatDiet) u.cham = []; if (kc(u, d) < 1.25 && d.mau > 0 && !(d.vang > 0) && tr.t >= n.lan) { n.lan = tr.t + 0.7; tr.bao('koLuot', { u: u.ben, huong: Math.atan2(u.vx, u.vz) }); tr.gay(u, d, 's4', goc(u, d)); }
     },
   },
   kieu: {

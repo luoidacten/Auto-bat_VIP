@@ -135,6 +135,7 @@ function luiLai(tr, u, g, dai, giay) { u.vuot = tr.t + 0.03; g.di ??= 0; const s
 const tuNguoi = 'cung thuong dao'.split(' ');
 export default {
   id: 'antony',
+  tap: KHO_VK.map(k => ({ ten: TEN_VK[k], hinh: HINH_VK[k], dang: u => u.nho.vk === k, lam(tr, u) { if (u.nho.vk === k) return; u.nho.ke = k; doiVK(tr, u); } })),      // nút ở Đấu Tập
   so: {
     ten: 'Antony', mau: 0xd9a21b, mauChu: '#ffd86a',
     chiso: { mau: [1520, 172], smvl: [62, 3.5], giap: [30, 3.9], khang: [31, 1.8], tocDanh: [0.68, 2.5], tocChay: 3.45, tam: 2, mana: [330, 40] },
@@ -143,7 +144,7 @@ export default {
       s1: { ...S1.kiem, phim: 'Q', hoi: bac(6, 4.5), mana: 25, cach: 0.4, luot: 3, theoCap: { luot: [3, 3, 4, 4, 5] } },
       s2: { kieu: 'anVuKhi', ten: 'Ấn Vũ Khí', phim: 'E', hoi: bac(11, 8), mana: 40, tung: 0, thu: 0, giu: true, haiKieu: 'chạm: cường hóa 3 đòn; giữ: chọn vũ khí kế tiếp', tuThan: true, giuTang: true, luot: 1, theoCap: { luot: [1, 1, 2, 2, 2] }, di: 1 },
       s3: { ...S3.kiem, phim: 'F', hoi: bac(13, 10), mana: 40 },
-      s4: { kieu: 'vuongQuocA', ten: 'Vương Quốc Hoàng Kim', phim: 'R', hoi: [110, 95, 80], mana: 100, tung: 0.7, vungR: 5, tuThan: true, st: [180, 270, 360], thu: 0.25 },
+      s4: { kieu: 'vuongQuocA', ten: 'Vương Quốc Hoàng Kim', phim: 'R', hoi: [110, 95, 80], mana: 100, tung: 0.7, vungR: 5, tuThan: true, st: [320, 480, 640], thu: 0.25 },
       p: { kieu: 'bcRiu', ten: 'Rìu', phim: 'Shift', hoi: [2], mana: 0, tung: 0.15, thu: 0.08, xa: 4, dai: 4, di: 0.7 },
     },
   },
@@ -252,7 +253,7 @@ export default {
     },
     bongVang(tr, u, g, y, d) { const c = g.c; if (hetDa(g)) { hoiP(u); g.pha = 'an'; g.t = 0; g.den = trongSan(tr, diem(u, u.g, Math.max(0.6, g.xa))); u.vang = c.an; tr.bao('anBien', { u: u.ben, x: u.x, z: u.z }); } if (g.pha !== 'an' || g.t < c.an) return; u.vang = 0; hien(tr, u, g.den.x, g.den.z); if (d.mau > 0) u.g = goc(u, d); tr.anThan(u, c.tang); u.nho.bongVet = true; tr.thuChieu(u, g); },
     vuongQuocA(tr, u, g) {
-      const n = u.nho; if (g.pha === 'tung' && !g.bao) { g.bao = true; n.bao4 = g; baoVung(tr, u, u, 5, g.c.tung, 1.2); tr.bao('anQuy', { u: u.ben, x: u.x, z: u.z, r: 5, giay: g.c.tung }); } if (!hetDa(g)) return; const st = [180, 270, 360][Math.max(0, u.capC.s4 - 1)] + (laP(u) ? 0.42 * u.cs.smpt : 0.7 * u.cs.smvl), L = loaiVK(u), V = moVuongQuoc(tr, u);
+      const n = u.nho; if (g.pha === 'tung' && !g.bao) { g.bao = true; n.bao4 = g; baoVung(tr, u, u, 5, g.c.tung, 1.2); tr.bao('anQuy', { u: u.ben, x: u.x, z: u.z, r: 5, giay: g.c.tung }); } if (!hetDa(g)) return; const st = g.c.st[Math.max(0, u.capC.s4 - 1)] + (laP(u) ? 0.69 * u.cs.smpt : 1.15 * u.cs.smvl), L = loaiVK(u), V = moVuongQuoc(tr, u);
       for (const d of V.ds) if (d.phe !== u.phe) tr.satThuong(u, d, st, L, { chieu: 's4', huong: goc(u, d) }); tr.thuChieu(u, g);
     },
   },

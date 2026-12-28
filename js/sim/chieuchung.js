@@ -20,9 +20,10 @@ export function luotQua(tr, u, g, { dai, toc, rong, dung = false }, khiTrung) {
   if (g.di >= dai - 1e-6 || (v && v.nx * sx + v.nz * sz < -0.7)) { u.xuyen = false; return true; } return false;
 }
 /** Nổ tròn tại (x, z) */
-export function noTron(tr, u, x, z, r, st, { loai = 'phep', chieu, day = 0, sau } = {}) {
+/** tam: [bán kính lõi, hệ số] cho địch đứng giữa tâm nổ */
+export function noTron(tr, u, x, z, r, st, { loai = 'phep', chieu, day = 0, sau, tam, cuoi } = {}) {
   const co = tr.quetTrung(u, { x, z, r }, st, { quaCot: true }); if (!co) return false;
-  for (const d of co) { const h = Math.hypot(d.x - x, d.z - z) > 0.25 ? Math.atan2(d.x - x, d.z - z) : goc(u, d); tr.satThuong(u, d, st, loai, { chieu, huong: h }); if (day) tr.day(d, h, day, u); sau?.(d, h); } return co;
+  for (const d of co) { const h = Math.hypot(d.x - x, d.z - z) > 0.25 ? Math.atan2(d.x - x, d.z - z) : goc(u, d); tr.satThuong(u, d, tam && kc(d, { x, z }) < tam[0] ? st * tam[1] : st, loai, { chieu, huong: h, cuoi: cuoi ?? chieu === 's4' }); if (day) tr.day(d, h, day, u); sau?.(d, h); } return co;
 }
 /** Nhảy tức thời tới (x, z), tự chỉnh vào chỗ đứng được */
 export function hien(tr, u, x, z) { const cu = { x: u.x, z: u.z }; u.x = x; u.z = z; tr.nhich(u, 0, 0); u.x0 = u.x; u.z0 = u.z; tr.bao('hienRa', { u: u.ben, x: cu.x, z: cu.z, x1: u.x, z1: u.z }); }
@@ -75,6 +76,8 @@ export function ganTuong(tr, p) {
   const W = tr.bien.w - p.r, H = tr.bien.h - p.r; let t = null; const xet = (x, z, nx, nz) => { const k = Math.hypot(p.x - x, p.z - z); if (!t || k < t.k) t = { k, x, z, nx, nz }; };
   xet(-W, p.z, 1, 0); xet(W, p.z, -1, 0); xet(p.x, -H, 0, 1); xet(p.x, H, 0, -1); for (const c of tr.san.cot) { const l = kc(c, p) || 1, nx = (p.x - c.x) / l, nz = (p.z - c.z) / l; xet(c.x + nx * (c.r + p.r), c.z + nz * (c.r + p.r), nx, nz); } return t;
 }
+/** p có đứng sát tường, cột hay mép sân kín không */
+export const satTuong = (tr, p, xa = 0.6) => tr.san.cot.some(c => kc(c, p) < c.r + p.r + xa) || (!tr.san.vuc && Math.min(tr.bien.w - Math.abs(p.x), tr.bien.h - Math.abs(p.z)) < p.r + xa);
 /** Nhiều nhát liền: mỗi c.nhip giây một nhát, đủ c.so thì thu. nhat(n) */
 export function nhieuNhat(tr, u, g, y, nhat) {
   const c = g.c; if (hetDa(g)) { g.pha = 'dam'; g.t = c.nhip; g.n = 0; } if (g.pha !== 'dam') return; if (y.ngam !== undefined && g.n) u.g = xoayToi(u.g, y.ngam, 0.07);

@@ -1,7 +1,7 @@
 # AUTO BATTLE — HƯỚNG DẪN AI ĐÁNH KHÔNG NGU
 
-> Tài liệu ý tưởng, **không có code**. Đọc cùng `THIET_KE_TONG.md`.
-> Mục 1–8 là luật chung cho mọi tướng. Mục 9 là sổ tay của 6 tướng đợt 1. Các đợt sau (`DOT_2.md` … `DOT_10.md`) ghi sổ tay ngay dưới từng tướng, gồm 2 phần:
+> Tài liệu ý tưởng, **không có code**. Đọc cùng `THIET_KE_TONG.md`. Phối hợp hai người trong Võ Đài: `AI_VO_DAI.md`.
+> Mục 1–8 là luật chung cho mọi tướng. Mục 9 là sổ tay của 6 tướng đợt 1. Các đợt sau (`DOT_2.md` … `DOT_12.md`) ghi sổ tay ngay dưới từng tướng, gồm 2 phần:
 > - **🤖 Tự chơi:** AI cầm tướng này đánh thế nào.
 > - **👁 Gặp tướng này:** AI ở phía đối diện phải làm gì.
 
@@ -47,7 +47,7 @@ Người chơi ra mệnh lệnh thì lệnh nằm giữa tầng 1 và 2. Riêng 
 | **Không nhận sát thương** (Đồng Hồ Cát, trứng, sương mù) | Ngừng mọi chiêu. Đứng vào vị trí đẹp, tụ sẵn chiêu lớn để nổ đúng lúc hết | Đặt bẫy, đặt trụ, nhặt đồ, hồi máu trong lúc chờ |
 | **Thế phản đòn** (Florian S3, Kazuki chiêu phụ, Luca S2) | **Ngừng đánh trong thời gian thế**, lùi 1 bước. Chỉ dùng thứ không kích hoạt phản: vùng trên sàn, vật triệu hồi, độc đang có sẵn | Cố ý ném một đòn yếu nhất từ xa nếu phản đòn chỉ choáng kẻ đứng gần |
 | **Giơ khiên phía trước** (Valerius S3, Caelus S2) | Vòng ra sau, hoặc chờ hết | Chiêu đánh từ trên xuống hoặc nổ sau lưng vẫn dùng |
-| **Gồng hút sát thương** (Borg S3, Gideon S1/S3, Batter) | Ngừng đánh, ra khỏi tầm đòn trả | Đòn khống chế nếu địch vẫn bị choáng được |
+| **Gồng hút sát thương** (Borg S2/S3, Gideon S1/S3, Batter) | Ngừng đánh, ra khỏi tầm đòn trả | Đòn khống chế nếu địch vẫn bị choáng được |
 | **Cường hóa có giờ hạn** (dạng thú, cuồng nộ, biến hình) | **Thả diều cho hết giờ**: giữ xa, dùng chiêu làm chậm, đổi Lá Chắn hoặc Kiệt Sức | Địch dưới 20% máu và tôi đủ sát thương |
 | **Không thể cản phá** | Không ném khống chế. Vẫn được gây sát thương | — |
 | **Không thể bị chọn** | Không bấm chiêu nhắm mục tiêu; đi khỏi chỗ địch sắp hiện ra | Đặt vùng sát thương vào điểm hiện ra nếu đã báo trước |
@@ -56,17 +56,51 @@ Người chơi ra mệnh lệnh thì lệnh nằm giữa tầng 1 và 2. Riêng 
 ### 3.1b. Tình huống riêng của các đợt sau
 | Tình huống | Ai có | AI làm |
 |---|---|---|
-| **Địch hóa phù thủy** | 6 tướng đợt 8 | Chạy và thủ, vì phù thủy tự mất máu. Chỉ đánh khi nó dưới 25%, hoặc khi mình bị dồn góc |
-| **Ngọc Ô Uế trên 70** | 6 tướng đợt 8 | Không đánh lẻ. Đủ sát thương thì giết hẳn, không đủ thì lùi. Giẫm Hạt Thanh Tẩy khi tiện đường |
+| **Địch hóa phù thủy** | 6 thiếu nữ (`DOT_14.md`) | Chạy và thủ, vì phù thủy tự mất máu. Chỉ đánh khi nó dưới 25%, hoặc khi mình bị dồn góc |
+| **Mira, Seren ở dạng không phù thủy** | Mira, Seren chọn nhánh ⭐ | Dạng chỉ kéo 14s và không tự mất máu: nấp cột, giữ xa, thủ hết giờ rồi phản công. Gặp Seren thì đứng ngoài 5 đv |
+| **Phù thủy ra đánh cùng chủ** | Rinne nhánh Song Tấu | Đừng để bị kẹp giữa hai người. Đẩy hiệp sĩ xuống vực hoặc giết trước, sàn trống thì chạy đủ 16s |
+| **Ngọc Ô Uế trên 70** | 6 thiếu nữ (`DOT_14.md`) | Không đánh lẻ. Đủ sát thương thì giết hẳn, không đủ thì lùi. Giẫm Hạt Thanh Tẩy khi tiện đường |
 | **Bị bám vào người** | Dracula | Dùng chiêu đẩy hoặc hất tung; không có thì lướt vào tường gần nhất |
 | **Sắp bị ngưng thời** | Seren | Rời khỏi vòng bom **trước**; lướt ra ngoài 6 đv trong 0.5s báo |
 | **Đủ tầng thì nổ** (độc, sóng, Điện, vạch cào) | Koda, Lyra, Galo, Tesla, Dahlia | Còn thiếu 1 tầng thì lùi hết thời gian của tầng. Riêng Dahlia: dùng chiêu quan trọng trước khi đủ 5 |
 | **Thanh đầy thì có đòn chí tử** | Ariston, Luca, Batter | Ngừng đòn lắt nhắt nuôi thanh. Dồn một lượt, hoặc rời đi cho thanh tụt |
-| **Vật của mình sắp bị cướp** | Dahlia S2 | Cho vật tự nổ hoặc thu về nếu làm được |
-| **Đạn xuyên cột** | Sniper S1/S4, Raven khi đã đánh dấu | Không nấp cột. Đổi hướng lúc tia ngắm khóa |
+| **Vật của mình sắp bị cướp** | Dahlia S2 | Cho vật tự nổ hoặc thu về nếu làm được. Rối mang hình mình chỉ có 10% chỉ số: phá nó từ xa, tránh vùng độc nó để lại |
+| **Đạn xuyên cột** | Sniper S1/S4, Raven cầm súng ngắm khi mình có Dấu Quạ | Không nấp cột. Đổi hướng lúc tia ngắm khóa |
+| **Địch đổi vũ khí** | Raven, Chrono & Neo | Đọc vũ khí đang cầm rồi đổi cự ly: súng tầm xa thì áp sát, súng tầm gần thì lùi ra ngoài tầm. Lượt đổi vừa dùng là lúc vào |
+| **Hồi sinh có hạn giờ** | Regina S4 (6s) | Sàn vực: đẩy xuống. Không đẩy được thì dừng đánh, chạy đủ 6s. Võ Đài: chuyển sang người không được bảo vệ |
+| **Địch còn món giữ mạng** (🌿 🩸 cạnh thanh máu) | Ai cũng mua được | Đừng đổ chiêu cuối chỉ để giết lần đầu; dùng đòn nhỏ ép món vỡ, giữ chiêu mạnh cho mạng thứ hai. Sàn vực: đẩy xuống |
+| **Địch đang hóa kén** | Giáp Sinh Mệnh | 2s: ngừng đánh, chờ chiêu hồi, đặt bẫy và vùng quanh kén, tụ chiêu nổ đúng lúc kén vỡ. Mình dưới 25% máu và hết chiêu thì lùi xa |
+| **Địch vừa vỡ Huyết Giáp** | Huyết Giáp | Lùi 2.5s cho khiên tan rồi vào kết thúc; đừng đứng gần cho địch hút máu |
+| **Mình vừa thoát chết nhờ trang bị** | — | Huyết Giáp: đủ sát thương thì đánh trả, không thì rút. Giáp Sinh Mệnh: sống lại là lướt ra hoặc bật khiên trước, rồi mới đánh |
+| **Địch mất kiểm soát** | Khan 100 Nộ | Lùi và thả diều 4s. Đây là lúc tốt nhất để khống chế, đẩy xuống vực |
+| **Võ đài có dây bật** | Borg S4 | Đứng gần giữa, giữ Borg không có tường dây sau lưng. Võ Đài: người bị đẩy ra ngoài bắn đạn vào Borg |
+| **Hồn bị kéo ra khỏi xác** | Death S4 | Máu trên 65%: thủ hết 6s cho Death tự trả giá. Dưới mức đó: lướt tới chạm hồn đủ 0.8s |
+| **Nhiều bản giống hệt nhau, có bản đánh thật** | Mirage S4, Dahlia S3 và P | Mirage: dồn bản mỏng máu hơn. Dahlia: tìm bản có cánh hoa rơi theo bước chân; không chắc thì lùi, không đứng gần rối nào |
+| **Tia chiếu liên tục** | Justus S3 | Nấp cột, ngắt bằng khống chế, hoặc chạy vòng sát người Justus trước nhịp nổ mỗi 1s |
+| **Địch sửa địa hình** | Mira ⭐, Seren ⭐ | Tính lại đường đi mỗi khi vườn, cầu, bệ đất hoặc mảnh sân thay đổi. Mira: kéo giao tranh ra xa vườn. Seren: đừng tung chiêu đường thẳng khi Xoay Trang còn; bị nghiêng sân thì chạy ngược dốc |
+| **Càng thấp máu càng hồi nhiều** | Galo dạng thú | Đừng đổi đòn khi nó dưới 40% máu. Thả diều cho hết dạng, hoặc dồn chết trong một lượt khống chế |
+| **Vòng luyện kim đang thắp góc** | Aurum S4 | Đẩy Aurum ra khỏi vòng, hoặc ra ngoài 7 đv trước khi thắp góc thứ ba |
+| **Bị nhốt vào đấu trường riêng** | Vương Quốc của Antony | Không chạy ra được: dồn sát thương vào Antony (chết ở 5% máu). Mình dưới 20% máu thì giữ mọi chiêu thủ, khiên, hồi để không chạm 10% |
+| **Địch không thể chết** | Cassia hóa quỷ | Thả diều hoặc đẩy xuống vực. Không phí chiêu cuối, chiêu kết liễu; để dành cho lúc hết dạng |
+| **Địch bị xích một chỗ** | Khan Viêm Hình | Ra ngoài 6 đv quanh đại kiếm, để máu nó tự cháy. Quá 10s thì không ở trong 4 đv. Khan vừa về dạng thường thì phản công ngay: Suy Yếu 5s, sau Ràng Buộc còn choáng 1s tại đại kiếm |
+| **Địch hết đạn dược riêng** | Lan hết bùa, Minh hết lượt lướt | Vào ngay; nhìn số lá và số lượt hiện trên người |
+| **Bẫy vô hình** | Minh S2 | Đi lại trên đường đã an toàn, tránh cột và lối hẹp. Thấy nháy đỏ thì lướt ra trong 0.5s |
+| **Lớp chắn chỉ chặn một loại** | Minh từ mốc 50% | Cam: dùng chiêu phép. Tím: dùng đòn vật lý. Không có loại kia thì lùi 4s, đừng đổ chiêu lớn vào |
+| **Đòn bắn vào chỗ sắp tới** | Minh S4 | Đổi hướng mỗi 0.5–0.8s, thỉnh thoảng khựng lại |
+| **Địch tụ chiêu rồi suy yếu** | Yuki S4 | Choáng hoặc đẩy lúc tụ. Không kịp thì bước ngang, rồi áp sát ngay sau phát bắn |
+| **Bị khiêu khích** | Regina S3 | Chạy ra quá 6 đv; tầm xa thì vừa lùi vừa bắn. Không đứng yên đổi đòn |
+| **Sắp bị nuốt** | Gorm S3 | Thấy há miệng thì bước ngang, ngừng bắn đạn. Đã bị nuốt: chuẩn bị Tốc Biến hoặc Neo Trọng Lực cho lúc bị phun |
+| **Đang mang dấu cộng dồn** | Helsa S1 | Lùi và thủ 5s; dùng khiên trong lúc này, không đổi đòn |
+| **Địch có kết liễu** | Helsa, Gorm S4, Galo S4, Death S4, Dahlia S4 | Coi ngưỡng kết liễu là 0 máu: tính lui sớm hơn đúng bằng ngưỡng đó |
 | **Bị đổi chỗ** | Mirage, Alice, Joker | Địch sát mép mà mình ở giữa sân: dịch sang để chỗ địch đứng không còn là chỗ chết. Giữ chiêu lướt |
 | **Bị trả về chỗ cũ** | Dr. Caelus | Trước khi lao vào, không xuất phát từ sát mép |
 | **Tài nguyên hiện ra ngoài** (đạn, xúc xắc, lá bài, quạt, kiếm, giáo, bình) | Zero, Clint, Jack, Joker, Thanh Phong, Bạch Diệp, Lôi Minh, Aurum | AI được đọc, vì người chơi cũng thấy. Vào lúc địch cạn, lùi lúc địch đầy |
+
+| **Địch hồi và khiên rất lớn** | Olivia, Lan, Justus, Lyra, Aria, Regina | Máu gốc của họ thấp. **Đừng rỉa đều**, rỉa thì họ hồi lại hết. Giữ chiêu, chờ họ vừa dùng chiêu hồi lớn rồi dồn trong 2–3s. Phủ giảm hồi máu **trước** khi dồn |
+| **Đường trơn trên sàn** | Yuki S2 | Đi vòng cạnh, không đi dọc. Không đứng trên băng khi sau lưng là vực và địch còn chiêu đẩy |
+| **Thương cắm sau lưng mình** | Lôi Minh | Rời khỏi đường nối thương và Lôi Minh. Hết thương trên lưng mà Thu Thương vừa dùng: lao vào |
+| **Mời mình đánh vào** | Alice S4 (hộp sọc tím) | Ngừng đánh 1.5s, xoay mặt vào giữa sân, giữ chiêu né cho lúc hộp mở |
+| **Địch tàng hình cạnh tường, trong bụi** | Sniper | Tiến về chỗ thấy lần cuối theo đường chéo, quét chiêu diện rộng. AI **không** được biết vị trí thật |
 
 ### 3.2. Phá đi
 | Địch đang… | AI làm |
@@ -89,7 +123,7 @@ Người chơi ra mệnh lệnh thì lệnh nằm giữa tầng 1 và 2. Riêng 
 | Dưới 25% máu | Chuyển sang chiêu chắc trúng. Không đuổi vào góc có bẫy |
 
 ## 4. Đọc bài của địch
-- **Chỉ biết thứ nhìn thấy:** AI thấy địch dùng chiêu thì tự bấm giờ hồi trong đầu, sai số ±10%. AI không được đọc hồi chiêu, mana hay lệnh của địch.
+- **Chỉ biết thứ nhìn thấy:** AI thấy địch dùng chiêu thì tự bấm giờ hồi trong đầu, sai số ±10%. AI không được đọc hồi chiêu, mana hay lệnh của địch. Ngoại lệ duy nhất: Minh từ mốc 50% Dữ Liệu.
 - **Bảng nguy hiểm:** mỗi tướng địch có 1–2 chiêu "phải sợ" (ghi ở phần 👁). Chiêu đó **chưa dùng** thì AI giữ chiêu né; **vừa dùng** thì AI mạnh dạn.
 - **Nhớ thói quen trong trận:** ghi 3 lần gần nhất. Địch lướt sang trái cả 3 lần thì ngắm lệch trái. Địch luôn mở khiên khi thấy tôi tụ chiêu thì tụ giả rồi hủy.
 - **So sức mỗi 1s:** tính "tôi cần bao lâu để giết nó" và "nó cần bao lâu để giết tôi", có kể chiêu sẵn sàng. Lợi hơn 20% thì đánh; thua hơn 20% thì kéo dài, chờ hồi chiêu.
@@ -133,6 +167,12 @@ Phản xạ 0.2–0.35s theo độ khó. Mức Dễ bỏ lỡ khoảng 50% đòn
 | Lời Nguyện | Dưới 50%, hoặc đồng đội sắp gục | Đầy máu |
 | Khăn Thủy Ngân | Bị choáng hoặc áp chế giữa chuỗi địch | Bị làm chậm |
 | Cung Phong Thần | Đổi góc bắn hoặc né ngang | Lướt về phía địch cận chiến |
+| Súng Ma Thuật | Địch đang chạy, hoặc nối tầm cho xạ thủ phép | Địch đang có khiên dày |
+| Thành Lũy | Địch vừa tung chuỗi chính, hoặc đồng đội sắp gục | Trước khi giao tranh |
+| Đồng Hồ Ân Huệ | **Ngay khi** chuỗi lớn của địch bắt đầu chạm người, lúc còn trên 40% máu | Dưới 15% máu (chết trước khi hồi), hoặc địch đã xả xong |
+| Tù Và Dẫn Lối | Bị trói hoặc chậm, cần đuổi, cần rút, hoặc né vùng lớn | Không ai bị gì |
+
+**Chen đòn thường:** tướng có Đòn Phép đánh một đòn thường giữa hai chiêu khi địch trong tầm. Bỏ qua khi địch sắp thoát, khi đủ giết, hoặc khi phải né.
 
 ## 8. Những lỗi "ngu" phải chặn
 | Lỗi | Cách chặn |

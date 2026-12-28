@@ -43,10 +43,14 @@ function raRobot(tr, u, roi = false) {
   u.gt.chieu = c.chieu; u.gt.danh = c.danh; u.cs.tam = c.tam; u.cs.tocChay = c.toc; u.capC = c.capC; for (const k in c.hoi) if (k !== 'phep' && k !== 'tb') u.hoi[k] = Math.max(0, c.hoi[k] - qua); u.hoi.s4 = tr.hoiCua(u, 's4'); u.hoi.p = 1; u.mienST = 0.5;
   tr.bao('doiBo', { u: u.ben, dang: null }); if (roi) return; noRobot(tr, u, x, z); tr.luot(u, goc(tr.dich(u), u), 3); u.tung = u.tungLau = 0.5;
 }
+/** Đấu Tập: gọi T-Zero theo kiểu nào cũng được, không cần chọn nhánh */
+function tapTZ(tr, u, kieu) {
+  if (u.dang === 'tzero') raRobot(tr, u, true); const r = robot(tr, u); if (r) r.het = 'tat'; for (const k of ['tuHanh', 'cyborg', 'buongLai']) u.n[k] = k === kieu; u.capC.s4 = Math.max(1, u.capC.s4); u.nho.capR = u.capC.s4; u.nho.manh = 3; u.epC = { k: 's4', t: 0 };
+}
 /** T-Zero tự đánh: thân thứ hai có máu riêng */
 function thaRobot(tr, u) {
   const m = mauRobot(u) * 0.8, t = SO.thu[capR(u) - 1], p = diem(u, u.g, 1.3), L = capR(u) - 1, X = 0.8, st = (k, h) => (SO[k][L] + h * u.cs.smpt) * X;
-  const v = tr.themVat({ loai: 'tzero', u: u.ben, x: p.x, z: p.z, g: u.g, r: 0.65, mauMax: m, giap: t, hoi: { dam: 0.8, lua: 1.5, huc: 1 }, viec: null, vx: 0, vz: 0,
+  const v = tr.themVat({ loai: 'tzero', lon: true, u: u.ben, x: p.x, z: p.z, g: u.g, r: 0.65, mauMax: m, giap: t, hoi: { dam: 0.8, lua: 1.5, huc: 1 }, viec: null, vx: 0, vz: 0,
     vo(t2, w) { if (w.het !== 'rot') noRobot(t2, u, w.x, w.z, 0.8); u.hoi.s4 = t2.hoiCua(u, 's4'); },
     buoc(t2, w) {
       const d = t2.dich(u); w.g0 = w.g; w.vx = w.vz = 0; if (u.mau <= 0) return void (w.het = 'tat'); for (const k in w.hoi) w.hoi[k] -= DT; if (w.t < 0.6 || d.mau <= 0 || d.vang > 0) return; const V = w.viec, k = kc(w, d), mep = k - d.r - w.r;
@@ -69,6 +73,7 @@ function phaoDai(tr, u, v, d, nhip = 1.5) {
 
 export default {
   id: 'roxie',
+  tap: [{ ten: 'Ngồi lái T-Zero', hinh: '🤖', dang: u => u.dang === 'tzero', canLai: u => u.dang === 'cyborg', lam: (tr, u) => u.dang === 'tzero' ? raRobot(tr, u) : tapTZ(tr, u, 'buongLai') }, { ten: 'T-Zero tự đánh', hinh: '🦾', canLai: u => u.dang === 'cyborg', lam: (tr, u) => tapTZ(tr, u, 'tuHanh') }, { ten: 'Cyborg', hinh: '⚙️', dang: u => u.dang === 'cyborg', canLai: u => u.dang === 'cyborg', lam: (tr, u) => tapTZ(tr, u, 'cyborg') }, { ten: 'Đủ mảnh ghép', hinh: '🔩', lam(tr, u) { u.nho.manh = 3; u.nho.banh = 6; } }],      // nút ở Đấu Tập
   so: {
     ten: 'Roxie', mau: 0xffb030,
     chiso: { mau: [1400, 165], smvl: [58, 3], giap: [28, 3.9], khang: [30, 1.5], tocDanh: [0.63, 1.5], tocChay: 3.35, tam: 5, mana: [0, 0] },
@@ -77,7 +82,7 @@ export default {
       s1: { kieu: 'khaiHoa', ten: 'Khai Hỏa', phim: 'Q', loai: 'phep', hoi: [3], mana: 0, tung: 0.12, dai: 7, rong: 0.3, no: 1.1, tocDan: 18, st: [70, 95, 120, 145, 170], smpt: 0.5, thu: 0.22 },
       s2: { kieu: 'khaiTam', ten: 'Khai Tâm', phim: 'E', loai: 'phep', hoi: [7, 6.5, 6, 5.5, 5], mana: 0, tung: 0.1, dai: 5.5, rong: 0.3, tocDan: 13, no: 2.5, st: [90, 130, 170, 210, 250], smpt: 0.5, day: 2, thu: 0.2 },
       s3: { kieu: 'batNgo', ten: 'Bất Ngờ Chưa', phim: 'F', loai: 'phep', hoi: [14, 13, 12, 11, 10], mana: 0, tung: 0.05, lui: 3, bay: 0.32, tam: 2, st: [80, 120, 160, 200, 240], smpt: 0.4, choang: 0.7, thu: 0.2 },
-      s4: { kieu: 'goiTZ', ten: 'Thiết Vệ T-Zero', phim: 'R', hoi: [70, 60, 50], mana: 0, tung: 0.6, st: [0, 0, 0], thu: 0.2, tuThan: true, liLuc: true },
+      s4: { kieu: 'goiTZ', ten: 'Thiết Vệ T-Zero', phim: 'R', loai: 'phep', hoi: [70, 60, 50], mana: 0, tung: 0.6, st: [200, 300, 400], smpt: 0.7, vungXa: 3, day: 2, thu: 0.2, tuThan: true, liLuc: true },
       p: { kieu: 'giaCong', ten: 'Gia Công', phim: 'Shift', hoi: [3], mana: 0, tung: 0.25, st0: 0, stCap: 0, thu: 0.1, di: 0.7, tuThan: true },
     },
   },
@@ -115,7 +120,7 @@ export default {
       else { n.banh -= 3; n.manh++; tr.bao('roGhep', { u: u.ben, n: n.manh }); } tr.thuChieu(u, g);
     },
     goiTZ(tr, u, g) {
-      if (!hetDa(g)) return; const n = u.nho; n.manh = 0; n.capR = u.capC.s4; tr.bao('roGoi', { u: u.ben, cach: u.n.tuHanh ? 'tuHanh' : u.n.cyborg ? 'cyborg' : 'buongLai' }); u.no = 1.5; tr.thuChieu(u, g);
+      if (!hetDa(g)) return; const n = u.nho; n.manh = 0; n.capR = u.capC.s4; tr.bao('roGoi', { u: u.ben, cach: u.n.tuHanh ? 'tuHanh' : u.n.cyborg ? 'cyborg' : 'buongLai' }); u.no = 1.5; tr.thuChieu(u, g); const R = u.n.tuHanh ? diem(u, u.g, 1.3) : { x: u.x, z: u.z }; tr.bao('roDap', { u: u.ben, x: R.x, z: R.z, r: g.c.vungXa }); noTron(tr, u, R.x, R.z, g.c.vungXa, tr.stChieu(u, 's4'), { chieu: 's4', day: g.c.day });
       if (u.n.tuHanh) thaRobot(tr, u); else if (u.n.cyborg) { n.cyb = tr.taoKhien(u, mauRobot(u) * 0.6, 999); u.cs.giap += 20; u.cs.khang += 20; u.cs.tam = 2; u.gt.danh = { tung: 0.24, thu: 0.24, xa: false }; u.dang = 'cyborg'; tr.bao('doiBo', { u: u.ben, dang: 'cyborg' }); } else vaoRobot(tr, u);
     },
     // --- lúc ngồi trong T-Zero ---

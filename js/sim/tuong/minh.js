@@ -47,7 +47,8 @@ function datBay(tr, u, p, san) {
   }, quet(t, v) { v.bao ??= t.t + bao; } });
 }
 export default {
-  id: 'minh', docHoi: thayCD,
+  id: 'minh',
+  tap: [{ ten: 'Đủ 100 Dữ Liệu', hinh: '📊', lam(tr, u) { them(tr, u, tr.dich(u), 100); } }],      // nút ở Đấu Tập docHoi: thayCD,
   so: {
     ten: 'Minh', mau: 0x2f6b52, mauChu: '#b8f0c8',
     chiso: { mau: [1380, 158], smvl: [50, 2.8], giap: [24, 3.6], khang: [30, 1.4], tocDanh: [0.6, 2], tocChay: 3.35, tam: 6.3, mana: [320, 40] },
@@ -56,7 +57,7 @@ export default {
       s1: { kieu: 'luuDanM', ten: 'Lựu Đạn Nhiễu Loạn', phim: 'Q', hoi: bac(14, 11), mana: 55, tung: 0.18, xa: 7, vungXa: 2, giay: 2, cam: 1.2, cham: 0.25, be: bac(0.12, 0.2), st: bac(70, 200), smvl: 0.6, thu: 0.14 },
       s2: { kieu: 'bayCongNghe', ten: 'Bẫy Công Nghệ', phim: 'E', luot: 3, cach: 0.35, hoi: bac(12, 8), mana: 30, tung: 0.1, xa: 4, vungXa: 1.5, toiDa: [5, 5, 6, 6, 7], bao: 0.5, troi: 0.9, st: bac(60, 180), smvl: 0.5, thu: 0.08, di: 0.7 },
       s3: { kieu: 'luotChienThuat', ten: 'Lướt Chiến Thuật', phim: 'F', luotDi: true, luot: 3, cach: 1.5, hoi: bac(12, 9), mana: 25, tung: 0.03, lui: 3, tam: 4, goc: 60, cham: 0.35, them: bac(15, 35), heChi: bac(0.1, 0.2), st: bac(0, 0), thu: 0.04 },
-      s4: { kieu: 'phuongAnCuoi', ten: 'Phương Án Cuối', phim: 'R', hoi: [110, 95, 80], mana: 100, tung: 0.6, tuThan: true, tamXa: 12, so: 4, nhip: 0.9, truoc: 0.7, r: 1.3, st: [90, 130, 170], smvl: 0.45, thu: 0.15, di: 0.4 },
+      s4: { kieu: 'phuongAnCuoi', ten: 'Phương Án Cuối', phim: 'R', hoi: [110, 95, 80], mana: 100, tung: 0.6, tuThan: true, tamXa: 12, so: 4, nhip: 0.9, truoc: 0.7, r: 1.3, st: [130, 195, 260], smvl: 0.55, du: [150, 225, 300], duSmvl: 0.5, thu: 0.15, di: 0.4 },
     },
   },
   tn(u) { const n = u.nho, r = []; if (n.bacG) r.push({ chu: n.lopG ? '⬢' : n.hoiG > 0 ? String(Math.ceil(n.hoiG)) : '⬡', mau: n.loaiG === 'vl' ? '#e07a10' : '#8a4ad8' }); if (n.cuong > 0) r.push({ n: n.cuong, max: u.n.lenDan ? 4 : 3, mau: '#7af0b0' }); return r; },
@@ -110,9 +111,9 @@ export default {
       const c = g.c; if (g.pha === 'tung' && !g.bao) { g.bao = true; u.no = 1.4; tr.bao('mhKinh', { u: u.ben, d: d.ben, giay: c.tung }); } if (!hetDa(g)) return; tr.thuChieu(u, g);
       if (d.mau <= 0 || kc(u, d) > c.tamXa + d.r) { u.hoi.s4 *= 0.5; tr.bao('mhTruot', { u: u.ben }); return; }
       tr.soi(d, 5); them(tr, u, d, 25); for (const v of bayCua(tr, u)) if (kc(v, d) < 2) noBay(tr, u, v); const so = c.so + (u.n.moPhong && duLieu(u, d) >= 50 ? 1 : 0), st = tr.stChieu(u, 's4'), ma = u.soChieu; tr.bao('mhGoi', { u: u.ben, d: d.ben, so });
-      tr.themVat({ loai: 'phuongAnM', u: u.ben, x: d.x, z: d.z, song: so * c.nhip + 1, dat: false, k: 0, cho: 0, buoc(t, v) {
+      tr.themVat({ loai: 'phuongAnM', u: u.ben, x: d.x, z: d.z, song: so * c.nhip + 1, dat: false, k: 0, cho: 0, trung: {}, buoc(t, v) {
         if (d.mau <= 0) return void (v.het = 'tan'); if ((v.cho -= DT) > 0 || v.k >= so) return; v.cho = c.nhip; const cuoi = ++v.k === so, p = trongSan(t, { x: d.x + (d.vx || 0) * c.truoc, z: d.z + (d.vz || 0) * c.truoc }, 0.3);                                              // chỉ đọc hướng và tốc độ đang thấy, không đọc ý định
-        t.bao('mhVong', { u: u.ben, x: p.x, z: p.z, r: c.r, giay: c.truoc, cuoi }); t.themVat({ loai: 'vongDoM', u: u.ben, x: p.x, z: p.z, r: c.r, cuoi, nguy: c.r + 0.6, nguyNang: 2.2, song: c.truoc, dat: false, tan(q, w) { q.bao('mhBan', { u: u.ben, x: w.x, z: w.z, r: c.r, cuoi }); const he = cuoi ? u.cs.satChi : 1; for (const e of q.quetTrung(u, { x: w.x, z: w.z, r: c.r }, st * he, { quaCot: true }) || []) q.satThuong(u, e, st * he, 'vl', { chieu: 's4', huong: goc(w, e), chi: cuoi, ma }); } });
+        t.bao('mhVong', { u: u.ben, x: p.x, z: p.z, r: c.r, giay: c.truoc, cuoi }); t.themVat({ loai: 'vongDoM', u: u.ben, x: p.x, z: p.z, r: c.r, cuoi, nguy: c.r + 0.6, nguyNang: 2.2, song: c.truoc, dat: false, tan(q, w) { q.bao('mhBan', { u: u.ben, x: w.x, z: w.z, r: c.r, cuoi }); const he = cuoi ? u.cs.satChi : 1; for (const e of q.quetTrung(u, { x: w.x, z: w.z, r: c.r }, st * he, { quaCot: true }) || []) { if (!q.satThuong(u, e, st * he, 'vl', { chieu: 's4', huong: goc(w, e), chi: cuoi, ma })) continue; if ((v.trung[e.ben] = (v.trung[e.ben] || 0) + 1) < so || e.mau <= 0) continue; q.bao('mhDu', { u: u.ben, x: e.x, z: e.z }); q.satThuong(u, e, c.du[Math.max(0, u.capC.s4 - 1)] + c.duSmvl * u.cs.smvl, 'vl', { chieu: 's4', huong: goc(w, e), ma }); } } });
       } });
     },
   },

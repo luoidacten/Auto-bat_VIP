@@ -4,7 +4,7 @@ import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN, tienNhieu } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chuSan, danKhoi, chatVat, kh, chon } from '../danchung.js';
-const D = 0xe0b860, DD = 0xa87830, DO = 0xb8323a, DOD = 0x7a1f30, DA = 0xd49a72, NAU = 0x6e4630, GO = 0x7a4a30, TH = 0xe6e2d2, RAU = 0x4a2f24, V = 0xe0c070, V2 = 0xfff0b8;
+const D = 0xa67a34, DD = 0x744c24, DO = 0xb8323a, DOD = 0x7a2a24, DA = 0xd49a72, NAU = 0x5e3a28, GO = 0x7a4a30, TH = 0xe6e2d2, RAU = 0x4a2f24, V = 0xd8a850, V2 = 0xfff0b8;
 doSang({ [D]: 1, [DD]: 0.7, [TH]: 1 });
 const MAT = { p: [0, 0.236, 0.012], s: [0.226, 0.246, 0.231], matW: 0.235, matH: 0.21, trong: '#6b4a1e', trongSang: '#ffd98a', no: '#fff0a0', mayMau: '#3a251c', may: 0.075, miengY: 0.6, miengW: 0.17, nen(g) { g.fillStyle = '#4a2f24'; g.beginPath(); g.moveTo(-0.95, 0.3); g.quadraticCurveTo(-0.5, 0.42, -0.24, 0.42); g.quadraticCurveTo(0, 0.38, 0.24, 0.42); g.quadraticCurveTo(0.5, 0.42, 0.95, 0.3); g.lineTo(0.9, 1); g.lineTo(-0.9, 1); g.fill(); } };
 export const thuong = (chat, dai = 2.1) => luoi([[tru(0.026, 0.03, dai, 8), GO, { p: [0, -0.07, dai * 0.12], r: [Math.PI / 2, 0, 0] }], [tam([[-0.02, 0], [-0.085, 0.09], [0, 0.42], [0.085, 0.09], [0.02, 0]], 0.03, 0.012), TH, { p: [0, -0.07, dai * 0.62], r: [Math.PI / 2, 0, 0] }], [tru(0.045, 0.045, 0.09, 8), D, { p: [0, -0.07, dai * 0.62], r: [Math.PI / 2, 0, 0] }], [non(0.04, 0.16, 6), D, { p: [0, -0.07, -dai * 0.42], r: [-Math.PI / 2, 0, 0] }], ...[0.1, 0.3].map(z => [tru(0.036, 0.036, 0.07, 8), DO, { p: [0, -0.07, z], r: [Math.PI / 2, 0, 0] }])], chat);

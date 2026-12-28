@@ -14,7 +14,7 @@ export default {
       s1: { kieu: 'phongCon', ten: 'Toàn Phong Côn', phim: 'Q', hoi: bac(7, 5), mana: 0, tung: 0.06, giay: 0.5, vungR: 2.3, di: 0.6, st: bac(70, 190), smvl: 0.6, thu: 0.12 },
       s2: { kieu: 'trucThich', ten: 'Trực Thích', phim: 'E', hoi: bac(9, 7), mana: 0, tung: 0.18, dai: 4, daiMa: 7, rong: 0.4, st: bac(70, 190), smvl: 0.6, day: 2, thu: 0.2 },
       s3: { kieu: 'kinhThien', ten: 'Kình Thiên Trụ', phim: 'F', luotDi: true, hoi: bac(14, 10), mana: 0, tung: 0.08, xa: 5, bay: 0.8, lo: 0.3, vungXa: 2, st: bac(80, 220), smvl: 0.6, tungLen: 0.6, thu: 0.24 },
-      s4: { kieu: 'daiThanh', ten: 'Đại Thánh Hàng Thế', phim: 'R', hoi: [100, 85, 70], mana: 0, tung: 0.4, vungR: 3.5, giay: 6, st: [150, 250, 350], smvl: 0.6, day: 2.5, thu: 0.2 },
+      s4: { kieu: 'daiThanh', ten: 'Đại Thánh Hàng Thế', phim: 'R', hoi: [100, 85, 70], mana: 0, tung: 0.4, vungR: 3.5, giay: 7, them: 0.2, st: [350, 500, 650], smvl: 1.2, day: 2.5, thu: 0.2 },
       p: { kieu: 'dinhThan', ten: 'Định Thân Thuật', phim: 'Shift', hoi: [10], mana: 0, tung: 0.12, tam: 5, giay: 1.3, thu: 0.14 },
     },
   },
@@ -22,6 +22,7 @@ export default {
   duoc: (tr, u, k) => k !== 'p' || (soAn(u, tr) === 2 && kc(u, tr.dich(u)) - 0.5 <= 5 && !(tr.dich(u).vang > 0)),
   noi: {
     dungChieu(tr, u, k) { const n = u.nho; n.cuong = false; if (!['s1', 's2', 's3'].includes(k)) return; if (thanh(u, tr)) n.cuong = true; else if (u.mana >= 50) { u.mana -= 50; n.cuong = true; } if (n.cuong) tr.bao('wkCuong', { u: u.ben, ten: k }); },
+    congST: (tr, u) => thanh(u, tr) ? u.gt.chieu.s4.them : 0,
     trungDanh(tr, u) { con(u, u.n.nhapMon ? 9 : 6); },
     biTrung(tr, u, tu, ca, chieu) { if (tu && !['dot', 'mon', 'lua'].includes(chieu)) con(u, 4); },
     trungChieu(tr, u, d) { const n = u.nho; con(u, 8); if (!n.cuong || n.gan === u.soChieu || d.mau <= 0) return; n.gan = u.soChieu; n.an = { n: Math.min(2, soAn(u, tr) + 1), het: tr.t + 5 }; tr.bao('wkAn', { u: u.ben, n: n.an.n }); },

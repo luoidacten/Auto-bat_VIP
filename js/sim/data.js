@@ -15,7 +15,7 @@ export const LUAT = {
   // vòng lửa: từ giây 45, thu từ góc sân về bán kính 2,6 trong 40 giây
   luaTu: 45, luaR0: 13.6, luaR1: 2.6, luaGiay: 40, luaMau: 0.03, luaNhip: 0.25,
   // cuối hiệp: từ giây 75, mọi sát thương +10% mỗi 3 giây
-  dietTu: 75, dietMoi: 3, dietThem: 0.1, dietHoi: 0.4, tranKhien: 0.5, tranGiamHoi: 0.6, phaKhien: 0.35,      // từ giây 75 hồi máu và khiên mới còn 40%; tổng khiên trên một người tối đa nửa máu
+  dietTu: 75, dietMoi: 3, dietThem: 0.1, dietHoi: 0.4, tranKhien: 0.5, tranGiamHoi: 0.6, tranCuoi: 0.65, phaKhien: 0.35,      // từ giây 75 hồi máu và khiên mới còn 40%; tổng khiên trên một người tối đa nửa máu
   // đá lở (tài liệu chỉ ghi "có báo trước, choáng 0,5 giây", các số còn lại tự chọn)
   // sàn vực: 5 giây đầu có rào sáng; từ giây 45 rìa vỡ từng mảng, báo trước 1,5 giây
   raoGiay: 5, voTu: 45, voMoi: 6.5, voBao: 1.5, voMau: 0.15, voCo: [[10, 7], [9, 7], [8, 6], [7, 5], [6, 4], [5, 4]],
@@ -121,7 +121,7 @@ export const TUONG = {
         gio: 1, giam: 0.6, gocDo: 150, chamKhiGio: 0.3,
         huc: 2.5, tocHuc: 17, rong: 0.55, st: [60, 95, 130, 165, 200], smvl: 0.6, day: 2.5, choang: 0.5, cam: 1, thu: 0.35,
       },
-      s4: { kieu: 'battu', ten: 'Chiến Thần Bất Tử', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.5, giay: [3, 3.5, 4], nhanh: 0.3, them: 0.2, thu: 0.1, tuThan: true, liLuc: true },
+      s4: { kieu: 'battu', ten: 'Chiến Thần Bất Tử', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.5, giay: [4, 4.5, 5], nhanh: 0.3, them: [0.25, 0.35, 0.45], tra: 0.6, traMax: [0.25, 0.3, 0.35], vungXa: 3.5, thu: 0.1, tuThan: true, liLuc: true },
       p: { kieu: 'xoay', ten: 'Cuồng Phong', phim: 'Shift', hoi: [10], mana: 30, tung: 0.1, tam: 2.4, st0: 40, stCap: 8, smvl: 0.4, nhanh: 0.45, nhanhGiay: 1.5, cham: 0.3, chamGiay: 1, thu: 0.2, tuThan: true },
     },
   },
@@ -138,7 +138,7 @@ export const TUONG = {
         tich: 1.5, cham: 0.4, dai: 12, rong: 0.3, tocDan: 34, st: [70, 110, 150, 190, 230], smvl: 1, day: 2, thu: 0.3,
       },
       s3: { kieu: 'nhay', ten: 'Sao Băng Lùi', phim: 'F', hoi: [14, 13, 12, 11, 10], mana: 50, tung: 0.05, lui: 3.5, bay: 0.4, no: 0.18, tam: 4.6, goc: 70, st: [60, 90, 120, 150, 180], smvl: 0.4, cham: 0.4, chamGiay: 1.5, thu: 0.2 },
-      s4: { kieu: 'thantien', ten: 'Thần Tiễn', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.6, dai: 30, rong: 0.6, tocDan: 24, st: [260, 420, 600], smvl: 1.2, choang: [0.5, 1.25], xaNhat: 14, thu: 0.4 },
+      s4: { kieu: 'thantien', ten: 'Thần Tiễn', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.6, dai: 30, rong: 0.6, tocDan: 24, st: [450, 675, 900], smvl: 1.6, xaThem: [0.04, 0.4], choang: [0.5, 1.25], xaNhat: 14, thu: 0.4 },
       p: { kieu: 'non', ten: 'Tên Hình Nón', phim: 'Shift', hoi: [10], mana: 30, tung: 0.08, tam: 3.4, goc: 60, st0: 30, stCap: 6, smvl: 0.35, day: 1.6, thu: 0.25 },
     },
   },

@@ -10,9 +10,9 @@ export function gamAn(tr, u, d, n) {
   if (a.n >= 6) { a.n -= 6; const x = d.x, z = d.z; tr.bao('hoaBao', { u: u.ben, x, z, r: 2.5 }); noTron(tr, u, x, z, 2.5, 60 + 10 * u.cap + 0.3 * u.cs.smpt, { chieu: 'mon' }); }
   if (d.mau > 0) tr.dot(u, d, 'hoaAn', (8 + u.cap + 0.06 * u.cs.smpt + 3 * a.n) * (u.n.thieuRui ? 1.25 : 1), L, 'phep');
 }
-const baiLua = (tr, u, x, z) => { let nhip = 0; tr.themVat({ loai: 'dungNhamI', u: u.ben, x, z, r: 3.2, nguy: 3.2, nguyNang: 0.7, song: 5, dat: false, buoc(t, v) { if ((nhip += 1 / 60) < 0.5) return; nhip = 0; for (const d of t.dichs(u)) if (kc(d, v) < v.r + 0.2) { t.satThuong(u, d, (18 + 3 * u.cap + 0.1 * u.cs.smpt) / 2, 'phep', { chieu: 'dot' }); t.lamCham(d, 0.2, 0.6); } } }); };
+const baiLua = (tr, u, x, z) => { const m = u.gt.chieu.s4.lua[u.capC.s4 - 1]; let nhip = 0; tr.themVat({ loai: 'dungNhamI', u: u.ben, x, z, r: 3.2, nguy: 3.2, nguyNang: 0.7, song: 5, dat: false, buoc(t, v) { if ((nhip += 1 / 60) < 0.5) return; nhip = 0; for (const d of t.dichs(u)) if (kc(d, v) < v.r + 0.2) { t.satThuong(u, d, (m + 0.1 * u.cs.smpt) / 2, 'phep', { chieu: 'dot', cuoi: true }); t.lamCham(d, 0.2, 0.6); } } }); };
 
-export default {
+const MA_IG = {
   id: 'ignatius',
   so: {
     ten: 'Ignatius', mau: 0xff7a3a,
@@ -22,10 +22,11 @@ export default {
       s1: { kieu: 'cauLua', ten: 'Cầu Lửa', phim: 'Q', loai: 'phep', hoi: [5.5, 5, 4.5, 4, 3.5], mana: 50, tung: 0.2, dai: 9, rong: 0.3, no: 1.8, tocDan: 15, st: [70, 105, 140, 175, 210], smpt: 0.55, thu: 0.22 },
       s2: { kieu: 'daiCau', ten: 'Đại Hỏa Cầu', phim: 'E', loai: 'phep', giu: true, hoi: [10, 9.5, 9, 8.5, 8], mana: 75, tich: 1.5, cham: 0.4, dai: 9.5, rong: 0.45, no: 3, tocDan: 13, st: [90, 130, 170, 210, 250], smpt: 0.8, day: 1.5, thu: 0.35 },
       s3: { kieu: 'dichChuyen', ten: 'Dịch Chuyển', phim: 'F', loai: 'phep', luotDi: true, hoi: [14, 13, 12, 11, 10], mana: 60, tung: 0.05, dai: 5, rong: 0.4, no: 2, st: [60, 95, 130, 165, 200], smpt: 0.3, day: 1.5, thu: 0.15 },
-      s4: { kieu: 'thienThach', ten: 'Thiên Thạch', phim: 'R', loai: 'phep', hoi: [90, 75, 60], mana: 100, tung: 0.25, xa: 9, vungXa: 3.5, bao: 1, st: [300, 425, 550], smpt: 0.9, hat: 0.75, thu: 0.35 },
+      s4: { kieu: 'thienThach', ten: 'Thiên Thạch', phim: 'R', loai: 'phep', hoi: [90, 75, 60], mana: 100, tung: 0.25, xa: 9, vungXa: 3.5, bao: 1, st: [500, 750, 1000], smpt: 1.55, tam: [1.5, 1.25], lua: [35, 50, 65], hat: 0.75, thu: 0.35 },
       p: { kieu: 'vongLuaI', ten: 'Vòng Lửa', phim: 'Shift', loai: 'phep', hoi: [12], mana: 40, tung: 0.1, tam: 3, st0: 30, stCap: 8, smpt: 0.3, day: 3, thu: 0.25, tuThan: true },
     },
   },
+  tap: [{ ten: 'Hóa trứng Phượng Hoàng', hinh: '🥚', dang: u => u.nho.trung > 0, lam(tr, u) { if (u.nho.trung > 0) return; u.n.phuongHoang = true; u.nhoTran.phuong = false; u.mau = 1; MA_IG.noi.chet(tr, u); } }],      // nút ở Đấu Tập
   noi: {
     trungDanh(tr, u, d) { gamAn(tr, u, d, 1); }, trungChieu(tr, u, d, k) { gamAn(tr, u, d, k === 's4' ? 6 : 2); },
     nhan(tr, u, d) { const a = d.nho.hoaAn; return u.n.trongLuc && a && a.het > tr.t ? 1 + 0.05 * a.n : 1; },
@@ -52,7 +53,7 @@ export default {
     thienThach(tr, u, g) {
       if (!hetDa(g)) return; const c = g.c, p = diem(u, u.g, g.xa), W = tr.bien.w, H = tr.bien.h, x = Math.max(-W, Math.min(W, p.x)), z = Math.max(-H, Math.min(H, p.z)), st = tr.stChieu(u, 's4'); u.no = 1.6;
       tr.themVat({ loai: 'thienThach', u: u.ben, x, z, r: c.vungXa, nguy: c.vungXa, nguyNang: 2, song: c.bao, dat: false, tan(t) {
-        t.bao('igThienThach', { u: u.ben, x, z, r: c.vungXa }); const d = t.dich(u), tam = kc(d, { x, z }) < 1.5; noTron(t, u, x, z, c.vungXa, st, { chieu: 's4', sau(e) { t.hatTung(e, c.hat); if (u.n.tanThe && tam) t.choang(e, 1); } }); baiLua(t, u, x, z); } });
+        t.bao('igThienThach', { u: u.ben, x, z, r: c.vungXa }); const d = t.dich(u), tam = kc(d, { x, z }) < 1.5; noTron(t, u, x, z, c.vungXa, st, { chieu: 's4', tam: c.tam, sau(e) { t.hatTung(e, c.hat); if (u.n.tanThe && tam) t.choang(e, 1); } }); baiLua(t, u, x, z); } });
       tr.bao('igGoi', { u: u.ben, x, z, r: c.vungXa, giay: c.bao }); tr.thuChieu(u, g);
     },
     vongLuaI(tr, u, g) {
@@ -82,3 +83,4 @@ export default {
     },
   }),
 };
+export default MA_IG;

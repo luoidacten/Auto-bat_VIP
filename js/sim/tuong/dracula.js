@@ -6,10 +6,10 @@ import { nghiChung, dangRaChieu, huongThoat } from '../maychung.js';
 const trang = u => u.nho.trang > 0;
 const HUT = u => 0.12 + 0.006 * u.cap;
 const traMau = (u, p) => { u.mau = Math.max(1, u.mau * (1 - p)); };
-/** Máu hút về. Huyết Tộc: phần dư trong đêm trăng đỏ thành khiên */
+/** Máu hút về. Phần dư trong đêm trăng đỏ thành khiên, tối đa 20% máu (Huyết Tộc 35%) */
 function hut(tr, u, v) {
-  const du = tr.hoiMau(u, v, true); if (!(du > 0) || !u.n.huyetToc || !trang(u)) return;
-  const n = u.nho; if (!n.kh || n.kh.v <= 0 || !u.khien.includes(n.kh)) n.kh = tr.taoKhien(u, 0, 4); n.kh.v = Math.min(0.2 * u.mauMax, n.kh.v + du); n.kh.t = 4;
+  const du = tr.hoiMau(u, v, true); if (!(du > 0) || !trang(u)) return;
+  const n = u.nho; if (!n.kh || n.kh.v <= 0 || !u.khien.includes(n.kh)) n.kh = tr.taoKhien(u, 0, 4); n.kh.v = Math.min((u.n.huyetToc ? 0.35 : u.gt.chieu.s4.khien) * u.mauMax, n.kh.v + du); n.kh.t = 4;
 }
 function batBam(tr, u, g, d, giay) { g.pha = 'bam'; g.t = 0; g.nhat = 0; g.giay = giay; g.truoc = { x: d.x, z: d.z }; g.lao = 0; u.nho.bam = { g, chac: u.n.bamChac ? 1 : 0 }; tr.bao('drBam', { u: u.ben, giay }); }
 function roi(tr, u, choang) { const n = u.nho; n.bam = null; n.bamLuc = tr.t; u.xuyen = false; u.cao = 0; if (u.gay?.pha === 'bam') u.gay = null; if (choang) tr.choang(u, 0.6); tr.bao('drRoi', { u: u.ben, x: u.x, z: u.z, choang }); }
@@ -23,7 +23,7 @@ export default {
       s1: { kieu: 'hutMauD', ten: 'Hút Máu', phim: 'Q', loai: 'phep', luotDi: true, hoi: bac(12, 9), mana: 0, tung: 0.16, dai: 4, st: bac(150, 360), smpt: 0.65, thu: 0.14 },
       s2: { kieu: 'mongDem', ten: 'Móng Đêm', phim: 'E', loai: 'phep', hoi: bac(6, 4), mana: 0, tung: 0.14, tam: 2.5, goc: 100, st: bac(110, 250), smpt: 0.55, thu: 0.16, di: 0.5 },
       s3: { kieu: 'bayDoi', ten: 'Bầy Dơi', phim: 'F', loai: 'phep', luotDi: true, hoi: bac(15, 11), mana: 0, tung: 0.08, giay: 1.2, dai: 5, st: bac(50, 150), thu: 0.06, tuThan: true },
-      s4: { kieu: 'trangDo', ten: 'Đêm Trăng Đỏ', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 0, tung: 0.3, r: 3.5, giay: 6, st: [183, 258, 333], smpt: 0.5, thu: 0.16, tuThan: true, di: 0.4 },
+      s4: { kieu: 'trangDo', ten: 'Đêm Trăng Đỏ', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 0, tung: 0.3, r: 3.5, giay: 8, khien: 0.2, st: [320, 480, 640], smpt: 1.05, thu: 0.16, tuThan: true, di: 0.4 },
     },
   },
   tn: u => [{ chu: trang(u) ? `🌕 ${Math.ceil(u.nho.trang)}` : '🩸', mau: trang(u) ? '#ff4a5e' : '#ffb0b8', n: 0, max: 0 }],
@@ -60,13 +60,13 @@ export default {
       }
       u.vang = 0; u.xuyen = false; tr.bao('drTu', { u: u.ben, x: u.x, z: u.z }); if (u.n.doiBam && u.capC.s1 && d.mau > 0 && !(d.vang > 0) && kc(u, d) < 1.7) { u.gay = { ten: 's1', c: u.gt.chieu.s1, t: 0, pha: 'lao', giay: 1, xa: 0 }; return; } tr.thuChieu(u, g);
     },
-    trangDo(tr, u, g) { if (!hetDa(g)) return; const c = g.c; u.nho.trang = u.n.daTiec ? 9 : c.giay; u.hoi.s1 = Math.min(u.hoi.s1, 3); tr.bao('drTrang', { u: u.ben, x: u.x, z: u.z, r: c.r, giay: u.nho.trang }); noTron(tr, u, u.x, u.z, c.r, tr.stChieu(u, 's4'), { chieu: 's4' }); tr.thuChieu(u, g); },
+    trangDo(tr, u, g) { if (!hetDa(g)) return; const c = g.c; u.nho.trang = u.n.daTiec ? 11 : c.giay; u.hoi.s1 = Math.min(u.hoi.s1, 3); tr.bao('drTrang', { u: u.ben, x: u.x, z: u.z, r: c.r, giay: u.nho.trang }); const co = noTron(tr, u, u.x, u.z, c.r, tr.stChieu(u, 's4'), { chieu: 's4', sau: d => hut(tr, u, 0.5 * tr.stChieu(u, 's4')) }); tr.thuChieu(u, g); },
   },
   nhanh: {
     3: [{ id: 'nanhSac', ten: 'Nanh Sắc', mota: 'Hút Máu +20% sát thương' }, { id: 'nocTe', ten: 'Nọc Tê Liệt', mota: 'Kẻ bị bám chậm 35%' }, { id: 'demDai', ten: 'Đêm Dài', mota: '+7% tốc chạy', ap: u => { u.cs.tocChay *= 1.07; } }],
     6: [{ id: 'hutTuy', ten: 'Hút Tủy', mota: 'Bám đủ 2s thì lấy 2% máu tối đa của địch tới hết hiệp' }, { id: 'doiBam', ten: 'Dơi Bám', mota: 'Bầy Dơi kết thúc trên người địch thì bám ngay 1s' }, { id: 'bamChac', ten: 'Bám Chắc', mota: 'Phải đẩy 2 lần mới gỡ được' }],
     9: [{ id: 'khatLau', ten: 'Khát Lâu', mota: 'Bám 2.8s' }, { id: 'tuHuyetD', ten: 'Tử Huyết', mota: 'Kẻ bị bám không hồi máu được' }, { id: 'aoChoangD', ten: 'Áo Choàng', mota: 'Bầy Dơi dùng được khi bị khống chế và xóa khống chế' }],
-    12: [{ id: 'batTuD', ten: 'Bất Tử', mota: 'Đòn chí tử hóa sương 1.5s rồi trở lại với 20% máu, 1 lần mỗi trận' }, { id: 'huyetToc', ten: 'Huyết Tộc', mota: 'Trong Đêm Trăng Đỏ, máu hồi dư thành khiên tối đa 20%' }, { id: 'daTiec', ten: 'Dạ Tiệc', mota: 'Đêm Trăng Đỏ kéo dài 9s' }],
+    12: [{ id: 'batTuD', ten: 'Bất Tử', mota: 'Đòn chí tử hóa sương 1.5s rồi trở lại với 20% máu, 1 lần mỗi trận' }, { id: 'huyetToc', ten: 'Huyết Tộc', mota: 'Trong Đêm Trăng Đỏ, máu hồi dư thành khiên tối đa 35%' }, { id: 'daTiec', ten: 'Dạ Tiệc', mota: 'Đêm Trăng Đỏ kéo dài 11s' }],
   },
   lenh: { ten: 'Cắn đi!', hinh: '🦇', chieu: 's1', mota: 'Lao tới bám và hút máu' },
   may: { loi: ['canBang', 'laoVao'], phep: ['thieuDot', 'tocBien'], nhanh: { 3: [0, 1], 6: [2, 0], 9: [0, 1], 12: [2, 1] } },

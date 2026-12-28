@@ -9,7 +9,7 @@ function gieo(tr, u) {
   const n = u.nho; const mot = () => u.n.tangTyLe ? Math.min(6, 1 + Math.floor(tr.rnd() * 7)) : 1 + Math.floor(tr.rnd() * 6); let x = mot(); if (x === 1 && u.n.tayBai) x = mot(); if (u.n.gianLan) x = Math.max(3, x); if (cai(u, tr)) x = 6; n.xx = x;
   tr.bao('jaGieo', { u: u.ben, n: x }); if (x === 1 && !u.n.chuyenNghiep) { const m = Math.min(u.mau - 1, 0.03 * u.mauMax); if (m > 0) { u.mau -= m; tr.bao('jaXui', { u: u.ben, st: m }); } }
 }
-const he = (tr, u) => (1 + THEM[u.nho.xx]) * (cai(u, tr) ? 1 + bacCua(u, 's4', 'manh') : 1);
+const he = (tr, u) => (1 + THEM[u.nho.xx]) * (cai(u, tr) ? 1 + bacCua(u, 's4', 'manh') + (u.nho.cuoc ? u.gt.chieu.s4.cuoc[1] : 0) : 1);
 /** Mỗi phát bắn ra đều tính một lượt Cò Quay Nga. Trả về true nếu là Viên Định Mệnh */
 function coQuay(tr, u) { const q = u.nho.quay; if (!q) return false; q.dem++; if (q.dem === q.vien) { u.nho.quay = null; return true; } tr.bao('jaTach', { u: u.ben, n: q.dem }); if (u.n.mayMan) tr.taoKhien(u, 30 + 5 * u.cap + 0.015 * u.mauMax, 4); return false; }
 function dinhMenh(tr, u, d) { if (d.mau <= 0) return; tr.bao('jaTrung', { u: u.ben, x: d.x, z: d.z }); tr.satThuong(u, d, tr.stChieu(u, 's2'), 'vl', { chieu: 's2', huong: goc(u, d) }); tr.choang(d, u.gt.chieu.s2.choang); }
@@ -23,7 +23,7 @@ export default {
       s1: { kieu: 'quatCo', ten: 'Quạt Cò', phim: 'Q', hoi: bac(9, 7), mana: 45, tung: 0.16, nhip: 0.055, tam: 4.5, goc: 46, st: bac(8, 24), smvl: 0.4, thu: 0.24 },
       s2: { kieu: 'coQuay', ten: 'Cò Quay Nga', phim: 'E', hoi: bac(14, 10), mana: 50, tung: 0.24, st: bac(120, 320), smvl: 1.2, choang: 0.8, thu: 0.08, di: 0.7, tuThan: true },
       s3: { kieu: 'lanNe', ten: 'Lăn Né', phim: 'F', luotDi: true, hoi: bac(11, 8), mana: 35, tung: 0.02, xa: 3.5, ne: false, thu: 0.05 },
-      s4: { kieu: 'nhaCai', ten: 'Nhà Cái Trả Thưởng', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.3, giay: 6, manh: [0.15, 0.25, 0.35], st: [0, 0, 0], thu: 0.1, di: 0.6, tuThan: true },
+      s4: { kieu: 'nhaCai', ten: 'Nhà Cái Trả Thưởng', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.3, giay: 7, manh: [0.3, 0.45, 0.6], cuoc: [0.35, 0.2, 0.15], st: [0, 0, 0], thu: 0.1, di: 0.6, tuThan: true },
     },
   },
   tn: u => [{ n: u.bang.n, max: u.bang.max, mau: u.nho.xx === 6 ? '#ffd23a' : u.nho.xx === 1 ? '#8a8f9a' : '#e8c79a' }],
@@ -34,6 +34,7 @@ export default {
   },
   noi: {
     buoc(tr, u) { const n = u.nho; if (!n.xx) gieo(tr, u); if (n.cai && !cai(u, tr)) { n.cai = 0; if (n.xx === 6) n.xx = 4; } buocBang(tr, u, () => gieo(tr, u)); if (u.bang.nap > 0 && u.n.thayDanJ) u.nhanh.push({ m: 0.3, t: 0.01 }); u.cs.chiMang = Math.min(1, n.chi0 + (u.n.tatTayJ && u.mau < 0.4 * u.mauMax ? 0.25 : 0)); },
+    daGay(tr, u, d, ca) { if (u.nho.cuoc && cai(u, tr) && d !== u) tr.hoiMau(u, u.gt.chieu.s4.cuoc[2] * ca, true); },
     chet(tr, u, tu) { if (!u.n.mangHai || u.nhoTran.mangHai) return false; u.nhoTran.mangHai = true; const d = tr.dich(u); u.gay = null; tr.giaiKC(u); u.dots = {}; tr.luot(u, huongThoat(tr, u, d, 5), 5); tr.taoKhien(u, 150 + 0.05 * u.mauMax, 4); u.mienST = Math.max(u.mienST, 0.3); tr.bao('jaMang', { u: u.ben }); return true; },
   },
   kieu: {
@@ -51,7 +52,7 @@ export default {
       const c = g.c; if (hetDa(g)) { g.pha = 'nhay'; g.t = 0; g.h = huongLuot(u, y); u.mienST = Math.max(u.mienST, 0.25); tr.bao('jaLan', { u: u.ben, huong: g.h }); themDan(tr, u, u.n.lieuLinh ? 99 : 2); }
       if (g.pha !== 'nhay' || !truot(tr, u, g, g.h, c.xa, 0.28)) return; if (u.n.lieuLinh) { tr.bao('jaVong', { u: u.ben, r: 3 }); noTron(tr, u, u.x, u.z, 3, u.cs.smvl * he(tr, u), { loai: 'vl', chieu: 's3' }); } u.hoi.danh = Math.min(u.hoi.danh, 0.1); tr.thuChieu(u, g);
     },
-    nhaCai(tr, u, g) { if (!hetDa(g)) return; const n = u.nho; n.cai = tr.t + g.c.giay; n.xx = 6; u.no = g.c.giay; themDan(tr, u); u.hoi.danh = 0; tr.bao('jaCai', { u: u.ben, giay: g.c.giay }); tr.bao('jaGieo', { u: u.ben, n: 6 }); tr.thuChieu(u, g); },
+    nhaCai(tr, u, g) { if (!hetDa(g)) return; const n = u.nho; n.cai = tr.t + g.c.giay; n.cuoc = u.mau < g.c.cuoc[0] * u.mauMax; n.xx = 6; u.no = g.c.giay; themDan(tr, u); u.hoi.danh = 0; tr.bao('jaCai', { u: u.ben, giay: g.c.giay, cuoc: n.cuoc }); tr.bao('jaGieo', { u: u.ben, n: 6 }); tr.thuChieu(u, g); },
   },
   nhanh: {
     3: [{ id: 'chuyenNghiep', ten: 'Chuyên Nghiệp', mota: 'Gieo ⚀ không mất máu' }, { id: 'thayDanJ', ten: 'Thay Đạn', mota: '+30% tốc chạy khi đang nạp' }, { id: 'danNang', ten: 'Đạn Nặng', mota: 'Đòn thường +8%' }],

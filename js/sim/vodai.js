@@ -9,18 +9,21 @@ import { TranDau } from './sim.js';
 import { taoMay } from './ai.js';
 import { LENH_DOI } from './naodoi.js';
 export const VD = { mau: 100, dau: 3000, vang: 2000, mat: v => v <= 3 ? 15 : v <= 6 ? 25 : 35, loi: { 2: 1, 4: 2, 6: 2, 8: 3 }, giay: 45 };
+export const TEN_XANH = 'Ưng Xanh';                                                  // tên đội số 0 khi chơi mạng, vì "đội của bạn" chỉ đúng với một người
 export const TEN_DOI = [['Đội của bạn', '#3fa7ff'], ['Hổ Lửa', '#ff5a4d'], ['Cú Đêm', '#b06ae0'], ['Rồng Đất', '#f0a83a']];
 const GAN = id => ['dau', 'sat'].includes(VAI[VAI_TUONG[id]].nhom) || VAI_TUONG[id] === 'tank';                    // đứng gần
+/** Bốc một tướng cho ghế trống: i chẵn đứng trước, i lẻ đánh xa hoặc hỗ trợ */
+export function bocGhe(i, con, rnd) { const ds = con.filter(k => GAN(k) === !(i % 2)), D = ds.length ? ds : con; return D[Math.floor(rnd() * D.length)]; }
 /** Ba đội máy: mỗi đội một người đứng trước, một người đánh xa hoặc hỗ trợ. Không trùng tướng với ai */
 export function chonDoi(cua, rnd = Math.random) {
   const con = Object.keys(TUONG).filter(k => !cua.includes(k)), lay = f => { const ds = con.filter(f), id = (ds.length ? ds : con)[Math.floor(rnd() * (ds.length || con.length))]; con.splice(con.indexOf(id), 1); return id; };
   return [cua, ...[1, 2, 3].map(() => [lay(GAN), lay(k => !GAN(k))])];
 }
 export class VoDai extends Solo {
-  /** doi: [[id, id] × 4]; tay: true thì đội 0 do người chơi mua sắm */
-  constructor(doi, rnd = Math.random, san = null, { tay = true, kho = 'vua' } = {}) {
-    super(doi.flat().map((id, i) => ({ id, may: !tay || i > 1, doi: i >> 1, loiNC: [], moiLoi: null, phep2: null, hoiPhep2: 0 })), rnd, san, false);
-    this.voDai = true; this.kho = kho; this.vong = 0; this.doi = doi.map((_, i) => ({ so: i, ten: TEN_DOI[i][0], mau: TEN_DOI[i][1], hp: VD.mau, ben: this.ben.slice(i * 2, i * 2 + 2), gap: [], hang: null, tay: tay && i === 0, chienThuat: null, lenh: ['danhNo', 'cungRut', 'tungCuoi', 'baoVe'], nho: {} })); this.cap2 = []; this.vaoVong();
+  /** doi: [[id, id] × 4]; tay: true thì đội 0 do người chơi mua sắm; nguoi (chơi mạng): tám ô, ô nào true là có người mua sắm */
+  constructor(doi, rnd = Math.random, san = null, { tay = true, kho = 'vua', nguoi = null } = {}) {
+    super(doi.flat().map((id, i) => ({ id, may: nguoi ? !nguoi[i] : !tay || i > 1, doi: i >> 1, loiNC: [], moiLoi: null, phep2: null, hoiPhep2: 0 })), rnd, san, false);
+    this.voDai = true; this.kho = kho; this.vong = 0; this.doi = doi.map((_, i) => ({ so: i, ten: TEN_DOI[i][0], mau: TEN_DOI[i][1], hp: VD.mau, ben: this.ben.slice(i * 2, i * 2 + 2), gap: [], hang: null, tay: nguoi ? nguoi[i * 2] || nguoi[i * 2 + 1] : tay && i === 0, chienThuat: null, lenh: ['danhNo', 'cungRut', 'tungCuoi', 'baoVe'], nho: {} })); this.cap2 = []; this.vaoVong();
   }
   get cap() { return Math.min(18, 3 + 2 * this.vong); }
   song() { return this.doi.filter(d => d.hp > 0); }
@@ -82,7 +85,7 @@ export class VoDai extends Solo {
     if (truoc.every(d => d.hp <= 0)) truoc[cu.indexOf(Math.max(...cu))].hp = 1;                                                                    // không để cả hai đội cuối cùng ngã một lượt
     const loai = truoc.filter(d => d.hp <= 0).sort((a, b) => a.hp - b.hp); let hang = truoc.length; for (const d of loai) { d.hp = 0; d.hang = hang--; } const con = this.song(); this.lichSu = [...(this.lichSu || []), this.cap2];
     if (con.length === 1) { con[0].hang = 1; this.xong = { thang: con[0].so }; return true; }
-    if (this.doi[0].tay && this.doi[0].hp <= 0) { this.xong = { thang: con.slice().sort((a, b) => b.hp - a.hp)[0].so, som: true }; return true; }
+    if (this.doi.some(d => d.tay) && !con.some(d => d.tay)) { this.xong = { thang: con.slice().sort((a, b) => b.hp - a.hp)[0].so, som: true }; return true; }
     for (const d of con) for (const b of d.ben) this.lonThem(b); this.vong++; this.vaoVong(); return false;
   }
 }

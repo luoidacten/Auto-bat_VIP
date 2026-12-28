@@ -1,0 +1,561 @@
+{
+"ghichu": "Bảng vẽ icon trang bị, phép bổ trợ, Lõi. Mỗi bảng 5 cột x 3 hàng, đọc từ trái sang phải, trên xuống dưới. tools/icondo.py cắt ra anh/do.webp",
+"do1": [
+[
+"giayCuongNo",
+"red war boots wrapped in fire, spikes"
+],
+[
+"giayPhapSu",
+"blue sorcerer shoes with glowing runes and gems"
+],
+[
+"giayThep",
+"heavy steel armored boots"
+],
+[
+"giayThuyNgan",
+"silver liquid-mercury boots, flowing metal"
+],
+[
+"giayDinh",
+"leather boots with long steel crampon spikes biting into rock"
+],
+[
+"giayTinhTam",
+"white calm slippers with green healing leaf light"
+],
+[
+"riuDoTe",
+"huge bloody butcher axe"
+],
+[
+"kiemSongSinh",
+"two crossed twin curved swords, one gold one blue"
+],
+[
+"huyetKiem",
+"crimson vampire longsword dripping glowing blood"
+],
+[
+"daoGam",
+"small dagger with poison green edge in shadow"
+],
+[
+"chuyPhaThanh",
+"giant siege warhammer cracking stone"
+],
+[
+"luoiHai",
+"dark crescent moon scythe blade"
+],
+[
+"voCuc",
+"legendary golden bow with infinity-shaped light trail"
+],
+[
+"noGio",
+"light crossbow with wind swirl"
+],
+[
+"dietKhongLo",
+"massive arrow piercing a giant stone skull"
+]
+],
+"do2": [
+[
+"xuyenTam",
+"needle-thin spear piercing a target ring"
+],
+[
+"muDaiPhap",
+"grand archmage hat purple with stars"
+],
+[
+"hukhong",
+"void staff with black hole orb"
+],
+[
+"matNa",
+"sinister purple flame mask"
+],
+[
+"truongBang",
+"ice staff with frozen crystal head"
+],
+[
+"tiengVong",
+"magic bell with sound waves of blue light"
+],
+[
+"tramSao",
+"star hairpin brooch shining gold"
+],
+[
+"giapGai",
+"armor chest plate covered in long thorns"
+],
+[
+"aoTinhLinh",
+"green elven spirit cloak glowing"
+],
+[
+"traiTimNui",
+"heart made of rock with lava glow inside"
+],
+[
+"aoLua",
+"burning flame cape armor"
+],
+[
+"khienPhuThuy",
+"round witch shield with purple eye rune"
+],
+[
+"banThach",
+"stone fortress breastplate, granite"
+],
+[
+"dongHoCat",
+"golden hourglass with glowing sand"
+],
+[
+"guomTanBao",
+"cruel cutlass blade with broken edge glowing red"
+]
+],
+"do3": [
+[
+"daiTenLua",
+"belt of small rockets with fire trail"
+],
+[
+"riuLoc",
+"whirlwind axe spinning in a tornado"
+],
+[
+"gangTu",
+"magnetic gauntlet pulling metal shards, red-blue energy"
+],
+[
+"loiNguyen",
+"prayer dove of white light over folded wings amulet"
+],
+[
+"khanThuyNgan",
+"silver mercury sash scarf"
+],
+[
+"phongThan",
+"wind god wings, two white feathered wings with gale"
+],
+[
+"sungBao",
+"storm hand cannon with lightning wind"
+],
+[
+"khienSinhTu",
+"shield split half skull half angel"
+],
+[
+"nanhHuVo",
+"void beast fangs, two purple teeth"
+],
+[
+"cungTinhTu",
+"constellation bow made of stars"
+],
+[
+"kinhNguyet",
+"moon mirror, half dark half bright disc"
+],
+[
+"giapCuongChien",
+"berserker armor harness with red straps and spikes"
+],
+[
+"buaTamHop",
+"triple fused hammer with three colored gems"
+],
+[
+"huyetThu",
+"open blood grimoire, red pages glowing"
+],
+[
+"maVucChuy",
+"demonic trident mace with dark aura"
+]
+],
+"do4": [
+[
+"giapPhuVan",
+"rune armor plate with cyan glyphs"
+],
+[
+"vuotTrang",
+"moonlit clawed gauntlet with three silver claws"
+],
+[
+"aoChoangDem",
+"night cloak with hood, full of stars"
+],
+[
+"kiemPhuPhep",
+"enchanted spellblade sword with violet magic"
+],
+[
+"daoNguyetThuc",
+"eclipse dagger with solar eclipse ring"
+],
+[
+"hoaTuDa",
+"dark lily flower of the night, glowing petals"
+],
+[
+"luHuong",
+"bronze incense burner with green smoke"
+],
+[
+"chenThanh",
+"holy grail golden chalice with light"
+],
+[
+"coLenh",
+"commander war banner, red and gold flag"
+],
+[
+"dayDongTam",
+"two glowing hearts tied by a golden knot rope"
+],
+[
+"chuongPhanXu",
+"judgement hand bell golden with a scale of justice light"
+],
+[
+"xichKimHam",
+"thick iron shackle chain with blue glow"
+],
+[
+"tuongThanh",
+"castle wall tower shield"
+],
+[
+"nhanBungNo",
+"ring with exploding orange gem"
+],
+[
+"cauTichTu",
+"blue energy orb swirling with stored lightning"
+]
+],
+"do5": [
+[
+"sachVanTrang",
+"ancient book of the moon phases, silver pages"
+],
+[
+"denULinh",
+"ghost lantern with blue spirit flame"
+],
+[
+"daoCatMach",
+"jagged surgical blade cutting, blood drops"
+],
+[
+"sachNguyen",
+"cursed black book with eye and chains"
+],
+[
+"noTamDoc",
+"poisoned crossbow bolt with scorpion tail"
+],
+[
+"rangHutMach",
+"vampire fangs necklace with blood vial"
+],
+[
+"denDichHach",
+"plague candle with sickly green flame"
+],
+[
+"giapOnDich",
+"plague armor with toxic green vapour"
+],
+[
+"buaNghienGiap",
+"crusher maul shattering a steel plate"
+],
+[
+"truongXeMan",
+"staff tearing a rift in a purple curtain of magic"
+],
+[
+"chuongBanMai",
+"dawn bell with sunrise rays"
+],
+[
+"mienTranDay",
+"royal crown overflowing with golden light"
+],
+[
+"aoHoGioi",
+"sacred guardian robe with white and gold barrier"
+],
+[
+"guongTraLe",
+"ornate hand mirror reflecting a light beam"
+],
+[
+"dongHoAnHue",
+"elegant pocket watch with green blessing light"
+]
+],
+"do6": [
+[
+"tuVaDanLoi",
+"spiral war horn giving out golden guiding light"
+],
+[
+"sungMaThuat",
+"magic pistol with purple crystal barrel"
+],
+[
+"thanhLuy",
+"fortress bastion emblem, stone walls with blue dome"
+],
+[
+"huyetTamCo",
+"anatomical dark crimson heart with gold veins"
+],
+[
+"luoiGatHon",
+"reaper blade with green soul skull"
+],
+[
+"truongThoiDai",
+"age staff with clock gears and ancient crystal"
+],
+[
+"giapVayRong",
+"dragon scale armor, green and gold scales"
+],
+[
+"mongSanMoi",
+"eagle predator talon, bronze claws"
+],
+[
+"gangNhipPhep",
+"spell glove with glowing fingertips and pulse rings"
+],
+[
+"giapSinhMenh",
+"living armor of leaves and vines with green heart"
+],
+[
+"huyetGiap",
+"blood armor, crimson crystal breastplate"
+],
+[
+"giapHoanTu",
+"hourglass clockwork armor delaying death, bronze gears"
+],
+[
+"voHoMenh",
+"protective prayer bead bracelet with golden charm"
+],
+[
+"aoDaPhien",
+"slate stone plates cloak, layered grey rock"
+],
+[
+"tocBien",
+"blue teleport flash, streak of light spiral"
+]
+],
+"do7": [
+[
+"neo",
+"heavy golden anchor with gravity rings"
+],
+[
+"hoiMau",
+"green healing cross heart burst"
+],
+[
+"laChan",
+"glowing blue energy shield"
+],
+[
+"thieuDot",
+"burning orange ignite flame"
+],
+[
+"kietSuc",
+"wilted purple figure-less broken arrow down aura, exhaustion"
+],
+[
+"thanhTay",
+"white-gold cleansing burst breaking chains"
+],
+[
+"xungLuc",
+"orange shockwave ring blast"
+],
+[
+"chanNhe",
+"light white feather on a winged boot"
+],
+[
+"daDay",
+"thick elephant hide shield"
+],
+[
+"moHang",
+"bright starting gun burst, first strike lightning over crossed swords"
+],
+[
+"hutNhe",
+"small red vial absorbing blood drops"
+],
+[
+"nhanhTay",
+"quick hand gauntlet with clock motion trails"
+],
+[
+"bamRe",
+"boot rooted into ground with green roots"
+],
+[
+"vuaDi",
+"running twin blades with speed trails"
+],
+[
+"bongBida",
+"black billiard ball smashing another ball, sparks"
+]
+],
+"do8": [
+[
+"nhaGiaKim",
+"alchemist flask with gold coins bubbling"
+],
+[
+"timSat",
+"iron mechanical heart with rivets"
+],
+[
+"bomHen",
+"round black bomb with clock face and burning fuse"
+],
+[
+"dongLong",
+"two armored gauntlets clasping hands, golden light"
+],
+[
+"khongLo",
+"colossal stone giant fist"
+],
+[
+"songDau",
+"two identical crossed glowing spell orbs, mirrored twins"
+],
+[
+"tuongVoHinh",
+"transparent glass brick wall glowing cyan"
+],
+[
+"batTuDieu",
+"phoenix bird rising in flames"
+],
+[
+"haiPhep",
+"two small magic scrolls with blue and orange glow"
+],
+[
+"haiBaoVat",
+"open treasure chest with two glowing relics"
+],
+[
+"tatTay",
+"red war horn with charging crossed swords, all-out attack order"
+],
+[
+"rutLui",
+"blue retreat arrow curved over a shield"
+],
+[
+"dungLai",
+"golden stop hand gauntlet with halt ring"
+],
+[
+"danhNo",
+"red crosshair target with sword"
+],
+[
+"bugVe",
+"blue guardian shield covering a small heart"
+]
+],
+"do9": [
+[
+"veGiua",
+"golden compass over the center of an arena circle"
+],
+[
+"donMot",
+"two swords and an arrow all converging on one red target"
+],
+[
+"baoKe",
+"big knight shield standing in front of a bow"
+],
+[
+"kep",
+"steel bear trap closing from both sides"
+],
+[
+"riaVao",
+"bow shooting several arrows from far away"
+],
+[
+"chiaCat",
+"large scissors-like twin blades cutting a glowing rope"
+],
+[
+"duPhat",
+"fishing hook with glowing bait"
+],
+[
+"cuuDay",
+"green glowing heart with a rising wing, revival light"
+],
+[
+"boMang",
+"broken heart behind a retreating boot with dust"
+],
+[
+"chanCuu",
+"red forbidden ring with a crossed bar over a small green heart"
+],
+[
+"kepNo",
+"two daggers pinching a dark orb from left and right"
+],
+[
+"tachRa",
+"two shields pushed apart by a lightning crack"
+],
+[
+"lamMoi",
+"burning taunting war mask with red aura"
+],
+[
+"noiCuoi",
+"two chain links joined, one of fire and one of lightning"
+],
+[
+"layHoa",
+"magic glowing pink lotus flower"
+]
+]
+}

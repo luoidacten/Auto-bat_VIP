@@ -1,13 +1,17 @@
 """Máy chủ nhỏ để chơi thử.
 python server.py [cổng]          chỉ máy này vào được
 python server.py [cổng] --mo     như trên và tự mở trình duyệt
-python server.py [cổng] --mang   điện thoại cùng Wi-Fi vào được
+python server.py [cổng] --mang   điện thoại và bạn bè cùng Wi-Fi vào được
+Đặt trên máy chủ thuê ngoài: đặt biến môi trường PORT, game tự mở ra ngoài ở cổng đó.
 """
-import http.server, os, posixpath, socket, sys, threading, urllib.parse, webbrowser
+import http.server, json, os, posixpath, socket, sys, threading, urllib.parse, webbrowser
+
+import mang
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CONG = next((int(a) for a in sys.argv[1:] if a.isdigit()), 8771)
-MANG = "--mang" in sys.argv
+THUE = os.environ.get("PORT", "")
+CONG = next((int(a) for a in sys.argv[1:] if a.isdigit()), int(THUE) if THUE.isdigit() else 8771)
+MANG = "--mang" in sys.argv or THUE.isdigit()
 CHO_PHEP = {"", "index.html", "manifest.webmanifest", "css", "js", "lib", "anh", "tools"}   # ngoài ra đều trả 404
 
 
@@ -16,6 +20,20 @@ class Xu(http.server.SimpleHTTPRequestHandler):
 
     def __init__(self, *a, **k):
         super().__init__(*a, directory=ROOT, **k)
+
+    def do_GET(self):
+        d = self.path.split("?")[0]
+        if d == "/phong":                       # chơi mạng, xem mang.py
+            return mang.phuc_vu(self)
+        if d == "/diachi":                      # sảnh phòng hỏi địa chỉ để bạn bè gõ vào
+            ip = dia_chi_mang() if MANG and not THUE else None
+            t = json.dumps({"mang": MANG, "url": f"http://{ip}:{CONG}" if ip else None}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(t)))
+            self.end_headers()
+            return self.wfile.write(t)
+        return super().do_GET()
 
     def send_head(self):
         d = posixpath.normpath("/" + urllib.parse.unquote(self.path.split("?")[0].split("#")[0]).replace("\\", "/")).lstrip("/")
@@ -63,9 +81,9 @@ if __name__ == "__main__":
         sys.exit(0)
     if MANG:
         ip = dia_chi_mang()
-        print("\n  CHƠI TRÊN ĐIỆN THOẠI\n  1. Điện thoại và máy tính dùng chung một Wi-Fi.")
-        print(f"  2. Mở Chrome hoặc Safari trên điện thoại, gõ:\n\n        http://{ip}:{CONG}\n" if ip else "  Không tìm thấy mạng. Hãy nối Wi-Fi rồi chạy lại.")
-        print("  Nếu Windows hỏi cho phép Python qua tường lửa, chọn mạng riêng (Private) rồi Allow.\n  Chỉ dùng ở Wi-Fi nhà. Đóng cửa sổ này để tắt.", flush=True)
+        print("\n  CHƠI TRÊN ĐIỆN THOẠI, CHƠI VỚI BẠN\n  1. Mọi máy dùng chung một Wi-Fi.")
+        print(f"  2. Mở Chrome hoặc Safari trên máy kia, gõ:\n\n        http://{ip}:{CONG}\n" if ip else "  Không tìm thấy mạng. Hãy nối Wi-Fi rồi chạy lại.")
+        print("  Nếu Windows hỏi cho phép Python qua tường lửa, chọn mạng riêng (Private) rồi Allow.\n  Muốn đấu với bạn: chọn Chơi mạng ở sảnh, tạo phòng rồi đọc mã 4 số cho bạn.\n  Chỉ dùng ở Wi-Fi nhà. Đóng cửa sổ này để tắt.", flush=True)
     else:
         print(f"Auto Battle đang chạy tại {url}\nĐóng cửa sổ này để tắt game.", flush=True)
     if "--mo" in sys.argv:

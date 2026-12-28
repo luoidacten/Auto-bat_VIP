@@ -4,7 +4,7 @@ import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chuSan, hoaBay, kh, sang } from '../danchung.js';
-const H = 0xff5a7a, HD = 0xc93458, MU = 0x2b2440, AO = 0x3a3256, TR = 0xf4eee6, DA = 0xf0c6a4, TOC = 0x241d33, TH = 0xe3e9f2, V = 0xf2c14e, MUC = 0x14121f;
+const H = 0xe2405c, HD = 0xa82644, MU = 0x22253a, AO = 0x2f3558, TR = 0xf4eee6, DA = 0xf0c6a4, TOC = 0x1c1a26, TH = 0xe3e9f2, V = 0xf2c14e, MUC = 0x14121f;
 const HOA = [0xffb3c6, 0xff8aa6, 0xffdbe4];
 doSang({ [TOC]: 2, [TH]: 1, [V]: 1 });
 const MAT = { p: [0, 0.236, 0.012], s: [0.224, 0.246, 0.228], matW: 0.245, matH: 0.24, trong: '#b3264a', trongSang: '#ff9db4', no: '#ffd0dc', mayMau: '#241d33', may: 0.06, miengY: 0.62, miengW: 0.15 };

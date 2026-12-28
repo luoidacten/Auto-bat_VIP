@@ -17,7 +17,9 @@ const XEP = {
 };
 export const VAI_TUONG = Object.fromEntries(Object.entries(XEP).flatMap(([v, ds]) => ds.split(' ').map(id => [id, v])));
 /** Vai của tướng ở hiệp này: Tsukiyo đi nhẫn đạo Kỹ Thuật thì thành Sát Thủ PT */
-export const vaiCua = (id, phai) => id === 'tsukiyo' && phai === 'kyThuat' ? 'satPT' : VAI_TUONG[id];
+/** Tsukiyo lắp từ hai chiêu sát thương màu tím trở lên thì tính là hệ phép */
+const nhieuTim = p => { const a = String(p || '').split(','); return a.length < 2 ? a[0] === 'kyThuat' : [a[0], a[1], a[3]].filter(x => x === 'kyThuat').length > 1; };
+export const vaiCua = (id, phai) => id === 'tsukiyo' && nhieuTim(phai) ? 'satPT' : VAI_TUONG[id];
 /** Tướng này sống bằng sức mạnh phép (chọn bản SMPT của Cờ Lệnh, Huyết Giáp) */
 export const laPT = (id, phai) => id !== 'victoria' && !!VAI[vaiCua(id, phai)]?.pt;
 
@@ -43,7 +45,8 @@ export const DON_PHEP = {
   alice: { st: [8, 1, 0.12], he: (tr, u, d) => tuSauLung(u.g, d.g) ? 2.5 : 1 },
   mirage: { st: [5, 1, 0.1], ke: { st: [40, 7, 0.55], moi: 0.5, luot: true } },
   dahlia: { st: [8, 1, 0.12], he: (tr, u, d) => d.cam > 0 ? 2 : 1 },
-  phong: { st: u => u.mana > 65 ? [12, 2, 0.28] : [6, 1, 0.12] },
+  phong: { st: u => (u.nho.gioT ?? 50) > 65 ? [12, 2, 0.28] : [6, 1, 0.12] },
+  tsukiyo: { st: u => { const n = u.nho.dem?.kyThuat || 0; return n === 4 ? [20, 4, 0.4] : n > 1 ? [10, 2, 0.2] : [0, 0, 0]; } },      // Nhẫn Đạo: từ hai chiêu tím
   // pháp sư dồn dame
   bachdiep: { ke: { st: [25, 5, 0.4], moi: 2 } },
   caelus: { luc: { st: [30, 6, 0.5], moi: 3, khi: (tr, u, d) => d.choang > 0 || tren(tr, u, 'maTranC', d, d.r) } },

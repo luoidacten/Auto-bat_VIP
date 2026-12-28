@@ -23,6 +23,7 @@ export function huongPhun(tr, u) {
 }
 export default {
   id: 'gorm',
+  tap: [{ ten: 'Ăn no 15 lần', hinh: '🍖', dang: u => u.nho.an >= 15, lam(tr, u) { while (u.nho.an < 15) { u.nho.maAn = -1; anThem(tr, u); } } }],      // nút ở Đấu Tập
   so: {
     ten: 'Gorm', mau: 0x8a3f7a,
     chiso: { mau: [1550, 170], smvl: [55, 2.9], giap: [31, 3.8], khang: [32, 1.8], tocDanh: [0.65, 2], tocChay: 3.4, tam: 1.8, mana: [320, 40] },
@@ -31,7 +32,7 @@ export default {
       s1: { kieu: 'dichNhay', ten: 'Dịch Nhầy', phim: 'Q', loai: 'phep', hoi: bac(9, 7), mana: 45, tung: 0.24, dai: 7, rong: 0.42, tocDan: 14, st: bac(60, 180), smpt: 0.45, giam: bac(0.15, 0.25), thu: 0.16, di: 0.6 },
       s2: { kieu: 'nghienNat', ten: 'Nghiền Nát', phim: 'E', loai: 'phep', luotDi: true, hoi: bac(13, 10), mana: 55, tung: 0.12, xa: 5, vungXa: 2, bay: 0.5, st: bac(80, 220), smpt: 0.55, theoMau: 0.03, choang: bac(0.7, 1), thu: 0.26 },
       s3: { kieu: 'hapThu', ten: 'Hấp Thụ', phim: 'F', loai: 'phep', luotDi: true, hoi: bac(17, 13), mana: 60, tung: 0.35, dai: 5, toc: 13, rong: 0.55, khien: bac(80, 220), st: bac(70, 210), smpt: 0.5, day: 3, thu: 0.16, di: 0.4 },
-      s4: { kieu: 'duoiAn', ten: 'Ăn!', phim: 'R', loai: 'phep', hoi: [110, 95, 80], mana: 100, tung: 0.5, dai: 7, rong: 0.38, tocDan: 26, st: [300, 425, 550], smpt: 0.8, theoMau: 0.04, ket: [0.1, 0.13, 0.16], thu: 0.3 },
+      s4: { kieu: 'duoiAn', ten: 'Ăn!', phim: 'R', loai: 'phep', hoi: [110, 95, 80], mana: 100, tung: 0.5, dai: 7, rong: 0.38, tocDan: 26, st: [450, 650, 850], smpt: 1.25, theoMau: 0.06, hoiHa: 0.25, ket: [0.12, 0.16, 0.2], thu: 0.3 },
     },
   },
   tn: u => [{ n: Math.min(15, u.nho.an || 0), max: 15, mau: '#c86ab0' }, ...(u.nho.bung ? [{ chu: '😋', mau: '#8a3f7a', n: 0, max: 0 }] : [])],
@@ -90,8 +91,8 @@ export default {
       if (g.pha !== 'phong') return; if (!g.d) { if (g.hut || g.t > 0.6) tr.thuChieu(u, g); return; } if (tr.t < g.keo) return;
       const d = g.d; if (d.mau > 0 && !(d.vang > 0)) {
         u.g = goc(u, d); tr.bao('gmNgoam', { u: u.ben, d: d.ben, x: d.x, z: d.z }); const ca = tr.satThuong(u, d, tr.stChieu(u, 's4') + c.theoMau * u.mauMax, 'phep', { chieu: 's4', huong: u.g }); if (ca) { tr.choang(d, 0.25); if (u.n.daiTiec) tr.hoiMau(u, 0.2 * u.mauMax); }
-        if (ca && d.mau > 0 && d.mau < (bacC(u, 's4', c.ket) + (u.n.daiTiec ? 0.04 : 0)) * d.mauMax && !d.batTu && !(d.khoaMau > 0)) { const kh = d.khien.reduce((s, k) => s + k.v, 0); tr.satThuong(u, d, 3 * d.mau + kh + 50, 'chuan', { chieu: 'mon' }); if (d.mau <= 0) tr.bao('gmAnGon', { u: u.ben, x: d.x, z: d.z }); }
-        if (d.mau <= 0) u.hoi.s4 *= 0.5;
+        if (ca && d.mau > 0 && d.mau < Math.min(0.2, bacC(u, 's4', c.ket) + (u.n.daiTiec ? 0.04 : 0)) * d.mauMax && !d.batTu && !(d.khoaMau > 0)) { const kh = d.khien.reduce((s, k) => s + k.v, 0); tr.satThuong(u, d, 3 * d.mau + kh + 50, 'chuan', { chieu: 'mon' }); if (d.mau <= 0) tr.bao('gmAnGon', { u: u.ben, x: d.x, z: d.z }); }
+        if (d.mau <= 0) { u.hoi.s4 *= 0.5; tr.hoiMau(u, c.hoiHa * u.mauMax); }
       } tr.thuChieu(u, g);
     },
   },

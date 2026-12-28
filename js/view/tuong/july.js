@@ -1,4 +1,5 @@
 // JULY: mục đồng gọi đàn. Mũ trùm lông cừu có cặp sừng cuộn, tóc xoăn vàng mật, tàn nhang, má hồng; áo choàng len kem viền hoa văn đỏ đất, chuông cổ dê, gậy chăn uốn cong; tù và sừng to đeo hông.
+import { laDich } from '../hieuung.js';
 import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
 import { kho, CHAN } from '../bo.js';
@@ -74,7 +75,7 @@ export default {
   },
   xl: {
     juHuyt(e, u, d, C) { C.keu('gio'); C.chu(u, 'HUÝT!', '#ffe6a0', 0.75); for (let i = 0; i < 3; i++) C.he.vong(u.x + Math.sin(e.huong) * (0.5 + i * 0.4), u.z + Math.cos(e.huong) * (0.5 + i * 0.4), 0.3 + i * 0.15, VS, { song: 0.25, y: 1.4, tre: i * 0.05 }); C.he.bui(u.x + Math.sin(e.huong) * 0.8, u.z + Math.cos(e.huong) * 0.8, 4, { co: 0.5, mau: BUI }); }, juTuVa(e, u, d, C) { C.keu('chuong'); C.keu('tuong'); if (e.to) { C.toi(0.5); C.san.hoReo(1); C.to(u, 'ĐẠI DI CƯ', '#ffe6a0', 1.35); C.rung(5, 1.1); } else C.to(u, 'TU U U!', '#ffe6a0', 0.95); amThanh(C, u, e.to); },
-    juVet(e, u, d, C) { e.ds.forEach((D, i) => vetMong(C, D, e.giay, 0.5, u.ben % 2 ? 0xff5a4a : V, i * (e.tre || 0))); }, juDon(e, u, d, C) { vetMong(C, e.ds, e.giay + 0.1, e.nua, 0xff5a3a); },
+    juVet(e, u, d, C) { e.ds.forEach((D, i) => vetMong(C, D, e.giay, 0.5, laDich(u.ben) ? 0xff5a4a : V, i * (e.tre || 0))); }, juDon(e, u, d, C) { vetMong(C, e.ds, e.giay + 0.1, e.nua, 0xff5a3a); },
     juHuc(e, u, d, C) { C.keu(e.dan ? 'hucTrung' : 'huc'); C.he.hinh('nut', 0xffffff, e.x, 1, e.z, e.to || e.dan ? 1.5 : 1.1, { song: 0.2 }); C.he.hinh('sao4', VS, e.x, 1, e.z, e.to || e.dan ? 1.9 : 1.4, { song: 0.18 }); C.he.vun(e.x, 0.8, e.z, 7, [KEM, V, 0xffffff], { hx: Math.sin(e.huong) * 3, hz: Math.cos(e.huong) * 3, toa: 1.8, len: 3, co: 0.09, song: 0.6 }); C.rung(e.dan ? 9 : e.to ? 5 : 3, e.dan ? 0.4 : 0.12); if (e.dan) { chuSan(C.he, 'ẦM ẦM!!', e.x, e.z, 3.6, '#ffe6a0', 1); C.rungMay?.(50); } else if (e.to) chuSan(C.he, 'CỤNG!', e.x, e.z, 2.2, '#ffe6a0', 0.7); },
     juGo(e, u, d, C) { C.keu('dapDat'); C.keu('gam'); C.he.vong(e.x, e.z, e.r, V, { song: 0.4 }); C.he.vong(e.x, e.z, 1.4, KEM, { song: 0.3 }); C.he.nutSan(e.x, e.z, 1.8); C.he.bui(e.x, e.z, 8, { co: 0.7, mau: BUI, toa: 1 }); C.rung(4, 0.15); }, juCuoi(e, u, d, C) { C.keu('huc'); C.keu('lao'); C.chu(u, 'HÂY A!', '#ffe6a0', 0.85); C.he.bui(u.x, u.z, 7, { co: 0.6, mau: BUI, hx: -Math.sin(e.huong), hz: -Math.cos(e.huong) }); C.he.vet(u.x, u.z, e.huong, 3.4, 0.5, BUI, { y: 0.4, song: 0.3 }); },
     juRam(e, u, d, C) { C.keu('dapDat'); C.rung(9, 0.6); C.he.bui(d.x, d.z, 5, { co: 0.7, mau: BUI, toa: 1.4 }); },

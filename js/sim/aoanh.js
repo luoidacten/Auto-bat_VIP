@@ -15,15 +15,15 @@ export function taoAnh(tr, u, { x = u.x, z = u.z, mau = 0.25, song = 5, kieu = '
       if (kieu === 'tan') { const h = v.huongT ??= t.rnd() * 6.283, q = { x: v.x + Math.sin(h) * 1.1, z: v.z + Math.cos(h) * 1.1 }; if (xaMepSan(t, q) < 0.5 || t.chamVat({ ...q, r: v.r })) v.huongT = goc(v, { x: 0, z: 0 }) + (t.rnd() - 0.5) * 1.9; diAnh(t, v, v.huongT, toc * (1.2 + (v.id % 4) * 0.12)); v.g = xoayToi(v.g, v.huongT, 11 * DT); return void buoc?.(t, v, d, k); }
        const h = goc(v, d); v.g = xoayToi(v.g, h, 8 * DT); v.hoi -= DT;
       if (kieu === 'toi') { if (k > cuLy + 0.25) diAnh(t, v, h, toc); else if (k < cuLy - 0.5) diAnh(t, v, h + Math.PI, toc * 0.7); else diAnh(t, v, h + 1.57 * vong, toc * 0.45); }
-      if (k < (v.tamDanh || cuLy + 0.8) && v.hoi <= 0) { v.hoi = 1.25; v.chem = t.t; chem?.(t, v, d); }                 // vung tay cho giống thật
+      if (k < (v.tamDanh || cuLy + 0.8) && v.hoi <= 0) { v.hoi = v.nhip0 || 1.25; v.chem = t.t; chem?.(t, v, d); }                 // vung tay cho giống thật
       buoc?.(t, v, d, k);
     } });
 }
-/** Đổi chỗ tướng a với tướng hoặc vật b. Trả về false nếu b đang không dời được */
-export function doiCho(tr, a, b) {
+/** Đổi chỗ tướng (hoặc vật) a với tướng hoặc vật b. Trả về false nếu b đang không dời được. kin: đổi lén, không để lại dấu gì */
+export function doiCho(tr, a, b, kin) {
   if (b.cs) { if (b.mau <= 0 || b.vang > 0 || b.neo > 0 || b.bat || b.rot || b.khongDay || b.hoaVang > 0 || b.vo?.nang || b.gay?.bayTu || tr.mien(b)) return false; if (b.bay) { b.bay = null; b.quaMep = false; } }
   const A = { x: a.x, z: a.z }, B = { x: b.x, z: b.z }, dat = (o, p) => { o.x = p.x; o.z = p.z; const c = tr.chamVat(o); if (c) { o.x = c.x; o.z = c.z; } o.x0 = o.x; o.z0 = o.z; };
-  dat(a, B); dat(b, A); tr.bao('doiCho', { u: a.ben, x: A.x, z: A.z, x1: B.x, z1: B.z, nguoi: !!b.cs }); return true;
+  dat(a, B); dat(b, A); if (!kin) tr.bao('doiCho', { u: a.ben ?? a.u, x: A.x, z: A.z, x1: B.x, z1: B.z, nguoi: !!b.cs }); return true;
 }
 /** Quay về một điểm có cách mép ít nhất r không */
 export const xaMepSan = (tr, p) => tr.san.vuc === 'nua' ? Math.min(tr.bien.h - p.z, p.z > 0 ? tr.bien.w - Math.abs(p.x) : 99) : Math.min(tr.bien.w - Math.abs(p.x), tr.bien.h - Math.abs(p.z));

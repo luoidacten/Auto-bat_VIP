@@ -1,6 +1,6 @@
-// MIRA, cung hy vọng. Luật theo DOT_14.md mục 1. Mũi tên nở thành sao; phù thủy là Thiên Đường Đen hút cả sân về mình; dạng ⭐ là Ánh Sáng Vĩnh Cửu.
+// MIRA, cung hy vọng. Luật theo DOT_14.md mục 1. Mũi tên nở thành sao; phù thủy là Thiên Đường Đen hút cả sân về mình; dạng ⭐ là Ánh Sáng Vĩnh Cửu, trồng Vườn Sáng lấp cả vực.
 import { DT } from '../data.js';
-import { goc, kc, diem } from '../toan.js';
+import { goc, kc, diem, xaDoan } from '../toan.js';
 import { hetDa, bac, noTron, hen, baoVung, diemNgam, trongSan, truot, huongLuot, nem, khuat, nguyDoan } from '../chieuchung.js';
 import { huongThoat, xaTuong, dangRaChieu as dangRa } from '../maychung.js';
 import { thieuNu, themOUe, themHV, csDang, dayRa, chonBan, danhXa as XA, conLuot, HOA, SAO } from '../ngoc.js';
@@ -20,6 +20,21 @@ function reDai(tr, u, p, h, nua, giay) {
     if (u.mau <= 0) return void (w.het = 'tan'); if (!u.n.reGai) return; for (const d of t.dichs(u)) { if (w.cham & 1 << d.ben || d.mau <= 0 || d.vang > 0) continue; const s = Math.max(-nua, Math.min(nua, (d.x - w.x) * w.can.dx + (d.z - w.z) * w.can.dz)), k = Math.hypot(d.x - w.x - w.can.dx * s, d.z - w.z - w.can.dz * s); if (k > 0.28 + d.r + 0.08) continue; w.cham |= 1 << d.ben; t.satThuong(u, d, 40 + 8 * u.cap, 'phep', { chieu: 'p', huong: goc(w, d) }); t.lamCham(d, 0.35, 1.2); }
   } }); dayRa(tr, v); return v;
 }
+// ---------- Vườn Sáng ----------
+const capS1 = u => Math.max(0, u.capC.s1 - 1), vuonCua = (tr, u) => tr.vat.filter(v => v.loai === 'vuonSang' && v.u === u.ben && !v.het), dongHoa = (tr, u) => tr.vat.some(v => v.loai === 'dongHoa' && v.u === u.ben && !v.het);
+/** Chỗ trồng: được lấn ra vực, nhưng phải còn dính với sàn */
+const choVuon = (tr, p) => { const le = q => tr.san.vuc && !tr.coTuong(q) ? 1.7 : -0.8, l = le(p); return { x: Math.max(-tr.bien.w - l, Math.min(tr.bien.w + l, p.x)), z: Math.max(-tr.bien.h - l, Math.min(tr.bien.h + l, p.z)) }; };
+function noVuon(tr, u, v) { v.het = 'tan'; tr.bao('miVuonNo', { u: u.ben, x: v.x, z: v.z, r: v.r }); noTron(tr, u, v.x, v.z, v.r, [40, 60, 80, 100, 120][capS1(u)] + 0.25 * u.cs.smpt, { chieu: 's1' }); }
+function trong(tr, u, p) {
+  const ds = vuonCua(tr, u); if (ds.length >= (u.n.vuonRam ? 5 : 4)) noVuon(tr, u, ds[0]); const q = choVuon(tr, p), r = u.n.datLanh ? 3 : 2.5; tr.bao('miTrong', { u: u.ben, x: q.x, z: q.z, r });
+  const v = tr.themVat({ loai: 'vuonSang', u: u.ben, x: q.x, z: q.z, r, song: 8, dat: false, buoc(t, w) {
+    if (dongHoa(t, u)) w.t = Math.min(w.t, 6); for (const b of phe(t, u, 99)) if (kc(b, w) <= r && b.nho.vuonT !== t.t) { b.nho.vuonT = t.t; t.hoiMau(b, (u.n.datLanh ? 0.018 : 0.01) * b.mauMax * DT, 'chieu'); }      // đứng trong nhiều vườn chồng nhau cũng chỉ hồi một lần
+    for (const p of t.dan) if ((p.u - u.ben) % 2 && !p.het && kc(p, w) < r) p.hamHet = t.t + 0.03;
+    if (u.n.vuonGai) for (const d of t.dichs(u)) if (d.mau > 0 && !(d.vang > 0) && kc(d, w) < r) { if (!t.mien(d)) d.cham.push({ m: 0.25, t: 0.03 }); if (!(d.nho.gaiVuon > t.t)) { d.nho.gaiVuon = t.t + 1; t.satThuong(u, d, 20 + 4 * u.cap, 'phep', { chieu: 's1', huong: goc(w, d) }); } }
+  } }); tr.lapVuc({ v }); return v;
+}
+/** Vườn mà L3 sẽ bay tới: gần chỗ ngắm nhất, trong 12 đv */
+const vuonDich = (tr, u, p) => vuonCua(tr, u).filter(v => kc(u, v) <= 12 && kc(u, v) > 0.6).sort((a, b) => kc(a, p) - kc(b, p))[0] || null;
 export default thieuNu({
   id: 'mira', ngoc: 40, saoId: 'vinhCuuM', tenSao: 'Ánh Sáng Vĩnh Cửu', hoiHoa: u => u.n.nuSaNga ? 0.35 : HOA.hoi,
   so: {
@@ -30,7 +45,7 @@ export default thieuNu({
       s1: { kieu: 'tenSang', ten: 'Tên Xuyên Sáng', phim: 'Q', loai: 'phep', hoi: bac(7, 5), mana: 45, tung: 0.24, dai: 9, rong: 0.26, tocDan: 20, st: bac(70, 210), smpt: 0.55, thu: 0.16 },
       s2: { kieu: 'vongTen', ten: 'Vòng Tên', phim: 'E', loai: 'phep', hoi: bac(11, 8), mana: 50, tung: 0.18, r: 3.5, day: 1.5, st: bac(60, 180), smpt: 0.4, thu: 0.2, tuThan: true },
       s3: { kieu: 'buocSang', ten: 'Bước Sáng', phim: 'F', luotDi: true, hoi: bac(13, 10), mana: 45, tung: 0.02, dai: 3.5, thu: 0.04, tuThan: true },
-      s4: { kieu: 'nguyenUoc', ten: 'Nguyện Ước Cuối Cùng', phim: 'R', loai: 'phep', hoi: [90, 75, 60], mana: 100, tung: 0.35, xa: 8, vungXa: 1.7, giay: 2.5, st: [300, 450, 600], smpt: 1, thu: 0.25 },
+      s4: { kieu: 'nguyenUoc', ten: 'Nguyện Ước Cuối Cùng', phim: 'R', loai: 'phep', hoi: [90, 75, 60], mana: 100, tung: 0.35, xa: 8, vungXa: 1.7, giay: 2.5, st: [480, 720, 960], smpt: 1.55, thu: 0.25 },
     },
   },
   tn: u => [{ n: u.nho.dem || 0, max: u.n.lienTienM ? 2 : 3, mau: '#ffd6f0' }],
@@ -81,7 +96,7 @@ export default thieuNu({
       s1: { kieu: 'tayTrang', ten: 'Bàn Tay Trắng', phim: 'Q', loai: 'phep', hoi: [6], tung: 0.3, dai: 8, rong: 0.55, tocDan: 15, keo: 3, st: bac(100, 260), smpt: 0.6, thu: 0.2 },
       s2: { kieu: 'vongOm', ten: 'Vòng Ôm', phim: 'E', loai: 'phep', hoi: [9], tung: 0.7, tam: 3.5, goc: 360, st: bac(120, 320), smpt: 0.7, troi: 1, thu: 0.25 },
       s3: { kieu: 'muaNguoc', ten: 'Mưa Ngược', phim: 'F', loai: 'phep', hoi: [12], tung: 0.25, xa: 8, vungXa: 1, so: 6, st: bac(60, 160), smpt: 0.3, thu: 0.2 },
-      s4: { kieu: 'cuuRoiHet', ten: 'Cứu Rỗi Tất Cả', phim: 'R', loai: 'phep', hoi: [30], tung: 1, tam: 5, goc: 360, giay: 1.5, st: [300, 450, 600], smpt: 1, giet: [0.06, 0.08, 0.1], thu: 0.3, tuThan: true, liLuc: true },
+      s4: { kieu: 'cuuRoiHet', ten: 'Cứu Rỗi Tất Cả', phim: 'R', loai: 'phep', hoi: [30], tung: 1, tam: 5, goc: 360, giay: 1.5, st: [450, 675, 900], smpt: 1.5, giet: [0.08, 0.11, 0.14], thu: 0.3, tuThan: true, liLuc: true },
       p: { kieu: 'reTroi', ten: 'Rễ Trồi', phim: 'Shift', loai: 'phep', hoi: [8], tung: 0.25, xa: 6, giay: 3, thu: 0.15 },
     },
     tieu: (tr, u) => u.n.datMe ? 0.013 : HOA.tieu,
@@ -122,49 +137,64 @@ export default thieuNu({
   sao: {
     mau: '#ffe9a0',
     chieu: {
-      s1: { kieu: 'nganTia', ten: 'Ngàn Tia Sáng', phim: 'Q', loai: 'phep', hoi: [4], tung: 0.2, dai: 9, rong: 0.24, tocDan: 21, so: 5, goc: 50, st: bac(38, 105), smpt: 0.22, thu: 0.14 },
-      s2: { kieu: 'vongKhiet', ten: 'Vòng Thanh Khiết', phim: 'E', loai: 'phep', hoi: [10], tung: 0.05, r: 3.5, day: 2, khien: bac(60, 170), smptK: 0.35, thu: 0.16, tuThan: true, khiKC: true },
-      s3: { kieu: 'doiCanh', ten: 'Đôi Cánh', phim: 'F', luotDi: true, hoi: [8], tung: 0.02, dai: 5, giay: 2.5, thu: 0.04, tuThan: true },
-      s4: { kieu: 'binhMinhM', ten: 'Bình Minh Cho Mọi Người', phim: 'R', loai: 'phep', hoi: [99], tung: 0.9, xa: 9, vungXa: 4, st: [340, 500, 660], smpt: 1.1, choang: 0.8, hoiM: [0.1, 0.13, 0.16], thu: 0.25, liLuc: true },
-      p: { kieu: 'chamNgoc', ten: 'Chạm Ngọc', phim: 'Shift', loai: 'phep', hoi: [10], tung: 0.05, xa: 7, thu: 0.08, tuThan: true, khiKC: true },
+      s1: { kieu: 'gieoHV', ten: 'Gieo Hy Vọng', phim: 'Q', loai: 'phep', hoi: [3.5], tung: 0.2, dai: 9, rong: 0.28, tocDan: 21, st: bac(85, 230), smpt: 0.52, thu: 0.14 },
+      s2: { kieu: 'cauVong', ten: 'Cầu Vồng', phim: 'E', loai: 'phep', giu: true, haiKieu: 'chạm: màn chắn ngang trước mặt; giữ rồi thả: bắc cầu từ chân tới chỗ ngắm', hoi: [9], tich: 0.25, cham: 0.2, tung: 0.08, xa: 8, dai: 8, giay: 4, day: 1.5, st: bac(60, 170), smpt: 0.35, thu: 0.14 },
+      s3: { kieu: 'hoaNoi', ten: 'Hoa Nở Nơi Người Đến', phim: 'F', loai: 'phep', luotDi: true, hoi: [7], tung: 0.02, xa: 12, dai: 4, day: 2, khien: bac(60, 170), smptK: 0.35, thu: 0.05, tuThan: true, khiKC: true },
+      s4: { kieu: 'theGioiHoa', ten: 'Thế Giới Không Ai Phải Khóc', phim: 'R', loai: 'phep', hoi: [99], tung: 1, giay: 5, st: [70, 105, 140], smpt: 0.22, hoiM: [0.2, 0.25, 0.3], thu: 0.2, tuThan: true, liLuc: true },
+      p: { kieu: 'nangDat', ten: 'Nâng Đất', phim: 'Shift', loai: 'phep', hoi: [9], tung: 0.12, xa: 7, giay: 4, thu: 0.1 },
     },
     lau: u => u.n.vinhCuuLau ? 20 : 0, con: u => u.n.giuLua ? 25 : 0,
-    vao(tr, u) { csDang(u, { tam: 1, tocChay: 0.1 * u.cs.tocChay }); u.bayLa = true; if (u.n.khietKep) u.gt.chieu.s2.luot = 2; u.nho.canhHet = 0; },
+    tn: (u, tr) => [{ n: 0, max: 0, chu: `🌼${u.nho.soVuon || 0}`, mau: '#ffe9a0' }],
+    vao(tr, u) { csDang(u, { tam: 1, tocChay: 0.1 * u.cs.tocChay }); u.bayLa = true; if (u.n.haiLoiVe) u.gt.chieu.s3.luot = 2; },
     noi: {
-      buoc(tr, u) { const R = u.n.vongTayRong; u.nho.dungIm = Math.hypot(u.vx, u.vz) < 0.3 ? (u.nho.dungIm || 0) + DT : 0; for (const b of phe(tr, u, R ? 7 : 5)) tr.hoiMau(b, (R ? 0.013 : 0.008) * b.mauMax * DT, 'chieu'); },
-      trungDanh(tr, u, d) { if (d.dang === 'pt') d.nho.matDoi = tr.t + 2; },
-      danh(tr, u) {                                                                      // hai tia tự tìm địch, mỗi tia 35% đòn thường
-        const st = 0.35 * (u.cs.smvl + 10 + 2 * u.cap + 0.22 * u.cs.smpt), n = u.n.baTia ? 3 : 2, ds = tr.dichs(u).filter(d => d.mau > 0 && !(d.vang > 0) && kc(u, d) < u.cs.tam + 3); if (!ds.length) return;
-        for (let i = 0; i < n; i++) tr.banTen(u, { loai: 'tiaMi', hinh: 'tiaMi', tu: diem(u, u.g + (i - (n - 1) / 2) * 1.5, 0.5), huong: u.g + (i - (n - 1) / 2) * 0.9, dich: ds[i % ds.length], toc: 15, dai: 12, rong: 0.2, st, loaiST: 'phep', chieu: 'donPhep', xuyenCot: true });
-      },
+      buoc(tr, u) { u.nho.soVuon = vuonCua(tr, u).length; },
+      /** Vườn Đáp Lời: mỗi vườn quanh mục tiêu bắn thêm một tia bằng 25% đòn vừa trúng */
+      trungDanh(tr, u, d, ca) { if (d.dang === 'pt') d.nho.matDoi = tr.t + 2; if (!(d.mau > 0)) return; for (const v of vuonCua(tr, u)) if (kc(v, d) < 7) { tr.bao('miDap', { u: u.ben, x: v.x, z: v.z }); tr.banTen(u, { tu: v, loai: 'tiaMi', hinh: 'tiaMi', huong: goc(v, d), dich: d, toc: 17, dai: 10, rong: 0.24, st: ca * 0.25, loaiST: 'phep', chieu: 'donPhep', xuyenCot: true, khiTrung: () => tiaTrung(tr, u) }); } },
     },
     kieu: {
-      nganTia(tr, u, g) {
-        if (!hetDa(g)) return; const c = g.c, st = tr.stChieu(u, 's1'), dem = {}, gom = u.n.tenHoiTu ? 1 - 0.96 * Math.min(1, u.nho.dungIm / 0.3) : 1; tr.bao('miQuat', { u: u.ben, huong: u.g });
-        for (let i = 0; i < c.so; i++) tr.banTen(u, { loai: 's1', hinh: 'tenSao', huong: u.g + (i / (c.so - 1) - 0.5) * c.goc * Math.PI / 180 * gom, toc: c.tocDan, dai: c.dai, rong: c.rong, st: 0, stVat: st, khiTrung(t, _, d, p) { const n = dem[d.ben] = (dem[d.ben] || 0) + 1; t.satThuong(u, d, st * (n > 1 ? 0.5 : 1), 'phep', { chieu: 's1', huong: p.huong, ma: p.ma }); } }); tr.thuChieu(u, g);
+      gieoHV(tr, u, g) { if (!hetDa(g)) return; const c = g.c; tr.bao('miQuat', { u: u.ben, huong: u.g }); tr.banTen(u, { loai: 's1', hinh: 'tenSao', huong: u.g, toc: c.tocDan, dai: Math.min(c.dai, Math.max(2.5, g.xa + 0.8)), rong: c.rong, st: tr.stChieu(u, 's1'), loaiST: 'phep', khiHet: (t, _, d, p) => { if (u.mau > 0) trong(t, u, p); } }); tr.thuChieu(u, g); },
+      /** Chạm: màn chắn ngang trước mặt. Giữ rồi thả: cầu bắc dọc từ chân Mira tới chỗ ngắm, qua được vực */
+      cauVong(tr, u, g, y) {
+        const c = g.c; if (g.pha === 'tich') { if (y.huy) { u.gay = null; u.hoi.s2 *= 0.3; return tr.bao('huy', { u: u.ben, ten: 's2' }); } if (y.giu && g.t < 3) { g.yenTay = y.chuaKeo === true; return; } g.doc = g.t >= c.tich && !g.yenTay; g.pha = 'tung'; g.t = 0; } if (!hetDa(g)) return;
+        const h = u.g, xa = Math.max(2.2, Math.min(c.xa, g.xa)), D = g.doc ? [u.x, u.z, u.x + Math.sin(h) * xa, u.z + Math.cos(h) * xa] : (p => { const a = diem(p, h - Math.PI / 2, c.dai / 2), b = diem(p, h + Math.PI / 2, c.dai / 2); return [a.x, a.z, b.x, b.z]; })(diem(u, h, Math.min(xa, 2.6))), dai = Math.hypot(D[2] - D[0], D[3] - D[1]), G = Math.atan2(D[2] - D[0], D[3] - D[1]), st = tr.stChieu(u, 's2'), x = (D[0] + D[2]) / 2, z = (D[1] + D[3]) / 2; tr.bao('miCau', { u: u.ben, x, z, g: G, dai });
+        const v = tr.themVat({ loai: 'cauVong', u: u.ben, x, z, g: G, r: dai / 2, doan: D, song: c.giay, dat: false, chan: true, can: { x, z, dx: Math.sin(G), dz: Math.cos(G), nua: dai / 2, day: 0.3, cua: u.ben, chan: true }, cham: {}, buoc(t, w) {
+          for (const b of phe(t, u, 99)) if (xaDoan(b, ...D) < 0.9) b.nhanh.push({ m: 0.4, t: 0.03 });
+          for (const d of t.dichs(u)) { if (d.mau <= 0 || d.vang > 0 || t.t < (w.cham[d.ben] || 0) || xaDoan(d, ...D) > 0.3 + d.r + 0.1) continue; w.cham[d.ben] = t.t + 0.8; const k = (d.x - x) * Math.cos(G) - (d.z - z) * Math.sin(G), q = G + (k > 0 ? Math.PI / 2 : -Math.PI / 2); t.bao('miCham2', { u: u.ben, x: d.x, z: d.z }); t.satThuong(u, d, st, 'phep', { chieu: 's2', huong: q }); if (d.mau > 0) t.day(d, q, c.day, u); }
+        } }); tr.lapVuc({ v, doan: D, nua: 0.85, phe: u.phe }); dayRa(tr, v); tr.thuChieu(u, g);
       },
-      vongKhiet(tr, u, g) { if (!hetDa(g)) return; const c = g.c, v = c.khien[Math.max(0, u.capC.s2 - 1)] + c.smptK * u.cs.smpt; tr.bao('miKhiet', { u: u.ben, x: u.x, z: u.z, r: c.r }); for (const b of phe(tr, u, c.r)) { tr.giaiKC(b); tr.taoKhien(b, v + 0.05 * b.mauMax, 3); } for (const d of tr.dichs(u)) if (d.mau > 0 && kc(u, d) < c.r + d.r) tr.day(d, goc(u, d), c.day, u); tr.thuChieu(u, g); },
-      doiCanh(tr, u, g, y) {
-        if (hetDa(g)) { g.pha = 'nhay'; g.t = 0; g.h = huongLuot(u, y); g.tu = { x: u.x, z: u.z }; tr.bao('miCanh', { u: u.ben, x: u.x, z: u.z, huong: g.h }); } if (g.pha !== 'nhay') return; khuat(u, 0.25); if (!truot(tr, u, g, g.h, g.c.dai, 0.4) && g.t < 0.5) return; u.vang = 0; u.cao = 0;
-        const D = [g.tu.x, g.tu.z, u.x, u.z], dai = kc(g.tu, u); if (dai > 0.3) tr.themVat({ loai: 'vetCanh', u: u.ben, x: (D[0] + D[2]) / 2, z: (D[1] + D[3]) / 2, g: g.h, r: dai / 2, doan: D, song: g.c.giay, dat: false, buoc(t, v) { const trong = e => { const s = Math.max(-v.r, Math.min(v.r, (e.x - v.x) * Math.sin(v.g) + (e.z - v.z) * Math.cos(v.g))); return Math.hypot(e.x - v.x - Math.sin(v.g) * s, e.z - v.z - Math.cos(v.g) * s) < 0.8 + e.r * 0.5; }; for (const b of [u, ...t.bans(u)]) if (b.mau > 0 && trong(b)) b.nhanh.push({ m: 0.25, t: 0.03 }); for (const d of t.dichs(u)) if (d.mau > 0 && !(d.vang > 0) && !t.mien(d) && trong(d)) d.cham.push({ m: 0.25, t: 0.03 }); } }); tr.thuChieu(u, g);
+      hoaNoi(tr, u, g, y) {
+        const c = g.c; if (hetDa(g)) { g.pha = 'nhay'; g.t = 0; g.v = vuonDich(tr, u, diem(u, y.ngam ?? u.g, Math.min(12, g.xa))); g.tu = { x: u.x, z: u.z }; g.h = g.v ? goc(u, g.v) : huongLuot(u, y); tr.bao('miCanh', { u: u.ben, x: u.x, z: u.z, huong: g.h, x1: g.v?.x, z1: g.v?.z }); } if (g.pha !== 'nhay') return; khuat(u, 0.1); u.hienV = false;
+        if (g.v) { const s = Math.min(1, g.t / 0.4), p = { x: g.tu.x + (g.v.x - g.tu.x) * s, z: g.tu.z + (g.v.z - g.tu.z) * s }; u.x = u.x0 = p.x; u.z = u.z0 = p.z; if (s < 1) return; } else if (!truot(tr, u, g, g.h, c.dai, 0.35) && g.t < 0.5) return;
+        u.vang = 0; const v = g.v && !g.v.het ? g.v : g.v ? null : trong(tr, u, u); tr.nhich(u, 0, 0); if (g.v && v) { v.t = Math.min(v.t, 4); const k0 = c.khien[Math.max(0, u.capC.s3 - 1)] + c.smptK * u.cs.smpt; tr.bao('miKhiet', { u: u.ben, x: v.x, z: v.z, r: v.r }); for (const b of phe(tr, u, 99)) if (kc(b, v) <= v.r + 0.3) { tr.giaiKC(b); tr.taoKhien(b, k0 + 0.05 * b.mauMax, 3); } for (const d of tr.dichs(u)) if (d.mau > 0 && !(d.vang > 0) && kc(d, v) < v.r + d.r) tr.day(d, goc(v, d), c.day, u); } tr.thuChieu(u, g);
       },
-      binhMinhM(tr, u, g) {
-        const c = g.c; if (!g.p) { g.p = diemNgam(tr, u, g, 0); baoVung(tr, u, g.p, c.vungXa, c.tung, 2.4); u.no = 2; tr.bao('miRang', { u: u.ben, x: g.p.x, z: g.p.z, r: c.vungXa, giay: c.tung }); } if (!hetDa(g)) return; const p = g.p, n = u.nho; tr.bao('miBinhMinh', { u: u.ben, x: p.x, z: p.z, r: c.vungXa }); noTron(tr, u, p.x, p.z, c.vungXa, tr.stChieu(u, 's4'), { chieu: 's4', sau: d => tr.choang(d, c.choang) });
-        for (const b of [u, ...tr.bans(u)]) if (b.mau > 0 && kc(b, p) < c.vungXa + b.r) tr.hoiMau(b, c.hoiM[Math.max(0, u.capC.s4 - 1)] * b.mauMax); if (!u.n.muiTenCuoi) n.saoHet = Math.min(n.saoHet, tr.t + 2); tr.thuChieu(u, g);
+      /** Cả sân thành đồng hoa: vực được lấp, vườn không tắt, mưa tên sáng rơi vào chỗ địch đang đứng */
+      theGioiHoa(tr, u, g) {
+        const c = g.c, n = u.nho; if (!g.bao) { g.bao = true; u.no = c.tung + c.giay; tr.bao('miRang', { u: u.ben, x: u.x, z: u.z, giay: c.tung }); } if (!hetDa(g)) return; const st = tr.stChieu(u, 's4'), hoi = c.hoiM[Math.max(0, u.capC.s4 - 1)]; let moc = 0, so = 0; if (!u.n.muiTenCuoi) n.saoHet = Math.min(n.saoHet, tr.t + c.giay + 2); tr.bao('miDongHoa', { u: u.ben, x: u.x, z: u.z, giay: c.giay });
+        const v = tr.themVat({ loai: 'dongHoa', u: u.ben, x: 0, z: 0, r: 1, song: c.giay, dat: false, buoc(t, w) {
+          for (const b of phe(t, u, 99)) t.hoiMau(b, hoi * b.mauMax * DT / c.giay, 'chieu'); if (u.mau <= 0) return void (w.het = 'tan'); if ((moc -= DT) > 0 || so >= 10) return; moc += 0.5; so++; const to = u.n.muiTenCuoi && so === 10 ? 2 : 1;
+          for (const d of t.dichs(u)) if (d.mau > 0 && !(d.vang > 0)) { const p = { x: d.x, z: d.z }, R = 1.2 * to; baoVung(t, u, p, R, 0.4, 1.4); t.bao('miSaoRoi', { u: u.ben, ...p, r: R, giay: 0.4 }); hen(t, u, 0.4, q => { q.bao('miSaoNo', { u: u.ben, ...p, r: R }); noTron(q, u, p.x, p.z, R, st * to, { chieu: 's4' }); }); }
+        } }); if (tr.san.vuc) tr.lapVuc({ v, toan: true }); tr.thuChieu(u, g);
       },
-      chamNgoc(tr, u, g, y) {
-        if (!hetDa(g)) return; const b = chonBan(tr, u, y, g.c.xa); b.chanKC = tr.t + 4; if (b !== u) themOUe(tr, b, -40, b.nho.loaiN !== 'sao'); tr.bao('miCham', { u: b.ben, tu: u.ben, giay: 4 }); tr.thuChieu(u, g);
+      /** Bệ đất sáng: cột thật trong 4 giây, chắn cả hai phe. Không mọc được trên vực */
+      nangDat(tr, u, g) {
+        if (!hetDa(g)) return; const c = g.c, p = trongSan(tr, diemNgam(tr, u, g, 1.3), 0.8), R = 0.75; tr.bao('miDat', { u: u.ben, x: p.x, z: p.z, r: R }); for (const d of tr.dichs(u)) if (d.mau > 0 && !(d.vang > 0) && kc(d, p) < R + d.r) tr.hatTung(d, 0.5);
+        const C = { x: p.x, z: p.z, r: R, be: true }, bo = t => { const i = t.san.cot.indexOf(C); if (i >= 0) t.san.cot.splice(i, 1); }; tr.san.cot.push(C); tr.themVat({ loai: 'beDat', u: u.ben, x: p.x, z: p.z, r: R, song: c.giay, dat: false, tan: bo }); for (const q of tr.tuong) if (q.mau > 0 && !q.bay && kc(q, p) < R + q.r) { if (kc(q, p) < 0.05) q.x += 0.1; tr.nhich(q, 0, 0); } tr.thuChieu(u, g);
       },
     },
-    ai: { cuLy: () => 6.5, chon(o) {
-      const { u, d, k, co, tran } = o, con = u.nho.saoHet - tran.t; if (co('s4') && k < 9.5 && (con < 4 || o.chet('s4') || (o.ketD && o.mauD < 0.6))) return 's4'; if (co('s2') && (k < (o.sat ? 2.9 : 2.2) || (o.mauU < 0.4 && k < 5 && o.so < 0.05))) return 's2'; if (co('p') && (dangRa(o) && k < 6 || (tran.bans(u).some(b => b.nho.oue > 60) && o.so < 0.05))) return 'p';
-      if (co('s3') && (k < 3.4 || (o.ban && o.so < 0.3))) { o.y.ngamDat = huongThoat(tran, u, d, 5); return 's3'; } if (co('s1') && k < 9 && o.nhin) return 's1'; return null; } },
+    /** Trồng ba vườn trước, quanh chỗ địch hay đứng, rồi mới đánh thường */
+    ai: { cuLy: () => 6.2, giu: () => false, chon(o) {
+      const { u, d, k, co, tran } = o, con = u.nho.saoHet - tran.t, ds = vuonCua(tran, u), gan = ds.filter(v => kc(v, d) < 7).length, giay5 = o.mauU < 0.4 || con < 7; if (co('s4') && k < 11 && (giay5 || o.chet('s4', 5))) return 's4';
+      const ban = tran.bans(u).find(b => b.mau > 0 && b.mau < 0.35 * b.mauMax && ds.some(v => kc(v, b) < v.r)), xa = ds.filter(v => kc(v, d) > 3.6 && kc(u, v) > 1.5 && kc(u, v) < 12).sort((a, b) => kc(b, d) - kc(a, d))[0];
+      if (co('s3') && ((o.sat && k < 2.8) || (o.mauU < 0.4 && k < 4) || ban)) { const v = ban ? ds.find(v => kc(v, ban) < v.r) : xa; if (v) { o.y.ngamDat = goc(u, v); o.y.xa = kc(u, v); return 's3'; } if (!ds.length) { o.y.ngamDat = huongThoat(tran, u, d, 4); return 's3'; } }
+      if (co('s2') && k < 4.4 && k > 1.2 && (dangRa(o) || (o.sat && o.so < 0.2) || tran.dan.some(p => (p.u - u.ben) % 2 && p.loai !== 'thuong' && kc(p, u) < 5))) { o.y.xa = Math.min(2.4, k * 0.6); return 's2'; }
+      if (co('p') && k < 7 && k > 2 && ((o.lui > 2.5 && o.ketD) || (o.mauD < 0.35 && o.so < 0.2) || (o.sat && k < 3.4 && o.so < 0.1))) { o.y.xa = o.sat && k < 3.4 ? k * 0.55 : Math.min(7, k + 1.3); return 'p'; }
+      if (co('s1') && k < 9.5 && (gan < 3 || o.nhin && (o.so < 0.12 || o.mauD < 0.3))) { o.y.xa = k + 1; return 's1'; } return null; } },
   },
   nhanh: {
     3: [{ id: 'lienTienM', ten: 'Liên Tiễn', mota: 'Cứ 2 đòn là tách tia thay vì 3' }, { id: 'nuSaNga', ten: 'Nụ Sa Ngã', mota: 'Hóa phù thủy từ 85 Ô Uế, hồi 35% máu thay vì 25%' }, { id: 'vinhCuuM', ten: '⭐ Ánh Sáng Vĩnh Cửu', mota: 'Không bao giờ hóa phù thủy. Ngọc đầy thì mọc cánh 14 giây, bộ chiêu mới, dùng lại nhiều lần mỗi hiệp' }],
     6: [{ id: 'tenDanLoi', ten: 'Tên Dẫn Lối', mota: 'Tia tách tự đuổi địch trong 4 đv' }, { id: 'hoaChuaLanh', ten: 'Hoa Chữa Lành', mota: 'Mỗi tia tách trúng hồi 8 +1/cấp +0,4% máu tối đa' }, { id: 'ghimSaoM', ten: 'Ghim Sao', mota: 'S1 trúng địch đứng trước tường trong 1,5 đv: trói 0,7s' }],
     9: [{ id: 'vongKep', ten: 'Vòng Kép', mota: 'S2 bắn hai vòng, vòng sau 50% và không đẩy' }, { id: 'hoMenhM', ten: 'Hộ Mệnh', mota: 'Dưới 25% máu nhận khiên 20% máu tối đa 3s, mỗi hiệp một lần' }, { id: 'keoCangM', ten: 'Kéo Căng', mota: 'S1 giữ được tới 1s: tối đa +50% sát thương, xa thêm 3 đv', ap(u) { Object.assign(u.gt.chieu.s1, { giu: true, tich: 1, cham: 0.3, tung: 0.06 }); } }],
-    12: [{ id: 'troiDaySao', ten: 'Trời Đầy Sao', mota: 'S4 dài 4s, mỗi tia tách trúng trong lúc đó bớt 1s hồi S4' }, { id: 'buocKhongDung', ten: 'Bước Không Dừng', mota: 'S3 có 2 lượt, mỗi lần lướt hồi 3% máu', ap(u) { u.gt.chieu.s3.luot = 2; } }, { id: 'nguyenUocDon', ten: 'Nguyện Ước Đơn Độc', mota: 'S4 thành một mũi tên xuyên cả sân: báo 0,8s, 400/600/800 +130% SMPT', ap(u) { Object.assign(u.gt.chieu.s4, { tung: 0.8, st: [400, 600, 800], smpt: 1.3, dai: 22 }); } }],
+    12: [{ id: 'troiDaySao', ten: 'Trời Đầy Sao', mota: 'S4 dài 4s, mỗi tia tách trúng trong lúc đó bớt 1s hồi S4' }, { id: 'buocKhongDung', ten: 'Bước Không Dừng', mota: 'S3 có 2 lượt, mỗi lần lướt hồi 3% máu', ap(u) { u.gt.chieu.s3.luot = 2; } }, { id: 'nguyenUocDon', ten: 'Nguyện Ước Đơn Độc', mota: 'S4 thành một mũi tên xuyên cả sân: báo 0,8s, 600/900/1200 +200% SMPT', ap(u) { Object.assign(u.gt.chieu.s4, { tung: 0.8, st: [600, 900, 1200], smpt: 2, dai: 22 }); } }],
   },
   cayPT: {
     6: [{ id: 'tayDai', ten: 'Tay Dài', mota: 'Bàn Tay Trắng xa 10 đv' }, { id: 'reGai', ten: 'Rễ Gai', mota: 'Ai chạm tường rễ nhận 40 +8/cấp và chậm 35%' }, { id: 'hatDoi', ten: 'Hạt Đói', mota: 'Mỗi viên đạn bị nuốt hồi 1% máu' }],
@@ -172,9 +202,9 @@ export default thieuNu({
     12: [{ id: 'sucHut', ten: 'Sức Hút Vô Tận', mota: 'Lực hút của nội tại mạnh gấp rưỡi' }, { id: 'omTron', ten: 'Ôm Trọn', mota: 'Vòng Ôm rộng 4,5 đv, kẻ bị trói nhận +15% sát thương' }, { id: 'duCho', ten: 'Thiên Đường Đủ Chỗ', mota: 'Chiêu cuối kết liễu thêm 3% ngưỡng; kết liễu được thì hồi 25% máu' }],
   },
   caySao: {
-    6: [{ id: 'baTia', ten: 'Ba Tia', mota: 'Nội tại bắn 3 tia' }, { id: 'vongTayRong', ten: 'Vòng Tay Rộng', mota: 'Hồi 1,3% mỗi giây, bán kính 7 đv' }, { id: 'khoiDauSom', ten: 'Khởi Đầu Sớm', mota: 'Vào hiệp với 30 Hy Vọng' }],
-    9: [{ id: 'tenHoiTu', ten: 'Tên Hội Tụ', mota: 'Đứng yên 0,3s thì cả 5 tên của Ngàn Tia Sáng vào một điểm' }, { id: 'khietKep', ten: 'Thanh Khiết Kép', mota: 'Vòng Thanh Khiết dùng 2 lần trước khi hồi' }, { id: 'giuLua', ten: 'Giữ Lửa', mota: 'Hết dạng còn lại 25 Hy Vọng' }],
-    12: [{ id: 'muiTenCuoi', ten: 'Mũi Tên Cuối', mota: 'Chiêu cuối không rút ngắn dạng nữa' }, { id: 'khongAiBoLai', ten: 'Không Ai Bị Bỏ Lại', mota: 'Một lần mỗi hiệp, đang ở dạng này: Mira hoặc đồng minh trong 6 đv chịu đòn chí tử thì còn 1 máu và hồi 20%' }, { id: 'vinhCuuLau', ten: 'Vĩnh Cửu', mota: 'Dạng kéo dài 20s' }],
+    6: [{ id: 'vuonRam', ten: 'Vườn Rậm', mota: 'Tối đa 5 vườn' }, { id: 'datLanh', ten: 'Đất Lành', mota: 'Vườn hồi 1,8% mỗi giây, rộng 3 đv' }, { id: 'khoiDauSom', ten: 'Khởi Đầu Sớm', mota: 'Vào hiệp với 30 Hy Vọng' }],
+    9: [{ id: 'vuonGai', ten: 'Vườn Gai', mota: 'Địch đứng trong vườn chậm 25%, mỗi giây chịu 20 +4/cấp' }, { id: 'haiLoiVe', ten: 'Hai Lối Về', mota: 'Hoa Nở Nơi Người Đến có 2 lượt' }, { id: 'giuLua', ten: 'Giữ Lửa', mota: 'Hết dạng còn lại 25 Hy Vọng' }],
+    12: [{ id: 'muiTenCuoi', ten: 'Mũi Tên Cuối', mota: 'Chiêu cuối không rút ngắn dạng nữa, mũi tên thứ 10 to gấp đôi' }, { id: 'khongAiBoLai', ten: 'Không Ai Bị Bỏ Lại', mota: 'Một lần mỗi hiệp, đang ở dạng này: Mira hoặc đồng minh trong 6 đv chịu đòn chí tử thì còn 1 máu và hồi 20%' }, { id: 'vinhCuuLau', ten: 'Vĩnh Cửu', mota: 'Dạng kéo dài 20s' }],
   },
   /** Máy chọn nhánh cấp 3: Võ Đài thì ⭐; Solo gặp kẻ áp sát thì Nụ Sa Ngã; còn lại Liên Tiễn */
   chonNhanh: (c, { vd, dich, rnd }) => c !== 3 || rnd() < 0.2 ? undefined : vd ? 2 : dich.some(b => !XA(b.id)) ? 1 : 0,

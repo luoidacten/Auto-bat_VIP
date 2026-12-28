@@ -1,6 +1,16 @@
 # Việc sẽ làm
 
 ## Bạn thử giúp (bấm đúp `CHOI_GAME.bat`)
+- [ ] **Màn mở đầu:** logo, nút Chơi, nút Cài đặt; bấm Chơi mới ra các chế độ. Bố cục đúng ý chưa? Muốn thêm mục nào vào menu thì nhắn.
+- [ ] **Tự chỉnh nút** (Cài đặt → Nút chạm → Sắp xếp nút, hoặc từ màn Tạm dừng): kéo nút, chỉnh cỡ, độ rõ; cầm ngang và cầm dọc lưu riêng. **Phím bấm** đổi được ở tab bên cạnh. Có nút nào muốn chỉnh mà chưa chỉnh được không?
+- [ ] **HUD mới:** máu của bạn màu xanh lá, đồng đội xanh dương, địch đỏ; chiêu thiếu mana ngả xanh; có dòng báo vòng lửa, rìa sân vỡ. Còn chỗ nào khó đọc?
+- [ ] **Icon vẽ cho trang bị, phép, Lõi, mệnh lệnh** thay emoji. Hình nào nhìn không ra món gì?
+- [ ] **Đấu Tập** (sảnh, chọn kiểu Đấu Tập): bảng 🎯 bên trái có nút hóa phù thủy, dạng ⭐, Viêm Hình của Khan, các dạng khác, nạp đầy Nộ hay Ô Uế, ép tung chiêu cuối; đổi cấp, nhánh, đồ của cả hai bên. Tướng nào còn thiếu nút thì nhắn tên.
+- [ ] **Chơi mạng** (`CHOI_VOI_BAN.bat`, rồi bấm "Chơi mạng" ở sảnh): tạo phòng, đưa mã 4 số hoặc đường dẫn cho bạn bè cùng Wi-Fi. Solo 2 người, Võ Đài tới 8 người, tự đánh hoặc làm huấn luyện viên. Chưa thử trên hai máy thật: có giật, có lệch không?
+- [ ] **Cụm nút điện thoại mới theo ảnh bạn gửi:** nút đánh nhỏ lại, bỏ tên chiêu, nút phụ sát vào. Có bấm nhầm không? Nếu còn che thì nhắn, mình thu thêm.
+- [ ] **Giao diện mới dùng ảnh của bạn:** sảnh, màn VS, chuẩn bị, trong trận, kết quả. Chỗ nào rối hoặc khó bấm trên điện thoại?
+- [ ] **Mẫu 3D theo splash:** Zero súng lục, Koda người sói, khoảng 35 tướng đổi màu và chi tiết. Tướng nào vẫn chưa giống thì nhắn tên.
+- [ ] **Bộ chiêu mới theo `THAY_DOI_2.md`**, sức mạnh đã dò lại một lượt. Bạn bảo ngừng đo cân bằng, nên bạn tự cầm rồi nhắn. Tướng nào vẫn thấy quá mạnh hay quá yếu khi bạn tự cầm?
 - [ ] **Sáu thiếu nữ phép thuật làm lại hoàn toàn (`DOT_14.md`):** Mira, Seren, Rinne, Aurelia, Kurena, Mochi. Bạn đã chơi thử; chỗ nào chưa ưng thì nhắn theo tên tướng, mình sửa.
   - Phù thủy giờ có bộ chiêu riêng và cây nhánh riêng (tab Nhánh, kéo xuống dưới). Mira, Seren, Rinne chọn nhánh ⭐ ở cấp 3 thì đổi sang dạng ⭐ hoặc gọi hiệp sĩ thay vì hóa phù thủy.
   - Phù thủy của Mochi giữ đầu bánh su, thân macaron của game, không theo mặt búp bê trắng trong tài liệu vì quá giống phim gốc. Có đồng ý không?
@@ -14,7 +24,7 @@
 - [ ] **Khan, Harika, Hakari, Yuki, Sniper** có chiêu mới: kiếm khí, Chỉnh Bước, chém nhiều nhát, trượt băng, bụi cây.
 - [ ] **Hồi máu và khiên mạnh hơn, 12 món đồ mới** (giảm hồi máu, Phá Khiên, đồ hỗ trợ). Thanh khiên ngả cam và nứt là đang bị Phá Khiên. Trận có dài ra quá không?
 - [ ] **Olivia:** Skill 1 vẫn là bản chuỗi hạt và Thánh Cầu như bạn dặn, các chiêu khác theo tài liệu mới.
-- [ ] **Màn hình điện thoại mới, học theo Liên Quân** (`CHOI_DIEN_THOAI.bat`, cầm ngang, chọn Tự điều khiển). Camera bám theo tướng của bạn, bốn chiêu ôm quanh nút đánh, địch ra ngoài khung thì có ảnh tròn chỉ hướng. Nút có vừa ngón tay không? Camera gần quá hay xa quá thì đổi ở Cài đặt, mục **Góc nhìn điện thoại** (Gần, Vừa, Xa).
+- [ ] **Góc nhìn điện thoại** (`CHOI_DIEN_THOAI.bat`, cầm ngang, chọn Tự điều khiển): camera gần quá hay xa quá thì đổi ở Cài đặt (Gần, Vừa, Xa).
 - [ ] **Bốn tướng mới: Khan, Lan, Yuki, Minh.** Dáng, mặt, chiêu đúng ý chưa?
   - Khan: đầy 100 Nộ là mất kiểm soát, có vui không hay thấy bực? Sợi xích giữ quanh đại kiếm có dễ hiểu không?
   - Lan: ghép ba chữ thành mười công thức, có nhớ nổi khi đang đánh không?
@@ -33,22 +43,21 @@
 - [ ] Nghe tiếng: tất cả đang là tiếng máy tổng hợp, chưa ai nghe bằng tai.
 
 ## Đang chờ bạn quyết
-- [ ] Avatar: tấm Gemini vẽ đã bỏ vì xấu và quá AI. Đang dùng hình chụp từ mẫu 3D. Muốn giữ kiểu này hay làm kiểu khác?
+- [ ] **Cân bằng đang tạm ngừng theo lời bạn.** Khi nào muốn làm tiếp thì nhắn, có sẵn danh sách lệch ở mục Nợ nhỏ.
 
-## Làm tiếp ngay (việc còn dở của DOT 13, 14)
-- [ ] Cân bằng, bạn bảo tạm bỏ qua. Lúc quay lại: ở cấp 9 Kurena, Seren, Mira, Aurelia, Mochi còn yếu (thắng khoảng 20–40%), rồi dò lại cả 66 tướng (`can.py`) và Võ Đài (`tl2.py`).
-- [ ] Chụp lại ảnh menu cho tám tướng mới và làm lại (`chandung.py`).
-- [ ] Thử nút chạm của tám tướng ở 844×390 (`cham.py`), trận trọn có hình trên 8 sân (`ben.py`), Võ Đài (`vd.py`), rồi lưu dấu vân tay (`van.py ghi`).
-- [ ] Xem combo máy của Rinne, Aurelia, Kurena còn hợp bộ chiêu mới không (`cbt.py`), cập nhật chiêu khống chế ẩn (`kc_an.py`).
+## Làm tiếp ngay
+- [ ] Sửa theo những gì bạn nhắn sau khi chơi thử menu, nút tự chỉnh, HUD.
+- [ ] Đẩy bản mới lên GitHub khi bạn bảo (chưa commit gì từ bản đầu).
 
 ## Các đợt sau
 | Đợt | Việc | Game thử được gì |
 |---|---|---|
-| 14 | Chơi mạng, cân bằng lần cuối | Đấu với bạn qua mạng |
-| Xen kẽ | Tinh chỉnh điện thoại sau khi thử máy thật; biểu tượng đồ vẽ thật thay emoji; tiếng thật | Chơi trọn trận trên điện thoại |
+| Tùy bạn | Chơi qua internet, không chỉ cùng Wi-Fi: cần thuê hoặc mượn một máy chủ có địa chỉ công khai để chạy `server.py` | Đấu với bạn ở xa |
+| Xen kẽ | Tinh chỉnh điện thoại sau khi thử máy thật; tiếng thật | Chơi trọn trận trên điện thoại |
 
 ## Nợ nhỏ
-- [ ] Võ Đài 2 đấu 2 chưa cân bằng riêng (trừ Olivia, Regina): Vesper, Lyra thắng nhiều nhất (67–68%), Roxie, Boran, Jack ít nhất (29–33%). Regina từ cấp 9 vẫn mạnh. Để dành cho đợt 14.
+Các dòng về cân bằng dưới đây để đó, chỉ làm khi bạn bảo.
+- [ ] Võ Đài 2 đấu 2 chưa cân bằng riêng (trừ Olivia, Regina): Vesper, Lyra thắng nhiều nhất (67–68%), Roxie, Boran, Jack ít nhất (29–33%). Regina từ cấp 9 vẫn mạnh.
 - [ ] AI đội còn bốn mốc trong `AI_VO_DAI.md` chưa đạt: khống chế chồng nhau 24–40% (đích dưới 15), lao vào một mình 5–8% (đích dưới 5), gỡ cho bạn đánh xa trong 1 giây 50–69% (đích 80), chặn địch cứu nhau khoảng 55% (đích 70).
 - [ ] Khắc chế giữa các vai mới đúng 5 trong 13 cặp ở mục 6 của `VAI_TRO_VA_TRANG_BI.md`. Lệch nhất: Đấu sĩ chưa thắng được Sát thủ, Sát thủ chưa thắng được SP Buff.
 - [ ] Cặp Valerius – Elara: không đồ Elara thắng 57–3, có đồ thì Valerius thắng 40–0. Trên sân vực Elara hơn 82–18.
@@ -56,6 +65,8 @@
 - [ ] Thử trên Edge, Firefox, máy yếu.
 
 ## Đã xong
+- **Đợt 14:** chơi mạng (phòng, mã 4 số, Solo và Võ Đài, rớt mạng thì máy đánh thay rồi vào lại được), Đấu Tập với nút biến hình, cụm nút điện thoại gọn, dò lại cân bằng 66 tướng, màn mở đầu, chọn chế độ bằng thẻ, HUD mới, tự chỉnh nút và phím, icon vẽ cho đồ, phép, Lõi, lệnh; đủ ảnh 66/66 tướng.
+- `THAY_DOI_2.md`, ảnh vẽ của bạn, giao diện mới, mẫu 3D theo splash.
 - DOT_13 (Antony, Cassia) và DOT_14 (sáu thiếu nữ phép thuật làm lại): **đủ 66 tướng**, hai cây tiến hóa, dạng ⭐, hiệp sĩ Song Tấu, lời thoại khi gặp nhau.
 - Helsa: cắt hồi máu và giáp ảo, khóa máu tối đa, nội tại Diệt Quỷ.
 - `THAY_DOI_1.md`: hồi máu và khiên mới, Lôi Minh, Chrono, Alice, Luca làm lại, sáu tướng đổi nhỏ, 12 trang bị.

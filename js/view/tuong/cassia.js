@@ -6,7 +6,7 @@ import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, noLon, nhan, kh, gaiTroi } from '../danchung.js';
 import { aoNu, vatAo, vay, mai, lonToc, mang, to, net, tron } from '../tiemmay.js';
 import { hoaVan, but, anhVe, cotSang } from '../phepchung.js';
-const MAU = 0xb3122e, MD = 0x6e0c20, MS = 0xff3d56, DEN = 0x2a2530, DS = 0x443c4c, XG = 0xe9e2d4, XD = 0xc2b8a4, TOC = 0xb9b2bd, TOD = 0x8f8796, DA = 0xe6bfa8, THEP = 0x8b8696, BANG = 0xf0e8dc;
+const MAU = 0xb3122e, MD = 0x6e0c20, MS = 0xff3d56, DEN = 0x2a2530, DS = 0x443c4c, XG = 0xe9e2d4, XD = 0xc2b8a4, TOC = 0xc4c0c8, TOD = 0x9a949e, DA = 0xe6bfa8, THEP = 0x8b8696, BANG = 0xf0e8dc;
 doSang({ [MAU]: 0.7, [DS]: 0.7, [THEP]: 1, [TOC]: 1.5, [TOD]: 1.3, [XG]: 0.3, [DEN]: 0.35 });
 const MAT = quy => ({ p: [0, 0.236, 0.012], s: [0.219, 0.246, 0.226], matW: 0.206, matH: 0.18, trong: quy ? '#c0102a' : '#7a1024', trongSang: quy ? '#ff2a3c' : '#ff6a7c', no: '#ff2a3c', cham: false, mayMau: '#6a6070', may: 0.07, miengY: 0.6, miengW: 0.12, mi: true,
   ...(quy ? { tren(g) { g.strokeStyle = '#8a0c20'; g.lineWidth = 0.035; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(0.34 * s, 0.24); g.lineTo(0.3 * s, 0.62); g.moveTo(0.5 * s, 0.2); g.lineTo(0.52 * s, 0.5); g.stroke(); } } } : {}) });
@@ -102,12 +102,12 @@ export default {
     csVay(e, u, d, C) { C.keu('chemTrung'); C.keu('nuoc'); C.he.chem(e.x, e.z, e.huong, 1.6, -0.7, 0.7, MS, { day: 0.5, song: 0.2 }); vungMau(C, e.x, e.z, e.h ? 0.9 : 0.6, 0.9); },
     csQuet(e, u, d, C) { C.keu('quet'); C.keu('chemManh'); C.khung(0.05); C.rung(8, 0.22); C.rungMay(35); const a = e.goc * Math.PI / 360; nhat(C, e.x, e.z, e.huong, e.tam + 0.2, a, -a, e.h, { song: 0.36 }); if (e.h) nhat(C, e.x, e.z, e.huong, e.tam * 0.66, -a, a, true, { song: 0.3, y: 0.7 }); for (let i = 0; i < 9; i++) { const g = e.huong + (i / 8 - 0.5) * 2 * a; C.he.vun(e.x + Math.sin(g) * e.tam * 0.8, 0.3, e.z + Math.cos(g) * e.tam * 0.8, 2, M3, { hx: Math.sin(g) * 2, hz: Math.cos(g) * 2, toa: 1, len: 3.4, co: 0.11, song: 0.6 }); } },
     csMatQuat(e, u, d, C) { C.keu('tenCam'); C.chu(u, 'HỤT QUÉT', '#c8b0b8', 0.8); },
-    csDam(e, u, d, C) { C.keu('lao'); dam(C, e.x, e.z, e.huong, e.dai + 0.4, 0.55, e.h); },
+    caDam(e, u, d, C) { C.keu('lao'); dam(C, e.x, e.z, e.huong, e.dai + 0.4, 0.55, e.h); },
     csXoay(e, u, d, C) { C.keu('xoay'); C.keu('nuoc'); C.rung(5, 0.16); for (const q of e.bon ? [0, 1.57, 3.14, 4.71] : [0, 2.1, 4.2]) nhat(C, e.x, e.z, q, e.r + 0.2, -1, 1.1, e.h, { song: 0.34 }); C.he.vong(e.x, e.z, e.r, MS, { song: 0.32 }); const h = C.hinh[e.u]; h.quayT = 0.0001; h.quayL = 0.3; },
     csNhay(e, u, d, C) { C.keu('nhay'); const s = bongQuy(3.4, 0), T = C.tran; C.he.them(s, e.giay + 0.25, p => { const h = C.hinh[e.u]; if (C.tran !== T || !h) { s.visible = false; return; } s.position.set(h.x, (h.caoV || 0) * 1.2, h.z - 0.5); s.material.opacity = 0.75 * Math.sin(Math.min(1, p) * 3.14); }); },
     csGiam(e, u, d, C) { C.keu('dapDat'); C.keu('noTo'); C.khung(0.06); C.rung(10, 0.3); C.rungMay(45); C.he.nutSan(e.x, e.z, e.r * 1.6); vungMau(C, e.x, e.z, e.r * 1.05, 1.6); gaiTroi(C, e.x, e.z, e.r, { n: 12, mau: [MD, MAU, MS], cao: 0.9, song: 0.7 }); C.he.vong(e.x, e.z, e.r, MS, { song: 0.34 }); C.he.vun(e.x, 0.3, e.z, 16, M3, { toa: 3, len: 5, co: 0.12, song: 0.7 }); if (e.h) C.he.no(e.x, 0.9, e.z, MS, 1.9); },
     csTheNem(e, u, d, C) { C.keu('tapTrung'); C.he.vong(u.x, u.z, 1, MS, { song: 0.3, r0: 1.7 }); },
-    csDamTo(e, u, d, C) { C.keu('chemManh'); C.rung(5, 0.15); dam(C, e.x, e.z, e.huong, e.dai + 0.5, 0.85, e.h, { song: 0.34 }); const x = e.x + Math.sin(e.huong) * e.dai * 0.85, z = e.z + Math.cos(e.huong) * e.dai * 0.85; for (const q of [-0.7, 0.7, 2.2, -2.2]) C.he.vet(x, z, e.huong + q, 1, 0.3, q > 0 ? MAU : MS, { y: 1, song: 0.3 }); C.he.no(x, 1, z, MS, 1.2); },
+    caDamTo(e, u, d, C) { C.keu('chemManh'); C.rung(5, 0.15); dam(C, e.x, e.z, e.huong, e.dai + 0.5, 0.85, e.h, { song: 0.34 }); const x = e.x + Math.sin(e.huong) * e.dai * 0.85, z = e.z + Math.cos(e.huong) * e.dai * 0.85; for (const q of [-0.7, 0.7, 2.2, -2.2]) C.he.vet(x, z, e.huong + q, 1, 0.3, q > 0 ? MAU : MS, { y: 1, song: 0.3 }); C.he.no(x, 1, z, MS, 1.2); },
     csNem(e, u, d, C) { C.keu('gio'); C.he.hinh('tia', MS, e.x + Math.sin(e.huong) * 0.7, 1.1, e.z + Math.cos(e.huong) * 0.7, 1.4, { song: 0.14 }); C.he.bui(e.x, e.z, 4); },
     csThuongTrung(e, u, d, C) { C.keu('chemTrung'); C.khung(0.04); C.rung(5, 0.14); C.he.no(e.x, 1, e.z, MS, 1.4); C.he.vun(e.x, 1, e.z, 10, M3, { hx: Math.sin(e.huong) * 3, hz: Math.cos(e.huong) * 3, toa: 1.8, len: 3, co: 0.1, song: 0.6 }); },
     caLao(e, u, d, C) { C.keu('lao'); C.keu('keoDay'); C.he.bui(e.x, e.z, 5); C.he.vong(e.x, e.z, 1.1, MS, { song: 0.25 }); },

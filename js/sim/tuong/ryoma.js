@@ -26,7 +26,7 @@ const RYOMA = {
       s1: { kieu: 'nhatDao', ten: 'Nhất Đao', phim: 'Q', luot: 2, hoi: [4, 3.8, 3.6, 3.5, 3.4], mana: 0, tung: 0.12, tam: 2.2, goc: 140, st: [50, 70, 90, 110, 130], smvl: 0.5, thu: 0.2 },
       s2: { kieu: 'dotThich', ten: 'Đột Thích', phim: 'E', luot: 2, hoi: [7, 6.5, 6, 5.5, 5], mana: 0, tung: 0.12, dai: 4, rong: 0.35, st: [40, 60, 80, 100, 120], smvl: 0.55, day: 0.6, thu: 0.22 },
       s3: { kieu: 'thuanBo', ten: 'Thuấn Bộ', phim: 'F', luot: 2, luotDi: true, hoi: [8, 7.5, 7, 6.5, 6], mana: 0, tung: 0.04, dai: 3.5, rong: 0.5, toc: 30, st: [40, 60, 80, 100, 120], smvl: 0.35, thu: 0.12 },
-      s4: { kieu: 'voAnh', ten: 'Vô Ảnh Trảm', phim: 'R', hoi: [90, 75, 60], mana: 0, tung: 0.5, tam: 5, nhat: [30, 45, 60], nhatSmvl: 0.15, st: [200, 300, 400], smvl: 0.75, mauMat: 0.1, day: 3, thu: 0.45 },
+      s4: { kieu: 'voAnh', ten: 'Vô Ảnh Trảm', phim: 'R', hoi: [90, 75, 60], mana: 0, tung: 0.5, tam: 5, nhat: [40, 60, 80], nhatSmvl: 0.18, st: [250, 375, 500], smvl: 0.9, mauMat: 0.15, day: 3, thu: 0.45 },
       p: { kieu: 'kiemKhi', ten: 'Kiếm Khí', phim: 'Shift', hoi: [1], mana: 0, tung: 0.08, dai: 7, rong: 0.45, tocDan: 19, st0: 22, stCap: 2, smvl: 0.4, thu: 0.15 },
     },
   },

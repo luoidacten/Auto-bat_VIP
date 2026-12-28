@@ -81,7 +81,7 @@ export default {
       },
       s2: { kieu: 'thanhThe', ten: 'Thánh Hộ Thể', phim: 'E', loai: 'phep', hoi: bac(14, 10), mana: 60, tung: 0.06, giay: 3, no: bac(50, 150), st: bac(80, 220), smpt: 0.45, mauNhan: 0.08, noThem: 0.25, thu: 0.08, tuThan: true, di: 0.8 },
       s3: { kieu: 'thanhLeO', ten: 'Thánh Lễ', phim: 'F', loai: 'phep', hoi: bac(13, 10), mana: 60, tung: 0.14, xa: 5, vungXa: 3.5, giay: 4, hoiPt: [0.02, 0.023, 0.026, 0.029, 0.032], st: bac(80, 240), smpt: 0.6, thu: 0.12 },
-      s4: { kieu: 'banPhuoc', ten: 'Ban Phước', phim: 'R', hoi: [110, 95, 80], mana: 100, tung: 0.12, st: [220, 330, 440], smpt: 0.65, mauNhan: [0.12, 0.15, 0.18], thu: 0.15, tuThan: true, di: 0.6 },
+      s4: { kieu: 'banPhuoc', ten: 'Ban Phước', phim: 'R', hoi: [110, 95, 80], mana: 100, tung: 0.12, st: [300, 450, 600], smpt: 0.85, mauNhan: [0.16, 0.19, 0.22], thu: 0.15, tuThan: true, di: 0.6 },
       p: { kieu: 'cauNguyen', ten: 'Ý Chí Thần Quan', phim: 'Shift', hoi: [20], mana: 0, tung: 0.1, giay: 2.5, thu: 0.1, tuThan: true },
     },
   },

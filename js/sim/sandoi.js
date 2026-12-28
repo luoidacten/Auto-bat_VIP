@@ -21,7 +21,7 @@ export class SanDoi {
   }
   hoiSinh(u) {
     Object.assign(u, { guc: false, daHoi: true, mau: u.mauMax * DOI.honMau, gay: null, bay: null, bat: null, rot: null, vo: null, cham: [], nhanh: [], khien: [], dots: {}, giamHoi: null, giamKhien: null, khoaTD: null, dietQ: null, giamGiap: null, toiMat: null, mienST: 1, x0: u.x, z0: u.z, vx: 0, vz: 0, xuyen: false, khongDay: false, quaMep: false, cao: 0, muc: null });
-    for (const k of ['choang', 'cam', 'troi', 'mu', 'kiet', 'truVung', 'khoaMau', 'hoaVang', 'tang', 'vang', 'tung', 'no', 'camLuot']) u[k] = 0; u.lai = {};
+    for (const k of ['choang', 'cam', 'troi', 'mu', 'kiet', 'truVung', 'khoaMau', 'hoaVang', 'tang', 'vang', 'tung', 'no', 'camLuot']) u[k] = 0; u.ghiNo = null; u.lai = {};
     this.tr.bao('hoiSinh', { u: u.ben, x: u.x, z: u.z });
   }
   /** Luật chống khóa cứng, chỉ Võ Đài: choáng, trói, ngủ, hất tung cộng lại đủ 3 giây trong 5 giây thì miễn những thứ đó 2 giây */

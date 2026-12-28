@@ -7,8 +7,8 @@ import { nghiChung } from '../maychung.js';
 export const okt = (tr, u) => tr.vat.find(v => v.loai === 'oktava' && v.u === u.ben && !v.het);
 const manh = u => u.n.songTau ? 1.35 : 1, cuoi = (tr, u) => u.nho.cuoi > tr.t && !!okt(tr, u), hung = (tr, u) => u.nho.hung > tr.t;
 function goiOkt(tr, u, p, ti = 1) {
-  const mau = (0.62 * u.mauMax + 300) * manh(u), v = dongDoi(tr, u, { loai: 'oktava', x: p.x, z: p.z, r: 0.7, mau, giap: u.cs.giap + 20, tam: 0.75, da: 0.28, toc: () => 3.6 * (u.nho.nhanhO > tr.t ? 1 + u.nho.nhanhM : 1) * (u.n.dongVong ? 1.07 : 1), nhip: () => 1.3 / (hung(tr, u) ? 1.4 : 1),
-    danh(t, w, d) { const he = manh(u) * (hung(t, u) ? 1.6 : 1), st = (17 + 3.1 * u.cap + 0.13 * u.cs.smpt) * he, to = u.n.nhapThe && cuoi(t, u); t.bao('okDam', { u: u.ben, x: w.x, z: w.z, huong: goc(w, d), to }); if (to) for (const e of t.quetTrung(u, { x: w.x, z: w.z, r: 2.8 }, st) || []) if (e !== d) t.satThuong(u, e, st, 'phep', { chieu: 'mon', huong: goc(w, e) }); t.satThuong(u, d, st * (to ? 1.25 : 1), 'phep', { chieu: 'mon', huong: goc(w, d) }); },
+  const mau = (0.62 * u.mauMax + 300) * manh(u), v = dongDoi(tr, u, { loai: 'oktava', lon: true, x: p.x, z: p.z, r: 0.7, mau, giap: u.cs.giap + 20, tam: 0.75, da: 0.28, toc: () => 3.6 * (u.nho.nhanhO > tr.t ? 1 + u.nho.nhanhM : 1) * (u.n.dongVong ? 1.07 : 1), nhip: () => 1.3 / (hung(tr, u) ? 1.5 : 1),
+    danh(t, w, d) { const he = manh(u) * (hung(t, u) ? 1.8 : 1), st = (17 + 3.1 * u.cap + 0.13 * u.cs.smpt) * he, to = u.n.nhapThe && cuoi(t, u); t.bao('okDam', { u: u.ben, x: w.x, z: w.z, huong: goc(w, d), to }); if (to) for (const e of t.quetTrung(u, { x: w.x, z: w.z, r: 2.8 }, st) || []) if (e !== d) t.satThuong(u, e, st, 'phep', { chieu: 'mon', huong: goc(w, e) }); t.satThuong(u, d, st * (to ? 1.25 : 1), 'phep', { chieu: 'mon', huong: goc(w, d) }); },
     cho(t, w, d) { const k = kc(u, d); if (k < 6.6) return null; return diem(u, goc(u, d), Math.min(2.2, k - 1.5)); },                       // luôn đứng giữa Aria và địch
     truoc(t, w, d) { w.to = u.n.nhapThe && cuoi(t, u); if (!cuoi(t, u)) return false; w.viec = w.viec?.ten === 'vung' ? w.viec : null; w.cao = 0; w.x = u.x; w.z = u.z; w.vx = u.vx; w.vz = u.vz; if (Math.hypot(u.vx, u.vz) > 0.3) w.g = u.g; const V = w.viec; if (V) return false; return kc(w, d) - d.r - w.r > 1.4; },
     vo(t, w) { u.nho.cuoi = 0; u.nho.okVe = t.t + (u.n.taiSinhA ? 12 : 18); t.bao('okGuc', { u: u.ben, x: w.x, z: w.z }); } });
@@ -35,7 +35,7 @@ export default {
       s1: { kieu: 'notDo', ten: 'Nốt Đỏ', phim: 'Q', loai: 'phep', hoi: bac(6, 4), mana: 40, tung: 0.12, xa: 7, vungXa: 2, st: bac(70, 190), smpt: 0.5, day: 1, thu: 0.12, di: 0.5 },
       s2: { kieu: 'notXanh', ten: 'Nốt Xanh', phim: 'E', hoi: bac(9, 7), mana: 40, tung: 0.04, thu: 0.05, tuThan: true, di: 0.9 },
       s3: { kieu: 'notVang', ten: 'Nốt Vàng', phim: 'F', hoi: bac(10, 8), mana: 45, tung: 0.06, choang: 0.5, st: bac(70, 200), smpt: 0.4, mauNhan: 0.07, giay: 3, thu: 0.08, tuThan: true, di: 0.8 },
-      s4: { kieu: 'giaoHuong', ten: 'Giao Hưởng', phim: 'R', loai: 'phep', hoi: [90, 75, 60], mana: 100, tung: 0.4, dai: 8, rong: 1.2, tocDan: 13, me: 1.2, st: [200, 300, 400], smpt: 0.7, thu: 0.2 },
+      s4: { kieu: 'giaoHuong', ten: 'Giao Hưởng', phim: 'R', loai: 'phep', hoi: [90, 75, 60], mana: 100, tung: 0.4, dai: 8, rong: 1.2, tocDan: 13, me: 1.4, giay: 8, st: [350, 525, 700], smpt: 1.15, thu: 0.2 },
       p: { kieu: 'ganKet', ten: 'Gắn Kết', phim: 'Shift', hoi: [16], mana: 0, tung: 0.05, giay: 4, thu: 0.05, tuThan: true, di: 0.8 },
     },
   },
@@ -65,7 +65,7 @@ export default {
       if (O && !cuoi(tr, u) && kc(O, u) > 1.6) laoDen(tr, O, () => diem(u, goc(u, d0), 1.3), 15, { trung: (t, v, d) => { t.choang(d, c.choang); t.bao('okHuc', { u: u.ben, x: d.x, z: d.z }); } }); hoaAm(tr, u, goNot(tr, u, 'V')); tr.thuChieu(u, g);
     },
     giaoHuong(tr, u, g) {
-      if (!hetDa(g)) return; const c = g.c, st = tr.stChieu(u, 's4'), me = c.me * (u.n.meMuoi ? 1.4 : 1); u.nho.hung = tr.t + 6; u.no = 1.2; tr.bao('arGiao', { u: u.ben, huong: u.g });
+      if (!hetDa(g)) return; const c = g.c, st = tr.stChieu(u, 's4'), me = c.me * (u.n.meMuoi ? 1.4 : 1); u.nho.hung = tr.t + c.giay; u.no = 1.2; const K = okt(tr, u); if (K) K.mau = K.mauMax; else { const p = trongSan(tr, diem(u, u.g + 1.2, 1.4)); goiOkt(tr, u, p); u.nho.okVe = 1e9; } tr.bao('arDay', { u: u.ben }); tr.bao('arGiao', { u: u.ben, huong: u.g });
       tr.banTen(u, { loai: 's4', hinh: 'songNhac', huong: u.g, toc: c.tocDan, dai: c.dai, rong: c.rong, xuyen: true, xuyenCot: true, st: 0, stVat: st, khiTrung: (t, _, d, p) => { if (t.satThuong(u, d, st, 'phep', { chieu: 's4', huong: p.huong, ma: p.ma })) danDi(t, u, d, me, () => okt(t, u) || u); } }); tr.thuChieu(u, g);
     },
     ganKet(tr, u, g) {

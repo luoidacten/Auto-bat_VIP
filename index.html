@@ -6,6 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Auto Battle</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M24 4 42 10v13c0 11-7 18-18 22C13 41 6 34 6 23V10z' fill='%235aa9ff' stroke='%2314121f' stroke-width='3'/></svg>">
+<link rel="preload" as="image" href="anh/do.webp">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/"}}</script>
 </head>
@@ -13,30 +14,46 @@
 <canvas id="canh"></canvas><canvas id="ve"></canvas>
 <div id="hud"></div>
 <div id="cham" hidden></div><p id="ngang">Xoay ngang điện thoại để dễ chơi hơn</p>
-<nav id="nut"><button id="ndung">Tạm dừng</button><button id="ntoc">Tốc độ 1×</button><button id="nlai">Đánh lại</button><button id="nmenu">Đổi chế độ</button></nav>
+<nav id="nut"><button id="ndung" title="Tạm dừng"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>Tạm dừng</span></button><button id="ntoc" title="Đổi tốc độ"><svg viewBox="0 0 24 24"><path d="m4 6 7 6-7 6zM13 6l7 6-7 6z"/></svg><span>1×</span></button><button id="nlai" title="Đánh lại"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.300-5.400M4.5 4v4.5H9"/></svg><span>Đánh lại</span></button><button id="nmenu" title="Về sảnh"><svg viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M6 9.5V20h12V9.5"/></svg><span>Về sảnh</span></button></nav>
 
-<section id="menu" class="phu">
-  <div class="hop">
-    <h1>Auto Battle</h1><p class="mo">Trận 5 hiệp, thắng 3 là thắng trận, hoặc <b>Võ Đài</b> 4 đội 2 đấu 2. Giữa các hiệp bạn mua đồ và chọn nhánh. Sân 🧱 có tường để đập, sân 🕳 bị đẩy ra ngoài là rớt!</p>
-    <div class="chont"><aside><div class="doidau"><button class="ochon ban" id="oban" aria-pressed="true"></button><b>VS</b><button class="ochon dich" id="odich" aria-pressed="false"></button></div><div id="bochieu"></div></aside>
-      <div class="khot"><div class="loc" id="locvai"></div><div class="lon chontuong" id="luoitu"></div></div></div>
-    <div class="hang"><span>Cách chơi</span><div class="nhom" data-chon="che"><button value="solo" aria-pressed="true">Huấn luyện viên</button><button value="tay" aria-pressed="false">Tự điều khiển</button><button value="vodai" aria-pressed="false">⚔️ Võ Đài 2 đấu 2</button><button value="thu" aria-pressed="false">Đấu thử 1 hiệp</button></div></div>
-    <div class="hang" id="hangvd" hidden><span>Ai đánh</span><div class="nhom" data-chon="vd"><button value="hlv" aria-pressed="true">Máy đánh, bạn chỉ đạo cả hai</button><button value="tay" aria-pressed="false">Tôi đánh tướng thứ nhất</button></div></div>
-    <div class="hang" id="hangai" hidden><span>Ai đánh</span><div class="nhom" data-chon="ai"><button value="choi" aria-pressed="true">Tôi đánh</button><button value="xem" aria-pressed="false">Xem máy đánh</button></div></div>
-    <div class="hang" id="hangdoi" hidden><span>Kiểu địch</span><div class="nhom" data-chon="doi"><button value="may" aria-pressed="true">Máy đánh</button><button value="yen" aria-pressed="false">Đứng yên cho tập</button></div></div>
-    <div class="hang"><span>Sân</span><div class="nhom" data-chon="san"><button value="ngau" aria-pressed="true">Ngẫu nhiên</button><button value="dau_truong_da" aria-pressed="false">🧱 Đấu Trường</button><button value="den_sam_set" aria-pressed="false">🧱 Đền Sấm</button><button value="dao_thien_khong" aria-pressed="false">🕳 Đảo Mây</button><button value="mieng_hoa_son" aria-pressed="false">🕳 Hỏa Sơn</button><button value="ben_cang_bao_to" aria-pressed="false">🕳 Bến Cảng</button><button value="rung_co_thu" aria-pressed="false">🧱 Rừng Cổ Thụ</button><button value="me_cung_nguyet" aria-pressed="false">🧱 Mê Cung</button><button value="ngai_vo_than" aria-pressed="false" class="chivd" hidden>🧱🕳 Ngai Võ Thần</button></div></div>
-    <div class="hang" id="hangcam"><span>Cấm sân</span><div class="nhom" data-chon="cam"><button value="" aria-pressed="true">Không</button><button value="dau_truong_da" aria-pressed="false">Đấu Trường</button><button value="den_sam_set" aria-pressed="false">Đền Sấm</button><button value="dao_thien_khong" aria-pressed="false">Đảo Mây</button><button value="mieng_hoa_son" aria-pressed="false">Hỏa Sơn</button><button value="ben_cang_bao_to" aria-pressed="false">Bến Cảng</button><button value="rung_co_thu" aria-pressed="false">Rừng Cổ Thụ</button><button value="me_cung_nguyet" aria-pressed="false">Mê Cung</button><button value="ngai_vo_than" aria-pressed="false" class="chivd" hidden>Ngai Võ Thần</button></div></div>
-    <div class="hang" id="hangkho"><span>Độ khó</span><div class="nhom" data-chon="kho"><button value="de" aria-pressed="false">Dễ</button><button value="vua" aria-pressed="true">Vừa</button><button value="kho" aria-pressed="false">Khó</button></div></div>
-    <div class="hang" id="hangcap" hidden><span>Cấp</span><div class="nhom" data-chon="cap"><button value="3" aria-pressed="false">3</button><button value="9" aria-pressed="true">9</button><button value="15" aria-pressed="false">15</button></div></div>
-    <p id="phimtat"></p>
+<section id="menu">
+  <div id="nenmenu"><i></i><i></i></div>
+  <header class="dinh">
+    <button id="nlui" aria-label="Quay lại chọn chế độ"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><h1>Auto <b>Battle</b></h1><div id="tenche"><b></b><small></small></div>
+    <button class="caidat" id="ncaidat" aria-label="Cài đặt"><svg viewBox="0 0 24 24"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L1 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2z"/></svg></button>
+  </header>
+  <div class="bia0"><h1 class="logo"><span>Auto</span><span>Battle</span></h1><nav><button id="nchoi">Chơi</button><button id="ncaidat2">Cài đặt</button></nav><p id="tenbia"></p></div>
+  <div class="nha"><div class="nhom" data-chon="che" id="cacche"></div><div id="omang"></div>
+    <div id="nhanh"><canvas></canvas><span><small>Chơi tiếp</small><b></b><em></em></span><button id="nnhanh" class="chinh">Vào trận</button></div></div>
+  <aside class="hoso">
+    <div class="doidau"><button class="ochon ban" id="oban" aria-pressed="true"></button><b>VS</b><button class="ochon dich" id="odich" aria-pressed="false"></button></div>
+    <div id="tentuong"></div>
+    <div id="bodang" class="nhom"></div>
+    <div id="bochieu"></div>
+    <div id="motachieu"></div>
+  </aside>
+  <div class="khot"><div class="dauloc"><div class="loc cuon" id="locvai"></div><input id="timtuong" type="search" placeholder="Tìm tướng" aria-label="Tìm tướng theo tên" autocomplete="off" spellcheck="false"></div><div class="chontuong" id="luoitu"></div></div>
+  <footer class="chan">
+    <div class="dstuy">
+    <details class="hang" name="tuychon" id="hangvd" hidden><summary><span>Ai đánh</span><b></b></summary><div class="nhom" data-chon="vd"><button value="hlv" aria-pressed="true">Máy đánh, bạn chỉ đạo cả hai</button><button value="tay" aria-pressed="false">Tôi đánh tướng thứ nhất</button></div></details>
+    <details class="hang" name="tuychon" id="hangai" hidden><summary><span>Ai đánh</span><b></b></summary><div class="nhom" data-chon="ai"><button value="choi" aria-pressed="true">Tôi đánh</button><button value="xem" aria-pressed="false">Xem máy đánh</button></div></details>
+    <details class="hang" name="tuychon" id="hangdoi" hidden><summary><span>Kiểu địch</span><b></b></summary><div class="nhom" data-chon="doi"><button value="yen" aria-pressed="true">Đứng yên cho tập</button><button value="chay" aria-pressed="false">Chạy vòng</button><button value="may" aria-pressed="false">Đánh lại</button></div></details>
+    <details class="hang" name="tuychon"><summary><span>Sân</span><b></b></summary><div class="nhom luoisan" data-chon="san"></div></details>
+    <details class="hang" name="tuychon" id="hangcam"><summary><span>Cấm sân</span><b></b></summary><div class="nhom" data-chon="cam"></div></details>
+    <details class="hang" name="tuychon" id="hangkho"><summary><span>Độ khó</span><b></b></summary><div class="nhom" data-chon="kho"><button value="de" aria-pressed="false">Dễ</button><button value="vua" aria-pressed="true">Vừa</button><button value="kho" aria-pressed="false">Khó</button></div></details>
+    <details class="hang" name="tuychon" id="hangcap" hidden><summary><span>Cấp</span><b></b></summary><div class="nhom" data-chon="cap"><button value="3" aria-pressed="false">3</button><button value="6" aria-pressed="false">6</button><button value="9" aria-pressed="true">9</button><button value="12" aria-pressed="false">12</button><button value="15" aria-pressed="false">15</button></div></details>
+    <details class="hang huongdan" name="tuychon"><summary><span>Cách chơi</span><b>?</b></summary><p id="phimtat"></p></details>
+    </div>
     <button id="vao" class="chinh">Vào trận</button>
-    <details><summary>Cài đặt</summary><div class="tuy"><label><input type="checkbox" data-tuy="am" checked> Âm thanh</label><label><input type="checkbox" data-tuy="rung" checked> Rung màn hình</label><label><input type="checkbox" data-tuy="chop" checked> Chớp sáng</label><label><input type="checkbox" data-tuy="day" checked> Đủ hiệu ứng</label><label><input type="checkbox" data-tuy="gio" checked> Đếm 30 giây chuẩn bị</label><label>Góc nhìn điện thoại <select id="gocnhin"><option value="gan">Gần</option><option value="vua" selected>Vừa</option><option value="xa">Xa</option></select></label></div></details>
-  </div>
+  </footer>
 </section>
-<div id="lenh" hidden></div>
+<section id="phong" class="phu" hidden></section>
+<section id="vs" hidden></section><div id="mangbao" role="status" hidden></div>
+<div id="lenh" hidden></div><section id="tap" hidden></section>
 <section id="chuanbi" class="phu" hidden></section>
-<section id="dung" class="phu" hidden><div class="hop nho"><h2>Tạm dừng</h2><button id="ntiep" class="chinh">Tiếp tục</button><button id="dlai">Đánh lại</button><button id="dtoc">Tốc độ 1×</button><button id="dmenu">Đổi chế độ</button></div></section>
-<section id="ket" class="phu" hidden><div class="hop nho"><h2></h2><table></table><button id="klai" class="chinh">Đánh lại</button><button id="kmenu">Đổi chế độ</button></div></section>
+<section id="dung" class="phu" hidden><div class="hop nho"><h2>Tạm dừng</h2><button id="ntiep" class="chinh">Tiếp tục</button><button id="dlai">Đánh lại</button><button id="dtoc">Tốc độ 1×</button><button id="dcaidat">Cài đặt</button><button id="dmenu">Về sảnh</button></div></section>
+<section id="caidat" class="phu" hidden></section><section id="suanut" hidden></section>
+<section id="ket" class="phu" hidden><div class="hop kq"><div class="bia"></div><h2></h2><p class="phuket"></p><table></table><div class="nutket"><button id="klai" class="chinh">Đánh lại</button><button id="kmenu">Về sảnh</button></div></div></section>
 <noscript>Game cần bật JavaScript.</noscript>
 <script type="module" src="js/main.js"></script>
 </body>

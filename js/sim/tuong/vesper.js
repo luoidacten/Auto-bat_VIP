@@ -14,7 +14,7 @@ export default {
       s1: { kieu: 'phiDao', ten: 'Phi Dao Ảnh Bộ', phim: 'Q', hoi: [9, 8.5, 8, 7.5, 7], mana: 45, tung: 0.12, dai: 7, theoCap: { dai: [7, 7.5, 8, 8.5, 9] }, rong: 0.22, tocDan: 20, st: [70, 110, 150, 190, 230], smvl: 0.8, cham: 0.3, chamGiay: 2, thu: 0.2 },
       s2: { kieu: 'xuyenTam', ten: 'Xuyên Tâm', phim: 'E', luotDi: true, hoi: [8, 7.5, 7, 6.5, 6], mana: 40, tung: 0.1, dai: 4, theoCap: { dai: [4, 4.5, 5, 5.5, 6] }, rong: 0.5, toc: 30, st: [45, 80, 115, 150, 185], smvl: 0.7, thu: 0.18 },
       s3: { kieu: 'anThanV', ten: 'Ẩn Thân', phim: 'F', giuTang: true, hoi: [16, 15, 14, 13, 12], mana: 60, tung: 0.1, giay: 2.5, theoCap: { giay: [2.5, 2.75, 3, 3.25, 3.5], cong: [60, 90, 120, 150, 180] }, cong: 60, nhanh: 0.4, thu: 0.05, di: 1, tuThan: true },
-      s4: { kieu: 'baoDao', ten: 'Bão Phi Đao', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.4, tam: 6, st: [300, 450, 600], smvl: 1, thu: 0.3, tuThan: true },
+      s4: { kieu: 'baoDao', ten: 'Bão Phi Đao', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.4, tam: 6, st: [400, 600, 800], smvl: 1.3, gan: [2.5, 1.3], dam: [100, 150, 200], damSmvl: 0.5, thu: 0.3, tuThan: true },
     },
   },
   dau(u) { u.nho.lungLuc = -99; u.nho.trung3 = []; },
@@ -47,10 +47,12 @@ export default {
       tr.thuChieu(u, g);
     },
     baoDao(tr, u, g) {
-      if (!hetDa(g)) return; const c = g.c, co = quat(tr, u, g, { x: u.x, z: u.z, r: c.tam }); tr.bao('veBao', { u: u.ben, r: c.tam, trung: co }); if (u.n.hoanHao) u.nho.hoanHao = tr.t + 4;
+      if (!hetDa(g)) return; const c = g.c, st = tr.stChieu(u, 's4'), co = tr.quetTrung(u, { x: u.x, z: u.z, r: c.tam }, st); for (const d of co || []) tr.satThuong(u, d, kc(u, d) - d.r <= c.gan[0] ? st * c.gan[1] : st, 'vl', { chieu: 's4', huong: goc(u, d) }); u.nho.trungBao = (co || []).map(d => d.ben); tr.bao('veBao', { u: u.ben, r: c.tam, trung: co }); if (u.n.hoanHao) u.nho.hoanHao = tr.t + 4;
       if (co) tr.moLai(u, 's4', 3, { kieu: 'hienSau', tung: 0.12, thu: 0.1, luotDi: true }); tr.thuChieu(u, g);
     },
-    hienSau(tr, u, g, y, d) { if (!hetDa(g)) return; if (d.mau > 0 && !(d.vang > 0)) { const p = sau(d); hien(tr, u, p.x, p.z); u.g = goc(u, d); u.hoi.danh = 0; tr.bao('veHienSau', { u: u.ben }); } tr.thuChieu(u, g); },
+    hienSau(tr, u, g) {                                                                  // hiện sau lưng kẻ thấp máu nhất trong những người vừa dính dao, đâm thêm một nhát
+      if (!hetDa(g)) return; const c = u.gt.chieu.s4, d = tr.dichs(u).filter(e => e.mau > 0 && !(e.vang > 0) && u.nho.trungBao?.includes(e.ben)).sort((a, b) => a.mau / a.mauMax - b.mau / b.mauMax)[0];
+      if (d) { const p = sau(d); hien(tr, u, p.x, p.z); u.g = goc(u, d); u.hoi.danh = 0; tr.bao('veHienSau', { u: u.ben }); tr.satThuong(u, d, c.dam[u.capC.s4 - 1] + c.damSmvl * u.cs.smvl, 'vl', { chieu: 's4', huong: u.g }); } tr.thuChieu(u, g); },
   },
   nhanh: {
     3: [{ id: 'boPhapV', ten: 'Bộ Pháp Vô Hình', mota: 'Ẩn Thân +60% tốc chạy', ap(u) { u.gt.chieu.s3.nhanh = 0.6; } }, { id: 'docAn', ten: 'Độc Ăn Mòn', mota: 'Dao gây độc 30 +5/cấp trong 3s, giảm 30% hồi máu' }, { id: 'doanDao', ten: 'Đoản Đao', mota: '+15% tốc đánh', ap(u) { u.cs.tocDanh *= 1.15; } }],

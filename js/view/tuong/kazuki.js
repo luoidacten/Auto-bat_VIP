@@ -4,7 +4,7 @@ import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN, latKhoa } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, chuSan, mangSan, kh } from '../danchung.js';
-const TR = 0xf2f5fb, TRD = 0xc7d2e6, XA = 0x3b63b8, XD = 0x26386e, DEN = 0x1e2135, DA = 0xf0c8a8, TOC = 0x22253d, TD = 0x343a60, C1 = 0x9ad0ff, C2 = 0x3f7fe8, TH = 0xeaf4ff, BAC = 0xb7c3d6, MUC = 0x14121f;
+const TR = 0xf2f5fb, TRD = 0xc7d2e6, XA = 0x2c3f70, XD = 0x1d2a4a, DEN = 0x1e2135, DA = 0xf0c8a8, TOC = 0x1b1b26, TD = 0x2c2e44, C1 = 0x9ad0ff, C2 = 0x3f7fe8, TH = 0xeaf4ff, BAC = 0xb7c3d6, MUC = 0x14121f;
 doSang({ [TOC]: 2, [TH]: 1, [C2]: 1, [BAC]: 0.9 });
 const MAT = { p: [0, 0.236, 0.012], s: [0.222, 0.246, 0.226], matW: 0.24, matH: 0.205, trong: '#2a5fc0', trongSang: '#a8dcff', no: '#d8f0ff', mayMau: '#22253d', may: 0.055, miengY: 0.63, miengW: 0.13 };
 const kiem = (dai, rong, mau, song, can) => [[tam([[-rong * 0.5, 0], [rong * 0.5, 0], [rong * 0.62, dai * 0.72], [rong * 0.1, dai], [-rong * 0.45, dai * 0.8]], 0.024, 0.007), mau, { p: [0, 0, 0.13], r: [Math.PI / 2, 0, 0] }], [tam([[rong * 0.28, 0.02], [rong * 0.5, 0.02], [rong * 0.62, dai * 0.72], [rong * 0.12, dai * 0.99], [rong * 0.36, dai * 0.7]], 0.028, 0.004), song, { p: [0, 0, 0.13], r: [Math.PI / 2, 0, 0] }], [hop(rong * 2, 0.05, 0.045, 0.3), BAC, { p: [0, 0, 0.12] }], [tru(0.026, 0.028, 0.28, 8), can, { p: [0, 0, -0.02], r: [Math.PI / 2, 0, 0] }], ...[0, 1, 2].map(i => [cau(0.032, 6, 4), TR, { p: [0, 0, 0.06 - i * 0.08], s: [1, 0.7, 0.5] }]), [cau(0.035, 8, 6), BAC, { p: [0, 0, -0.18] }]];
@@ -64,6 +64,8 @@ export default {
   },
   chieu: { kiemQuyet(e, u, d, C) { C.keu('rutKiem'); }, nghichTram(e, u, d, C) { C.keu('traKiem'); C.he.vong(u.x, u.z, 0.8, C1, { song: 0.4, r0: 2 }); } },
   xl: {
+    /** Trảm Vực khép lại: mọi vết chém còn treo nổ cùng lúc */
+    kaTra(e, u, d, C) { C.keu('chemManh'); C.keu('noBan'); C.khung(0.1); C.rung(9, 0.3); C.rungMay(45); C.toi(0.35); for (let i = 0; i < 7; i++) { const a = i * 0.9 + 0.3, l = e.r * 2.1; C.he.vet(e.x - Math.sin(a) * l / 2, e.z - Math.cos(a) * l / 2, a, l, i % 2 ? 0.34 : 0.16, i % 2 ? C1 : 0xffffff, { y: 0.5 + (i % 4) * 0.4, song: 0.34 }); } C.he.vong(e.x, e.z, e.r, C1, { song: 0.4 }); C.he.no(e.x, 1, e.z, 0xffffff, 2); },
     kaNhip(e, u, d, C) { const n = e.chu.length, c = e.chu[n - 1]; chuSan(C.he, c, u.x + (n - 1.5) * 0.9 + (n === 1 ? 0.0 : 0), u.z + 1, 1.7, chuNhip[c], 0.75); if (n === 2) { C.keu('tapTrung'); C.he.hinh('sao4', C1, u.x, 2.1, u.z, 0.9, { song: 0.3 }); } },
     kaTram(e, u, d, C) { const p = e.phai, r = p ? 3 : 2.6; C.keu(p ? 'chemManh' : 'vungKiem'); if (p) C.he.chem(u.x, u.z, e.huong, r + 0.05, 1.4, -1.4, MUC, { day: 1, song: 0.3, y: 0.93, nghieng: 0.12 }); C.he.chem(u.x, u.z, e.huong, r, p ? 1.35 : -0.85, p ? -1.35 : 0.85, MAU(p), { day: p ? 0.8 : 0.45, song: p ? 0.28 : 0.22, y: 0.97, nghieng: p ? 0.12 : -0.5 }); if (e.trung) C.he.no(d.x, 1, d.z, MAU(p), p ? 1.4 : 1); },
     kaLoan(e, u, d, C) { C.keu('rutKiem'); C.toi(0.9); C.to(u, 'VÔ NIỆM', '#cfe8ff', 1.05); C.he.vong(u.x, u.z, 0.6, C1, { song: 0.4, r0: 3 }); },

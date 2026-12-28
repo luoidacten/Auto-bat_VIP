@@ -22,7 +22,7 @@ const BO = {
 };
 const VE_ANH = { kieu: 'veAnh', tung: 0.03, thu: 0.05, tuThan: true, di: 1 }, NO_CU = { kieu: 'noCu', tung: 0.05, thu: 0.05, tuThan: true, di: 1 }, DOI_SEN = { kieu: 'doiSen', tung: 0.02, thu: 0.04, tuThan: true, di: 1 };
 /** Hai thế của chiêu cuối: [viên nặng, % SMVL], [viên nhẹ, % SMVL] theo cấp */
-const SEN = { chrono: { nang: [45, 65, 85], nangSM: 0.16, nhe: [18, 27, 36], nheSM: 0.07, cuoi: [80, 120, 160], cuoiSM: 0.3 }, neo: { nang: [28, 42, 56], nangSM: 0.1, nhe: [25, 36, 47], nheSM: 0.09, cuoi: [50, 75, 100], cuoiSM: 0.2 } };
+const SEN = { chrono: { nang: [45, 65, 85], nangSM: 0.16, nhe: [18, 27, 36], nheSM: 0.07, cuoi: [180, 270, 360], cuoiSM: 0.65 }, neo: { nang: [28, 42, 56], nangSM: 0.1, nhe: [25, 36, 47], nheSM: 0.09, cuoi: [130, 195, 260], cuoiSM: 0.5 } };
 function boChieu(u, sang) { for (const k of ['s1', 's2', 's3']) { const c = u.gt.chieu[k] = { ...BO[sang || 'chrono'][k] }; for (const f in c.theoCap || {}) c[f] = c.theoCap[f][Math.max(0, u.capC[k] - 1)]; if (u.n.xuyenKhongC && k === 's3') c.dai *= 1.25; } }
 /** Đổi thế: đổi bộ chiêu, băng đạn, nhịp bắn. Băng cất đi ngừng nạp, lần sau cầm lại nạp từ đầu */
 function doiNguoiC(tr, u, sang) { const n = u.nho; u.bang.nap = 0; [u.bang, n.bangKia] = [n.bangKia, u.bang]; u.dang = sang; boChieu(u, sang); if (u.lai.s3?.c.kieu === 'noCu') delete u.lai.s3; tr.bao('chDoi', { u: u.ben, neo: !!sang }); }
@@ -47,6 +47,7 @@ function nhipSen(tr, u) {
 }
 export default {
   id: 'chrono',
+  tap: [{ ten: 'Neo', hinh: '🔫', dang: neo, lam: (tr, u) => neo(u) || doiNguoiC(tr, u, 'neo') }, { ten: 'Chrono', hinh: '⏳', dang: u => !neo(u), lam: (tr, u) => neo(u) && doiNguoiC(tr, u, null) }],      // nút ở Đấu Tập
   so: {
     ten: 'Chrono & Neo', mau: 0x6ac0ff,
     chiso: { mau: [1400, 160], smvl: [59, 3.2], giap: [26, 3.8], khang: [30, 1.4], tocDanh: [0.68, 2.5], tocChay: 3.3, tam: 6, mana: [320, 40] },

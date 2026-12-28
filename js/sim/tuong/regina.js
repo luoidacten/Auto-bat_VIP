@@ -8,10 +8,10 @@ const banR = (tr, u) => tr.bans(u)[0] || null, coR = (tr, u) => tr.vat.filter(v 
 const gan = (tr, u) => { const b = banR(tr, u); return b && kc(b, u) < 12 ? b : null; }, trongVe = (tr, u) => u.nho.ve > tr.t;
 function camCo(tr, u, x, z, im) { const p = trongSan(tr, { x, z }, 0.8), v = tr.themVat({ loai: 'coHieu', u: u.ben, x: p.x, z: p.z, r: 0.36, mauMax: 400 + 60 * u.cap, giap: 30, khien: 0, vo(t, q, vi) { const c = t.tuong[q.u]; t.bao('rgCoVo', { u: q.u, x: q.x, z: q.z, vi }); if (c?.id === 'regina') c.hoi.p = t.hoiCua(c, 'p'); } }); if (!im) tr.bao('rgCam', { u: u.ben, x: p.x, z: p.z }); return v; }
 /** Bất Diệt: ai đang được cờ giữ mạng thì gục là đứng dậy ngay, mỗi người một lần. Rớt vực thì chịu */
-/** Bất Diệt: tỉ lệ máu khi hồi sinh hoặc khi hết giờ. Võ Đài cứu cùng lúc hai người nên mỗi người chỉ 18% */
-const hsR = tr => tr.doi2 ? 0.18 : 0.3;
+/** Bất Diệt: tỉ lệ máu khi hồi sinh (hsMau) hoặc khi hết giờ (hetMau). Võ Đài cứu cùng lúc hai người nên mỗi người chỉ được một nửa */
+const hsR = (tr, u, k) => bacC(u, 's4', u.gt.chieu.s4[k]) * (tr.doi2 ? 0.5 : 1);
 const BAT_DIET = {
-  chet(tr, x) { const B = x.nho.batDietR; if (!B || B.dung || tr.t >= B.het || tr.ngoai(x)) return false; dungDay(tr, x, B, hsR(tr)); return true; },
+  chet(tr, x) { const B = x.nho.batDietR; if (!B || B.dung || tr.t >= B.het || tr.ngoai(x)) return false; dungDay(tr, x, B, hsR(tr, B.chu, 'hsMau')); return true; },
   buoc(tr, x) { const B = x.nho.batDietR; if (!B) return; if (B.song && tr.t >= B.song) { B.song = 0; tr.giaiKC(x); x.mau = Math.max(x.mau, B.phan * x.mauMax); tr.bao('rgDay', { u: x.ben, x: x.x, z: x.z }); const c = B.chu; if (c.n.coChuaTan) { tr.bao('rgNoCo', { u: c.ben, x: x.x, z: x.z, r: 3 }); noTron(tr, c, x.x, x.z, 3, 60 + 6 * c.cap, { chieu: 'mon', sau: d => choangR(tr, c, d, 0.8) }); } } if (tr.t >= B.het && !B.song) x.nho.batDietR = null; },
 };
 function dungDay(tr, x, B, phan) { B.dung = true; B.phan = phan; B.song = tr.t + 0.35; x.mienST = Math.max(x.mienST, 0.5); x.dots = {}; B.chu.nho.daCuu = true; tr.ngat(x, 'mon'); tr.bao('rgNga', { u: x.ben, x: x.x, z: x.z, giay: 0.35 }); }
@@ -37,7 +37,7 @@ export default {
       s1: { kieu: 'baoHoQ', ten: 'Bảo Hộ', phim: 'Q', tuThan: true, loai: 'phep', hoi: bac(13, 10), mana: 50, tung: 0.18, giay: 2, no: 2.2, khien: bac(90, 220), stNo: bac(80, 220), st: bac(80, 220), choang: bac(0.6, 0.9), thu: 0.14, di: 0.6 },
       s2: { kieu: 'phucSinh', ten: 'Phục Sinh', phim: 'E', tuThan: true, hoi: bac(14, 11), mana: 60, tung: 0.2, hoiCo: bac(0.18, 0.28), nenCo: bac(0.05, 0.08), hoiDoi: bac(0.12, 0.2), nenDoi: bac(0.04, 0.06), thu: 0.16, di: 0.6 },
       s3: { kieu: 'baoVeR', ten: 'Bảo Vệ', phim: 'F', luotDi: true, hoi: bac(15, 12), mana: 50, tung: 0.1, xa: 5, xaCo: 7, toc: 18, r: 3, giay: 3, giam: bac(0.25, 0.37), thu: 0.14 },
-      s4: { kieu: 'batDiet', ten: 'Bất Diệt', phim: 'R', tuThan: true, liLuc: true, hoi: [120, 105, 90], mana: 100, tung: 0.4, giay: 6, thuCo: [20, 30, 40], thu: 0.12, di: 0.2 },
+      s4: { kieu: 'batDiet', ten: 'Bất Diệt', phim: 'R', tuThan: true, liLuc: true, hoi: [120, 105, 90], mana: 100, tung: 0.4, giay: 6, thuCo: [30, 45, 60], hsMau: [0.4, 0.5, 0.6], hetMau: [0.35, 0.4, 0.45], thu: 0.12, di: 0.2 },
       p: { kieu: 'ganKetR', ten: 'Gắn Kết', phim: 'Shift', hoi: [12], mana: 0, tung: 0.12, xa: 4, dai: 4, toc: 17, rong: 0.6, choang: 0.6, thu: 0.14 },
     },
   },
@@ -54,7 +54,7 @@ export default {
       const f = co.reduce((x, v) => !x || kc(v, u) < kc(x, u) ? v : x, null); n.coGan = f; const canhCo = !!f && kc(f, u) < 6, g0 = 10 + 1.2 * u.cap;
       if (b && kc(b, u) < 6) { tr.congThu(u, 'lienKetR', g0, 0.05); tr.congThu(b, 'lienKetR', g0, 0.05); if (u.n.cungNhip) { tr.tangTocDanh(u, 'cungNhip', 0.15, 0.05); tr.tangTocDanh(b, 'cungNhip', 0.15, 0.05); } } else if (!b && canhCo) { tr.congThu(u, 'lienKetR', 0.4 * g0, 0.05); if (u.n.cungNhip) tr.tangTocDanh(u, 'cungNhip', 0.15, 0.05); }
       if (u.n.khaiCuoc && tr.t < 8) u.nhanh.push({ m: 0.15, t: 0.02 });
-      if (n.s4Het) { const c = bacC(u, 's4', u.gt.chieu.s4.thuCo); for (const x of n.duocCuu) if (x.mau > 0) tr.congThu(x, 'batDietR', c, 0.05); if (tr.t >= n.s4Het) { n.s4Het = 0; if (!n.daCuu) for (const x of n.duocCuu) if (x.mau > 0) tr.hoiMau(x, hsR(tr) * x.mauMax); tr.bao('rgHetCo', { u: u.ben, hoi: !n.daCuu }); } }
+      if (n.s4Het) { const c = bacC(u, 's4', u.gt.chieu.s4.thuCo); for (const x of n.duocCuu) if (x.mau > 0) tr.congThu(x, 'batDietR', c, 0.05); if (tr.t >= n.s4Het) { n.s4Het = 0; if (!n.daCuu) for (const x of n.duocCuu) if (x.mau > 0) tr.hoiMau(x, hsR(tr, u, 'hetMau') * x.mauMax); tr.bao('rgHetCo', { u: u.ben, hoi: !n.daCuu }); } }
     },
     nhan: (tr, u) => u.n.khaiCuoc && tr.t < 8 ? 1.15 : 1,
     giam: (tr, u) => trongVe(tr, u) ? 1 - bacC(u, 's3', u.gt.chieu.s3.giam) * (tr.doi2 ? 0.75 : 0.6) : 1,

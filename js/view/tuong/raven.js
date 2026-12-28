@@ -5,7 +5,7 @@ import { dungDai } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, noLon, kh } from '../danchung.js';
 import { danVach, loaNong } from '../sung.js';
-const DEN = 0x1f222e, LONG = 0x2f3650, LS = 0x54618c, AO = 0x6a7a9a, AD = 0x434e68, DA = 0xead0c0, TOC = 0x262b42, TS = 0x4a5a8c, DO = 0xff4a4a, TH = 0xaab4c8, V = 0xffc24a, GO = 0x5a4038, CAM = 0xff9a3c;
+const DEN = 0x1f222e, LONG = 0x262a38, LS = 0x3d4660, AO = 0x3f485c, AD = 0x2c3344, DA = 0xf0d4c2, TOC = 0x1b1d28, TS = 0x363f5c, DO = 0xff4a4a, TH = 0xaab4c8, V = 0xffc24a, GO = 0x5a4038, CAM = 0xff9a3c;
 doSang({ [TOC]: 1.2, [TS]: 1.4, [LONG]: 0.5, [LS]: 0.6, [TH]: 1 });
 const MAT = { p: [0, 0.234, 0.012], s: [0.222, 0.245, 0.226], matW: 0.24, matH: 0.17, trong: '#b87a1a', trongSang: '#ffe08a', no: '#ff6a5a', mayMau: '#1f222e', may: 0.05, miengY: 0.61, miengW: 0.14, nen(g) { g.fillStyle = 'rgba(40,46,80,.28)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 0.4, 0.13, 0.27, 0.12, 0, 0, 7); g.fill(); } } };   // quầng mắt thiếu ngủ
 /** Một chiếc lông quạ, chĩa xuống */

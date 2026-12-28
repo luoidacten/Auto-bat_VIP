@@ -48,7 +48,7 @@ export function taoMay(kho = 'vua') {
 /** Có đang nhầm một ảo ảnh là thật không. Mỗi ảo ảnh chỉ gieo một lần; địch thật vung chiêu trước mắt thì tỉnh ra */
 function biLua(tran, u, that, m, K) {
   let gan = null; for (const v of tran.vat) {
-    if (!v.ao || (v.u - u.ben) % 2 === 0 || v.het) continue; const q = (m.anh ??= new Map()).get(v.id) || { lua: tran.rnd() < K.lua, het: tran.t + 1.5 + tran.rnd() * 1.8 }; m.anh.set(v.id, q);
+    if (!v.ao || (v.u - u.ben) % 2 === 0 || v.het) continue; const q = (m.anh ??= new Map()).get(v.id) || { lua: tran.rnd() < K.lua + (v.nhuThat ? 0.17 : 0), het: tran.t + 1.5 + tran.rnd() * 1.8 }; m.anh.set(v.id, q);
     if (q.lua && !v.lo && that.gay?.c && that.gay.t > 0.12 && tran.thay(u, that)) q.het = Math.min(q.het, tran.t + K.px[0]);
     if (q.lua && !v.lo && tran.t < q.het && kc(u, v) < kc(u, that) + 1.5 && (!gan || kc(u, v) < kc(u, gan))) gan = v;
   } return gan;
@@ -112,7 +112,7 @@ export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, t
   const trong = m.loi === 'sanMep' ? 0.22 : tran.san.vuc ? MEP.giua : 0;
   const bui = tran.san.bui && kc(u, d) > 3 ? (m.loi === 'rinhRap' || u.mau < 0.4 * u.mauMax ? 0.5 : 0.12) : 0, ban = tran.bans(u), gian = tran.nao?.[u.phe]?.gianMin || 1.8, khac = ban.length || tran.doi2 ? tran.dichs(u).filter(e => e !== that(d)) : [], xaBan = u.gt.danh.xa;
   const B = tran.sapVo || tran.bien, W = B.w, H = B.h, vuc = u.vq ? null : tran.san.vuc, dayDuoc = vuc && ((m.hoi.s3 || 0) < tran.t + 0.5 || (m.hoi.p || 0) < tran.t + 0.5 || tran.dan.some(p => p.day)), xa = goc(d, u), k0 = kc(u, d);
-  const da = tran.da.filter(o => o.t > 0.3 && kc(o, u) < 3.2), R = tran.lua === null || u.vq ? 99 : tran.lua - 0.9;
+  const da = tran.da.filter(o => o.t > 0.3 && kc(o, u) < 3.2), R = tran.lua === null || (u.vq && !u.vq.cot) ? 99 : tran.lua - 0.9;
   const sg = tran.song && tran.song.t > 0.3 ? tran.song : null, ds = sg ? tran.san.song.rong / 2 + 0.6 : 0, bai = tran.vat.filter(v => v.nguy && (v.u - u.ben) % 2 && (v.loai !== 'nguyDoan' || (v.t > (m.px || 0.25) && !m.bo)) && kcBai(v, u) < v.nguy + 2.5), nguyDa = da.some(o => kc(o, u) < o.r + 0.5) || bai.some(v => kcBai(v, u) < v.nguy + 0.5) || (sg && Math.abs(u.z - sg.z) < ds), nguyLua = hyp(u.x, u.z) > R;
   if (tran.san.tuong && !u.vq && cuLy < k0 + 0.6 && !tranhDuong) { const e = toi || d, thap = !!toi || k0 > cuLy + 0.5, v = (thap || !xaBan || tran.biChan(u, d, 0.1)) && vongTuong(tran, u, e, thap); if (v) toi = v; }                     // tường dài chắn đường: vòng qua đầu tường
   let tot = null, diem = (toi ? kc(u, toi) < 0.3 : Math.abs(k0 - cuLy) < 0.25) && !vong && !tranhDuong && !nguyDa && !nguyLua ? -0.15 : -1e9;
@@ -123,7 +123,7 @@ export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, t
     if (v) { s -= hyp(v.x - p.x, v.z - p.z) * 1.2; p.x = v.x; p.z = v.z; }
     s -= toi ? kc(p, toi) * 1.1 : Math.abs(kc(p, d) - cuLy) * 1.1;
     if (vuc) {                                                                   // giữ khoảng cách với mép lớn hơn quãng đẩy của địch, trừ khi địch hết chiêu đẩy
-      const l = vuc === 'nua' ? Math.min(H - p.z, p.z > 0 ? W - Math.abs(p.x) : 99) : Math.min(W - Math.abs(p.x), H - Math.abs(p.z)), can = Math.min(dayDuoc ? MEP.giu : MEP.sat, H * 0.45); if (l < can) s -= (can - l) * MEP.nang; if (l < 0.35) s -= 2 + (0.35 - l) * 6;
+      const l = vuc === 'nua' ? Math.min(H - p.z, p.z > 0 ? W - Math.abs(p.x) : 99) : Math.min(W - Math.abs(p.x), H - Math.abs(p.z)), can = tran.lap.length && tran.trenLap({ x: p.x, z: p.z, phe: u.phe }, 0.6) ? 0 : Math.min(dayDuoc ? MEP.giu : MEP.sat, H * 0.45); if (l < can) s -= (can - l) * MEP.nang; if (l < 0.35 && can) s -= 2 + (0.35 - l) * 6;
       for (const q of tran.may) if (!q.hoi && kc(p, q) < 1.3) s -= vong && kc(u, d) < MEP.maySo ? -MEP.mayVao : MEP.mayNe;        // bệ mây: bị dí thì nhảy vào, không thì tránh
     }
     if (vong) {

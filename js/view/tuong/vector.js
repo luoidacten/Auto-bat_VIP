@@ -4,7 +4,7 @@ import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, mangSan, noLon, kh, chon } from '../danchung.js';
-const C1 = 0x40e0ff, CD = 0x1a8fb8, TR = 0xf3f6fb, XA = 0xc6d2e2, DEN = 0x26293a, TOC = 0x5a3f6e, TD = 0x402c54, DA = 0xe8bc9a, CAM = 0xff9a3a, TH = 0xb4c0d2, TIM = 0x7a5cff;
+const C1 = 0x40e0ff, CD = 0x1a8fb8, TR = 0xf3f6fb, XA = 0xc6d2e2, DEN = 0x26293a, TOC = 0x3a2c34, TD = 0x261e26, DA = 0xe8bc9a, CAM = 0xff9a3a, TH = 0xb4c0d2, TIM = 0x7a5cff;
 doSang({ [TOC]: 1.6, [TD]: 1.2, [TH]: 1, [C1]: 0.6 });
 const MAT = { p: [0, 0.236, 0.012], s: [0.222, 0.247, 0.226], matW: 0.24, matH: 0.22, trong: '#1a7fa8', trongSang: '#a0f4ff', no: '#e0ffff', mayMau: '#402c54', may: 0.06, miengY: 0.61, miengW: 0.17 };
 const CT = ['λ=hc/E', 'E=mc²', 'F=ma', '∮B·dl', 'Δx→0', 'θ=0°'], khoCT = new Map();
@@ -53,6 +53,8 @@ export default {
   },
   vat: { vucTu(C, v) { const m = mangSan(v.r, CD, C1, { n: 6, rang: 0, mo: 0.28 }), luoiO = new THREE.Group(); for (let i = -3; i < 4; i++) for (const q of [0, 1]) { const x = i * v.r / 3.6, l = 2 * Math.sqrt(Math.max(0, v.r * v.r - x * x)) * 0.95, b = new THREE.Mesh(new THREE.PlaneGeometry(q ? l : 0.05, q ? 0.05 : l), new THREE.MeshBasicMaterial({ color: C1, transparent: true, opacity: 0.6, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.position.set(q ? 0 : x, 0.05, q ? x : 0); luoiO.add(b); } m.g.add(luoiO); return { g: m.g, cap(dt, w) { const k = Math.min(1, w.t * 5) * Math.min(1, (w.song - w.t) * 3); m.dat(k); for (const b of luoiO.children) b.material.opacity = (0.4 + 0.25 * Math.sin(w.t * 9)) * k; if (Math.random() < 0.12) C.he.hinh('sao4', C1, w.x + kh(-0.7, 0.7) * w.r, 0.2, w.z + kh(-0.7, 0.7) * w.r, 0.5, { song: 0.25 }); } }; } },
   xl: {
+    /** Giữ thêm: pháo tụ tới mức hai */
+    vcTuThem(e, u, d, C) { C.keu('tichDay'); C.chu(u, 'TỤ THÊM', '#9af4ff', 0.8); for (let i = 0; i < 3; i++) C.he.vong(u.x + Math.sin(u.g) * 0.9, u.z + Math.cos(u.g) * 0.9, 0.3, C1, { song: 0.4, r0: 1.6, tre: i * e.giay / 3 }); },
     vcTia(e, u, d, C) {
       C.keu('laser'); const r = e.manh ? 0.12 : 0.066, x = u.x + Math.sin(e.huong) * e.dai, z = u.z + Math.cos(e.huong) * e.dai; cotTia(C, u.x, u.z, e.huong, Math.max(0.3, e.dai - 0.9), r, e.manh ? 0x9af4ff : C1); C.he.hinh('sao4', C1, u.x + Math.sin(e.huong) * 0.95, 1.12, u.z + Math.cos(e.huong) * 0.95, e.manh ? 1.1 : 0.7, { song: 0.09 });
       if (e.trung) { C.he.hinh('sao4', 0xffffff, x, 1.12, z, 0.7, { song: 0.12 }); C.he.hinh('khoi', 0x565d72, x, 1.2, z, 0.35, { song: 0.4, mo: 0.6 }); if (Math.random() < 0.35) congThuc(C, x, 1.6, z); } else C.he.hinh('sao4', C1, x, 1.12, z, 0.6, { song: 0.12 });

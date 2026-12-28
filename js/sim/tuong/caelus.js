@@ -18,7 +18,7 @@ export default {
       s1: { kieu: 'maTran', ten: 'Ma Trận', phim: 'Q', loai: 'phep', hoi: bac(12, 9), mana: 60, tung: 0.14, xa: 8, vungXa: 2.5, bao: 0.6, choang: 0.9, st: bac(70, 210), smpt: 0.55, thu: 0.14 },
       s2: { kieu: 'phanXaC', ten: 'Phản Xạ Lượng Tử', phim: 'E', loai: 'phep', hoi: bac(14, 10), mana: 50, tung: 0.05, giay: 2, st: bac(60, 180), smpt: 0.4, thu: 0.08, tuThan: true, di: 0.6 },
       s3: { kieu: 'tiaRa', ten: 'Tia Phân Rã', phim: 'F', loai: 'phep', hoi: bac(9, 7), mana: 60, tung: 0.5, dai: 10, rong: 0.35, st: bac(90, 250), smpt: 0.75, thu: 0.22, di: 0.25 },
-      s4: { kieu: 'nghichDao', ten: 'Nghịch Đảo', phim: 'R', loai: 'phep', hoi: [110, 95, 80], mana: 100, tung: 0.12, tamXa: 8, bao: 0.5, hoiLai: [0.5, 0.65, 0.8], st: [250, 375, 500], smpt: 0.8, thu: 0.16 },
+      s4: { kieu: 'nghichDao', ten: 'Nghịch Đảo', phim: 'R', loai: 'phep', hoi: [110, 95, 80], mana: 100, tung: 0.12, tamXa: 8, bao: 0.5, hoiLai: [0.7, 0.85, 1], st: [420, 630, 840], smpt: 1.3, thu: 0.16 },
     },
   },
   tn: u => [{ n: Math.floor(u.nho.diem / 10), max: 10, mau: u.nho.diem >= 100 ? '#ffe14d' : '#4ad0ff' }],

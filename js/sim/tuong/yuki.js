@@ -44,7 +44,7 @@ export default {
       s1: { kieu: 'theCung', ten: 'Thế Cung', phim: 'Q', loai: 'phep', hoi: bac(10, 7), mana: 45, tung: 0.06, giay: 5, so: 3, mui: bac(0.45, 0.6), st: bac(0, 0), thu: 0.04, tuThan: true, di: 1 },
       s2: { kieu: 'bangHoa', ten: 'Băng Hóa', phim: 'E', loai: 'phep', hoi: bac(12, 9), mana: 55, tung: 0.03, truot: 3.5, truotGiay: 0.34, khiDai: 3.5, khiRong: 0.6, nuaBang: 0.6, giayBang: 4, dai: 8, rong: 0.3, tocDan: 19, st: bac(80, 220), smpt: 0.55, choang: bac(0.6, 0.9), be: bac(0.12, 0.24), thu: 0.16 },
       s3: { kieu: 'khienTru', ten: 'Khiên Băng · Trụ Băng', phim: 'F', loai: 'phep', giu: true, haiKieu: 'chạm nhanh là Khiên Băng chặn đạn, giữ rồi thả là Trụ Băng hất địch và đưa Yuki lên trời', hoi: bac(14, 11), mana: 50, tich: 0.25, cham: 0, thu: 0.05, tuThan: true, khien: bac(70, 200), giay: 3, vungXa: 2, bao: 1, st: bac(70, 190), smpt: 0.5 },
-      s4: { kieu: 'bangLong', ten: 'Băng Long Vọng Nguyệt', phim: 'R', loai: 'phep', giu: true, luotDi: true, hoi: [110, 95, 80], mana: 100, tung: 0.04, lui: 3, tich: 2.5, cham: 1, dai: 16, rong: 0.6, rong0: 0.6, rong1: 1.2, tocDan: 27, st: [280, 360, 440], stDay: [600, 800, 1000], smpt: 0.9, smptDay: 1.7, moiTen: 0.06, bao: 4, thu: 0.35, ne: true },
+      s4: { kieu: 'bangLong', ten: 'Băng Long Vọng Nguyệt', phim: 'R', loai: 'phep', giu: true, luotDi: true, hoi: [110, 95, 80], mana: 100, tung: 0.04, lui: 3, tich: 2.5, cham: 1, dai: 16, rong: 0.6, rong0: 0.6, rong1: 1.2, tocDan: 27, st: [300, 400, 500], stDay: [700, 1000, 1300], smpt: 1, smptDay: 2.1, moiTen: 0.06, bao: 4, thu: 0.35, ne: true },
     },
   },
   tn: u => { const n = u.nho, r = []; if (n.the > 0) r.push({ n: n.the, max: u.n.bonDon ? 4 : 3, mau: '#8ff0ff' }); else if (u.cau) r.push({ chu: '❄', mau: '#2a9ab0' }); return r; },
@@ -109,6 +109,7 @@ export default {
     9: [{ id: 'xuyenBang', ten: 'Xuyên Băng', mota: 'Địch đủ 5 Tên: đòn thường bỏ qua 20% kháng phép' }, { id: 'lonThem', ten: 'Lộn Thêm', mota: 'Trên không bắn 6 mũi, đáp trong 5 đv' }, { id: 'dongBangY', ten: 'Đóng Băng', mota: 'Đủ 5 Tên thì trói 0.7s (mỗi mục tiêu 8s một lần)' }],
     12: [{ id: 'nganMui', ten: 'Ngàn Mũi', mota: 'Thế Cung không giới hạn số đòn trong 5s, mỗi mũi còn 40%' }, { id: 'haiLaBua', ten: 'Hai Lá Bùa', mota: 'Khiên Băng và Trụ Băng hồi chiêu riêng' }, { id: 'rongQuay', ten: 'Rồng Quay Đầu', mota: 'Mũi tên S4 tới cuối đường thì bay ngược lại, 50% sát thương' }],
   },
+  dangO: (u, k) => k === 's3' && u.gay?.ten === 's3' && u.gay.t > 0.25 ? 'tru' : undefined,                                // giữ đủ lâu thì ô chiêu đổi sang hình Trụ Băng
   lenh: { ten: 'Lên trời đi!', hinh: '❄️', chieu: 's3', mota: 'Dậm bùa Trụ Băng' },
   may: { loi: ['thaDieu', 'canBang'], phep: ['tocBien', 'hoiMau'], nhanh: { 3: [0, 2], 6: [0, 1], 9: [0, 1], 12: [0, 1] } },
   nghi: nghiChung({

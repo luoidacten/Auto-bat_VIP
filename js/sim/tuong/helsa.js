@@ -4,7 +4,7 @@ import { hetDa, bac, noTron, truot, hen, baoVung, diemNgam, huongLuot, trongSan 
 import { nghiChung, dangRaChieu, anToan, xaTuong } from '../maychung.js';
 const cuoi = (tr, u) => u.nho.s4 > tr.t, coDau = (tr, u, d) => { const D = d.nho.dauHs; return D && D.u === u.ben && D.het > tr.t ? D : null; }, bacC = (u, k, a) => a[Math.max(0, u.capC[k] - 1)];
 /** Còn dưới bao nhiêu phần máu thì Helsa kết liễu luôn */
-const nguong = (tr, u) => u.capC.s2 > 0 ? Math.min(u.n.hanhQuyetH ? 0.12 : 0.08, 0.04 + 0.0001 * u.cs.smpt) + (cuoi(tr, u) ? bacC(u, 's4', [0.02, 0.03, 0.04]) : 0) : 0;
+const nguong = (tr, u) => u.capC.s2 > 0 ? Math.min(u.n.hanhQuyetH ? 0.12 : 0.08, 0.04 + 0.0001 * u.cs.smpt) + (cuoi(tr, u) ? bacC(u, 's4', [0.04, 0.06, 0.08]) : 0) : 0;
 /** Diệt Quỷ: địch dưới nửa máu, rồi dưới một phần tư. Cộng thêm vào mọi nguồn khác */
 const DIET = [null, { khoa: 0.1, cat: 0.1 }, { khoa: 0.3, cat: 0.25 }];
 /** Hồi máu và giáp ảo bị cắt [thường, trong Không Khoan Nhượng]: còn dấu trên người, trúng Phán Quyết hoặc dấu nổ */
@@ -18,7 +18,7 @@ function dietQuy(tr, u, d) {
 }
 /** Dấu hết giờ: nổ lại một phần những gì Helsa đã gây ra */
 function noDau(tr, u, d) {
-  const D = d.nho.dauHs; if (!D) return; d.nho.dauHs = null; if (d.mau <= 0) return; const st = D.gom * (d.mau < 0.5 * d.mauMax ? 0.4 : 0.25) * (u.n.anLay && !tr.doi2 ? 1.2 : 1); tr.bao('hsVo', { u: u.ben, d: d.ben, x: d.x, z: d.z, to: st > 150 }); catHS(tr, u, d, 'chieu', 4); khoaHS(tr, u, d); if (st < 1) return;
+  const D = d.nho.dauHs; if (!D) return; d.nho.dauHs = null; if (d.mau <= 0) return; const st = D.gom * ((d.mau < 0.5 * d.mauMax ? 0.4 : 0.25) + (cuoi(tr, u) ? 0.15 : 0)) * (u.n.anLay && !tr.doi2 ? 1.2 : 1); tr.bao('hsVo', { u: u.ben, d: d.ben, x: d.x, z: d.z, to: st > 150 }); catHS(tr, u, d, 'chieu', 4); khoaHS(tr, u, d); if (st < 1) return;
   tr.satThuong(u, d, st, 'phep', { chieu: 'mon' }); if (u.n.anLay) for (const e of tr.dichs(u)) if (e !== d && kc(e, d) < 2 + e.r) tr.satThuong(u, e, st * 0.5, 'phep', { chieu: 'mon' });
 }
 function danDau(tr, u, d) { if (coDau(tr, u, d)) noDau(tr, u, d); if (d.mau <= 0) return; d.nho.dauHs = { u: u.ben, het: tr.t + 5, gom: 0, m: bacC(u, 's1', bac(0.08, 0.14)) }; catHS(tr, u, d, 'dau', 0.1); tr.bao('hsDau', { u: u.ben, d: d.ben, giay: 5 }); }
@@ -32,7 +32,7 @@ export default {
       s1: { kieu: 'dauTaMa', ten: 'Dấu Tà Ma', phim: 'Q', loai: 'phep', hoi: bac(10, 8), mana: 50, tung: 0.16, dai: 8, rong: 0.3, tocDan: 18, st: bac(60, 180), smpt: 0.5, cham: 0.25, thu: 0.12, di: 0.6 },
       s2: { kieu: 'phanQuyetHs', ten: 'Phán Quyết', phim: 'E', loai: 'phep', hoi: bac(12, 9), mana: 55, tung: 0.18, xa: 7, vungXa: 1.8, st: bac(70, 210), smpt: 0.55, giam: bac(0.15, 0.25), thu: 0.14, di: 0.5 },
       s3: { kieu: 'nhaoLon', ten: 'Nhào Lộn', phim: 'F', luotDi: true, tuThan: true, hoi: bac(10, 7), mana: 40, tung: 0.02, dai: 3, thu: 0.04, them: bac(15, 35), smpt: 0 },
-      s4: { kieu: 'khongKhoan', ten: 'Không Khoan Nhượng', phim: 'R', tuThan: true, hoi: [100, 85, 70], mana: 100, tung: 0.3, giay: 8, nhanh: [0.15, 0.22, 0.3], thu: 0.1, di: 0.6 },
+      s4: { kieu: 'khongKhoan', ten: 'Không Khoan Nhượng', phim: 'R', tuThan: true, hoi: [100, 85, 70], mana: 100, tung: 0.3, giay: 8, nhanh: [0.3, 0.4, 0.5], thu: 0.1, di: 0.6 },
       p: { kieu: 'voHinhH', ten: 'Vô Hình', phim: 'Shift', tuThan: true, giuTang: true, hoi: [24], mana: 0, tung: 0.04, giay: 2, thu: 0.04, di: 1 },
     },
   },

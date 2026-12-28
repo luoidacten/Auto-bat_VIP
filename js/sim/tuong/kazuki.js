@@ -16,7 +16,7 @@ export default {
       s1: { kieu: 'taTram', ten: 'Tả Trảm', phim: 'Q', luot: 3, cach: 0.12, hoi: bac(5, 4), mana: 6, tung: 0.08, tam: 2.2, goc: 90, st: bac(45, 125), smvl: 0.4, di: 0.4, thu: 0.14 },
       s2: { kieu: 'huuTram', ten: 'Hữu Trảm', phim: 'E', luot: 3, cach: 0.12, hoi: bac(7, 5), mana: 9, tung: 0.12, tam: 2.6, goc: 150, st: bac(60, 160), smvl: 0.55, di: 0.3, thu: 0.18 },
       s3: { kieu: 'kiemQuyet', ten: 'Kiếm Thế Quyết', phim: 'F', hoi: bac(7, 5), mana: 22, tung: 0.12, st: bac(70, 190), smvl: 0.6, toc: 26, rong: 0.55, dai: 4, thu: 0.2 },
-      s4: { kieu: 'tramVuc', ten: 'Vạn Cảnh Trảm Vực', phim: 'R', luotDi: true, hoi: [90, 75, 60], mana: 0, tung: 0.3, dai: 6, rong: 0.6, toc: 32, vungR: 3, giay: 4, st: [250, 400, 550], smvl: 1, thu: 0.2 },
+      s4: { kieu: 'tramVuc', ten: 'Vạn Cảnh Trảm Vực', phim: 'R', luotDi: true, hoi: [90, 75, 60], mana: 0, tung: 0.3, dai: 6, rong: 0.6, toc: 32, vungR: 3, giay: 4, st: [300, 450, 600], smvl: 1.1, no: [250, 375, 500], noSmvl: 0.8, thu: 0.2 },
       p: { kieu: 'nghichTram', ten: 'Nghịch Trảm', phim: 'Shift', theThu: true, hoi: [14], mana: 0, tung: 0.01, giay: 0.6, khung: 0.4, st0: 60, stCap: 10, smvl: 0.4, choang: 0.8, thu: 0.12, tuThan: true },
     },
   },
@@ -48,7 +48,7 @@ export default {
     tramVuc(tr, u, g, yd, d) {
       const c = g.c; if (hetDa(g)) { g.pha = 'lao'; g.t = 0; g.tam = null; u.no = 1.2; tr.bao('kaThe', { u: u.ben, the: 'S4', huong: u.g }); } if (g.pha !== 'lao') return; canPha(u); if (!luotQua(tr, u, g, c, t => { g.tam = { x: t.x, z: t.z }; })) return;
       const p = g.tam || diem(u, u.g, -1.5), st = tr.stChieu(u, 's4') / 16; let nhipV = 0, da = 0; tr.bao('kaVuc', { u: u.ben, x: p.x, z: p.z, r: c.vungR });
-      tr.themVat({ loai: 'tramVuc', u: u.ben, x: p.x, z: p.z, r: c.vungR, nguy: c.vungR, nguyNang: 1.4, song: c.giay + 0.05, dat: false, buoc(t, v) {
+      tr.themVat({ loai: 'tramVuc', u: u.ben, x: p.x, z: p.z, r: c.vungR, nguy: c.vungR, nguyNang: 1.4, song: c.giay + 0.05, dat: false, tan(t, v) { const n = c.no[u.capC.s4 - 1] + c.noSmvl * u.cs.smvl; t.bao('kaTra', { u: u.ben, x: p.x, z: p.z, r: c.vungR }); noTron(t, u, p.x, p.z, c.vungR, n, { loai: 'vl', chieu: 's4' }); }, buoc(t, v) {
         if ((nhipV += DT) < 0.25) return; nhipV = 0; for (const d of t.quetTrung(u, { x: v.x, z: v.z, r: c.vungR }, st, { quaCot: true }) || []) { if (!t.mien(d)) d.camLuot = Math.max(d.camLuot, 0.3); t.satThuong(u, d, st, 'vl', { chieu: 's4', huong: goc(v, d) }); if (u.n.doanKhong && !(da & 1 << d.ben) && d.mau < 0.4 * d.mauMax) { da |= 1 << d.ben; t.choang(d, 0.8); } }
       } }); tr.thuChieu(u, g);
     },

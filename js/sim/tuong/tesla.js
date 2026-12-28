@@ -35,7 +35,7 @@ export default {
       s1: { kieu: 'camCotT', ten: 'Cắm Cột', phim: 'Q', loai: 'phep', luot: 2, cach: 0.35, hoi: bac(7, 5), mana: 45, tung: 0.16, xa: 6, vungXa: 1.5, st: bac(60, 180), smpt: 0.5, thu: 0.12, di: 0.5 },
       s2: { kieu: 'luoiDienT', ten: 'Lưới Điện', phim: 'E', loai: 'phep', hoi: bac(11, 8), mana: 55, tung: 0.14, giay: 2.5, st: bac(70, 190), smpt: 0.45, thu: 0.16, tuThan: true, di: 0.4 },
       s3: { kieu: 'doiCotT', ten: 'Dời Cột', phim: 'F', loai: 'phep', luotDi: true, hoi: bac(14, 10), mana: 50, tung: 0.08, xa: 9, no: 2.5, day: 1.5, st: bac(60, 180), smpt: 0.2, thu: 0.08, tuThan: true },
-      s4: { kieu: 'baoDienTu', ten: 'Bão Điện Từ', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 100, tung: 0.35, giay: 4, st: [300, 450, 600], smpt: 1, thu: 0.2, tuThan: true, di: 0.3 },
+      s4: { kieu: 'baoDienTu', ten: 'Bão Điện Từ', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 100, tung: 0.35, giay: 4, st: [450, 675, 900], smpt: 1.5, set: [60, 90, 120], setSmpt: 0.15, thu: 0.2, tuThan: true, di: 0.3 },
     },
   },
   tn: u => [{ n: u.nho.soCot || 0, max: maxCot(u), mau: '#7fd4ff' }],
@@ -65,7 +65,7 @@ export default {
     },
     baoDienTu(tr, u, g, y, d) {
       if (!hetDa(g)) return; const c = g.c, st = tr.stChieu(u, 's4') / 8, giay = u.n.baoDai ? 6 : c.giay; u.no = giay; u.nho.baoHet = tr.t + giay; if (d.mau > 0 && !(d.vang > 0)) camCot(tr, u, diem(d, goc(u, d) + (tr.rnd() < 0.5 ? -1 : 1) * 1.1, 1.7), 1); tr.bao('teBao', { u: u.ben, x: u.x, z: u.z, giay });
-      tr.themVat({ loai: 'baoDienT', u: u.ben, x: u.x, z: u.z, song: giay, dat: false, moc: 0.3, buoc(t, v) { const ds = cot(t, u); v.ds = ds; v.trong = ds.length > 0 && d.mau > 0 && !(d.vang > 0) && trongLuoi(ds, d); if (v.trong && !t.mien(d)) d.cham.push({ m: 0.3, t: 0.03 }); if ((v.moc -= DT) > 0) return; v.moc = 0.5; if (v.trong) { t.bao('teBaoTrung', { u: u.ben, x: d.x, z: d.z }); t.satThuong(u, d, st, 'phep', { chieu: 's4' }); } } }); tr.thuChieu(u, g);
+      tr.themVat({ loai: 'baoDienT', u: u.ben, x: u.x, z: u.z, song: giay, dat: false, moc: 0.3, tan(t) { const ds = cot(t, u); if (!ds.length || u.mau <= 0) return; const trong = d.mau > 0 && !(d.vang > 0) && trongLuoi(ds, d), s1 = c.set[Math.max(0, u.capC.s4 - 1)] + c.setSmpt * u.cs.smpt; t.bao('teSetCuoi', { u: u.ben, ds: ds.map(v => [v.x, v.z]), x: d.x, z: d.z, trong }); if (trong) for (const v of ds) t.satThuong(u, d, s1, 'phep', { chieu: 's4', huong: goc(v, d) }); }, buoc(t, v) { const ds = cot(t, u); v.ds = ds; v.trong = ds.length > 0 && d.mau > 0 && !(d.vang > 0) && trongLuoi(ds, d); if (v.trong && !t.mien(d)) d.cham.push({ m: 0.3, t: 0.03 }); if ((v.moc -= DT) > 0) return; v.moc = 0.5; if (v.trong) { t.bao('teBaoTrung', { u: u.ben, x: d.x, z: d.z }); t.satThuong(u, d, st, 'phep', { chieu: 's4' }); } } }); tr.thuChieu(u, g);
     },
   },
   nhanh: {

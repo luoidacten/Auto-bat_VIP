@@ -1,10 +1,10 @@
 // VALERIUS, mẫu tạm. Màu và dáng theo TAO_HINH_VALERIUS_ELARA.md.
-import { THREE, luoi, gop, toon, doSang, hop, cau, tru, nang, tam, tien } from './toon.js';
+import { THREE, luoi, gop, toon, doSang, hop, cau, tru, nang, non, tam, tien } from './toon.js';
 import { ganMat } from './mat.js';
 import { dungKhung, dungDai, tuThe } from './rig.js';
-const X = 0x5aa9ff, XD = 0x24406e, TH = 0xd5dde8, V = 0xffcf5a, DA = 0xd9a27e, TOC = 0x3b2a24, X2 = 0x3f86d8;
+const X = 0x7d8797, XD = 0x34466a, TH = 0xd3d9e2, V = 0xd9a93c, DA = 0xd9a27e, TOC = 0x4a3122, X2 = 0x5a6474;
 
-doSang({ [X]: 0.75, [X2]: 0.6, [TH]: 1, [V]: 1, 0xa9b6c8: 0.8, 0x2f2a33: 0.3, [TOC]: 2 });
+doSang({ [X]: 1, [X2]: 0.9, [TH]: 1, [V]: 1, 0xa9b6c8: 0.8, 0x2f2a33: 0.3, [TOC]: 2 });
 const MAT = {
   p: [0, 0.24, 0.012], s: [0.236, 0.258, 0.241], matW: 0.225, matH: 0.215, trong: '#2a5fae', trongSang: '#7fc0ff', no: '#ffd45e', mayMau: '#3b2a24', may: 0.075, miengY: 0.63, miengW: 0.2,
   nen(g) { g.fillStyle = '#3b2a24'; g.beginPath(); g.moveTo(-0.34, 0.5); g.quadraticCurveTo(-0.2, 0.36, 0, 0.43); g.quadraticCurveTo(0.2, 0.36, 0.34, 0.5); g.lineTo(0.3, 0.8); g.lineTo(-0.3, 0.8); g.fill(); },
@@ -14,7 +14,7 @@ const MAT = {
 export const DANG_KHIEN = [[0, 0.6], [0.24, 0.57], [0.4, 0.46], [0.4, 0.1], [0.32, -0.22], [0.17, -0.5], [0, -0.66], [-0.17, -0.5], [-0.32, -0.22], [-0.4, 0.1], [-0.4, 0.46], [-0.24, 0.57]];
 
 export function dungValerius() {
-  const kh = dungKhung({ hongY: 0.72, dui: 0.32, ong: 0.32, vaiX: 0.36, vaiY: 0.32, co: 0.4, tay: 0.26, cang: 0.25, chanX: 0.17 }, X), { k, chat } = kh;
+  const kh = dungKhung({ hongY: 0.72, dui: 0.32, ong: 0.32, vaiX: 0.36, vaiY: 0.32, co: 0.4, tay: 0.26, cang: 0.25, chanX: 0.17 }, 0x5aa9ff), { k, chat } = kh;
   const gan = (j, ds, o) => { const m = luoi(ds, chat, o); k[j].add(m); return m; };
   gan('hong', [
     [hop(0.5, 0.24, 0.36), XD], [hop(0.54, 0.09, 0.4), 0x2f2a33, { p: [0, 0.09, 0] }], [hop(0.13, 0.12, 0.06), V, { p: [0, 0.09, 0.21] }],
@@ -24,7 +24,7 @@ export function dungValerius() {
   gan('nguc', [
     [hop(0.66, 0.42, 0.44, 0.2), X, { p: [0, 0.17, 0] }], [hop(0.5, 0.16, 0.38, 0.15), X2, { p: [0, -0.05, 0] }],
     [hop(0.3, 0.3, 0.08, 0.2), X, { p: [0.155, 0.2, 0.2], r: [-0.06, 0.16, 0] }], [hop(0.3, 0.3, 0.08, 0.2), X, { p: [-0.155, 0.2, 0.2], r: [-0.06, -0.16, 0] }],
-    [hop(0.62, 0.05, 0.47), TH, { p: [0, 0.38, 0] }], [tru(0.15, 0.2, 0.12), TH, { p: [0, 0.41, 0] }], [hop(0.1, 0.1, 0.05), V, { p: [0.24, 0.35, 0.22] }], [hop(0.1, 0.1, 0.05), V, { p: [-0.24, 0.35, 0.22] }],
+    [hop(0.62, 0.05, 0.47), V, { p: [0, 0.38, 0] }], [tru(0.15, 0.2, 0.12), X, { p: [0, 0.41, 0] }], [hop(0.05, 0.3, 0.03), V, { p: [0, 0.2, 0.245] }], [hop(0.2, 0.05, 0.03), V, { p: [0, 0.26, 0.245] }], [hop(0.05, 0.05, 0.4), V, { p: [0.31, 0.17, 0] }], [hop(0.05, 0.05, 0.4), V, { p: [-0.31, 0.17, 0] }], [hop(0.1, 0.1, 0.05), V, { p: [0.24, 0.35, 0.22] }], [hop(0.1, 0.1, 0.05), V, { p: [-0.24, 0.35, 0.22] }],
   ]);
   gan('dau', [
     [tru(0.11, 0.12, 0.14), DA, { p: [0, 0.02, 0] }], [cau(0.235), DA, { p: [0, 0.24, 0.01], s: [0.95, 1.05, 0.98] }], [hop(0.29, 0.16, 0.24, 0.25), DA, { p: [0, 0.12, 0.05] }],
@@ -33,10 +33,10 @@ export function dungValerius() {
     [cau(0.045, 8, 6), DA, { p: [0.23, 0.22, 0] }], [cau(0.045, 8, 6), DA, { p: [-0.23, 0.22, 0] }], [hop(0.045, 0.08, 0.05, 0.3), 0xcf9570, { p: [0, 0.2, 0.255] }],
     [hop(0.05, 0.2, 0.09, 0.2), TOC, { p: [0.225, 0.2, 0.07] }], [hop(0.05, 0.2, 0.09, 0.2), TOC, { p: [-0.225, 0.2, 0.07] }], [hop(0.08, 0.05, 0.2, 0.3), TOC, { p: [0.09, 0.495, 0.03], r: [-0.45, 0.2, 0] }], [hop(0.07, 0.05, 0.2, 0.3), TOC, { p: [-0.07, 0.5, 0.02], r: [-0.45, -0.15, 0] }],
   ]);
-  const vai = (r) => [[tien([[0, r * 0.75], [r * 0.6, r * 0.6], [r, r * 0.12], [r * 1.02, -r * 0.18], [r * 0.9, -r * 0.2]], 8), X], [tien([[r * 0.93, -r * 0.12], [r * 1.08, -r * 0.12], [r * 1.08, -r * 0.34], [r * 0.93, -r * 0.34], [r * 0.93, -r * 0.12]], 8), TH]];
+  const vai = (r) => [[tien([[0, r * 0.75], [r * 0.6, r * 0.6], [r, r * 0.12], [r * 1.02, -r * 0.18], [r * 0.9, -r * 0.2]], 8), X], [tien([[r * 0.93, -r * 0.12], [r * 1.08, -r * 0.12], [r * 1.08, -r * 0.34], [r * 0.93, -r * 0.34], [r * 0.93, -r * 0.12]], 8), V]];
   gan('vt', [[nang(0.1, 0.14), XD, { p: [0, -0.13, 0] }], ...vai(0.25).map(([g, m]) => [g, m, { p: [0.05, 0.05, 0], r: [0, 0, -0.28] }]), [tien([[0, 0.13], [0.14, 0.08], [0.2, -0.05], [0.19, -0.06]], 8), X, { p: [0.09, 0.17, 0], r: [0, 0, -0.4] }]]);
   gan('vp', [[nang(0.1, 0.14), XD, { p: [0, -0.13, 0] }], ...vai(0.175).map(([g, m]) => [g, m, { p: [-0.02, 0.03, 0], r: [0, 0, 0.28] }])]);
-  for (const j of ['kt', 'kp']) gan(j, [[hop(0.19, 0.24, 0.2, 0.2), X, { p: [0, -0.13, 0] }], [hop(0.22, 0.06, 0.23, 0.2), TH, { p: [0, -0.03, 0] }]]);
+  for (const j of ['kt', 'kp']) gan(j, [[hop(0.19, 0.24, 0.2, 0.2), X, { p: [0, -0.13, 0] }], [hop(0.22, 0.06, 0.23, 0.2), V, { p: [0, -0.03, 0] }], [hop(0.21, 0.035, 0.22, 0.2), V, { p: [0, -0.24, 0] }]]);
   for (const j of ['tt', 'tp']) gan(j, [[hop(0.17, 0.18, 0.19, 0.25), 0x2f2a33, { p: [0, -0.06, 0] }]]);
   for (const j of ['dt', 'dp']) gan(j, [[nang(0.13, 0.16), XD, { p: [0, -0.15, 0] }], [hop(0.2, 0.2, 0.1, 0.2), X, { p: [0, -0.14, 0.1] }]]);
   for (const j of ['gt', 'gp']) gan(j, [[hop(0.2, 0.28, 0.21, 0.2), X, { p: [0, -0.16, 0] }], [cau(0.105, 8, 6), TH, { p: [0, 0, 0.05], s: [1, 1, 0.8] }]]);
@@ -45,22 +45,21 @@ export function dungValerius() {
   // kiếm: mũi vuông vát, lưỡi chĩa theo +Z của bàn tay
   const kiem = luoi([
     [tam([[-0.085, 0], [0.085, 0], [0.095, 0.82], [0.03, 0.92], [-0.095, 0.92]], 0.03, 0.012), TH, { p: [0, -0.07, 0.12], r: [Math.PI / 2, 0, 0] }], [hop(0.035, 0.05, 0.72), 0xa9b6c8, { p: [0, -0.07, 0.5] }],
-    [hop(0.34, 0.08, 0.08), X2, { p: [0, -0.07, 0.11] }], [tru(0.035, 0.035, 0.26), XD, { p: [0, -0.07, -0.02], r: [Math.PI / 2, 0, 0] }], [cau(0.06, 8, 6), V, { p: [0, -0.07, -0.17] }],
+    [hop(0.36, 0.07, 0.08), V, { p: [0, -0.07, 0.11] }], [tru(0.035, 0.035, 0.26), XD, { p: [0, -0.07, -0.02], r: [Math.PI / 2, 0, 0] }], [cau(0.06, 8, 6), V, { p: [0, -0.07, -0.17] }],
   ], chat); k.tp.add(kiem);
   // khiên: ký hiệu đầu sư tử có chất riêng để phát sáng theo nấc
   const phong = (s, d) => DANG_KHIEN.map(([x, y]) => [x * s, y * s + d]);
-  k.khien.add(luoi([[tam(DANG_KHIEN, 0.06, 0.02), V], [tam(phong(0.86, 0), 0.06, 0.015), X, { p: [0, 0, 0.03] }], [hop(0.05, 0.86, 0.03), X2, { p: [0, -0.03, 0.07] }], [hop(0.3, 0.09, 0.08), XD, { p: [0, 0, -0.08] }]], chat));
-  const kyHieu = toon({ mau: 0xeaf4ff }), su = new THREE.Mesh(gop([
-    [tam([[-0.17, 0.12], [-0.1, 0.23], [0, 0.18], [0.1, 0.23], [0.17, 0.12], [0.14, -0.06], [0.05, -0.2], [0, -0.23], [-0.05, -0.2], [-0.14, -0.06]], 0.03, 0.01), 0xffffff, { p: [0, 0.1, 0.085] }],
-  ]), kyHieu); k.khien.add(su);
-  k.khien.add(luoi([[tam([[-0.1, 0.04], [-0.03, 0.01], [-0.09, -0.02]], 0.02, 0), XD, { p: [0, 0.14, 0.115] }], [tam([[0.1, 0.04], [0.09, -0.02], [0.03, 0.01]], 0.02, 0), XD, { p: [0, 0.14, 0.115] }], [tam([[-0.045, 0.03], [0.045, 0.03], [0, -0.05]], 0.02, 0), XD, { p: [0, 0.02, 0.115] }]], chat, { vien: false }));
+  k.khien.add(luoi([[tam(DANG_KHIEN, 0.06, 0.02), V], [tam(phong(0.86, 0), 0.06, 0.015), X, { p: [0, 0, 0.03] }], [tam(phong(0.62, 0), 0.06, 0.01), X2, { p: [0, 0, 0.042] }], ...[[0, 0.6, 0], [0, -0.66, 3.14], [0.4, 0.46, -0.8], [-0.4, 0.46, 0.8]].map(([x, y, r]) => [non(0.075, 0.16, 4), V, { p: [x, y, 0.02], r: [0, 0, r], s: [1, 1, 0.5] }]), [hop(0.3, 0.09, 0.08), XD, { p: [0, 0, -0.08] }]], chat));
+  // ngôi sao bốn cánh dài kiểu thánh giá, sáng dần theo nấc khiên
+  const saoT = (d, n, h) => Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, r = i % 2 ? h : i % 4 ? n : d; return [Math.sin(a) * r, Math.cos(a) * r - (i === 4 ? 0.1 : 0)]; }).reverse();
+  const kyHieu = toon({ mau: 0xffe6a0 }), su = new THREE.Mesh(gop([[tam(saoT(0.36, 0.25, 0.075), 0.03, 0.01), 0xffffff, { p: [0, 0.03, 0.09] }], [cau(0.06, 10, 8), 0xffffff, { p: [0, 0.03, 0.11], s: [1, 1, 0.5] }]]), kyHieu); k.khien.add(su); k.khien.add(luoi([[tam(saoT(0.42, 0.3, 0.1), 0.03, 0.008), V, { p: [0, 0.03, 0.078] }]], chat, { vien: false }));
   // đinh tán, vết xước trên khiên; dây đeo và khóa trên người
   const dinh = DANG_KHIEN.filter((_, i) => i % 2 === 0).map(([x, y]) => [cau(0.026, 8, 6), TH, { p: [x * 0.92, y * 0.92, 0.055] }]);
   k.khien.add(luoi([...dinh, [hop(0.2, 0.014, 0.012), TH, { p: [0.2, 0.32, 0.055], r: [0, 0, -0.7] }], [hop(0.12, 0.012, 0.012), TH, { p: [0.23, 0.27, 0.055], r: [0, 0, -0.7] }], [hop(0.16, 0.012, 0.012), XD, { p: [-0.2, -0.25, 0.055], r: [0, 0, 0.9] }]], chat, { vien: false }));
   k.nguc.add(luoi([[hop(0.07, 0.6, 0.03), 0x5b4632, { p: [0.02, 0.16, 0.25], r: [0, 0, 0.78] }], [hop(0.09, 0.08, 0.04), V, { p: [0.02, 0.16, 0.268], r: [0, 0, 0.78] }], ...[-1, 1].flatMap(i => [0.31, 0.1].map(y => [cau(0.02, 6, 5), TH, { p: [0.27 * i, y, 0.22] }]))], chat, { vien: false }));
   for (const j of ['gt', 'gp']) k[j].add(luoi([[hop(0.215, 0.035, 0.225), V, { p: [0, -0.27, 0] }], [hop(0.03, 0.2, 0.02), X2, { p: [0, -0.16, 0.108] }]], chat, { vien: false }));
   // khăn choàng ngắn tới hông
-  const rong = [0.56, 0.6, 0.66], choang = dungDai(k.nguc, [0, 0.36, -0.24], rong.map((r, i) => ({ dai: 0.2, luoi: luoi([[hop(r, 0.23, 0.045, 0.2), XD, { p: [0, -0.1, 0] }], ...(i === 2 ? [[hop(r, 0.04, 0.05), V, { p: [0, -0.2, 0] }]] : [])], chat) })), chat, { gio: 0.2, nghi: 0.12 });
+  const rong = [0.56, 0.62, 0.7, 0.76], choang = dungDai(k.nguc, [0, 0.36, -0.24], rong.map((r, i) => ({ dai: 0.2, luoi: luoi([[hop(r, 0.23, 0.045, 0.2), XD, { p: [0, -0.1, 0] }], ...(i === 3 ? [[hop(r, 0.04, 0.05), V, { p: [0, -0.2, 0] }]] : [])], chat) })), chat, { gio: 0.2, nghi: 0.12 });
 
   return { ...kh, dai: [choang], kyHieu, mat: ganMat(k.dau, MAT), bo: BO, cao: 1.95, khoiVuKhi: kiem };
 }

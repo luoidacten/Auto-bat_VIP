@@ -2,7 +2,10 @@
 import { THREE } from './toon.js';
 import { DANG_KHIEN } from './valerius.js';
 export const tuyChon = { rung: true, chop: true, day: true };
-export const BAN = 0x3fa7ff, DICH = 0xff4d4d;
+export let BAN = 0x3fa7ff, DICH = 0xff4d4d, PHE = 0;                                   // màu của phe 0 và phe 1. PHE: phe của người đang ngồi trước máy
+/** Chơi mạng mà mình ở phe 1 thì đổi hai màu cho nhau, để phe mình luôn xanh */
+export function datPhe(p) { PHE = p; [BAN, DICH] = p ? [0xff4d4d, 0x3fa7ff] : [0x3fa7ff, 0xff4d4d]; }
+export const mauPhe = i => i % 2 === PHE ? '#3fa7ff' : '#ff4d4d', laDich = i => i % 2 !== PHE;
 const M = c => new THREE.Color(c), anh = (n, ve) => { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); g.translate(n / 2, n / 2); ve(g, n / 2); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 let hat = 3; const r = () => (hat = hat * 16807 % 2147483647) / 2147483647, kh = (a, b) => a + r() * (b - a);
 

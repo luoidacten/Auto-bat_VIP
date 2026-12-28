@@ -5,7 +5,7 @@ import { dungDai } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, danKhoi, sang, nhan, noLon, kh } from '../danchung.js';
 import { loaNong } from '../sung.js';
-const AO = 0x8a4a2a, AD = 0x5e3020, LONG = 0xecd6ae, OL = 0x5f6a48, OLD = 0x414a34, DA = 0xc98a62, TOC = 0xe07a34, TD = 0xb2541e, V = 0xe8b04a, DEN = 0x29252c, TH = 0xa8b0bd, DO = 0xd23c30, LUA = 0xff7a2a, TAN = [0xffe08a, 0xff9a3d, 0xff5a2a];
+const AO = 0x7e4426, AD = 0x5e3020, LONG = 0xecd6ae, OL = 0x66703e, OLD = 0x474f2c, DA = 0xc98a62, TOC = 0xe07a34, TD = 0xb2541e, V = 0xe0ac3e, DEN = 0x29252c, TH = 0xa8b0bd, DO = 0xd23c30, LUA = 0xff7a2a, TAN = [0xffe08a, 0xff9a3d, 0xff5a2a];
 doSang({ [TH]: 1, [V]: 1, [TOC]: 1.4, [TD]: 1 });
 const MAT = { p: [0, 0.234, 0.014], s: [0.236, 0.248, 0.236], matW: 0.225, matH: 0.18, trong: '#8a4a12', trongSang: '#ffd08a', no: '#ffb04a', mayMau: '#b2541e', may: 0.085, miengY: 0.6, miengW: 0.22,
   tren(g) { g.strokeStyle = '#8a4a34'; g.lineWidth = 0.05; g.lineCap = 'round'; g.beginPath(); g.moveTo(0.3, -0.52); g.lineTo(0.5, 0.34); g.stroke(); g.lineWidth = 0.03; for (const t of [0.18, 0.82]) { const x = 0.3 + 0.2 * t, y = -0.52 + 0.86 * t; g.beginPath(); g.moveTo(x - 0.07, y + 0.02); g.lineTo(x + 0.07, y - 0.02); g.stroke(); } } };   // sẹo dài qua mắt

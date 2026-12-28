@@ -2,8 +2,8 @@
 import { THREE, luoi, toon, doSang, hop, cau, tru, nang, tam, tien, non } from './toon.js';
 import { ganMat } from './mat.js';
 import { dungKhung, dungDai, tuThe } from './rig.js';
-const L = 0x7ad67a, R = 0x2c5a45, K = 0xf1ead2, V = 0xffe08a, DA = 0xf0c3a0, TOC = 0xcfe2d4, TOC2 = 0xaacfb8, L2 = 0x58b862;
-doSang({ [L]: 0.16, [L2]: 0.16, [R]: 0.22, 0x24493a: 0.4, [V]: 1, 0x5b4632: 0.3, 0x6e5238: 0.35, [TOC]: 2, [TOC2]: 2, [K]: 0.12 });
+const L = 0x5fbf5a, R = 0x47603a, K = 0xe6d08a, V = 0xffe08a, DA = 0xf0c3a0, TOC = 0xeaf0ea, TOC2 = 0xc9d6cf, L2 = 0x44984a;
+doSang({ [L]: 0.16, [L2]: 0.16, [R]: 0.22, 0x5e4028: 0.4, [V]: 1, 0x5b4632: 0.3, 0x6e5238: 0.35, [TOC]: 2, [TOC2]: 2, [K]: 0.12 });
 const MAT = { p: [0, 0.23, 0.012], s: [0.222, 0.24, 0.225], matW: 0.255, matH: 0.31, trong: '#1f8a49', trongSang: '#8ff08c', no: '#e9ff9a', mayMau: '#8fae9b', may: 0.042, miengY: 0.62, miengW: 0.13, mi: true, ma: 'rgba(240,120,110,.45)' };
 const SAO = Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5 + Math.PI / 2, r = i % 2 ? 0.42 : 1; return [Math.cos(a) * r, Math.sin(a) * r]; });
 const sao = r => tam(SAO.map(([x, y]) => [x * r, y * r]), r * 0.35, r * 0.1);
@@ -37,20 +37,20 @@ export function dungElara() {
   gan('kp', [[tru(0.066, 0.055, 0.22, 8), R, { p: [0, -0.12, 0] }], [tru(0.07, 0.07, 0.03, 8), K, { p: [0, -0.015, 0] }]]);
   gan('tt', [[hop(0.095, 0.12, 0.1, 0.3), DA, { p: [0, -0.05, 0] }]]); gan('tp', [[hop(0.1, 0.125, 0.105, 0.3), R, { p: [0, -0.05, 0] }]]);
   for (const j of ['dt', 'dp']) gan(j, [[tru(0.105, 0.075, 0.4, 10), R, { p: [0, -0.18, 0] }], [cau(0.075, 8, 6), R, { p: [0, -0.39, 0] }]]);
-  for (const j of ['gt', 'gp']) gan(j, [[tru(0.088, 0.062, 0.34, 10), 0x24493a, { p: [0, -0.2, 0] }], [tru(0.1, 0.095, 0.05, 10), K, { p: [0, -0.05, 0] }]]);
-  for (const j of ['bt', 'bp']) gan(j, [[hop(0.13, 0.12, 0.29, 0.3), 0x24493a, { p: [0, -0.01, 0.055] }]]);
+  for (const j of ['gt', 'gp']) gan(j, [[tru(0.088, 0.062, 0.34, 10), 0x5e4028, { p: [0, -0.2, 0] }], [tru(0.1, 0.095, 0.05, 10), K, { p: [0, -0.05, 0] }]]);
+  for (const j of ['bt', 'bp']) gan(j, [[hop(0.13, 0.12, 0.29, 0.3), 0x5e4028, { p: [0, -0.01, 0.055] }]]);
 
   // tiểu tiết: dây chéo ngực, khóa giày, đường may
   k.nguc.add(luoi([[hop(0.035, 0.42, 0.02), 0x5b4632, { p: [-0.02, 0.15, 0.172], r: [0.12, 0, -0.62] }], [sao(0.035), V, { p: [0.0, 0.315, 0.15], r: [-0.3, 0, 0] }]], chat, { vien: false }));
   for (const j of ['gt', 'gp']) k[j].add(luoi([[tru(0.092, 0.088, 0.03, 10), 0x5b4632, { p: [0, -0.15, 0] }], [tru(0.076, 0.072, 0.03, 10), 0x5b4632, { p: [0, -0.28, 0] }], [hop(0.035, 0.035, 0.02), V, { p: [0, -0.15, 0.09] }], [hop(0.03, 0.03, 0.02), V, { p: [0, -0.28, 0.076] }]], chat, { vien: false }));
   // tóc đuôi ngựa rất cao, dài tới hông
-  const bk = [0.085, 0.1, 0.095, 0.075, 0.045], toc = dungDai(k.dau, [0, 0.5, -0.17], bk.map((r, i) => ({ dai: 0.19, luoi: luoi([[cau(r, 10, 8), i % 2 ? TOC2 : TOC, { p: [0, -0.095, 0], s: [1, 1.5, 0.85] }], ...(i === 4 ? [[non(0.045, 0.16, 6), TOC, { p: [0, -0.2, 0], r: [Math.PI, 0, 0] }]] : [])], chat) })), chat, { cung: 46, can: 6.5, gio: 0.3, nghi: 0.42 });
+  const bk = [0.085, 0.1, 0.095, 0.075, 0.045], toc = dungDai(k.dau, [0, 0.5, -0.17], bk.map((r, i) => ({ dai: 0.19, luoi: luoi([[cau(r * 1.12, 10, 8), TOC, { p: [0, -0.095, 0], s: [1.1, 1.75, 0.8] }], ...[1, -1].map(s => [non(r * 0.62, 0.3, 5), s > 0 ? TOC2 : TOC, { p: [r * 0.75 * s, -0.17, 0.01 * s], r: [Math.PI, 0, 0.28 * s], s: [1, 1, 0.7] }]), ...(i === 4 ? [[non(0.045, 0.16, 6), TOC, { p: [0, -0.2, 0], r: [Math.PI, 0, 0] }]] : [])], chat) })), chat, { cung: 46, can: 6.5, gio: 0.3, nghi: 0.42 });
   const ta = [1, -1].map(s => dungDai(k.hong, [0.09 * s, 0.02, -0.155], [0.105, 0.115, 0.09].map((r, i) => ({ dai: 0.19, luoi: luoi([[hop(r * 1.25, 0.21, 0.03, 0.25), L, { p: [0, -0.095, 0] }], ...(i === 2 ? [[hop(r * 1.25, 0.035, 0.036), K, { p: [0, -0.18, 0] }]] : [])], chat) })), chat, { cung: 50, can: 7, gio: 0.26, nghi: 0.16 }));
 
   // cung: hai cánh theo trục X của bàn tay trái, dây ở phía +Y (về phía người)
   const canh = s => { const v = []; for (let i = 0; i <= 9; i++) { const u = i / 9; v.push(new THREE.Vector3(s * (0.05 + u * 0.78), -0.1 + Math.sin(u * Math.PI * 0.95) * -0.1 + u * u * 0.24, 0)); } return new THREE.CatmullRomCurve3(v); };
   const bow = new THREE.Group(); bow.position.y = -0.04; k.tt.add(bow);
-  bow.add(luoi([...[1, -1].flatMap(s => [[new THREE.TubeGeometry(canh(s), 12, 0.034, 6), K], [tam([[0, 0], [0.3, -0.13], [0.52, -0.06], [0.3, -0.035]].map(([x, y]) => [x * s, y]).reverse(), 0.03, 0.008), L, { p: [0.14 * s, -0.17, 0] }], [cau(0.04, 8, 6), V, { p: [0.83 * s, 0.14, 0] }]]), [tru(0.04, 0.04, 0.16, 8), 0x5b4632, { p: [0, -0.1, 0], r: [0, 0, Math.PI / 2] }], [sao(0.07), V, { p: [0, -0.17, 0], r: [Math.PI / 2, 0, 0] }]], chat));
+  bow.add(luoi([...[1, -1].flatMap(s => [[new THREE.TubeGeometry(canh(s), 12, 0.036, 6), 0x9a6430], [new THREE.TubeGeometry(canh(s), 12, 0.014, 5), V, { p: [0, -0.028, 0] }], [tam([[0, 0], [0.3, -0.13], [0.52, -0.06], [0.3, -0.035]].map(([x, y]) => [x * s, y]).reverse(), 0.03, 0.008), 0xb57a3c, { p: [0.14 * s, -0.17, 0] }], [cau(0.04, 8, 6), V, { p: [0.83 * s, 0.14, 0] }]]), [tru(0.04, 0.04, 0.16, 8), 0x5b4632, { p: [0, -0.1, 0], r: [0, 0, Math.PI / 2] }], [sao(0.07), V, { p: [0, -0.17, 0], r: [Math.PI / 2, 0, 0] }]], chat));
   const chatDay = new THREE.MeshBasicMaterial({ color: 0xd8ffd8 }), hd = new THREE.CylinderGeometry(0.011, 0.011, 1, 5); hd.translate(0, 0.5, 0);
   const day = [1, -1].map(() => { const m = new THREE.Mesh(hd, chatDay); bow.add(m); return m; });
   const ten = luoi([[tru(0.018, 0.018, 0.85, 6), K, { p: [0, -0.42, 0] }], [sao(0.075), V, { p: [0, -0.88, 0] }], [non(0.05, 0.14, 4), V, { p: [0, -0.95, 0], r: [Math.PI, 0, 0] }], [hop(0.02, 0.2, 0.12), 0xffffff, { p: [0, -0.08, 0] }], [hop(0.12, 0.2, 0.02), L, { p: [0, -0.08, 0] }]], chat); bow.add(ten);

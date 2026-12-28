@@ -14,7 +14,7 @@ function phaAn(tr, u, d, p) {
   tr.bao('flPha', { u: u.ben, huong: i * Q, con: conLai }); tr.satThuong(u, d, N.anSt + N.anCap * u.cap, 'chuan', { chieu: 'mon' }); for (const k in u.gt.chieu) if (k !== 'p') tr.bot(u, k, 0.5); n.laoLuc = 0; u.hoi.danh = Math.min(u.hoi.danh, 0.25); tr.hoiMau(u, 0.012 * u.mauMax); u.nhanh.push({ m: 0.15, t: 1.2 }); n.anMoi = tr.t + N.anNghi;
   if (u.n.chuanXac) u.nhanh.push({ m: 0.25, t: 2 }); if (u.n.tuHuyetF) tr.dot(u, d, 'huyetF', 0.01 * d.mauMax, 3, 'vl'); if (a.le) return; if (u.n.sanKhau && conLai === 1) u.hoi.s1 = 0; if (conLai) return;
   if (u.n.batTuKhuc && tr.t >= (n.khuc || 0)) { n.khuc = tr.t + 12; u.mienST = Math.max(u.mienST, 0.8); }
-  if (n.kich > tr.t) { const h = goc(u, d), st = tr.stChieu(u, 's4'); tr.bao('flXuyen', { u: u.ben, huong: h, dai: 8 }); tr.satThuong(u, d, st, 'chuan', { chieu: 's4', huong: h }); if (n.kich - tr.t > 0.5) datAn(tr, u, n.kich - tr.t); }
+  if (n.kich > tr.t) { const h = goc(u, d), st = tr.stChieu(u, 's4'); tr.bao('flXuyen', { u: u.ben, huong: h, dai: 8 }); tr.satThuong(u, d, st, 'chuan', { chieu: 's4', huong: h }); tr.hoiMau(u, u.gt.chieu.s4.hoiMau[u.capC.s4 - 1] * u.mauMax); if (n.kich - tr.t > 0.5) datAn(tr, u, n.kich - tr.t); }
 }
 export default {
   id: 'florian',
@@ -26,7 +26,7 @@ export default {
       s1: { kieu: 'tuAnF', ten: 'Tứ Ấn', phim: 'Q', hoi: bac(9, 6), mana: 40, tung: 0.16, dai: 7, rong: 0.35, tocDan: 17, st: bac(60, 180), smvl: 0.5, giay: 5, thu: 0.16 },
       s2: { kieu: 'phanAnh', ten: 'Phân Ảnh', phim: 'E', hoi: bac(10, 7), mana: 50, tung: 0.18, dai: 6.5, rong: 0.6, st: bac(70, 190), smvl: 0.6, thu: 0.16 },
       s3: { kieu: 'theThuF', ten: 'Thế Thủ', phim: 'F', theThu: true, hoi: bac(15, 11), mana: 50, tung: 0.01, giay: 0.9, tam: 4, st: bac(60, 180), smvl: 0.3, choang: 1, di: 0.3, thu: 0.12, tuThan: true },
-      s4: { kieu: 'kiemThe', ten: 'Kiếm Thế Tứ Ấn', phim: 'R', loai: 'chuan', hoi: [90, 75, 60], mana: 100, tung: 0.4, tam: 7, giay: 5, st: [100, 160, 220], smvl: 0.6, thu: 0.15, tuThan: true },
+      s4: { kieu: 'kiemThe', ten: 'Kiếm Thế Tứ Ấn', phim: 'R', loai: 'chuan', hoi: [90, 75, 60], mana: 100, tung: 0.4, tam: 7, giay: 6, hoiMau: [0.08, 0.1, 0.12], st: [170, 255, 340], smvl: 0.9, thu: 0.15, tuThan: true },
       p: { kieu: 'luotF', ten: 'Lướt', phim: 'Shift', luotDi: true, hoi: [0.5], mana: 0, tung: 0.02, dai: 2.2, thu: 0.1 },
     },
   },
@@ -60,7 +60,7 @@ export default {
   nhanh: {
     3: [{ id: 'vuBo', ten: 'Vũ Bước', mota: 'Kiếm Vũ và Lướt xa hơn 25%', ap(u) { u.gt.chieu.p.dai *= 1.25; } }, { id: 'chuanXac', ten: 'Chuẩn Xác', mota: 'Phá ấn: +25% tốc chạy 2s' }, { id: 'khaiMan', ten: 'Khai Màn', mota: 'Thế Thủ thành công thì Tứ Ấn hồi bớt 3s' }],
     6: [{ id: 'trungDiep', ten: 'Trùng Điệp', mota: 'Phân Ảnh nổ khi tan, đẩy 1 đv' }, { id: 'tuHuyetF', ten: 'Tử Huyệt', mota: 'Phá ấn: chảy máu 1% máu tối đa mỗi giây, 3s' }, { id: 'hoiMa', ten: 'Hồi Mã', mota: 'Thế Thủ thành công thì lướt ra sau lưng địch' }],
-    9: [{ id: 'caoTrao', ten: 'Cao Trào', mota: 'Kiếm Thế Tứ Ấn dài 7s', ap(u) { u.gt.chieu.s4.giay = 7; } }, { id: 'phanDon', ten: 'Phản Đòn Hoàn Mỹ', mota: 'Thế Thủ choáng 1,4s' }, { id: 'nhipHoan', ten: 'Nhịp Hoàn Hảo', mota: 'Kiếm Vũ miễn sát thương và khống chế khi lao' }],
+    9: [{ id: 'caoTrao', ten: 'Cao Trào', mota: 'Kiếm Thế Tứ Ấn dài 8s', ap(u) { u.gt.chieu.s4.giay = 8; } }, { id: 'phanDon', ten: 'Phản Đòn Hoàn Mỹ', mota: 'Thế Thủ choáng 1,4s' }, { id: 'nhipHoan', ten: 'Nhịp Hoàn Hảo', mota: 'Kiếm Vũ miễn sát thương và khống chế khi lao' }],
     12: [{ id: 'sanKhau', ten: 'Sân Khấu', mota: 'Phá 3 ấn thì Tứ Ấn hồi ngay' }, { id: 'songKiem', ten: 'Song Kiếm', mota: 'Đánh thường thêm một nhát 35%' }, { id: 'batTuKhuc', ten: 'Bất Tử Khúc', mota: 'Phá trọn 4 ấn: miễn sát thương 0,8s (mỗi 12s)' }],
   },
   lenh: { ten: 'Thế thủ!', hinh: '🛡', chieu: 's3', mota: 'Dựng kiếm đỡ đòn ngay' },

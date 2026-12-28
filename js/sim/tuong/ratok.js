@@ -14,7 +14,7 @@ export default {
       s1: { kieu: 'mocSat', ten: 'Móc Sắt', phim: 'Q', ne: true, hoi: bac(14, 10), mana: 55, tung: 0.25, dai: 8, rong: 0.35, tocDan: 18, st: bac(60, 180), smvl: 0.4, giu: false, giay: 1, thu: 0.2 },
       s2: { kieu: 'bocPhaHuc', ten: 'Bộc Phá Húc', phim: 'E', luotDi: true, hoi: bac(11, 8), mana: 50, tung: 0.14, dai: 3.5, rong: 0.5, toc: 18, st: bac(70, 190), smvl: 0.5, choang: 0.5, choangXich: 0.9, day: 1.5, thu: 0.22 },
       s3: { kieu: 'tuXich', ten: 'Tử Xích', phim: 'F', hoi: bac(10, 8), mana: 50, tung: 0.22, vungR: 3, keo: 1.5, st: bac(60, 180), smvl: 0.5, thu: 0.2 },
-      s4: { kieu: 'tanPha', ten: 'Tàn Phá Thế Giới', phim: 'R', luotDi: true, hoi: [100, 85, 70], mana: 100, tung: 0.18, xa: 9, bao: 0.75, vungXa: 3.5, st: [300, 450, 600], smvl: 0.8, tungLen: 1, thu: 0.4 },
+      s4: { kieu: 'tanPha', ten: 'Tàn Phá Thế Giới', phim: 'R', luotDi: true, hoi: [100, 85, 70], mana: 100, tung: 0.18, xa: 9, bao: 0.75, vungXa: 3.5, st: [500, 725, 950], smvl: 1.4, tungLen: 1, thu: 0.4 },
     },
   },
   tn: (u) => [{ n: u.nho.san ? 1 : 0, max: 1, mau: '#ff8a3a' }],

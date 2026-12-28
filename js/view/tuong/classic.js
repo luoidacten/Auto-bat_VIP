@@ -7,7 +7,7 @@ import { aoNam, lonToc, mang, to, net, tron } from '../tiemmay.js';
 import { vongKhi } from './sniper.js';
 const TR = 0xf4f5f8, TRS = 0xffffff, XAM = 0xc4cad6, XAMD = 0x8c94a6, DEN = 0x262832, DO = 0xff4a4a;
 doSang({ [DEN]: 0.4 });
-const MAT = { cham: true, nenMau: '#ffffff', p: [0, 0.25, 0.0], s: [0.272, 0.272, 0.274], matW: 0.24, matH: 0.24, trong: '#14121f', trongSang: '#14121f', no: '#ff3a3a', mayMau: '#14121f', may: 0.05, miengY: 0.42, miengW: 0.16 };
+const MAT = { cham: true, nenMau: '#ffffff', p: [0, 0.25, 0.0], s: [0.272, 0.272, 0.274], matW: 0.24, matH: 0.24, trong: '#14121f', trongSang: '#14121f', no: '#ff3a3a', mayMau: '#14121f', may: 0.1, miengY: 0.42, miengW: 0.16, tren(g) { g.strokeStyle = '#14121f'; g.lineWidth = 0.075; g.lineCap = 'round'; for (const s of [1, -1]) { g.beginPath(); g.moveTo(s * 0.1, -0.12); g.lineTo(s * 0.42, -0.34); g.stroke(); } } };
 const Z = Math.PI / 2, hTrang = new THREE.Color(0xffffff), hDo = new THREE.Color(0xff3c3c);
 /** Quả bóng có đường chỉ: dùng cho đầu và lúc cuộn tròn */
 const bongChi = (r, p = [0, 0, 0]) => [[cau(r, 20, 15), TRS, { p }], [new THREE.TorusGeometry(r * 1.002, r * 0.028, 5, 40), XAM, { p, r: [0, Z, 0] }], ...[1, -1].map(s => [new THREE.TorusGeometry(r * 0.74, r * 0.026, 5, 32), XAM, { p: [p[0] + r * 0.67 * s, p[1], p[2]], r: [0, Z, 0] }])];

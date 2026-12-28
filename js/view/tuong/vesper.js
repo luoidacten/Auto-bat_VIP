@@ -4,7 +4,7 @@ import { ganMat } from '../mat.js';
 import { dungDai, HoatHinh, layTuThe } from '../rig.js';
 import { kho, CHAN, lat, latKhoa } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chuSan, danKhoi, kh, sang, nhan } from '../danchung.js';
-const T1 = 0x8a5cff, T2 = 0x5a3bb0, D = 0x2a2342, DD = 0x1d1830, DA = 0xe3c4b4, TH = 0xd9d6ec, TOC = 0xd8d0ee, X = 0xb79bff, KH = 0x2c2148;
+const T1 = 0x6a46b4, T2 = 0x40296e, D = 0x29242f, DD = 0x1a171f, DA = 0xe3c4b4, TH = 0xd9d6ec, TOC = 0xd8d0ee, X = 0x9a7ae0, KH = 0x2c2148;
 doSang({ [TH]: 1, [TOC]: 2, 0x4a4266: 0.4 });
 const MAT = { p: [0, 0.232, 0.012], s: [0.222, 0.242, 0.226], matW: 0.26, matH: 0.25, trong: '#7a3cff', trongSang: '#e0c8ff', no: '#f3e6ff', mayMau: '#9a8fc0', may: 0.045, miengY: 0.62, miengW: 0.13, mi: true,
   tren(g) { g.fillStyle = '#2a2342'; g.beginPath(); g.moveTo(-0.95, 0.3); g.quadraticCurveTo(0, 0.12, 0.95, 0.3); g.lineTo(0.8, 0.95); g.lineTo(-0.8, 0.95); g.fill(); g.strokeStyle = '#8a5cff'; g.lineWidth = 0.035; g.beginPath(); g.moveTo(-0.95, 0.31); g.quadraticCurveTo(0, 0.13, 0.95, 0.31); g.stroke(); } };   // khăn che nửa mặt

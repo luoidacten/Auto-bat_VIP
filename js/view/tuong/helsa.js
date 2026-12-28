@@ -6,7 +6,7 @@ import { moNguoi, dauTran, tayChan, ganHet, chatVat, danKhoi, sang, nhan, noLon,
 import { aoNu, vay, mai, lonToc, vatAo, to, net, tron } from '../tiemmay.js';
 import { hoaVan, but, anhVe } from '../phepchung.js';
 import { danVach, loaNong } from '../sung.js';
-const RU = 0xa0305a, RD = 0x5e1c3a, RS = 0xd8487a, NX = 0x2b2232, NS = 0x453650, BA = 0xd9dee9, BD = 0x8d94a8, DA = 0xf6d8c8, TOC = 0xf0e8ee, TD = 0xb9a6bb, GO = 0x5a2a34, V = 0xe0b45a;
+const RU = 0x86202e, RD = 0x4a141e, RS = 0xc4303e, NX = 0x2a2224, NS = 0x47363a, BA = 0xd9dee9, BD = 0x8d94a8, DA = 0xf6d8c8, TOC = 0xf1ecec, TD = 0xbcb0b4, GO = 0x5a2a34, V = 0xe0b45a;
 doSang({ [BA]: 1, [BD]: 0.7, [TOC]: 2, [TD]: 1.4, [RU]: 0.4 });
 const MAT = { p: [0, 0.236, 0.012], s: [0.222, 0.246, 0.226], matW: 0.262, matH: 0.2, trong: '#8e1a40', trongSang: '#ff9cb4', no: '#ff4a72', mayMau: '#8d7a90', may: 0.045, miengY: 0.6, miengW: 0.135, mi: true,
   nen(g) { g.fillStyle = 'rgba(150,30,80,.3)'; for (const s of [1, -1]) { g.beginPath(); g.ellipse(s * 0.46, -0.1, 0.27, 0.17, -0.25 * s, 0, 7); g.fill(); } g.fillStyle = 'rgba(255,120,140,.2)'; for (const s of [1, -1]) { g.beginPath(); g.ellipse(s * 0.54, 0.4, 0.13, 0.06, 0, 0, 7); g.fill(); } },

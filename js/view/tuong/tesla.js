@@ -5,7 +5,7 @@ import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, kh, danCau, chuSan, noLon } from '../danchung.js';
 import { aoNam, vay, mai, vatAo, mang, to, net, tron } from '../tiemmay.js';
 import { hoaVan, but, dayLua, bongNoi, cotSang } from '../phepchung.js';
-const D = 0x7fd4ff, DS = 0xd8f6ff, DD = 0x2a7ac8, AO = 0x2e3a5e, AOS = 0x46568a, AOD = 0x1e2742, DONG = 0xd88a4a, DONGD = 0x9a5a2c, V = 0xf0c060, TR = 0xf4f2ec, DA = 0xf4cfae, TOC = 0x2a3350, TOCS = 0x5a78b8, CS = 0x8a4a34, DEN = 0x1c1a28;
+const D = 0x7fd4ff, DS = 0xd8f6ff, DD = 0x2a7ac8, AO = 0x2c3454, AOS = 0x3f4c74, AOD = 0x1c223a, DONG = 0xd88a4a, DONGD = 0x9a5a2c, V = 0xf0c060, TR = 0xf4f2ec, DA = 0xf4cfae, TOC = 0x1e2a48, TOCS = 0x34609c, CS = 0x8a4a34, DEN = 0x1c1a28;
 doSang({ [TOC]: 2, [TOCS]: 1.6, [DONG]: 1.2, [V]: 1, [CS]: 0.8 });
 const MAT = { p: [0, 0.236, 0.012], s: [0.226, 0.248, 0.228], matW: 0.25, matH: 0.18, trong: '#2a9ae0', trongSang: '#d0f6ff', no: '#ffffff', mayMau: '#20283e', may: 0.055, miengY: 0.655, miengW: 0.13, tren(g) { g.fillStyle = '#20283e'; g.strokeStyle = '#14121f'; g.lineWidth = 0.016; for (const s of [1, -1]) { g.beginPath(); g.moveTo(0, 0.535); g.quadraticCurveTo(s * 0.12, 0.5, s * 0.22, 0.56); g.quadraticCurveTo(s * 0.29, 0.58, s * 0.32, 0.5); g.quadraticCurveTo(s * 0.33, 0.62, s * 0.2, 0.615); g.quadraticCurveTo(s * 0.08, 0.61, 0, 0.565); g.closePath(); g.fill(); g.stroke(); } } };
 const quaDien = (r, m = DS) => [cau(r, 12, 10), m];
@@ -60,6 +60,8 @@ export default {
     },
   },
   xl: {
+    /** Cú sét kết thúc: mọi cột cùng đánh vào giữa */
+    teSetCuoi(e, u, d, C) { C.keu('set'); C.keu('noTo'); C.khung(0.1); C.rung(11, 0.4); C.rungMay(60); C.toi(0.45); for (const [x, z] of e.ds) { phong(C, x, z, e.x, e.z, { y0: 1.4, y1: 0.8, rong: 0.12, giay: 0.35 }); C.he.no(x, 1.2, z, D, 1); } chop(C, e.x, e.z, 1.6, 2.4); cotSang(C, e.x, e.z, 0.9, 8, D, 0.45); C.he.vong(e.x, e.z, 2.4, DS, { song: 0.4 }); if (e.trong) C.to(d, 'SÉT TRỜI!', '#bfeeff', 1.1); },
     teCam(e, u, d, C) { C.keu('coKhi'); C.keu('dapDat'); C.he.bui(e.x, e.z, 5, { co: 0.45 }); C.he.vong(e.x, e.z, 0.9, DONG, { song: 0.3 }); C.he.vun(e.x, 0.3, e.z, 6, [DONG, V], { toa: 1.6, len: 2.6, co: 0.07, song: 0.5 }); phong(C, e.x0, e.z0, e.x, e.z, { y0: 1, y1: 0.6, rong: 0.05, giay: 0.18 }); },
     teDien(e, u, d, C) { C.he.hinh('tia', D, e.x, 1.2, e.z, 0.6 + e.n * 0.15, { song: 0.2 }); C.gd.themSo(e.x, 2.35, e.z, '⚡'.repeat(Math.min(3, e.n)), '#bfeeff', 0.6); },
     teSoc(e, u, d, C) { C.keu('set'); C.to(d, 'TÊ LIỆT!', '#bfeeff', 1); chop(C, e.x, e.z, 1.1, 1.5); C.he.vong(e.x, e.z, 1.2, DS, { song: 0.3 }); for (let i = 0; i < 5; i++) C.he.tiaSet(e.x, 1.1, e.x + kh(-0.9, 0.9), 1.1 + kh(-0.8, 0.9), e.z, 0, D); C.rung(3, 0.12); },

@@ -14,13 +14,13 @@ const BO = {
     s1: { kieu: 'xaDanR', ten: 'Xả Đạn', phim: 'Q', hoi: bac(9, 7), mana: 45, tung: 0.1, giay: 1.5, so: 9, dai: 6, rong: 0.16, tocDan: 26, st: bac(80, 220), smvl: 0.8, thu: 0.12, di: 0.8 },
     s2: { ...S2, kieu: 'quaChien', ten: 'Oca Chiến Đấu', xaQ: 7 },
     s3: { kieu: 'phongLuuR', ten: 'Phóng Lựu', phim: 'F', hoi: bac(13, 10), mana: 45, tung: 0.16, xa: 5, vungXa: 1.5, day: 2, st: bac(60, 160), smvl: 0.4, thu: 0.14 },
-    s4: { ...S4, kieu: 'bayQuaR', ten: 'Bầy Quạ', nhanh: [0.25, 0.35, 0.45], lao: [15, 25, 35] },
+    s4: { ...S4, kieu: 'bayQuaR', ten: 'Bầy Quạ', nhanh: [0.25, 0.35, 0.45], lao: [35, 50, 65] },
   },
   ng: {
     s1: { kieu: 'banTia', ten: 'Bắn Tỉa', phim: 'Q', hoi: bac(11, 8), mana: 55, tung: 0.75, dai: 14, rong: 0.28, tocDan: 42, st: bac(100, 280), smvl: 1, thu: 0.24 },
     s2: { ...S2, kieu: 'quaSoi', ten: 'Oca Trinh Sát', xaQ: 10 },
     s3: { kieu: 'khoiAnR', ten: 'Khói Ẩn Nấp', phim: 'F', ne: true, hoi: bac(16, 12), mana: 45, tung: 0.06, dai: 3, vungR: 2.5, giay: 3, thu: 0.06, tuThan: true },
-    s4: { ...S4, kieu: 'manDem', ten: 'Màn Đêm', tamNhin: 4.6, manh: [0.15, 0.22, 0.3] },
+    s4: { ...S4, kieu: 'manDem', ten: 'Màn Đêm', tamNhin: 4.6, manh: [0.3, 0.4, 0.5] },
   },
 };
 /** Cầm súng s lên tay. im: lúc vào hiệp, chưa có gì để đổi */
@@ -34,7 +34,7 @@ const ton = (tr, u, k = 1) => { if (!bay(u, tr)) matDan(tr, u, k); };
 /** Một loạt súng trường trúng: đếm cho Áp Chế, gọi quạ phụ, Xung Kích */
 function trungLoat(tr, u, d) {
   const n = u.nho; if (++n.loat >= 4) { n.loat = 0; tr.lamCham(d, 0.2, 1); tr.bao('rvApChe', { u: u.ben, x: d.x, z: d.z }); }
-  if (bay(u, tr)) { tr.bao('rvLaoQ', { u: u.ben, d: d.ben, x: d.x, z: d.z }); tr.satThuong(u, d, bacR(u, BO.tr.s4.lao) + 0.1 * u.cs.smvl, 'vl', { chieu: 's4', huong: goc(u, d) }); }
+  if (bay(u, tr)) { tr.bao('rvLaoQ', { u: u.ben, d: d.ben, x: d.x, z: d.z }); tr.satThuong(u, d, bacR(u, BO.tr.s4.lao) + 0.16 * u.cs.smvl, 'vl', { chieu: 's4', huong: goc(u, d) }); }
   if (u.n.xungKichR && ++n.xk >= 8) { n.xk = 0; if (n.sung === 'tr') u.hoi.s3 = 0; else n.cat.s3 = 0; tr.bao('rvLuuVe', { u: u.ben }); }
 }
 /** Loạt 3 viên tính là một đòn: chí mạng và nội tại đồ chỉ xét ở viên trúng đầu tiên */
@@ -65,6 +65,7 @@ function thaOca(tr, u, g) {
 }
 export default {
   id: 'raven',
+  tap: [{ ten: 'Súng Trường', hinh: '🔫', dang: u => u.nho.sung === 'tr', lam: (tr, u) => cam(tr, u, 'tr', u.nho.sung === 'tr') }, { ten: 'Súng Ngắm', hinh: '🎯', dang: u => u.nho.sung === 'ng', lam: (tr, u) => cam(tr, u, 'ng', u.nho.sung === 'ng') }],      // nút ở Đấu Tập
   so: {
     ten: 'Raven', mau: 0x6a7a9a,
     chiso: { mau: [1350, 155], smvl: [60, 3.4], giap: [24, 3.6], khang: [30, 1.3], tocDanh: [0.8, 2.5], tocChay: 3.35, tam: 8.5, mana: [320, 40] },
@@ -94,6 +95,7 @@ export default {
       if (ban && u.gay !== n.gayCu) { n.gayCu = u.gay; if (u.n.voHinh && n.kin > 0.4) n.kin = 0; else n.lo = tr.t + 1; }
       if (an && !(n.lo > tr.t) && !(ban && u.gay.ten === 's1')) { if (u.tang > 0) u.tang = Math.max(u.tang, 0.12); else tr.anThan(u, 0.12); }
     },
+    daGay(tr, u, d) { if (d.mau <= 0 && d !== u && dem(u, tr) && d.phe !== u.phe) { u.nho.dem += 3; u.no = u.nho.dem - tr.t; tr.bao('rvDem', { u: u.ben, giay: u.no }); } },
     nhan(tr, u, d, { phu }) { return (dem(u, tr) && !phu ? 1 + bacR(u, BO.ng.s4.manh) : 1) * (u.n.matQua && d.ben !== undefined && bam(tr, u, d) ? 1.08 : 1); },
   },
   kieu: {

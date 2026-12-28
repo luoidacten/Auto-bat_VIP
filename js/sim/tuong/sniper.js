@@ -47,7 +47,7 @@ export default {
       s1: { kieu: 'phatXuyen', ten: 'Phát Xuyên', phim: 'Q', ne: true, giuTang: true, hoi: bac(8, 6), mana: 50, tung: 0.8, khoa: 0.3, dai: 14, rong: 0.28, st: bac(100, 280), smvl: 1.05, thu: 0.3, di: 0 },
       s2: { kieu: 'dauCongS', ten: 'Dấu Cộng', phim: 'E', hoi: bac(18, 14), mana: 60, tung: 0.18, xa: 5, vungXa: 2, nua: 2, giay: 6, thu: 0.14 },
       s3: { kieu: 'giatSung', ten: 'Giật Súng', phim: 'F', luotDi: true, hoi: bac(13, 10), mana: 40, tung: 0.12, tam: 2.5, goc: 80, day: 1.5, lui: 4, st: bac(60, 180), smvl: 0.5, thu: 0.14 },
-      s4: { kieu: 'dinhMenh', ten: 'Phát Bắn Định Mệnh', phim: 'R', ne: true, hoi: [110, 95, 80], mana: 100, tung: 1.5, khoa: 0.3, dai: 30, rong: 0.36, day: 3, st: [450, 650, 850], smvl: 1.5, thu: 0.5, di: 0 },
+      s4: { kieu: 'dinhMenh', ten: 'Phát Bắn Định Mệnh', phim: 'R', ne: true, hoi: [110, 95, 80], mana: 100, tung: 1.5, khoa: 0.3, dai: 30, rong: 0.36, day: 3, st: [700, 1000, 1300], smvl: 2.2, thu: 0.5, di: 0 },
       p: { kieu: 'buiLum', ten: 'Bụi Lùm', phim: 'Shift', hoi: [16], mana: 0, tung: 0.12, xa: 4, vungXa: 1.8, moc: 0.4, giay: 7, thu: 0.1, tuThan: true, di: 0.5 },
     },
   },

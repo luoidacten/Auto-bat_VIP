@@ -17,13 +17,13 @@ const THUONG = {
   s1: { kieu: 'phongTram', ten: 'Phong Trảm', phim: 'Q', hoi: bac(7, 5), mana: 0, tung: 0.2, tam: 3, goc: 120, khiDai: 7, khiRong: 1, tocDan: 15, st: bac(70, 200), smvl: 0.7, stKhi: bac(50, 150), smvlKhi: 0.5, hoaDai: 8.5, stHoa: bac(65, 185), smvlHoa: 0.6, thu: 0.2, di: 0.45 },
   s2: { kieu: 'phaPhong', ten: 'Phá Phong', phim: 'E', luotDi: true, hoi: bac(14, 11), mana: 0, tung: 0.26, vungR: 2, xa: 5, vungXa: 2, bay: 0.8, st1: bac(40, 110), smvl1: 0.35, st: bac(60, 170), smvl: 0.5, st2: bac(50, 140), smvl2: 0.4, thu: 0.18 },
   s3: { kieu: 'phongBo', ten: 'Phong Bộ', phim: 'F', luotDi: true, hoi: bac(13, 10), mana: 0, tung: 0.06, dai: 4, toc: 19, rong: 0.5, hut: 3, khien: bac(60, 180), choang: 0.6, st: bac(0, 0), thu: 0.1 },
-  s4: { kieu: 'thamPhan', ten: 'Thẩm Phán', phim: 'R', hoi: [120, 105, 90], mana: 0, tung: 0.5, vungR: 2.5, tuThan: true, st: [150, 225, 300], smvl: 0.6, thu: 0.2 },
+  s4: { kieu: 'thamPhan', ten: 'Thẩm Phán', phim: 'R', hoi: [120, 105, 90], mana: 0, tung: 0.5, vungR: 3, tuThan: true, st: [220, 330, 440], smvl: 0.85, thu: 0.2 },
 };
 const VIEM_HINH = {
   s1: { kieu: 'phiDaoK', ten: 'Phi Dao', phim: 'Q', ne: true, hoi: bac(6, 4.5), mana: 0, tung: 0.14, dai: 5, rong: 0.9, st1: bac(40, 110), smvl1: 0.4, st: bac(60, 160), smvl: 0.5, choang: 0.6, thu: 0.12, di: 0.6 },
   s2: { kieu: 'hoaBo', ten: 'Hỏa Bộ', phim: 'E', luotDi: true, hoi: bac(8, 6), mana: 0, tung: 0.02, dai: 2.5, toc: 19, rong: 0.5, manh: bac(0.15, 0.35), st: bac(0, 0), thu: 0.04, tuThan: true },
   s3: { kieu: 'lienThich', ten: 'Liên Thích', phim: 'F', luotDi: true, hoi: bac(9, 7), mana: 0, tung: 0.06, dai: 3, toc: 21, rong: 0.45, them: [2, 2, 3, 3, 4], st: bac(50, 130), smvl: 0.45, thu: 0.1 },
-  s4: { kieu: 'rangBuoc', ten: 'Thẩm Phán – Ràng Buộc', phim: 'R', luotDi: true, hoi: [10], mana: 0, tung: 0.12, xa: 4, chem: 1.2, st: [325, 475, 625], smvl: 1.3, thu: 0.05, tuThan: true },
+  s4: { kieu: 'rangBuoc', ten: 'Thẩm Phán – Ràng Buộc', phim: 'R', luotDi: true, hoi: [10], mana: 0, tung: 0.12, xa: 4, chem: 1.2, st: [550, 800, 1050], smvl: 2, thu: 0.05, tuThan: true },
 };
 const doiBo = (u, B) => { for (const k of ['s1', 's2', 's3', 's4']) u.gt.chieu[k] = { ...B[k] }; u.lai = {}; };
 function vaoViem(tr, u) {
@@ -43,6 +43,7 @@ function traGia(tr, u) {
 }
 export default {
   id: 'khan',
+  tap: [{ ten: 'Viêm Hình', hinh: '🔥', dang: dangViem, lam: (tr, u) => dangViem(u) ? raViem(tr, u, 'tap') : u.nho.keo || vaoViem(tr, u) }, { ten: 'Ràng Buộc ngay', hinh: '⛓', chieu: 's4', lam(tr, u) { if (u.nho.keo) return; if (!dangViem(u)) vaoViem(tr, u); u.nho.vTu = -99; } }, { ten: '100 Nộ: mất lái', hinh: '💢', lam(tr, u) { if (dangViem(u)) raViem(tr, u, 'tap'); u.mana = 100; } }],      // nút ở Đấu Tập
   so: {
     ten: 'Khan', mau: 0x9a1f24, mauChu: '#ffb08a', nl: { ten: 'Thịnh Nộ', mau: '#ff5a2a', vach: [0.5] },
     chiso: { mau: [1560, 176], smvl: [64, 3.6], giap: [31, 3.9], khang: [32, 1.8], tocDanh: [0.66, 2.5], tocChay: 3.5, tam: 2.2, mana: [100, 0], hoiNL: 0, nlDau: 0 },

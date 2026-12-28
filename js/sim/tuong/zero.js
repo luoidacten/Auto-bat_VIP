@@ -6,8 +6,8 @@ import { lapBang, themDan, matDan, buocBang, hetDan } from '../bangdan.js';
 import { nghiChung, huongThoat, dangRaChieu } from '../maychung.js';
 const dangKhoa = (u, tr) => u.nho.khoa > tr.t, nong = (u, tr) => u.nho.nong > tr.t, bacCua = (u, k, f) => u.gt.chieu[k][f][Math.max(0, u.capC[k] - 1)];
 /** Một viên đạn. Lúc bật Băng Đạn Nổ thì nổ lan: trượt mà rơi cạnh địch vẫn ăn nửa sát thương */
-function vien(tr, u, o) {
-  const no = nong(u, tr); tr.banTen(u, { hinh: no ? 'danNo' : 'danThep', rong: 0.13, ...o, khiHet: no ? (t, _, d, p) => { t.bao('zeNo', { u: u.ben, x: p.x, z: p.z }); if (!p.trung) noTron(t, u, p.x, p.z, 1.5, p.st * 0.5, { loai: 'vl', chieu: 'mon' }); } : null });
+function vien(tr, u, o, cuoi) {
+  const no = nong(u, tr); tr.banTen(u, { hinh: no ? 'danNo' : 'danThep', rong: 0.13, ...o, khiHet: no ? (t, _, d, p) => { t.bao('zeNo', { u: u.ben, x: p.x, z: p.z }); if (!p.trung) noTron(t, u, p.x, p.z, 1.5, p.st * 0.5, { loai: 'vl', chieu: 'mon' }); if (cuoi) { t.bao('zeCuoi', { u: u.ben, x: p.x, z: p.z }); noTron(t, u, p.x, p.z, 1.5, t.stChieu(u, 's4'), { loai: 'vl', chieu: 's4' }); } } : null });
 }
 export default {
   id: 'zero',
@@ -19,7 +19,7 @@ export default {
       s1: { kieu: 'khoaMuc', ten: 'Khóa Mục Tiêu', phim: 'Q', hoi: bac(12, 9), mana: 40, tung: 0.25, tam: 9, giay: 6, them: bac(0.1, 0.18), can: 5, st: [0, 0, 0, 0, 0], thu: 0.12, di: 0.6, tuThan: true },
       s2: { kieu: 'xaBang', ten: 'Xả Băng', phim: 'E', hoi: bac(9, 7), mana: 50, tung: 0.22, nhip: 0.075, dai: 7.6, tocDan: 27, st: bac(8, 20), theoCap: { smvl: bac(0.4, 0.6) }, smvl: 0.4, thu: 0.16, di: 0.25 },
       s3: { kieu: 'nhayLuiZ', ten: 'Nhảy Lùi', phim: 'F', luotDi: true, hoi: bac(13, 10), mana: 45, tung: 0.05, lui: 3, xaMa: 5, giam: 1, thu: 0.08 },
-      s4: { kieu: 'bangNo', ten: 'Băng Đạn Nổ', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.3, giay: 7, nhanh: 0.3, manh: [0.2, 0.3, 0.4], st: [0, 0, 0], thu: 0.1, tuThan: true, di: 0.6 },
+      s4: { kieu: 'bangNo', ten: 'Băng Đạn Nổ', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.3, giay: 8, nhanh: 0.4, manh: [0.35, 0.5, 0.65], st: [100, 150, 200], smvl: 0.45, thu: 0.1, tuThan: true, di: 0.6 },
     },
   },
   tn: u => [{ n: u.bang.n, max: u.bang.max, mau: u.nho.cuong ? '#5fb8ff' : '#ffd27a' }],
@@ -27,7 +27,7 @@ export default {
   duocDanh: (tr, u) => !hetDan(u),
   dau(u) { lapBang(u, u.n.tuyetMat ? 14 : 9, u.n.thayDanZ ? 1.2 : 1.6); Object.assign(u.nho, { td0: u.cs.tocDanh, khoa: 0, dem: 0, cuong: false, nong: 0, giap: 0 }); },
   banDanh(tr, u, g, d) {
-    const cuoi = u.bang.n === 1; vien(tr, u, { loai: 'thuong', huong: g.khoa ? goc(u, d) : u.g, st: u.cs.smvl * (cuoi ? 1 + u.gt.noiTai.cuoi : 1) * (u.n.tuyetMat ? 0.9 : 1), dich: g.khoa && !(d.tang > 0) ? d : null, toc: u.gt.danh.tocDan, dai: u.cs.tam + (g.khoa ? 5 : 0.5), o: { cuoi }, day: 0 }); matDan(tr, u);
+    const cuoi = u.bang.n === 1; vien(tr, u, { loai: 'thuong', huong: g.khoa ? goc(u, d) : u.g, st: u.cs.smvl * (cuoi ? 1 + u.gt.noiTai.cuoi : 1) * (u.n.tuyetMat ? 0.9 : 1), dich: g.khoa && !(d.tang > 0) ? d : null, toc: u.gt.danh.tocDan, dai: u.cs.tam + (g.khoa ? 5 : 0.5), o: { cuoi }, day: 0 }, cuoi); matDan(tr, u);
   },
   noi: {
     buoc(tr, u) { buocBang(tr, u); const n = u.nho; u.cs.tocDanh = Math.min(2.5, n.td0 * (nong(u, tr) ? 1 + u.gt.chieu.s4.nhanh : 1)); if (n.khoa && !dangKhoa(u, tr)) { n.khoa = 0; n.dem = 0; tr.bao('zeTat', { u: u.ben }); } },
@@ -43,7 +43,7 @@ export default {
       const chum = u.n.danChum, nhip = chum ? c.nhip * 0.55 : c.nhip;
       while (g.t >= nhip && u.bang.n > 0) {
         g.t -= nhip; const cuoi = u.bang.n === 1, i = g.n++, lech = chum ? ((i * 0.618) % 1 - 0.5) * 1.05 : (tr.rnd() - 0.5) * 0.05, he = (cuoi ? 1.5 : 1) * (chum ? 1.3 : 1) * (u.n.tuyetMat ? 0.9 : 1);
-        vien(tr, u, { loai: 's2', huong: u.g + lech, st: tr.stChieu(u, 's2') * he, toc: c.tocDan, dai: chum ? 5 : c.dai, boGiap: u.n.quanDung ? 0.25 : 0, khiTrung: cuoi && u.n.apCheZ ? (t, _, d) => t.choang(d, 0.5) : null }); tr.nhich(u, -Math.sin(u.g) * 0.05, -Math.cos(u.g) * 0.05); matDan(tr, u);
+        vien(tr, u, { loai: 's2', huong: u.g + lech, st: tr.stChieu(u, 's2') * he, toc: c.tocDan, dai: chum ? 5 : c.dai, boGiap: u.n.quanDung ? 0.25 : 0, khiTrung: cuoi && u.n.apCheZ ? (t, _, d) => t.choang(d, 0.5) : null }, cuoi); tr.nhich(u, -Math.sin(u.g) * 0.05, -Math.cos(u.g) * 0.05); matDan(tr, u);
       }
       if (u.bang.n <= 0) tr.thuChieu(u, g);
     },

@@ -115,7 +115,7 @@ export default {
       s1: { kieu: 'buaNo', ten: 'Bùa Nổ', phim: 'Q', loai: 'phep', hoi: [0.5], mana: 1, tung: 0.1, dai: 6.5, rong: 0.18, tocDan: 17, vungNo: 1.2, st: bac(40, 110), smpt: 0.35, thu: 0.1, di: 0.8 },
       s2: { kieu: 'buaTroi', ten: 'Bùa Trói', phim: 'E', loai: 'phep', hoi: [0.5], mana: 1, tung: 0.1, dai: 6.5, rong: 0.2, tocDan: 17, troi: bac(0.5, 0.9), st: bac(30, 80), smpt: 0.25, thu: 0.1, di: 0.8 },
       s3: { kieu: 'buaHoi', ten: 'Bùa Hồi Phục', phim: 'F', loai: 'phep', hoi: [0.5], mana: 1, tung: 0.1, xa: 6.5, dai: 6.5, rong: 0.2, tocDan: 17, hoiMau: bac(30, 85), thuBan: bac(8, 16), st: bac(25, 65), smpt: 0.2, thu: 0.1, di: 0.8 },
-      s4: { kieu: 'loiNguyenL', ten: 'Lời Nguyện Không Tên', phim: 'R', loai: 'phep', hoi: [110, 95, 80], mana: 0, tung: 0.6, vungR: 5, giay: 6, tuThan: true, st: [200, 300, 400], smpt: 0.8, thu: 0.15, di: 0.4 },
+      s4: { kieu: 'loiNguyenL', ten: 'Lời Nguyện Không Tên', phim: 'R', loai: 'phep', hoi: [110, 95, 80], mana: 0, tung: 0.6, vungR: 5, giay: 6, tuThan: true, st: [300, 450, 600], smpt: 1.1, hoiM: [0.14, 0.17, 0.2], thu: 0.15, di: 0.4 },
       p: { kieu: 'ungBien', ten: 'Ứng Biến', phim: 'Shift', loai: 'phep', hoi: [0.3], mana: 0, tung: 0.16, xa: 6.5, st0: 60, stCap: 12, smpt: 0.45, thu: 0.12, di: 0.7 },
     },
   },
@@ -161,7 +161,7 @@ export default {
       u.nho.phapTran = tr.themVat({ loai: 'phapTranL', u: u.ben, x: u.x, z: u.z, r: c.vungR, song: c.giay, dat: false, da: {}, buoc(t, v) {
         if (u.mau <= 0) { v.het = 'tan0'; t.bao('lnTat', { u: u.ben, x: v.x, z: v.z }); return; } const con = v.song - v.t; v.nguy = con < 1.1 ? v.r + 0.4 : 0; v.nguyNang = 1.5;
         for (const q of [u, ...t.bans(u)]) if (!v.da[q.ben] && kc(q, v) <= v.r) { v.da[q.ben] = true; t.giaiKC(q); q.mienCung = Math.max(q.mienCung, 3); t.bao('lnVao', { u: u.ben, q: q.ben, x: q.x, z: q.z }); }
-      }, tan(t, v) { u.no = 0; t.bao('lnDong', { u: u.ben, x: v.x, z: v.z, r: v.r }); noTron(t, u, v.x, v.z, v.r, st, { chieu: 's4' }); for (const q of [u, ...t.bans(u)]) if (q.mau > 0 && kc(q, v) <= v.r + 0.2) t.hoiMau(q, st * 0.4 + 0.08 * q.mauMax); } });
+      }, tan(t, v) { u.no = 0; t.bao('lnDong', { u: u.ben, x: v.x, z: v.z, r: v.r }); noTron(t, u, v.x, v.z, v.r, st, { chieu: 's4' }); for (const q of [u, ...t.bans(u)]) if (q.mau > 0 && kc(q, v) <= v.r + 0.2) t.hoiMau(q, st * 0.5 + c.hoiM[Math.max(0, u.capC.s4 - 1)] * q.mauMax); } });
     },
   },
   nhanh: {

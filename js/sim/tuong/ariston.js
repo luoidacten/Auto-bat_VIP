@@ -8,6 +8,7 @@ const thu = (u, tr) => u.nho.thu > tr.t, nguyen = (u, tr) => u.nho.nguyen > tr.t
 function tatNguyen(tr, u) { u.nho.nguyen = 0; delete u.lai.s3; tr.bao('arTat', { u: u.ben }); }
 export default {
   id: 'ariston',
+  tap: [{ ten: 'Đầy Đức Tin', hinh: '✨', lam: (tr, u) => tin(tr, u, 100) }],      // nút ở Đấu Tập
   so: {
     ten: 'Ariston', mau: 0xe8c060,
     chiso: { mau: [1500, 168], smvl: [64, 3.4], giap: [35, 4.2], khang: [33, 2], tocDanh: [0.6, 1.5], tocChay: 3.45, tam: 2.5, mana: [320, 40] },
@@ -16,7 +17,7 @@ export default {
       s1: { kieu: 'thietTram', ten: 'Thiết Trảm', phim: 'Q', hoi: bac(9, 7), mana: 45, tung: 0.26, tam: 3.2, goc: 160, st: bac(70, 190), smvl: 0.65, cham: 0.3, st2: bac(60, 180), smvl2: 0.5, choang: 0.7, xa: 4, thu: 0.2 },
       s2: { kieu: 'theThuA', ten: 'Thế Thủ Thánh Quan', phim: 'E', theThu: true, vungChan: true, hoi: bac(14, 10), mana: 50, tung: 0.02, giay: 1.75, giam: 0.55, di: 0.2, thu: 0.14 },
       s3: { kieu: 'loiNguyen', ten: 'Lời Nguyện Bất Diệt', phim: 'F', hoi: [12], mana: 30, tung: 0.12, giay: 5, hoiMau: bac(2, 3.8).map(x => x / 100), ton: 15, thu: 0.1, tuThan: true },
-      s4: { kieu: 'phanQuyetA', ten: 'Đại Phán Quyết', phim: 'R', hoi: [60, 50, 40], mana: 0, tung: 0.6, tam: 5, st: [300, 450, 600], smvl: 1, tra: [0.25, 0.3, 0.35], thu: 0.35 },
+      s4: { kieu: 'phanQuyetA', ten: 'Đại Phán Quyết', phim: 'R', hoi: [60, 50, 40], mana: 0, tung: 0.6, tam: 5, st: [420, 600, 780], smvl: 1.4, tra: [0.4, 0.5, 0.6], traMax: 0.25, thu: 0.35 },
     },
   },
   tn: u => [{ n: Math.floor(u.nho.duc / 20), max: 5, mau: '#ffe08a' }],
@@ -52,7 +53,7 @@ export default {
     tatNguyen(tr, u, g) { if (!hetDa(g)) return; tatNguyen(tr, u); tr.thuChieu(u, g); },
     phanQuyetA(tr, u, g, y, d) {
       if (!g.bao) { g.bao = true; tr.bao('arCan', { u: u.ben, giay: g.c.tung }); } if (g.pha === 'tung' && d.mau > 0 && !(d.vang > 0)) u.g = goc(u, d); if (!hetDa(g)) return; const c = g.c, i = u.capC.s4 - 1; u.nho.duc = 0; u.no = 1; if (d.mau <= 0 || d.vang > 0 || kc(u, d) > 8) return tr.thuChieu(u, g);
-      const them = daGay(u, tr) * c.tra[i]; tr.bao('arPhan', { u: u.ben, x: d.x, z: d.z }); tr.gay(u, d, 's4', goc(u, d)); if (them > 1) tr.satThuong(u, d, them, 'chuan', { chieu: 's4', huong: goc(u, d) }); if (u.n.cuongTin && d.mau > 0 && d.mau < 0.1 * d.mauMax) tr.satThuong(u, d, d.mau * 3 + 50, 'chuan', { chieu: 'mon' }); tr.thuChieu(u, g);
+      const them = Math.min(daGay(u, tr) * c.tra[i], c.traMax * u.mauMax); tr.bao('arPhan', { u: u.ben, x: d.x, z: d.z }); tr.gay(u, d, 's4', goc(u, d)); if (them > 1) { tr.satThuong(u, d, them, 'chuan', { chieu: 's4', huong: goc(u, d) }); tr.hoiMau(u, them); } if (u.n.cuongTin && d.mau > 0 && d.mau < 0.1 * d.mauMax) tr.satThuong(u, d, d.mau * 3 + 50, 'chuan', { chieu: 'mon' }); tr.thuChieu(u, g);
     },
   },
   nhanh: {

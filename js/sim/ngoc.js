@@ -92,7 +92,10 @@ export function thieuNu(T) {
       const k = A.chon(o); return k === 's4' && sap(u) && o.mauU > 0.5 && o.mauU > o.mauD + 0.15 && !o.chet('s4') ? null : k;      // đang thắng thì không tự đẩy mình thành phù thủy
     } });
   const cay = [6, 9, 12], NH = { ...T.nhanh }; for (const c of cay) { NH[100 + c] = T.cayPT[c]; if (T.caySao) NH[200 + c] = T.caySao[c]; } const nm = T.may.nhanh; for (const c of cay) { nm[100 + c] ??= [0, 1]; if (T.caySao) nm[200 + c] ??= [0, 1]; }
-  return { ...T, noi, kieu, nghi, nhanh: NH, laThieuNu: true, gap(...a) { gapThieuNu(...a); T.gapRieng?.(...a); }, tenCay: { 1: ['Phù thủy', P.ten], 2: ['Dạng ⭐', T.tenSao] },
+  const laiPT = { canLai: PT }, hoaRa = (tr, u, loai) => { if (SAO(u)) veThuong(tr, u, T); u.nho.loaiN = loai; hoaNgay(tr, u); };
+  const tap = [{ ten: 'Hóa phù thủy', hinh: '🔮', dang: PT, lam: (tr, u) => PT(u) || hoaRa(tr, u, 'pt') }, ...(S ? [{ ...laiPT, ten: 'Dạng ⭐', hinh: '🌟', dang: SAO, lam: (tr, u) => SAO(u) ? veThuong(tr, u, T) : hoaRa(tr, u, 'sao') }] : T.goi ? [{ ...laiPT, ten: 'Song Tấu', hinh: '🎻', lam(tr, u) { u.nho.loaiN = 'song'; T.goi(tr, u); } }] : []),
+    { ...laiPT, ten: 'Về thiếu nữ', hinh: '🎀', lam(tr, u) { if (SAO(u)) veThuong(tr, u, T); } }, { ten: 'Ô Uế lên 90', hinh: '🌑', lam(tr, u) { const n = u.nho; if (!u.dang && !n.dangHoa) { n.khoaT = 0; themOUe(tr, u, 90 - n.oue, true); } } }, { ten: 'Mọc Hạt Thanh Tẩy', hinh: '💠', lam(tr, u) { if (!hat(tr, u)) moHat(tr, u); } }, ...(T.tap || [])];      // nút ở Đấu Tập. canLai: đang là phù thủy thì phải dựng lại trận mới trở về được
+  return { ...T, noi, kieu, nghi, nhanh: NH, laThieuNu: true, tap, gap(...a) { gapThieuNu(...a); T.gapRieng?.(...a); }, tenCay: { 1: ['Phù thủy', P.ten], 2: ['Dạng ⭐', T.tenSao] },
     /** Cây thứ hai đang mở là cây nào: 1 phù thủy, 2 dạng ⭐ */
     cayHai: b => T.saoId && b.nhanh[3] !== undefined && T.nhanh[3][b.nhanh[3]]?.id === T.saoId ? 2 : 1,
     tn: u => {

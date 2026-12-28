@@ -22,7 +22,7 @@ export default {
       s1: { kieu: 'sonDuongJ', ten: 'Sơn Dương', phim: 'Q', loai: 'phep', hoi: bac(6, 4), mana: 40, tung: 0.18, dai: 9, rong: 0.42, tocDan: 13, day: 1, st: bac(70, 200), smpt: 0.55, thu: 0.16 },
       s2: { kieu: 'goiDan', ten: 'Tù Và Gọi Đàn', phim: 'E', loai: 'phep', hoi: bac(12, 9), mana: 60, tung: 0.24, bao: 1, so: 8, vao: 3, st: bac(55, 155), smpt: 0.4, thu: 0.16, tuThan: true, di: 0.3 },
       s3: { kieu: 'danHoVe', ten: 'Đàn Hộ Vệ', phim: 'F', loai: 'phep', hoi: bac(14, 10), mana: 50, tung: 0.08, dai: 4, day: 2, st: bac(60, 180), smpt: 0.4, thu: 0.14, tuThan: true, di: 0.3 },
-      s4: { kieu: 'daiDiCu', ten: 'Đại Di Cư', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 100, tung: 0.3, xa: 8, bao: 1.2, nua: 3, day: 3.5, st: [325, 475, 625], smpt: 1.05, thu: 0.2 },
+      s4: { kieu: 'daiDiCu', ten: 'Đại Di Cư', phim: 'R', loai: 'phep', hoi: [100, 85, 70], mana: 100, tung: 0.3, xa: 8, bao: 1.2, nua: 3, day: 3.5, st: [480, 720, 960], smpt: 1.55, thu: 0.2 },
       p: { kieu: 'cuoiDauDan', ten: 'Cưỡi Đầu Đàn', phim: 'Shift', luotDi: true, hoi: [16], mana: 0, tung: 0.03, dai: 6, rong: 0.5, toc: 14, st0: 0, thu: 0.08, tuThan: true },
     },
   },

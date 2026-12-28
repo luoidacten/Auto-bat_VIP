@@ -14,7 +14,7 @@ export default {
       s1: { kieu: 'bangSung', ten: 'Báng Súng', phim: 'Q', hoi: bac(7, 5), mana: 35, tung: 0.14, tam: 1.8, goc: 120, st: bac(60, 180), smvl: 0.5, cham: 0.35, thu: 0.2, di: 0.5 },
       s2: { kieu: 'napKhan', ten: 'Nạp Khẩn Cấp', phim: 'E', hoi: bac(12, 9), mana: 45, tung: 0.14, dai: 5, rong: 0.35, tocDan: 19, choang: 0.5, st: [0, 0, 0, 0, 0], thu: 0.14, di: 0.5 },
       s3: { kieu: 'banNhay', ten: 'Bắn Nhảy', phim: 'F', luotDi: true, hoi: bac(13, 9), mana: 50, tung: 0.12, xa: 5, vungR: 2, day: 1.5, st: bac(60, 180), smvl: 0.5, thu: 0.1 },
-      s4: { kieu: 'hoiRong', ten: "Dragon's Breath", phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.35, so: 2, giay: 8, tam: 6, goc: 44, day: 2.5, st: [180, 270, 360], smvl: 0.7, thu: 0.1, di: 0.5, tuThan: true },
+      s4: { kieu: 'hoiRong', ten: "Dragon's Breath", phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.35, so: 2, giay: 8, tam: 6, goc: 44, day: 2.5, gan: [2.5, 1.3], st: [270, 400, 530], smvl: 1, thu: 0.1, di: 0.5, tuThan: true },
     },
   },
   tn: u => [{ n: u.nho.rong > 0 ? u.nho.rong : u.bang.n, max: u.nho.rong > 0 ? u.n.batTan ? 3 : 2 : 2, mau: u.nho.rong > 0 ? '#ff6a2a' : '#ffcf7a' }],
@@ -23,7 +23,7 @@ export default {
   dau(u) { const s = u.gt.chiso, goc0 = s.tocDanh[0] * (1 + s.tocDanh[1] / 100 * (u.cap - 1)); u.cs.smvl *= Math.max(1, u.cs.tocDanh / goc0); u.cs.tocDanh = 2; lapBang(u, 2, u.n.coKep ? 0.85 : 1.1, true); if (u.n.thoSan) u.cs.tam += 0.8; Object.assign(u.nho, { rong: 0, rongHet: 0, chi: false, dacBiet: false, hc: 0, tam0: u.cs.tam }); },
   banDanh(tr, u, g, d) {
     const n = u.nho, h = g.khoa ? goc(u, d) : u.g, dich = tr.dich(u); u.g = h;
-    if (rong(u, tr)) { const c = u.gt.chieu.s4, st = tr.stChieu(u, 's4'); n.rong--; const co = tr.quetTrung(u, { x: u.x, z: u.z, g: h, tam: c.tam, goc: c.goc }, st); tr.bao('clRong', { u: u.ben, huong: h, dai: c.tam, trung: co }); for (const e of co || []) { tr.gay(u, e, 's4', h); tr.dot(u, e, 'rongC', 14 + 3 * u.cap, 3, 'phep'); tr.day(e, goc(u, e), c.day, u); } return; }
+    if (rong(u, tr)) { const c = u.gt.chieu.s4, st = tr.stChieu(u, 's4'); n.rong--; const co = tr.quetTrung(u, { x: u.x, z: u.z, g: h, tam: c.tam, goc: c.goc }, st); tr.bao('clRong', { u: u.ben, huong: h, dai: c.tam, trung: co }); for (const e of co || []) { tr.gay(u, e, 's4', h, kc(u, e) - e.r < c.gan[0] ? c.gan[1] : 1); tr.dot(u, e, 'rongC', 14 + 3 * u.cap, 3, 'phep'); tr.day(e, goc(u, e), c.day, u); } return; }
     const t0 = u.cs.tam, H = { x: u.x, z: u.z, g: h, tam: t0, goc: u.gt.noiTai.goc }, k = kc(u, dich) - dich.r, db = n.dacBiet ? 1.8 : 1, st = u.cs.smvl * db, co = tr.quetTrung(u, H, st), o = { chi: n.chi };
     tr.bao('clBan', { u: u.ben, huong: h, dai: t0, trung: co, sat: k < 1.8, to: db > 1 }); n.chi = false; n.dacBiet = false; for (const e of co || []) { const k = kc(u, e) - e.r, he = k < 1.8 ? u.gt.noiTai.gan : k > t0 - 0.8 && !u.n.thoSan ? u.gt.noiTai.ria : 1; tr.trungDanh(u, e, st * he, goc(u, e), o); if (u.n.hatChi && k < 1.8 && tr.t > n.hc) { n.hc = tr.t + 5; tr.choang(e, 0.3); } } matDan(tr, u);
   },
