@@ -1,7 +1,7 @@
 // RYOMA: khăn đỏ dài bay sau lưng, thanh katana mảnh, áo choàng haori hở ngực. Hiệu ứng là nét mực và cánh hoa.
 import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
-import { dungDai } from '../rig.js';
+import { dungDai, theCam } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chuSan, hoaBay, kh, sang } from '../danchung.js';
 const H = 0xe2405c, HD = 0xa82644, MU = 0x22253a, AO = 0x2f3558, TR = 0xf4eee6, DA = 0xf0c6a4, TOC = 0x1c1a26, TH = 0xe3e9f2, V = 0xf2c14e, MUC = 0x14121f;
@@ -36,10 +36,10 @@ function dungRyoma() {
   return { ...K, mat: ganMat(k.dau, MAT), dai: [...khan, duoi], bo: BO, cao: 1.95, khoiVuKhi: kiem };
 }
 
-const dung = { hong: [4, -34, 0], nguc: [10, -6, 0], dau: [-6, 38, 0], dt: [-30, 0, 9], gt: [34, 0, 0], bt: [-6, 0, 0], dp: [16, -22, -12], gp: [26, 0, 0], bp: [-36, 0, 6], 'than.p': [0, -0.07, 0], vp: [-30, 0, -20], kp: [-52, 0, 0], tp: [66, -10, 0], vt: [-20, 0, 24], kt: [-60, 0, 0], ik: [0, 0, 0] };
-const K = kho(dung), { T } = K, tra = T({ hong: [10, -50, 0], nguc: [22, -20, 0], dau: [-20, 66, 0], ...CHAN.khuyu, vp: [-10, 30, 20], kp: [-70, 0, 0], tp: [-60, 40, 0], vt: [10, 0, 14], kt: [-50, 0, 0] });
+const dung0 = theCam({ hong: [4, -34, 0], nguc: [10, -6, 0], dau: [-6, 38, 0], dt: [-30, 0, 9], gt: [34, 0, 0], bt: [-6, 0, 0], dp: [16, -22, -12], gp: [26, 0, 0], bp: [-36, 0, 6], 'than.p': [0, -0.07, 0], vp: [-30, 0, -20], kp: [-52, 0, 0], tp: [66, -10, 0], vt: [-20, 0, 24], kt: [-60, 0, 0], ik: [0, 0, 0] }, { p: [-0.05, 0.9, 0.27], kiem: [3, 36] }, { hongY: 0.8, lung: 0.16, vaiX: 0.25, vaiY: 0.3, tay: 0.27, cang: 0.25 }), dung = { ...dung0, ik: [1, 0, 0] };
+const K = kho(dung0), KH = kho(dung, { hai: true }), { T } = K, tra = T({ hong: [10, -50, 0], nguc: [22, -20, 0], dau: [-20, 66, 0], ...CHAN.khuyu, vp: [-10, 30, 20], kp: [-70, 0, 0], tp: [-60, 40, 0], vt: [10, 0, 14], kt: [-50, 0, 0] });
 const BO = {
-  ...K.chung, dung, buoc: 1.1, nghieng: 14, nhipTho: 2, giuTay: true, danh: [K.chem, K.chem2], s1: K.quet, s2: K.dam, s3: K.lao, nam: [0, -0.07, -0.12],
+  ...K.chung, dung, buoc: 1.1, nghieng: 14, nhipTho: 2, giuTay: true, danh: [KH.chem, KH.chem2], s1: KH.quet, s2: K.dam, s3: K.lao, nam: [0, -0.07, -0.12],
   cuHop: [[0, dung], [0.3, tra, 'ra'], [1, T({ ...tra, 'than.p': [0, -0.24, -0.08] })], [1.1, { ...K.lao[1][1], vp: [-90, -40, -50], kp: [-6, 0, 0], tp: [40, 0, 0] }, 'giat'], [1.5, { ...K.lao[1][1], vp: [-100, -50, -70], kp: [-6, 0, 0], tp: [30, 0, 0] }], [1.6, K.lao[3][1], 'ra'], [2, dung]],
   p: [[0, dung], [0.5, K.chem2[1][1], 'ra'], [1, { ...K.chem2[2][1], ...CHAN.to }, 'giat'], [1.6, K.chem2[3][1]], [2, dung]],
   s4: [[0, dung], [0.4, tra, 'ra'], [1, T({ ...tra, 'than.p': [0, -0.26, 0] })], [1.02, T({ hong: [0, 160, 0], nguc: [14, 0, 0], dau: [10, 0, 0], ...CHAN.khuyu, vp: [-10, 30, 24], kp: [-80, 0, 0], tp: [-50, 40, 0], vt: [10, 0, 14], kt: [-50, 0, 0] }), 'giat'], [1.6, T({ hong: [0, 160, 0], nguc: [10, 0, 0], dau: [8, 0, 0], ...CHAN.dang, vp: [0, 30, 24], kp: [-80, 0, 0], tp: [-60, 40, 0], vt: [10, 0, 14], kt: [-50, 0, 0] })], [2, dung]],

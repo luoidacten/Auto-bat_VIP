@@ -18,7 +18,7 @@ export class BangTap {
     else if (l === 'bien' || l === 'nhanh') { const r = bienHinh(t, u, dsBien(u)[+v]); if (r === 'lai') return this.lai({ ben: i, nut: +v }); }
     else if (l === 'tung') epChieu(t, u, v); else if (l === 'mau') { if (u.mau > 0) u.mau = Math.max(1, u.mauMax * v); }
     else if (l === 'kieu') { T.kieu = v; u.dungYen = v === 'yen'; } else if (l === 'cong') T[v] = !T[v]; else if (l === 'san') t.sanYen = B.sanYen = !B.sanYen;
-    else if (l === 'cho') t.tuong.forEach((x, k) => { if (x.mau > 0 && !x.trongBung) { x.bay = x.bat = null; x.x = x.x0 = k ? 2 : -2.5; x.z = x.z0 = 0; t.nhich(x, 0, 0); } });
+    else if (l === 'cho') t.tuong.slice(0, t.soGoc).forEach((x, k) => { if (x.mau > 0 && !x.trongBung) { x.bay = x.bat = null; x.x = x.x0 = k ? 2 : -2.5; x.z = x.z0 = 0; t.nhich(x, 0, 0); } });
     this.ve();
   }
   nutBien(u, l) { return dsBien(u).map((o, k) => `<button data-l="${l}" data-v="${k}" aria-pressed="${!!o.dang?.(u)}" title="${o.ten}"><em>${o.hinh}</em><span>${o.ten}</span></button>`).join(''); }
@@ -26,7 +26,7 @@ export class BangTap {
     const t = this.tran(), B = this.ban(); if (!t || !B) return; const u = t.tuong[this.i], T = B.ben[this.i].tap, cu = this.e.querySelector('.ruot')?.scrollTop; this.e.classList.toggle('mo', this.mo); this.dau = this.dauVet();
     if (!this.mo) { this.e.innerHTML = `<button class="cua" data-l="mo"><em>🎯</em><span>Bảng tập</span></button><div class="nhanhtap">${this.nutBien(t.tuong[0], 'nhanh')}</div>`; return; }
     const chieu = O_CHIEU.filter(k => u.gt.chieu[k]).map(k => `<button data-l="tung" data-v="${k}" title="${u.gt.chieu[k].ten}">${hinhO(u.id, u.gt.chieu[k].kieu)}<kbd>${k.toUpperCase()}</kbd></button>`).join('');
-    this.e.innerHTML = `<header>${t.tuong.map((x, k) => `<button data-l="ben" data-v="${k}" class="${k ? 'dich' : 'ban'}" aria-pressed="${k === this.i}"><canvas width="64" height="64"></canvas><span><small>${k ? 'Địch' : 'Mình'}</small>${x.gt.ten}</span></button>`).join('')}<button class="dongtap" data-l="mo" aria-label="Thu gọn">✕</button></header><div class="ruot">
+    this.e.innerHTML = `<header>${t.tuong.slice(0, t.soGoc).map((x, k) => `<button data-l="ben" data-v="${k}" class="${k ? 'dich' : 'ban'}" aria-pressed="${k === this.i}"><canvas width="64" height="64"></canvas><span><small>${k ? 'Địch' : 'Mình'}</small>${x.gt.ten}</span></button>`).join('')}<button class="dongtap" data-l="mo" aria-label="Thu gọn">✕</button></header><div class="ruot">
       <h4>Biến hình, nạp nhanh</h4><div class="bien">${this.nutBien(u, 'bien')}</div>
       ${this.i ? `<h4>Bắt địch tung chiêu</h4><div class="tung">${chieu}</div><h4>Địch làm gì</h4><div class="day">${KIEU.map(([k, s]) => `<button data-l="kieu" data-v="${k}" aria-pressed="${T.kieu === k}">${s}</button>`).join('')}</div>` : ''}
       <h4>Máu</h4><div class="day">${MAU.map(([k, s]) => `<button data-l="mau" data-v="${k}">${s}</button>`).join('')}</div>

@@ -55,7 +55,7 @@ export function bienHinh(tr, u, B) {
   if (B.lam) { don(tr, u); B.lam(tr, u); } if (B.chieu) epChieu(tr, u, B.chieu); return true;
 }
 /** Điều kiện riêng để chiêu của vài tướng bấm được: ép chiêu thì nạp sẵn */
-const DIEU_KIEN = {
+export const DIEU_KIEN = {
   ariston: (u, k) => { if (k === 's4') u.nho.duc = 100; }, luca: (u, k) => { if (k === 's4' && !u.vai) u.nho.nao = 100; }, aria: (u, k) => { if (k === 's4') u.nho.bai = 99; },
   roxie: (u, k, tr) => { if (k !== 's4' || u.dang) return; u.nho.manh = 3; for (const v of tr.vat) if (v.loai === 'tzero' && v.u === u.ben && !v.het) v.het = 'tat'; }, kazuki: (u, k, tr) => { if (k === 's3') u.nho.nhip = ['A', 'A'].map(x => ({ k: x, het: tr.t + 3 })); },
 };

@@ -3,7 +3,7 @@ import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../too
 import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
-import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, noLon, kh } from '../danchung.js';
+import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, noLon, kh, camSung } from '../danchung.js';
 import { danVach, loaNong } from '../sung.js';
 const DAO = 0xb08a5c, DD = 0x7c5a3a, NAU = 0x553a2a, DO = 0xc43a34, DOD = 0x8f2630, V = 0xffcf4a, DA = 0xd9a077, TOC = 0x4a3022, TR = 0xf6ecd8, TH = 0xc4ccda, DEN = 0x272330, QU = 0x3d4a66;
 doSang({ [TH]: 1, [V]: 1, [TOC]: 1 });
@@ -25,10 +25,10 @@ function dungJack() {
   gan('dau', [...dauTran(DA, { ham: 1.06 }), [cau(0.238, 16, 12), TOC, { p: [0, 0.275, -0.05], s: [1, 0.95, 0.98] }], ...[1, -1].flatMap(s => [[non(0.06, 0.24, 5), TOC, { p: [0.205 * s, 0.17, 0.02], r: [Math.PI, 0, -0.08 * s], s: [0.75, 1, 1.1] }], [non(0.07, 0.24, 5), TOC, { p: [0.13 * s, 0.1, -0.16], r: [Math.PI + 0.35, 0, 0] }]]), [non(0.075, 0.24, 5), TOC, { p: [0, 0.08, -0.19], r: [Math.PI + 0.4, 0, 0] }], [non(0.055, 0.15, 5), TOC, { p: [-0.08, 0.365, 0.2], r: [Math.PI - 0.25, 0, 0.45], s: [1, 1, 0.5] }], [hop(0.028, 0.028, 0.028), TR, { p: [0.236, 0.14, 0.01] }], [non(0.02, 0.06, 4), TOC, { p: [0, 0.005, 0.185], r: [Math.PI - 0.2, 0, 0] }]]);
   // mũ rời để còn đỡ, tung
   const mu = luoi([[new THREE.CylinderGeometry(0.43, 0.41, 0.022, 26), DD, { s: [1.02, 1, 0.92] }], ...[1, -1].map(s => [new THREE.TorusGeometry(0.33, 0.034, 6, 16, 1.7), DD, { p: [0.08 * s, 0.035, 0], r: [Math.PI / 2, 0, s > 0 ? -0.85 : Math.PI - 0.85] }]), [tien([[0, 0], [0.25, 0], [0.235, 0.12], [0.2, 0.2], [0.13, 0.225], [0, 0.17]], 18), DD, { s: [0.96, 1, 1.02] }], [tru(0.252, 0.256, 0.055, 18), DO, { p: [0, 0.035, 0], s: [0.96, 1, 1.02] }], [hop(0.1, 0.145, 0.008, 0.1), TR, { p: [0.16, 0.12, 0.2], r: [-0.12, 0.55, -0.28] }], [bich(1), DEN, { p: [0.163, 0.12, 0.207], r: [-0.12, 0.55, -0.28] }], ...[0, 1, 2].map(i => [cau(0.02, 6, 5), V, { p: [-0.12 + i * 0.05, 0.037, 0.245 - Math.abs(i - 1) * 0.004 - (i === 0 ? 0.018 : 0)] }])], chat); mu.position.set(0, 0.4, -0.035); mu.rotation.set(-0.16, 0, 0.07); k.dau.add(mu);
-  const t = tayChan({ ao: DAO, tay: DAO, gang: NAU, da: DA, quan: QU, ong: QU, giay: NAU, vai: DAO, to: 1.02, chanTo: 0.98 });
+  const t = tayChan({ sung: 'p', ao: DAO, tay: DAO, gang: NAU, da: DA, quan: QU, ong: QU, giay: NAU, vai: DAO, to: 1.02, chanTo: 0.98 });
   for (const s of ['t', 'p']) { t['k' + s].push([tru(0.076, 0.088, 0.06, 9), DD, { p: [0, -0.18, 0] }], ...[0, 1, 2].map(i => [hop(0.012, 0.08, 0.025), DD, { p: [(s === 't' ? 0.07 : -0.07), -0.06 - i * 0.045, -0.02] }])); t['g' + s].push([tru(0.1, 0.085, 0.24, 10), NAU, { p: [0, -0.21, 0] }], [tru(0.108, 0.1, 0.03, 10), V, { p: [0, -0.095, 0] }]); t['b' + s].push([new THREE.TorusGeometry(0.04, 0.01, 4, 8), V, { p: [0, 0.01, -0.13], r: [0, Math.PI / 2, 0] }], [hop(0.12, 0.05, 0.06), DEN, { p: [0, -0.05, -0.06] }]); }
   t.dt.push([hop(0.15, 0.24, 0.1, 0.2), DD, { p: [0.03, -0.16, 0.05] }]); t.dp.push([hop(0.15, 0.24, 0.1, 0.2), DD, { p: [-0.03, -0.16, 0.05] }]);
-  ganHet(gan, t); const sg = new THREE.Group(), th = luoi(thanSung(), chat), oq = luoi(oQuay(), chat); oq.position.set(0, -0.01, 0.16); sg.add(th, oq); sg.position.set(0, -0.05, 0.03); sg.scale.setScalar(1.12); k.tp.add(sg);
+  ganHet(gan, t); const sg = new THREE.Group(), th = luoi(thanSung(), chat), oq = luoi(oQuay(), chat); oq.position.set(0, -0.01, 0.16); sg.add(th, oq); sg.scale.setScalar(1.12); camSung(k, 'tp', sg, [-0.095, -0.03]);
   const ao = [0.09, -0.09].map((x, i) => dungDai(k.hong, [x, 0.03, -0.145], [0, 1, 2, 3].map(j => ({ dai: 0.165, luoi: luoi([[hop(0.19 + j * 0.016, 0.185, 0.03, 0.1), DAO, { p: [0, -0.078, 0] }], ...(j === 3 ? [-1, 0, 1].map(q => [non(0.045, 0.09, 4), DD, { p: [q * 0.075, -0.19, 0], r: [Math.PI, 0, 0], s: [1, 1, 0.35] }]) : [])], chat) })), chat, { cung: 46 + i * 5, can: 7, gio: 0.3, nghi: 0.18 }));
   // xúc xắc của ổ đang bắn, lơ lửng cạnh vai
   const xx = xucXac(0.2); xx.position.set(-0.42, 1.62, -0.1); xx.visible = false; Kh.goc.add(xx); let t0 = 0, quay = 0, cuN = 6, moi = 0, nx = 0;

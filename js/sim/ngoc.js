@@ -7,7 +7,9 @@ import { trongSan } from './chieuchung.js';
 import { nghiChung, anToan } from './maychung.js';
 export const PT = u => u.dang === 'pt', SAO = u => u.dang === 'sao', HOA = {
   giay: 1.2, hoi: 0.25, tieu: 0.02, w4: 4, mat: 0.6, nguong: 100,
-  hatMoi: 10, hatSong: 6, hatXa: 4, hat: 20,
+  hatMoi: 9, hatSong: 8, hatXa: 3, hat: 15,
+  // Người dùng chê hạt cũ "nhặt là tự hủy" (chỉ kéo lùi thanh ngọc): giờ hạt nào nhặt cũng lời, ở mọi dạng
+  hatHut: 2, hatMau: 0.06, hatMat: 0.12, hatHoi: 1.5, hatNhanh: 0.2, quang: 0.03, quangMax: 5, quangHoa: 0.04, hatNgung: 4, voOUe: 10,
   saoGiay: 0.8, saoHoi: 0.1, saoLau: 14, saoNghi: 5, saoMat: 0.4, saoHat: 15, saoThem: 1,      // saoThem: đang ở dạng ⭐ mà nhặt hạt thì dạng dài thêm 1 giây (tài liệu không nói hạt lúc này làm gì)
 };
 const CHO = { kieu: 'ngocCho', phim: 'Shift', hoi: [99], mana: 0, tung: 0.1, thu: 0.1, tuThan: true };
@@ -26,19 +28,23 @@ export function hoaNgay(tr, u, hoi = HOA.hoi) {
   u.gay = { ten: 'hoa', c, t: 0, pha: 'tung', xa: 0 }; u.mienST = Math.max(u.mienST, c.tung + 0.05); u.mienKC = Math.max(u.mienKC, c.tung + 0.05); u.khongDay = true; u.no = c.tung + 0.8; if (!S) tr.vat.forEach(v => { if (v.loai === 'hatTT' && v.u === u.ben) v.het = 'tan'; }); tr.bao(S ? 'ngThuc' : 'ngHoa', { u: u.ben, x: u.x, z: u.z, giay: c.tung });
 }
 export const hat = (tr, u) => tr.vat.find(v => v.loai === 'hatTT' && v.u === u.ben && !v.het);
-/** Hạt Thanh Tẩy mọc cách 4 đv. Thiếu nữ chạm thì nhặt, địch giẫm lên thì vỡ */
+/** Nhặt hạt: hồi máu, bớt hồi chiêu, chạy nhanh, thêm một tầng Tinh Quang (+3% sát thương tới hết hiệp, giữ cả khi đổi dạng). Phù thủy nhặt thì còn ngưng tự mất máu 4 giây */
+function huongHat(t, u) {
+  const n = u.nho; n.nhat = (n.nhat || 0) + 1; n.tinhQuang = Math.min(HOA.quangMax, (n.tinhQuang || 0) + 1); u.congTQ = HOA.quang * n.tinhQuang; t.hoiMau(u, HOA.hatMau * u.mauMax + HOA.hatMat * (u.mauMax - u.mau)); for (const k of ['s1', 's2', 's3']) t.bot(u, k, HOA.hatHoi); u.nhanh.push({ m: HOA.hatNhanh, t: 2 }); if (PT(u)) n.ngungMat = t.t + HOA.hatNgung;
+}
+/** Hạt Thanh Tẩy mọc cách 3 đv, ở phía xa địch. Lại gần 2 đv là hạt tự bay vào tay. Địch giẫm lên thì vỡ, nhưng thiếu nữ được cộng Ô Uế */
 function moHat(tr, u) {
-  let p = null; for (let i = 0; i < 10 && !p; i++) { const q = diem(u, tr.rnd() * 6.283, HOA.hatXa); if (Math.abs(q.x) < tr.bien.w - 0.7 && Math.abs(q.z) < tr.bien.h - 0.7 && !tr.chamVat({ ...q, r: 0.4, ben: u.ben, vq: u.vq })) p = q; } p ??= trongSan(tr, diem(u, goc(u, { x: 0, z: 0 }), HOA.hatXa), 0.7);
+  let p = null; for (let i = 0; i < 10 && !p; i++) { const q = diem(u, goc(tr.dich(u), u) + (tr.rnd() - 0.5) * (1.6 + i * 0.5), HOA.hatXa); if (Math.abs(q.x) < tr.bien.w - 0.7 && Math.abs(q.z) < tr.bien.h - 0.7 && !tr.chamVat({ ...q, r: 0.4, ben: u.ben, vq: u.vq })) p = q; } p ??= trongSan(tr, diem(u, goc(u, { x: 0, z: 0 }), HOA.hatXa), 0.7);
   tr.themVat({ loai: 'hatTT', u: u.ben, x: p.x, z: p.z, r: 0.35, song: HOA.hatSong, buoc(t, v) {
-    if (u.mau <= 0) return void (v.het = 'tan'); if (v.t < 0.3) return; const n = u.nho; if (v.hut) { const k = kc(v, u), s = Math.min(k, 9 * DT), g = goc(v, u); v.x += Math.sin(g) * s; v.z += Math.cos(g) * s; }
-    if (kc(u, v) < u.r + 0.45) { v.het = 'nhat'; t.bao('ngNhat', { u: u.ben, x: v.x, z: v.z, sao: n.loaiN !== 'pt' }); if (SAO(u)) n.saoHet += HOA.saoThem; else themOUe(t, u, n.loaiN === 'pt' ? -HOA.hat : HOA.saoHat, true); n.nhat = (n.nhat || 0) + 1; return; }
-    for (const d of t.dichs(u)) if (!(d.vang > 0) && !(d.cao > 0.4) && kc(d, v) < d.r + 0.35) { v.het = 'vo'; t.bao('ngVo', { u: u.ben, d: d.ben, x: v.x, z: v.z }); return; }
+    if (u.mau <= 0) return void (v.het = 'tan'); if (v.t < 0.3) return; const n = u.nho; if (kc(u, v) < HOA.hatHut + u.r) v.hut = true; if (v.hut) { const k = kc(v, u), s = Math.min(k, 9 * DT), g = goc(v, u); v.x += Math.sin(g) * s; v.z += Math.cos(g) * s; }
+    if (kc(u, v) < u.r + 0.45) { v.het = 'nhat'; t.bao('ngNhat', { u: u.ben, x: v.x, z: v.z, sao: n.loaiN !== 'pt' }); if (SAO(u)) n.saoHet += HOA.saoThem; else themOUe(t, u, n.loaiN === 'pt' ? -HOA.hat : HOA.saoHat, true); huongHat(t, u); return; }
+    for (const d of t.dichs(u)) if (!(d.vang > 0) && !(d.cao > 0.4) && kc(d, v) < d.r + 0.35) { v.het = 'vo'; themOUe(t, u, HOA.voOUe, true); t.bao('ngVo', { u: u.ben, d: d.ben, x: v.x, z: v.z }); return; }
   } }); tr.bao('ngMoc', { u: u.ben, x: p.x, z: p.z });
 }
 /** Đẩy mọi tướng ra khỏi tường vừa dựng đè lên họ, về phía gần nhất còn sàn. Không tính là đòn đẩy */
 export function dayRa(tr, v) {
   const c = v.can; for (const e of tr.tuong) {
-    if (e.mau <= 0 || c.cua === e.ben || (tr.doi2 && (c.cua - e.ben) % 2 === 0)) continue; const s = c.nua ? kep((e.x - c.x) * c.dx + (e.z - c.z) * c.dz, -c.nua, c.nua) : 0, q = { x: c.x + (c.dx || 0) * s, z: c.z + (c.dz || 0) * s }, m = (c.day || c.r) + e.r + 0.02, k = kc(e, q); if (k >= m) continue;
+    if (e.mau <= 0 || c.cua === e.ben || (tr.nhieu && (c.cua - e.ben) % 2 === 0)) continue; const s = c.nua ? kep((e.x - c.x) * c.dx + (e.z - c.z) * c.dz, -c.nua, c.nua) : 0, q = { x: c.x + (c.dx || 0) * s, z: c.z + (c.dz || 0) * s }, m = (c.day || c.r) + e.r + 0.02, k = kc(e, q); if (k >= m) continue;
     let nx = k > 0.02 ? (e.x - q.x) / k : c.dz || 1, nz = k > 0.02 ? (e.z - q.z) / k : -(c.dx || 0); const ngoai = (x, z) => Math.abs(x) > tr.bien.w - e.r * 0.6 || Math.abs(z) > tr.bien.h - e.r * 0.6; if (ngoai(q.x + nx * m, q.z + nz * m)) { nx = -nx; nz = -nz; } e.x = q.x + nx * m; e.z = q.z + nz * m; tr.nhich(e, 0, 0);
   }
 }
@@ -62,20 +68,20 @@ export function thieuNu(T) {
   noi.buoc = (tr, u) => {
     const n = u.nho; n.gio = tr.t;
     if (n.oue !== undefined && !u.vai && u.mau > 0) {
-      if (PT(u)) { const q = (P.tieu ? P.tieu(tr, u) : HOA.tieu) * (n.matDoi > tr.t ? 2 : 1); if (q && u.mau > 1) { const mat = Math.min(u.mau - 1, q * u.mauMax * DT); u.mau -= mat; P.matMau?.(tr, u, mat); } }
+      if (PT(u)) { const q = (P.tieu ? P.tieu(tr, u) : HOA.tieu) * (n.matDoi > tr.t ? 2 : 1); if (q && u.mau > 1 && !(n.ngungMat > tr.t)) { const mat = Math.min(u.mau - 1, q * u.mauMax * DT); u.mau -= mat; P.matMau?.(tr, u, mat); } }
       else if (SAO(u)) { if (tr.t >= n.saoHet && ranh(u) && !u.bay) veThuong(tr, u, T); }
       else if (!n.dangHoa) {
         if (u.mau < n.mauO) themOUe(tr, u, (n.loaiN === 'sao' ? HOA.saoMat : HOA.mat) * 100 * (n.mauO - u.mau) / u.mauMax * (n.loaiN === 'sao' ? 1 : n.heOUe), true); n.mauO = u.mau;
         if ((n.hatMoi -= DT) <= 0) { n.hatMoi = HOA.hatMoi; if (tr.t >= n.khoaT || n.loaiN === 'pt') moHat(tr, u); }
         if (n.oue >= n.nguong && !u.bay && !u.bat && !(u.hoaVang > 0) && !u.trongBung && !u.phanQ && (ranh(u) || u.choang > 0)) { if (n.loaiN === 'song') { n.oue = 0; T.goi(tr, u); } else return hoaNgay(tr, u, T.hoiHoa?.(u)); }
       }
-      if (SAO(u) && (n.hatMoi -= DT) <= 0) { n.hatMoi = HOA.hatMoi; moHat(tr, u); }
+      if (u.dang && (n.hatMoi -= DT) <= 0) { n.hatMoi = HOA.hatMoi; moHat(tr, u); }
     }
     bo(u).noi?.buoc?.(tr, u);
   };
   const kieu = { ...T.kieu, ...P.kieu, ...S?.kieu, ngocCho(tr, u, g) { tr.thuChieu(u, g); },
     hoaPT(tr, u, g) {
-      if (g.pha !== 'tung' || g.t < g.c.tung) return; const n = u.nho; n.dangHoa = false; n.ptLuc = tr.t; n.oue = 100; doiBo(tr, u, P, 'pt'); tr.hoiMau(u, n.hoiHoa * u.mauMax); tr.thuChieu(u, g); u.no = 1.2; tr.bao('ngHien', { u: u.ben, x: u.x, z: u.z });
+      if (g.pha !== 'tung' || g.t < g.c.tung) return; const n = u.nho; n.dangHoa = false; n.ptLuc = tr.t; n.oue = 100; doiBo(tr, u, P, 'pt'); n.hatMoi = HOA.hatMoi; tr.hoiMau(u, (n.hoiHoa + HOA.quangHoa * (n.tinhQuang || 0)) * u.mauMax); tr.thuChieu(u, g); u.no = 1.2; tr.bao('ngHien', { u: u.ben, x: u.x, z: u.z });
     },
     hoaSao(tr, u, g) {
       if (g.pha !== 'tung' || g.t < g.c.tung) return; const n = u.nho; n.dangHoa = false; n.ptLuc = tr.t; n.oue = 100; n.saoLau = S.lau?.(u) || HOA.saoLau; n.saoHet = tr.t + n.saoLau; doiBo(tr, u, S, 'sao'); tr.hoiMau(u, n.hoiHoa * u.mauMax); tr.thuChieu(u, g); u.no = 1; tr.bao('ngSang', { u: u.ben, x: u.x, z: u.z });
@@ -83,8 +89,8 @@ export function thieuNu(T) {
   const A = T.ai, C = (k, o, mac) => { const f = (PT(o.u) ? P.ai : SAO(o.u) ? S.ai : A)[k]; return f ? f(o) : mac; }, co = k => A[k] || P.ai[k] || S?.ai[k];
   const sap = u => u.nho.loaiN === 'pt' && u.nho.oue + T.ngoc * u.nho.heOUe >= u.nho.nguong, muon = o => o.mauU < 0.35 && o.mauU < o.mauD + 0.05;
   const nghi = nghiChung({ vong: true, neKhien: A.neKhien || 3.5, canChien: o => !o.u.gt.danh.xa || C('canChien', o, false), cuLy: o => C('cuLy', o, 4), tha: co('tha') ? o => C('tha', o, true) : undefined, giu: co('giu') ? (o, k) => { const f = (PT(o.u) ? P.ai : SAO(o.u) ? S.ai : A).giu; return f ? f(o, k) : !!o.u.gt.chieu[k]?.giu; } : undefined, giua: o => C('giua', o, {}), khongDanh: o => C('khongDanh', o, false), giuXa: o => PT(o.u) ? null : C('giuXa', o, null),
-    toi(o) {                                                                            // hạt: dạng ⭐ và Song Tấu thì luôn tranh, phù thủy thì chỉ nhặt khi đang thắng
-      const { u, tran } = o, n = u.nho, h = !PT(u) && n.oue !== undefined && !u.vai && hat(tran, u); if (h && kc(u, h) < 7 && (n.loaiN === 'pt' ? n.oue > 8 && (o.mauU > o.mauD + 0.15 || n.oue < 60 && o.mauU > 0.5) : tran.t >= n.khoaT || SAO(u)) && anToan(tran, { ...h, r: u.r }) && !(o.sat && kc(o.d, h) < 1.6)) return h; return C('toi', o, null);
+    toi(o) {                                                                            // hạt: luôn tranh khi an toàn, trừ lúc sắp hóa phù thủy mà đang yếu máu
+      const { u, tran } = o, n = u.nho, h = n.oue !== undefined && !u.vai && hat(tran, u); if (h && kc(u, h) < 7 && (u.dang || n.loaiN !== 'pt' ? tran.t >= n.khoaT || u.dang : !(n.oue > 75 && o.mauU < 0.4)) && anToan(tran, { ...h, r: u.r }) && !(o.sat && kc(o.d, h) < 1.6)) return h; return C('toi', o, null);
     },
     chon(o) {
       const { u } = o, n = u.nho; if (u.dang || n.oue === undefined || u.vai) return C('chon', o, null);
@@ -99,12 +105,12 @@ export function thieuNu(T) {
     /** Cây thứ hai đang mở là cây nào: 1 phù thủy, 2 dạng ⭐ */
     cayHai: b => T.saoId && b.nhanh[3] !== undefined && T.nhanh[3][b.nhanh[3]]?.id === T.saoId ? 2 : 1,
     tn: u => {
-      const n = u.nho, r = bo(u).tn?.(u) || []; if (n.oue === undefined || u.vai) return r; if (PT(u)) return [...r, { chu: '✦', mau: '#ff5a8a', n: 0, max: 0 }];
+      const n = u.nho, r = bo(u).tn?.(u) || []; if (n.oue === undefined || u.vai) return r; if (n.tinhQuang) r.push({ chu: '✧', mau: '#bff4ff', n: n.tinhQuang, max: HOA.quangMax }); if (PT(u)) return [...r, { chu: '✦', mau: '#ff5a8a', n: 0, max: 0 }];
       const S1 = n.loaiN === 'sao'; return [...r, SAO(u) ? { n: Math.max(0, Math.round(100 * (n.saoHet - (u.nho.gio || 0)) / n.saoLau)), max: 100, mau: S.mau } : { n: Math.round(n.oue), max: 100, mau: S1 ? S.mau : n.oue >= 85 ? '#ff4d6a' : n.oue >= 60 ? '#b06ae0' : '#8a86c8' }];
     },
     duoc: (tr, u, k) => k === 'p' && !u.dang && u.gt.chieu.p.kieu === 'ngocCho' ? false : bo(u).duoc?.(tr, u, k) !== false,
     dau(u) {
-      const n = u.nho; if (!u.vai) Object.assign(n, { oue: 0, mauO: u.mau, hatMoi: HOA.hatMoi, khoaT: 0, heOUe: 1, nguong: HOA.nguong, dangHoa: false, saoHet: 0, saoLau: 14, gio: 0, matDoi: 0, csDang: null, loaiN: T.saoId && u.n[T.saoId] ? S ? 'sao' : 'song' : 'pt' }); else delete n.oue; T.dau?.(u);
+      const n = u.nho; if (!u.vai) Object.assign(n, { oue: 0, mauO: u.mau, hatMoi: HOA.hatMoi, khoaT: 0, heOUe: 1, nguong: HOA.nguong, dangHoa: false, saoHet: 0, saoLau: 14, gio: 0, tinhQuang: 0, ngungMat: 0, matDoi: 0, csDang: null, loaiN: T.saoId && u.n[T.saoId] ? S ? 'sao' : 'song' : 'pt' }); else delete n.oue; T.dau?.(u);
     } };
 }
 /** Máy của ĐỐI THỦ khi gặp thiếu nữ: giẫm hạt lúc ngọc sáng, tránh xa phù thủy và dạng ⭐ cho tới lúc nó hết hạn */

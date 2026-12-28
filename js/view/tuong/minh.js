@@ -3,7 +3,7 @@ import { THREE, luoi, doSang, hop, cau, tru, tam, non } from '../toon.js';
 import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
-import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, noLon, kh } from '../danchung.js';
+import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, noLon, kh, camSung } from '../danchung.js';
 import { aoNam, mai, vatAo, mang, to, net, tron } from '../tiemmay.js';
 import { hoaVan, but, anhVe } from '../phepchung.js';
 import { danVach, loaNong } from '../sung.js';
@@ -41,13 +41,13 @@ function dungMinh() {
   // kính gọng bạc, không viền mực để nét thanh
   const gong = luoi([...[1, -1].flatMap(s => [[hop(0.134, 0.013, 0.012), BA, { p: [0.09 * s, 0.284, 0.242], r: [0, 0.32 * s, 0] }], [hop(0.12, 0.009, 0.01), BA, { p: [0.09 * s, 0.194, 0.243], r: [0, 0.32 * s, 0] }], [hop(0.01, 0.09, 0.012), BA, { p: [0.153 * s, 0.239, 0.222], r: [0, 0.32 * s, 0] }], [hop(0.01, 0.09, 0.012), BA, { p: [0.029 * s, 0.239, 0.262] }], [hop(0.01, 0.013, 0.2), BA, { p: [0.194 * s, 0.268, 0.122], r: [0, 0.36 * s, 0] }]]), [hop(0.058, 0.011, 0.012), BA, { p: [0, 0.258, 0.264] }]], chat, { vien: false }); k.dau.add(gong);
   const kinh = [1, -1].map(s => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.124, 0.084), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false })); m.position.set(0.092 * s, 0.238, 0.243); m.rotation.y = 0.32 * s; m.renderOrder = 6; m.userData.giuMo = true; k.dau.add(m); return m; }), saoK = nhan('sao4', 0xffffff, 0.5, 0); saoK.position.set(0.13, 0.29, 0.28); saoK.userData.giuMo = true; k.dau.add(saoK);
-  const t = tayChan({ ao: LU, tay: LU, da: DA, quan: QU, ong: QU, giay: DE, vai: LU, to: 0.92, chanTo: 0.88 }); for (const s of ['t', 'p']) { t['k' + s].push([tru(0.066, 0.076, 0.09, 10), LD, { p: [0, -0.18, 0] }], [tru(0.058, 0.058, 0.03, 10), SM, { p: [0, -0.232, 0] }]); t['b' + s].push([hop(0.05, 0.03, 0.05), BA, { p: [0, 0.048, 0.09] }]); } ganHet(gan, t);
+  const t = tayChan({ sung: 'p', ao: LU, tay: LU, da: DA, quan: QU, ong: QU, giay: DE, vai: LU, to: 0.92, chanTo: 0.88 }); for (const s of ['t', 'p']) { t['k' + s].push([tru(0.066, 0.076, 0.09, 10), LD, { p: [0, -0.18, 0] }], [tru(0.058, 0.058, 0.03, 10), SM, { p: [0, -0.232, 0] }]); t['b' + s].push([hop(0.05, 0.03, 0.05), BA, { p: [0, 0.048, 0.09] }]); } ganHet(gan, t);
   // túi đeo hông phải: máy đo có hai ăng ten
   const an = s => ({ dai: 0.2, luoi: luoi([[tru(0.007, 0.01, 0.2, 5), BA, { p: [0, 0.1, 0] }], [cau(0.02, 7, 5), s > 0 ? DO : XM, { p: [0, 0.2, 0] }]], chat) }); const tui = dungDai(k.hong, [-0.2, 0.07, 0.03], [{ dai: 0.2, luoi: luoi([[hop(0.09, 0.19, 0.21, 0.15), NAU, { p: [0, -0.08, 0] }], [hop(0.1, 0.075, 0.22, 0.15), NS, { p: [-0.002, -0.02, 0] }], [hop(0.02, 0.03, 0.035), BA, { p: [-0.056, -0.06, 0] }], [hop(0.05, 0.08, 0.12, 0.15), KL, { p: [0.004, 0.045, 0.02] }], [tru(0.022, 0.022, 0.012, 10), XM, { p: [-0.028, 0.055, 0.02], r: [0, 0, Math.PI / 2] }]], chat) }], chat, { cung: 50, can: 7, gio: 0.12, nghi: 0.02 }); for (const s of [1, -1]) { const a = an(s); a.luoi.position.set(0.004, 0.08, 0.02 + 0.045 * s); a.luoi.rotation.x = 0.28 * s; tui.ds[0].o.add(a.luoi); }
   // vạt áo dài tới bắp chân
   const ta = [[0.075, 0.03, -0.14, 0.17, LU], [-0.075, 0.03, -0.14, 0.17, LD]].map(([x, y, z, w, m], i) => vatAo(k.hong, chat, [x, y, z], 5, w, m, { dai: 0.145, xoe: 0.012, vienMau: LS, vienDay: 0.018, cung: 50 + i * 6, can: 8, gio: 0.24, nghi: 0.06 }));
   const ben = [1, -1].map((s, i) => { const d = vatAo(k.hong, chat, [0.158 * s, 0.02, -0.02], 4, 0.15, LU, { dai: 0.15, xoe: 0.008, cung: 58 + i * 5, can: 9, gio: 0.14, nghi: 0.02 }); d.ds[0].o.children.length; for (const q of d.ds) q.o.children[0].rotation.y = 1.25 * s; return d; });
-  const s1 = luoi(sungM(), chat); s1.position.set(0, -0.05, 0.02); k.tp.add(s1);
+  const s1 = luoi(sungM(), chat); camSung(k, 'tp', s1, [-0.055, 0.005]);
   // máy tính bảng trôi cạnh tay trái
   const bang = new THREE.Group(), vo = luoi([[hop(0.4, 0.28, 0.024, 0.2), KL], [hop(0.37, 0.25, 0.028, 0.1), DE], [hop(0.03, 0.012, 0.03), DO, { p: [0.15, 0.136, 0] }]], chat), mh = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 0.23), new THREE.MeshBasicMaterial({ map: anhVe('manHinhM', manHinh, 256) })), lung = new THREE.Mesh(new THREE.CircleGeometry(0.075, 20), new THREE.MeshBasicMaterial({ map: anhVe('huyHieuM', conMat, 256), transparent: true })); mh.position.z = -0.018; mh.rotation.y = Math.PI; lung.position.z = 0.018; bang.add(vo, mh, lung); bang.position.set(0.58, 0.98, 0.26); bang.rotation.set(-0.5, 0.35, 0); bang.scale.setScalar(0.86); Kh.goc.add(bang);
   // giáp lục giác quanh thân

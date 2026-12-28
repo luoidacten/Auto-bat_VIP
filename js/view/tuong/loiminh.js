@@ -1,4 +1,5 @@
 // LÔI MINH: sát thủ thương sét. Tóc tím than dựng nhọn có vệt vàng chớp, băng trán gắn tia sét, vòng năm trống nhỏ và quạt thương xòe sau lưng (vơi dần theo số thương còn trên người); áo cộc tím mây vàng hở một vai, quần phồng bó ống, thương lưỡi hình tia sét.
+import { theCam } from '../rig.js';
 import { laDich } from '../hieuung.js';
 import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
@@ -30,7 +31,7 @@ function dungLoi() {
     quat.forEach((c, i) => { const co = i < lung, D = c.userData, dich = lung > 1 ? (i / (lung - 1) - 0.5) * Math.min(2, 0.62 + lung * 0.2) : 0.5; D.g += ((co ? dich : 0) - D.g) * (1 - Math.exp(-12 * dt)); D.k += ((co ? 1 : 0) - D.k) * (1 - Math.exp(-(co ? 16 : 26) * dt)); c.rotation.z = D.g + Math.sin((h?.t || 0) * 2 + i) * 0.01; c.visible = D.k > 0.03; c.scale.setScalar(Math.max(0.01, D.k)); });
     if (C && n < (u.nho?.dau0 ?? 3) && Math.random() < 0.1) C.he.tiaSet(h.x + kh(-0.4, 0.4), kh(0.3, 1.7), h.x + kh(-0.5, 0.5), kh(0.3, 1.9), h.z + kh(-0.2, 0.2), 0, V); if (C && u.gay?.pha === 'set') { C.he.hinh('tia', V, h.x, 1, h.z, 1.5, { song: 0.18 }); C.he.hinh('sao4', 0xffffff, h.x, 1, h.z, 0.9, { song: 0.14 }); } } };
 }
-const dung = { hong: [8, -40, 0], nguc: [10, -8, 0], dau: [-12, 46, 0], dt: [-42, 0, 11], gt: [48, 0, 0], bt: [-8, 0, 0], dp: [18, -20, -14], gp: [38, 0, 0], bp: [-48, 0, 6], 'than.p': [0, -0.12, 0], vp: [34, 0, -30], kp: [-52, 0, 0], tp: [76, -6, 0], vt: [-70, 0, 16], kt: [-46, 0, 0], tt: [-46, 0, 0] };
+const dung = theCam({ hong: [8, -40, 0], nguc: [10, -8, 0], dau: [-12, 46, 0], dt: [-42, 0, 11], gt: [48, 0, 0], bt: [-8, 0, 0], dp: [18, -20, -14], gp: [38, 0, 0], bp: [-48, 0, 6], 'than.p': [0, -0.12, 0], vp: [34, 0, -30], kp: [-52, 0, 0], tp: [76, -6, 0], vt: [-70, 0, 16], kt: [-46, 0, 0], tt: [-46, 0, 0] }, { p: [-0.27, 0.9, 0.08], kiem: [6, 16] }, { hongY: 0.82, lung: 0.15, vaiX: 0.208, vaiY: 0.275, tay: 0.262, cang: 0.25 });
 const K = kho(dung), { T } = K;
 const phong = T({ hong: [10, 28, 0], nguc: [22, 30, 0], dau: [-20, -50, 0], ...CHAN.to, vp: [-86, 10, 6], kp: [-4, 0, 0], tp: [84, 0, 0], vt: [30, 0, 44], kt: [-30, 0, 0] }), lay = T({ hong: [-4, -58, 0], nguc: [-16, -26, 0], dau: [0, 78, 0], vp: [-126, -20, -40], kp: [-92, 0, 0], tp: [88, 0, 0], vt: [-84, 0, 6], kt: [-10, 0, 0], dt: [-50, 0, 9], gt: [30, 0, 0], dp: [22, 0, -14], gp: [30, 0, 0], 'than.p': [0, -0.02, -0.06] });
 const bay = T({ ...CHAN.lao, hong: [56, 0, 0], nguc: [20, 0, 0], dau: [-60, 0, 0], vp: [-150, 0, -8], kp: [-6, 0, 0], tp: [80, 0, 0], vt: [40, 0, 26], kt: [-10, 0, 0], 'than.p': [0, 0.2, 0] });

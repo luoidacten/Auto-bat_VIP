@@ -44,7 +44,7 @@ function dungKoda(bong = false) {
     nhip(u, dt, h) { const g = u.gay, danh = !!g && g.pha !== 'thu' || h?.thang, to = g && g.ten !== 'danh' && g.pha !== 'thu'; ha += ((to || h?.thang ? 0.62 : danh ? 0.36 : 0.1) - ha) * Math.min(1, dt * 14); ham.rotation.x = ha; ruc += ((danh || u.no > 0 ? 1 : 0) - ruc) * Math.min(1, dt * (danh ? 16 : 5)); matVuot.color.copy(mauXa).lerp(mauRuc, ruc); } };
 }
 const dung = { hong: [16, -20, 0], nguc: [28, -6, 0], dau: [-38, 26, 0], dt: [-54, 0, 16], gt: [72, 0, 0], bt: [-18, 0, 0], dp: [0, -16, -18], gp: [60, 0, 0], bp: [-50, 0, 4], 'than.p': [0, -0.19, 0], vp: [-22, 0, -34], kp: [-62, 0, 0], tp: [-20, 0, 0], vt: [-44, 0, 32], kt: [-56, 0, 0], tt: [-20, 0, 0] };
-const K = kho(dung), { T } = K;
+const K = kho(dung, { vuot: true }), { T } = K;
 const bon = T({ ...CHAN.khuyu, hong: [40, 0, 0], nguc: [36, 0, 0], dau: [-66, 0, 0], 'than.p': [0, -0.36, -0.1], vt: [-70, 0, 18], kt: [-24, 0, 0], tt: [30, 0, 0], vp: [-70, 0, -18], kp: [-24, 0, 0], tp: [30, 0, 0] });
 const bay = T({ hong: [58, 0, 0], nguc: [16, 0, 0], dau: [-62, 0, 0], dt: [26, 0, 12], gt: [40, 0, 0], bt: [40, 0, 0], dp: [40, 0, -12], gp: [24, 0, 0], bp: [40, 0, 0], 'than.p': [0, 0.02, 0.1], vt: [-150, 0, 24], kt: [-20, 0, 0], tt: [40, 0, 0], vp: [-150, 0, -24], kp: [-20, 0, 0], tp: [40, 0, 0] });
 const tuong = T({ than: [60, 0, 0], hong: [18, 0, 0], nguc: [4, 0, 0], dau: [-64, 0, 0], dt: [-104, 0, 30], gt: [124, 0, 0], bt: [-30, 0, 0], dp: [-104, 0, -30], gp: [124, 0, 0], bp: [-30, 0, 0], 'than.p': [0, -0.3, 0.12], vt: [4, 0, 34], kt: [-18, 0, 0], tt: [-20, 0, 0], vp: [4, 0, -34], kp: [-18, 0, 0], tp: [-20, 0, 0] });

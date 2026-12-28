@@ -25,7 +25,7 @@ export function taoMay(kho = 'vua') {
     const rnd = tran.rnd, that = tran.dich(u), mat = !tran.thay(u, that) || that.vang > 0; let d = that;
     m ??= { nghi: rnd() * 0.3, h: null, giuHuong: 0, y: {}, gayDich: null, px: 0, bo: false, vong: rnd() < 0.5 ? 1 : -1, cho: rnd() * 2, lech: 0, hoi: {}, batTu: 0 };
     if (m.cua !== that) { if (m.cua) { m.bong = null; m.gayDich = null; m.batTu = 0; } m.cua = that; m.hoi = (m.hoiD ??= new Map()).get(that) || {}; m.hoiD.set(that, m.hoi); }      // Võ Đài: đổi người nhắm thì nhớ riêng từng người
-    if (mat) { const gia = tran.vat.find(v => v.moi && (v.u - u.ben) % 2); if (gia) m.bong = { x: gia.x, z: gia.z }; m.bong ??= { x: that.x0, z: that.z0 }; if (tran.san.bui && !(that.vang > 0) && !(that.tang > 0)) { m.matT = (m.matT || 0) + DT; const b = m.matT > 0.8 && tran.trongBui(that); if (b) m.bong = { x: b.x, z: b.z }; } d = Object.assign(Object.create(that), m.bong, { vx: 0, vz: 0, gay: null, an: true }); } else { m.bong = null; m.matT = 0; }      // địch tàng hình: chỉ nhớ chỗ thấy lần cuối
+    if (mat) { const gia = tran.vat.find(v => v.moi && (v.u - u.ben) % 2); if (gia) m.bong = { x: gia.x, z: gia.z }; const K = tran.cois.length && tran.coiTai(that); if (K && !tran.cungCoi(u, that)) m.bong = { x: K.ngoai.x, z: K.ngoai.z }; m.bong ??= { x: that.x0, z: that.z0 }; if (tran.san.bui && !(that.vang > 0) && !(that.tang > 0)) { m.matT = (m.matT || 0) + DT; const b = m.matT > 0.8 && tran.trongBui(that); if (b) m.bong = { x: b.x, z: b.z }; } d = Object.assign(Object.create(that), m.bong, { vx: 0, vz: 0, gay: null, an: true }); } else { m.bong = null; m.matT = 0; }      // địch tàng hình: chỉ nhớ chỗ thấy lần cuối
     const gia = mat ? null : biLua(tran, u, that, m, K); if (gia) d = Object.assign(Object.create(that), { x: gia.x, z: gia.z, vx: gia.vx, vz: gia.vz, gay: null });
     // nhìn địch: chỉ nhận ra chiêu sau thời gian phản xạ
     if (d.gay !== m.gayDich && !mat) {
@@ -37,8 +37,8 @@ export function taoMay(kho = 'vua') {
     const thay = d.gay && tran.t - m.tu >= m.px ? d.gay : null;
     m.batTu = d.khoaMau > 0 ? m.batTu + DT : 0;
     m.nghi -= DT; m.giuHuong -= DT; m.cho += DT;
-    if (m.nghi <= 0) { m.nghi = m.cb ? 0.04 : 0.1; m.vung = K.lo * 0.8; m.y = d.mau <= 0 ? {} : (MA[u.id]?.nghi || (u.gt.danh.xa ? nghiElara : nghiValerius))(tran, u, d, thay, m); if (mat) { m.y.danh = false; if (m.y.chieu && !MA[u.id]?.muKhong?.includes(m.y.chieu)) delete m.y.chieu; } if (u.vai) { if (m.y.chieu === 'p' || m.y.chieu === 's4') delete m.y.chieu; const q = !u.gay && MA[u.idGoc].lat?.(tran, u, d); if (q) m.y.chieu = q; } if (!mat && d.mau > 0) MA[d.id]?.gap?.(tran, u, d, m, m.y, chonHuong); m.y = theoLenh(tran, u, d, m, m.y); if (tran.dia && !mat && !gia && d.mau > 0) dungDia(tran, u, d, m.y, m, chonHuong); if (gia) { m.y.danhKhong = tran.trongTam(u, gia); m.y.ngam = goc(u, gia); } dungDo(tran, u, d, thay, m, m.y); if (!mat) m.timT = 0; else if (that.tang > 0 && MA[that.id]?.timDau && !u.gay && !m.y.chieu) { m.timT = (m.timT || 0) + 0.1; const p = MA[that.id].timDau(tran, that, m, u); if (p) Object.assign(m.y, chonHuong(tran, u, d, m, { cuLy: 0, toi: p })); } if (mat && m.matT > 1.2 && !u.gay) Object.assign(m.y, chonHuong(tran, u, d, m, { cuLy: 0, toi: m.bong })); if (tran.doi2 && d.mau > 0) doiNgu(tran, u, d, m, m.y, chonHuong); if (m.y.chieu) m.lech = (rnd() + rnd() - 1) * K.lech * 2; }
-    if (tran.lua !== null && tran.lua < 5 && tran.t - tran.trungCuoi > 4 && !u.gay && d.mau > 0 && tran.biChan(u, d, 0.2)) { const g = goc(u, d) + 1.15, di = d.nguoi || u.ben < d.ben; m.y.mx = di ? Math.sin(g) : 0; m.y.mz = di ? Math.cos(g) : 0; }      // vòng lửa khép rồi mà hai người cứ chạy vòng quanh một gốc cây: một người đứng lại, người kia đi vòng
+    if (m.nghi <= 0) { m.nghi = m.cb ? 0.04 : 0.1; m.vung = K.lo * 0.8; m.y = d.mau <= 0 ? {} : (MA[u.id]?.nghi || (u.gt.danh.xa ? nghiElara : nghiValerius))(tran, u, d, thay, m); if (mat) { m.y.danh = false; if (m.y.chieu && !MA[u.id]?.muKhong?.includes(m.y.chieu)) delete m.y.chieu; } if (u.vai) { if (m.y.chieu === 'p' || m.y.chieu === 's4') delete m.y.chieu; const q = !u.gay && MA[u.idGoc].lat?.(tran, u, d); if (q) m.y.chieu = q; } if (!mat && d.mau > 0) MA[d.id]?.gap?.(tran, u, d, m, m.y, chonHuong); m.y = theoLenh(tran, u, d, m, m.y); if (tran.dia && !mat && !gia && d.mau > 0 && !(u.x > 100)) dungDia(tran, u, d, m.y, m, chonHuong); if (gia) { m.y.danhKhong = tran.trongTam(u, gia); m.y.ngam = goc(u, gia); } dungDo(tran, u, d, thay, m, m.y); if (!mat) m.timT = 0; else if (that.tang > 0 && MA[that.id]?.timDau && !u.gay && !m.y.chieu) { m.timT = (m.timT || 0) + 0.1; const p = MA[that.id].timDau(tran, that, m, u); if (p) Object.assign(m.y, chonHuong(tran, u, d, m, { cuLy: 0, toi: p })); } if (mat && m.matT > 1.2 && !u.gay) Object.assign(m.y, chonHuong(tran, u, d, m, { cuLy: 0, toi: m.bong })); if (tran.doi2 && d.mau > 0 && !u.khach) doiNgu(tran, u, d, m, m.y, chonHuong); if (m.y.chieu) m.lech = (rnd() + rnd() - 1) * K.lech * 2; }
+    if (tran.lua !== null && tran.lua < 5 && !(u.x > 100) && tran.t - tran.trungCuoi > 4 && !u.gay && d.mau > 0 && tran.biChan(u, d, 0.2)) { const g = goc(u, d) + 1.15, di = d.nguoi || u.ben < d.ben; m.y.mx = di ? Math.sin(g) : 0; m.y.mz = di ? Math.cos(g) : 0; }      // vòng lửa khép rồi mà hai người cứ chạy vòng quanh một gốc cây: một người đứng lại, người kia đi vòng
     // hướng ngắm phải mượt nên tính mỗi bước
     if ((u.gay && u.gay.ten !== 'danh') || m.y.chieu) m.y.ngam = m.ngamNhay && m.ngamNhay.het > tran.t && (m.y.chieu === 's3' || u.gay?.ten === 's3') ? m.ngamNhay.g : ngamDon(u, d, m);
     m.y.xa = m.y.xaDat ?? kc(u, d); return m.y;
@@ -62,7 +62,7 @@ function theoLenh(tran, u, d, m, y) {
   const L = m.lenh; if (!L || L === 'tatTay' || d.mau <= 0) return y;
   const tich = u.gay?.pha === 'tich';
   if (L === 'rutLui') return { giu: false, huy: tich, ...chonHuong(tran, u, d, m, { cuLy: 11, vong: m.vong }) };
-  if (L === 'veGiua') { const l = hyp(u.x, u.z); return l > 0.8 ? { ...y, mx: -u.x / l, mz: -u.z / l } : { ...y, mx: 0, mz: 0 }; }
+  if (L === 'veGiua') { const O = tran.tamSan(u), X = u.x - O.x, Z = u.z - O.z, l = hyp(X, Z); return l > 0.8 ? { ...y, mx: -X / l, mz: -Z / l } : { ...y, mx: 0, mz: 0 }; }
   if (L === 'dungTB') { if (tran.lienKet(u)) { u.lenh = null; return { ...y, lk: true }; } if (!u.tb || u.hoi.tb > 0) u.lenh = null; return { ...y, tb: true }; }
   const k = L === 'tungCuoi' ? 's4' : LENH_RIENG[u.id].chieu, c = u.gt.chieu[k];
   if (tich && L === 'rieng') return { ...y, giu: u.gay.t < c.tich };
@@ -86,7 +86,7 @@ function dungDo(tran, u, d, thay, m, y) {
     dongHoCat: () => pU < 0.25 && !!d.gay, guomTanBao: () => mep < 3.8 && !batTu, daiTenLua: () => !tran.biChan(u, d) && (xa ? k < 3 : k > 2.5) && k < 5, riuLoc: () => mep < 2 && pU < 0.85,
     gangTu: () => mep < 4.8 && (xa ? false : mep > 1.8) && !batTu && !tran.biChan(u, d), loiNguyen: () => pU < 0.6 || doB, dongHoAnHue: () => { const b = yeuNhat(tran, u, 7), p = b.mau / b.mauMax; return p < 0.6 && p > 0.1 && tran.t - b.biDanhLuc < 1; }, tuVaDanLoi: () => (k < 5 && (u.cham.length > 0 || u.troi > 0.3 || (pU < 0.5 && tran.t - u.biDanhLuc < 0.8))) || doB, khanThuyNgan: () => ket, phongThan: () => k < 7.5 && !batTu && (k < 3.5 || pD < 0.7 || !sat),
   };
-  for (const o of ['phep', 'phep2']) { const P = u[o] && tran.duocDo(u, o)?.id; if (P && dung[P]?.()) { y[o] = true; if (P === 'tocBien') y.huongDo = b ? Math.atan2(-u.x, -u.z) : xa ? thoat() : h; if (o === 'phep') break; } }
+  for (const o of ['phep', 'phep2']) { const P = u[o] && tran.duocDo(u, o)?.id; if (P && dung[P]?.()) { y[o] = true; if (P === 'tocBien') y.huongDo = b ? Math.atan2(tran.tamSan(u).x - u.x, -u.z) : xa ? thoat() : h; if (o === 'phep') break; } }
   for (const o of ['tb', 'tb2']) { const T = u[o] && tran.duocDo(u, o)?.id; if (T && dungT[T]?.()) { y[o] = true; y.huongDo ??= T === 'phongThan' || (T === 'daiTenLua' && xa) ? thoat() : h; } }
 }
 
@@ -111,9 +111,9 @@ const that = d => Object.getPrototypeOf(d) === Object.prototype ? d : Object.get
 export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, tranhNon = 0, toi = null, lao = false }) {
   const trong = m.loi === 'sanMep' ? 0.22 : tran.san.vuc ? MEP.giua : 0;
   const bui = tran.san.bui && kc(u, d) > 3 ? (m.loi === 'rinhRap' || u.mau < 0.4 * u.mauMax ? 0.5 : 0.12) : 0, ban = tran.bans(u), gian = tran.nao?.[u.phe]?.gianMin || 1.8, khac = ban.length || tran.doi2 ? tran.dichs(u).filter(e => e !== that(d)) : [], xaBan = u.gt.danh.xa;
-  const B = tran.sapVo || tran.bien, W = B.w, H = B.h, vuc = u.vq ? null : tran.san.vuc, dayDuoc = vuc && ((m.hoi.s3 || 0) < tran.t + 0.5 || (m.hoi.p || 0) < tran.t + 0.5 || tran.dan.some(p => p.day)), xa = goc(d, u), k0 = kc(u, d);
-  const da = tran.da.filter(o => o.t > 0.3 && kc(o, u) < 3.2), R = tran.lua === null || (u.vq && !u.vq.cot) ? 99 : tran.lua - 0.9;
-  const sg = tran.song && tran.song.t > 0.3 ? tran.song : null, ds = sg ? tran.san.song.rong / 2 + 0.6 : 0, bai = tran.vat.filter(v => v.nguy && (v.u - u.ben) % 2 && (v.loai !== 'nguyDoan' || (v.t > (m.px || 0.25) && !m.bo)) && kcBai(v, u) < v.nguy + 2.5), nguyDa = da.some(o => kc(o, u) < o.r + 0.5) || bai.some(v => kcBai(v, u) < v.nguy + 0.5) || (sg && Math.abs(u.z - sg.z) < ds), nguyLua = hyp(u.x, u.z) > R;
+  const coi = tran.cois.length ? tran.coiTai(u) : null, ox = coi ? coi.x : 0, oz = coi ? coi.z : 0, B = tran.sapVo || tran.bien, W = coi ? coi.nua : B.w, H = coi ? coi.nua : B.h, vuc = u.vq || coi ? null : tran.san.vuc, dayDuoc = vuc && ((m.hoi.s3 || 0) < tran.t + 0.5 || (m.hoi.p || 0) < tran.t + 0.5 || tran.dan.some(p => p.day)), xa = goc(d, u), k0 = kc(u, d);
+  const da = tran.da.filter(o => o.t > 0.3 && kc(o, u) < 3.2), R = tran.lua === null || coi || (u.vq && !u.vq.cot) ? 999 : tran.lua - 0.9;
+  const sg = tran.song && !coi && tran.song.t > 0.3 ? tran.song : null, ds = sg ? tran.san.song.rong / 2 + 0.6 : 0, bai = tran.vat.filter(v => v.nguy && (v.u - u.ben) % 2 && (v.loai !== 'nguyDoan' || (v.t > (m.px || 0.25) && !m.bo)) && kcBai(v, u) < v.nguy + 2.5), nguyDa = da.some(o => kc(o, u) < o.r + 0.5) || bai.some(v => kcBai(v, u) < v.nguy + 0.5) || (sg && Math.abs(u.z - sg.z) < ds), nguyLua = hyp(u.x, u.z) > R;
   if (tran.san.tuong && !u.vq && cuLy < k0 + 0.6 && !tranhDuong) { const e = toi || d, thap = !!toi || k0 > cuLy + 0.5, v = (thap || !xaBan || tran.biChan(u, d, 0.1)) && vongTuong(tran, u, e, thap); if (v) toi = v; }                     // tường dài chắn đường: vòng qua đầu tường
   let tot = null, diem = (toi ? kc(u, toi) < 0.3 : Math.abs(k0 - cuLy) < 0.25) && !vong && !tranhDuong && !nguyDa && !nguyLua ? -0.15 : -1e9;
   for (const h0 of HUONG) {
@@ -127,7 +127,7 @@ export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, t
       for (const q of tran.may) if (!q.hoi && kc(p, q) < 1.3) s -= vong && kc(u, d) < MEP.maySo ? -MEP.mayVao : MEP.mayNe;        // bệ mây: bị dí thì nhảy vào, không thì tránh
     }
     if (vong) {
-      const mx = Math.max(0, 2.6 - (W - Math.abs(p.x))), mz = Math.max(0, 2.6 - (H - Math.abs(p.z)));
+      const mx = Math.max(0, 2.6 - (W - Math.abs(p.x - ox))), mz = Math.max(0, 2.6 - (H - Math.abs(p.z - oz)));
       s -= mx * 0.5 + mz * 0.5 + mx * mz * 0.9;                                  // tránh tường, càng tránh góc
       s += Math.sin(h - xa) * vong * 0.35;                                       // thả diều theo vòng tròn
       if (tran.biChan(p, d, 0.1)) s -= 0.35;
@@ -144,7 +144,7 @@ export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, t
     if (bui && tran.san.bui.some(q => kc(q, p) < q.r - 0.2)) s += bui;
     for (const q of ban) { const l = kc(p, q); if (l < gian) s -= (gian - l) * (gian > 1.8 ? 0.45 : 0.8); else if (l > 6.5 && gian > 1.8 && !toi) s -= (l - 6.5) * 0.5; }            // Võ Đài: đừng đứng chụm, cũng đừng lạc nhau
     if (!lao) for (const q of khac) { const l = kc(p, q); if (l < (xaBan ? 3.6 : 2)) s -= ((xaBan ? 3.6 : 2) - l) * (xaBan ? 0.7 : 0.3); }
-    if (trong) s -= hyp(p.x, p.z) * trong;                                                        // săn mép: đứng phía trong sân
+    if (trong) s -= hyp(p.x - ox, p.z - oz) * trong;                                                        // săn mép: đứng phía trong sân
     if (m.h !== null) s += Math.cos(h - m.h) * 0.3;
     if (s > diem) { diem = s; tot = h; }
   }

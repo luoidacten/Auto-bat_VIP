@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Soi mẫu 3D</title>
+<style>body{margin:0;background:#8d86a8}canvas{display:block}#c{position:absolute;inset:0;pointer-events:none}#c b{position:absolute;font:700 11px Segoe UI;color:#14121f;background:#fffc;padding:0 3px}</style>
+<div id="c"></div>
+<script type="importmap">{"imports":{"three":"../lib/three/three.module.js","three/addons/":"../lib/three/"}}</script>
+<script type="module">
+// Trang soi mẫu 3D: __mau(['ryoma'], [['dung'], ['danh', 0, 1]], { goc, cao, xa }) vẽ mỗi tướng một hàng, mỗi tư thế một ô. Dùng qua tools/may/mau.py
+import * as THREE from 'three';
+import { VE } from '../js/view/tuong/index.js';
+import { HoatHinh, layTuThe, lacDai } from '../js/view/rig.js';
+import { khungHinh, doDayMuc } from '../js/view/toon.js';
+const may = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); document.body.append(may.domElement); may.setScissorTest(true); may.setClearColor(0x9d96b8);
+for (const i of (new URLSearchParams(location.search).get('them') || '').split(',')) if (i && !VE[i]) VE[i] = (await import(`../js/view/tuong/${i}.js`)).default;      // mẫu đang làm dở, chưa khai trong index.js
+const kho = {}, lay = id => { const [i, d] = id.split(':'); if (kho[id]) return kho[id]; const m = d && VE[i].dang?.[d] ? VE[i].dang[d]() : VE[i].dung(); m.k.khien.visible = true; if (d) { if (m.khiDang) m.khiDang(d); else try { m.nhip?.({ nho: { vk: d } }, 0.05, null, null); } catch { } } const s = new THREE.Scene(), n = new THREE.DirectionalLight(0xfff0d2, 3.3); n.position.set(4, 9, 6); s.add(new THREE.HemisphereLight(0xc4c0ff, 0x7a6a96, 2), n, m.goc); return kho[id] = { m, s, V: VE[i] }; };
+window.__ds = Object.keys(VE); window.__lay = lay; window.THREE = THREE;
+/** nho: gán vào u.nho rồi chạy nhip để xem mẫu đổi theo trạng thái. co: cỡ ô, goc: xoay người (rad), cao: tâm nhìn, xa: khoảng cách, ngua: độ cao camera */
+window.__mau = (ids, tts, { co = [200, 230], cot = 1, goc = -0.5, cao = 0.95, xa = 6.2, ngua = 0.9, fov = 24, mat, nho } = {}) => {
+  const nO = tts.length, W = cot * nO * co[0], H = Math.ceil(ids.length / cot) * co[1]; may.setSize(W, H); khungHinh.value.set(co[0], co[1]); doDayMuc.value = Math.max(0.7, co[1] / 230 * 0.9); const chu = document.getElementById('c'); chu.innerHTML = ''; const loi = [];
+  ids.forEach((id, i) => { let o; try { o = lay(id); } catch (e) { loi.push(id + ': ' + e.message); return; } const { m, s } = o, B = m.bo, u = { x: 0, z: 0, vx: 0, vz: 0, nho: {}, n: {}, g: 0, mau: 9, mauMax: 9, dang: id.split(':')[1] };
+    tts.forEach((t, j) => { const h = new HoatHinh(m, B); let tt = B.dung, K; try { K = t[0] === 'dung' ? null : t[0] === 'danh' ? B.danh[t[1]] || B.danh[0] : t[0] === 'tt' ? null : B[t[0]]; if (t[0] === 'tt') tt = B[t[1]] || B.dung; else if (K) tt = Array.isArray(K) ? layTuThe(K, t[2] ?? t[1] ?? 1) : K; const chay = t[0] === 'chay';
+        for (let q = 0; q < 30; q++) h.capNhat(0.03, chay ? B.dung : tt, { nhanh: 60, vt: chay ? 3.3 : 0, giuChan: t[0] !== 'dung' && !chay, t: 0.4, ngam: t[0] === 'danh' && t[2] >= 0.5 && t[2] <= 1.3 && m.k.tp.userData.sung ? 1 : 0 }); for (const d of m.dai || []) for (let q = 0; q < 40; q++) lacDai(d, 0.033, chay ? 3 : 0, 0, 0, q * 0.033); m.capNhatDay?.(t[0] === 'danh' && t[2] <= 1 ? t[2] * 0.6 : 0, t[0] === 'danh' && t[2] <= 1, 0); m.mat(mat || (t[0] === 'dung' ? B.matXa || 'thuong' : 'quyet'), { nhin: { x: 0.2, y: 0.1 } }); } catch (e) { loi.push(id + ' ' + t + ': ' + e.message); }
+      if (nho) try { Object.assign(u.nho, nho); for (let q = 0; q < 40; q++) m.nhip?.(u, 0.05, null, null); } catch (e) { loi.push(id + ' nhip: ' + e.message); }
+      m.goc.rotation.y = t[3] ?? goc; m.goc.updateMatrixWorld(true); const c = new THREE.PerspectiveCamera(fov, co[0] / co[1], 0.1, 40); c.position.set(0, cao + ngua, xa); c.lookAt(0, cao, 0);
+      const x = ((i % cot) * nO + j) * co[0], y = Math.floor(i / cot) * co[1]; may.setViewport(x, H - y - co[1], co[0], co[1]); may.setScissor(x, H - y - co[1], co[0], co[1]); may.render(s, c); const b = document.createElement('b'); b.textContent = (j ? '' : id + ' ') + t.slice(0, 3).join(' '); b.style.left = x + 2 + 'px'; b.style.top = y + 2 + 'px'; chu.append(b); }); });
+  return loi.length ? loi.join('\n') : [W, H].join('x');
+};
+window.__kq = 1;
+</script>

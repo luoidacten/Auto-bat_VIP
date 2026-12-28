@@ -3,7 +3,7 @@ import { laDich } from '../hieuung.js';
 import { THREE, luoi, toon, doSang, hop, cau, tru, nang, tam, non } from '../toon.js';
 import { ganMat } from '../mat.js';
 import { kho, CHAN } from '../bo.js';
-import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, kh, chuSan, noLon } from '../danchung.js';
+import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, kh, chuSan, noLon, camSung } from '../danchung.js';
 import { aoNam, mai, vatAo, mang, to, net, tron } from '../tiemmay.js';
 import { danVach, loaNong } from '../sung.js';
 import { buiRam } from '../rung.js';
@@ -32,10 +32,10 @@ function dungSniper() {
     ...mai(TOC, TOCD, [[-0.125, 0.385, 0.2, 0.25, 0.42, 0.2, 0.06], [-0.05, 0.395, 0.235, 0.22, 0.22, 0.24, 0.066], [0.035, 0.395, 0.238, 0.22, -0.12, 0.2, 0.06], [0.115, 0.385, 0.212, 0.25, -0.45, 0.22, 0.06], [0.2, 0.3, 0.13, 0.1, -0.12, 0.25, 0.05], [-0.2, 0.3, 0.13, 0.1, 0.12, 0.25, 0.05]]),
     // kính tròn đẩy lên trán
     [new THREE.TorusGeometry(0.252, 0.017, 5, 26), NAUD, { p: [0, 0.4, -0.03], r: [Z - 0.42, 0, 0] }], ...[1, -1].flatMap(s => [[tru(0.074, 0.078, 0.055, 14), DONG, { p: [0.082 * s, 0.47, 0.198], r: [Z - 0.62, 0, -0.2 * s] }], [tru(0.056, 0.056, 0.06, 14), CAM, { p: [0.083 * s, 0.473, 0.202], r: [Z - 0.62, 0, -0.2 * s] }], [cau(0.013, 6, 5), 0xffffff, { p: [0.064 * s, 0.51, 0.226] }]]), [hop(0.04, 0.02, 0.03), DONG, { p: [0, 0.462, 0.215], r: [-0.6, 0, 0] }]]);
-  const t = tayChan({ ao: OL, tay: OL, gang: NAU, da: DA, quan: KA, ong: KA, giay: NAUD, vai: OL, to: 1, chanTo: 0.96 });
+  const t = tayChan({ sung: 'p', ao: OL, tay: OL, gang: NAU, da: DA, quan: KA, ong: KA, giay: NAUD, vai: OL, to: 1, chanTo: 0.96 });
   for (const s of ['t', 'p']) { const d = s === 't' ? 1 : -1; t['v' + s].push([hop(0.14, 0.11, 0.022, 0.15), OLD, { p: [0.03 * d, -0.13, 0.055] }]); t['k' + s].push([tru(0.074, 0.08, 0.065, 9), KAD, { p: [0, -0.205, 0] }], [tru(0.083, 0.083, 0.016, 9), NAUD, { p: [0, -0.17, 0] }]); t['t' + s].push([hop(0.106, 0.035, 0.114, 0.2), DA, { p: [0, -0.1, 0.004] }]); t['d' + s].push([hop(0.05, 0.13, 0.12, 0.25), OLD, { p: [0.092 * d, -0.17, 0] }]); t['g' + s].push([hop(0.13, 0.12, 0.06, 0.35), NAU, { p: [0, 0.0, 0.082] }], [tru(0.096, 0.086, 0.19, 10), NAUD, { p: [0, -0.255, 0] }], [tru(0.101, 0.101, 0.03, 10), KAD, { p: [0, -0.165, 0] }]); }
   ganHet(gan, t);
-  const sg = new THREE.Group(), than = luoi(sungBt(), chat), kinh = nhan('sao4', CAM, 0.2, 0.7); sg.add(than); kinh.position.set(0, 0.075, 0.38); kinh.userData.giuMo = true; sg.add(kinh); k.tp.add(sg);
+  const sg = new THREE.Group(), than = luoi(sungBt(), chat), kinh = nhan('sao4', CAM, 0.2, 0.7); sg.add(than); kinh.position.set(0, 0.075, 0.38); kinh.userData.giuMo = true; sg.add(kinh); camSung(k, 'tp', sg, [-0.14, -0.02], [-0.085, 0.42]);
   // tia ngắm: nằm trong khung người, luôn chĩa thẳng trước mặt
   const tia = new THREE.Group(), tl = mang(new THREE.BoxGeometry(1, 1, 1), DO, 0.85), tv = mang(new THREE.BoxGeometry(1, 1, 1), DO, 0.25), dau = nhan('tia', DO, 0.7, 0.9); for (const m of [tl, tv, dau]) { m.userData.giuMo = true; m.renderOrder = 7; tia.add(m); } tia.position.y = 1.28; tia.visible = false; K.goc.add(tia);
   const choang = vatAo(k.nguc, chat, [0, 0.27, -0.13], 3, 0.3, OL, { dai: 0.12, xoe: 0.035, vienMau: OLD, vienDay: 0.05, cung: 46, gio: 0.2 });

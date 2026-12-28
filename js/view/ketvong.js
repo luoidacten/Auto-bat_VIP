@@ -13,8 +13,8 @@ export function bangDoi(VO, { hp0 = null, gon = false, ta = 0 } = {}) {
 export function veKetVong(k, { VO, tran, tk, w, vong, hp0, cap2, het, anh, ta = 0, phe = 0 }) {
   const D = VO.doi[ta], cua = cap2.find(q => q.a === ta || (q.b === ta && !q.ma)), c = cua || cap2[0], kia = cap2.find(q => q !== c), hang = D.hang;
   k.querySelector('h2').textContent = het ? (VO.xong.thang === ta ? 'Đội bạn vô địch Võ Đài!' : `Đội bạn dừng ở hạng ${hang}`) : `Vòng ${vong}: ${w === null ? 'hai bên cùng gục' : !cua ? VO.doi[w ? c.b : c.a].ten + ' thắng' : w === phe ? 'đội bạn thắng' : 'đội bạn thua'}`;
-  const nhat = Math.max(...tran.tuong.map(u => u.gayRa)); const tt = kia ? (kia.kq === null ? 'hòa' : kia.kq === 0 ? 'thắng' : 'thua') : '';
+  const DS = tran.tuong.slice(0, tran.soGoc), nhat = Math.max(...DS.map(u => u.gayRa)); const tt = kia ? (kia.kq === null ? 'hòa' : kia.kq === 0 ? 'thắng' : 'thua') : '';
   k.querySelector('table').innerHTML = `<tr><td>${bangDoi(VO, { hp0, ta })}${kia ? `<p class="mo kia">Trận bên kia: ${VO.doi[kia.a].ten} ${tt} ${kia.ma ? 'Bóng Ma của ' : ''}${VO.doi[kia.b].ten}</p>` : ''}
-    <div class="dt">${tran.tuong.map((u, i) => `<span class="${i % 2 !== phe ? 'dich' : 'ban'}${u.gayRa === nhat ? ' nhat' : ''}"><canvas data-cd="${u.idGoc || u.id}"></canvas><b>${Math.round(u.gayRa)}</b><small>${tk.tuong[i] ? `đập tường ${tk.tuong[i]}` : `đẩy ${tk.day[i]}`}</small></span>`).join('')}</div><p class="mo kia">Sát thương từng tướng trong trận này</p></td></tr>`;
+    <div class="dt">${DS.map((u, i) => `<span class="${i % 2 !== phe ? 'dich' : 'ban'}${u.gayRa === nhat ? ' nhat' : ''}"><canvas data-cd="${u.idGoc || u.id}"></canvas><b>${Math.round(u.gayRa)}</b><small>${tk.tuong[i] ? `đập tường ${tk.tuong[i]}` : `đẩy ${tk.day[i]}`}</small></span>`).join('')}</div><p class="mo kia">Sát thương từng tướng trong trận này</p></td></tr>`;
   veCD(k, anh);
 }

@@ -3,7 +3,7 @@ import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../too
 import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
-import { moNguoi, dauTran, tayChan, ganHet, chatVat, dayXich, nhan, kh } from '../danchung.js';
+import { moNguoi, dauTran, tayChan, ganHet, chatVat, dayXich, nhan, kh, camSung } from '../danchung.js';
 import { danVach } from '../sung.js';
 const NG = 0x4ae0d0, NGD = 0x1f8f8a, AO = 0xf4ead6, DA = 0xf5cfae, TOC = 0xf2c55c, TD = 0xd09a34, GO = 0x9a643a, GOD = 0x6b4228, V = 0xf0c04a, DEN = 0x2a2a35, TH = 0xc7d2dc, QU = 0x4a5a6a;
 doSang({ [TOC]: 2, [TD]: 1.5, [TH]: 1, [V]: 1 });
@@ -22,9 +22,9 @@ function dungPercy() {
   gan('dau', [...dauTran(DA, {}), [cau(0.242, 16, 12), TOC, { p: [0, 0.28, -0.045], s: [1.01, 0.96, 0.99] }],
     // tóc rối xù, băng trán
     ...[[-0.17, 0.43, 0.06, 0.1, 1.15, 0.27], [-0.1, 0.49, 0.1, 0.7, 0.75, 0.29], [0.02, 0.5, 0.11, 0.95, 0.25, 0.3], [0.12, 0.47, 0.08, 0.7, -0.6, 0.28], [0.19, 0.4, 0.03, 0.0, -1.25, 0.25], [0.02, 0.52, -0.03, -0.15, 0.55, 0.3], [-0.12, 0.46, -0.1, -0.9, 0.7, 0.27], [0.12, 0.46, -0.11, -0.9, -0.6, 0.27], [0, 0.46, -0.16, -1.2, 0, 0.27]].map(([x, y, z, rx, rz, h], i) => [non(0.105, h, 5), i % 3 === 1 ? TD : TOC, { p: [x, y, z], r: [rx, 0, rz] }]), ...[[-0.14, 0.35, 0.18, 0.5], [-0.03, 0.375, 0.21, 0.15], [0.09, 0.36, 0.2, -0.35]].map(([x, y, z, rz], i) => [non(0.055, 0.16, 5), i % 2 ? TD : TOC, { p: [x, y + 0.02, z], r: [Math.PI - 0.25, 0, rz], s: [1, 1, 0.55] }]), ...[-0.11, 0, 0.11].map((x, i) => [non(0.07, 0.2, 5), i % 2 ? TD : TOC, { p: [x, 0.17, -0.2], r: [Math.PI + 0.5, 0, 0] }]), [new THREE.TorusGeometry(0.24, 0.024, 7, 26), NG, { p: [0, 0.375, -0.02], r: [Math.PI / 2 - 0.12, 0, 0], s: [1, 1, 1.4] }], [rang(0.045, 6), V, { p: [0.1, 0.392, 0.222], r: [-0.3, 0.35, 0] }]]);
-  const t = tayChan({ ao: AO, tay: DA, gang: GOD, da: DA, quan: QU, ong: QU, giay: GO, vai: AO, to: 0.95, chanTo: 0.96 });
+  const t = tayChan({ sung: 'p', ao: AO, tay: DA, gang: GOD, da: DA, quan: QU, ong: QU, giay: GO, vai: AO, to: 0.95, chanTo: 0.96 });
   for (const s of ['t', 'p']) { t['v' + s] = [[cau(0.092, 10, 8), AO], [tru(0.072, 0.082, 0.14, 8), AO, { p: [0, -0.08, 0] }], [tru(0.084, 0.084, 0.02, 8), NG, { p: [0, -0.145, 0] }], [nang(0.054, 0.12), DA, { p: [0, -0.17, 0] }]]; t['k' + s].push([tru(0.07, 0.058, 0.15, 8), GO, { p: [0, -0.15, 0] }], ...[0, 1].map(i => [tru(0.074 - i * 0.004, 0.074 - i * 0.004, 0.018, 8), V, { p: [0, -0.1 - i * 0.09, 0] }])); t['g' + s].push([tru(0.1, 0.085, 0.2, 10), GO, { p: [0, -0.24, 0] }], [tru(0.106, 0.104, 0.035, 10), NG, { p: [0, -0.13, 0] }]); t['b' + s] = [[hop(0.14, 0.12, 0.3, 0.3), GO, { p: [0, 0, 0.055] }], [hop(0.145, 0.035, 0.31), DEN, { p: [0, -0.055, 0.055] }], ...[1, -1].map(j => [rang(0.062), V, { p: [0.075 * j, 0.0, -0.06], r: [0, Math.PI / 2, 0] }])]; }
-  ganHet(gan, t); const no = luoi([...thanNo(0.95), [hop(0.04, 0.12, 0.05), GOD, { p: [0, -0.08, 0.0], r: [0.3, 0, 0] }]], chat); no.position.set(0, -0.05, 0.05); k.tp.add(no);
+  ganHet(gan, t); const no = luoi([...thanNo(0.95), [hop(0.04, 0.12, 0.05), GOD, { p: [0, -0.08, 0.0], r: [0.3, 0, 0] }]], chat); camSung(k, 'tp', no, [-0.09, 0], [-0.045, 0.27]);
   const khan = [[-0.05, 7, 0.15], [0.06, 6, 0.12]].map(([x, n, w], i) => dungDai(k.nguc, [x, 0.33, -0.12], Array.from({ length: n }, (_, j) => ({ dai: 0.155, luoi: luoi([[hop(w * (1 - j * 0.02), 0.17, 0.024, 0.1), i ? NGD : NG, { p: [0, -0.075, 0] }], ...(j === n - 1 ? [[hop(w, 0.03, 0.03), AO, { p: [0, -0.14, 0] }]] : [])], chat) })), chat, { cung: 34 + i * 6, can: 5.5, gio: 0.44, nghi: 0.95 - i * 0.15 })), daiTran = dungDai(k.dau, [0.06, 0.37, -0.25], Array.from({ length: 4 }, () => ({ dai: 0.09, luoi: luoi([[hop(0.05, 0.1, 0.014), NG, { p: [0, -0.045, 0] }]], chat) })), chat, { cung: 40, can: 6, gio: 0.4, nghi: 0.8 });
   return { ...Kh, mat: ganMat(k.dau, MAT), dai: [...khan, daiTran], bo: BO, cao: 1.84, khoiVuKhi: no, luonNhin: true, nhip(u) { no.visible = !(u.nho.tran && !u.nho.tran.roi) || !!u.gay; } };
 }

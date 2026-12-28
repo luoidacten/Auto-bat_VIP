@@ -76,7 +76,7 @@ export class VoDai extends Solo {
     const w = tran.xong.thang, mat = VD.mat(this.vong + 1), P = [c.a, c.b]; c.kq = w; c.mat = [0, 0];
     if (w === null) c.mat = [Math.round(mat / 2), c.ma ? 0 : Math.round(mat / 2)]; else if (!(c.ma && w === 0)) c.mat[1 - w] = mat;                    // hòa thì mỗi bên mất một nửa (tự chọn). Thắng Bóng Ma không được gì, thua vẫn mất
     [0, 1].forEach(p => { const N = tran.nao?.[p], q = this.doi[P[p]]?.nho[P[1 - p]]; if (!N || !q) return; if (w === 1 - p) q.thua[N.ct] = (q.thua[N.ct] || 0) + 1; else if (w === p) q.thua[N.ct] = Math.max(0, (q.thua[N.ct] || 0) - 1); if (N.chetTruoc) q.chet[N.chetTruoc] = (q.chet[N.chetTruoc] || 0) + 1; });      // thua với chiến thuật nào thì lần sau gặp lại trừ điểm nó
-    tran.tuong.forEach((u, i) => { if (c.ma && i % 2) return; const b = this.ben[P[i % 2] * 2 + (i >> 1)]; b.hoiPhep = Math.max(0, u.hoi.phep - 30); b.hoiPhep2 = Math.max(0, (u.hoi.phep2 || 0) - 30); });
+    tran.tuong.slice(0, 4).forEach((u, i) => { if (c.ma && i % 2) return; const b = this.ben[P[i % 2] * 2 + (i >> 1)]; b.hoiPhep = Math.max(0, u.hoi.phep - 30); b.hoiPhep2 = Math.max(0, (u.hoi.phep2 || 0) - 30); });
     if (c.ma) c.mat[1] = 0;
   }
   /** Mọi cặp đã có kết quả: trừ máu đội, loại đội, sang vòng sau. Trả về true nếu Võ Đài đã có đội thắng hoặc đội người chơi bị loại */

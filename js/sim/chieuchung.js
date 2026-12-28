@@ -14,7 +14,7 @@ export function quat(tr, u, g, H, { he = 1, huong, sau, ten = g.ten, quaCot } = 
 }
 /** Lướt theo hướng u.g, gọi mỗi bước khi g.pha === 'lao'. Trúng ai trên đường thì gọi khiTrung một lần. Trả về true khi dừng. */
 export function luotQua(tr, u, g, { dai, toc, rong, dung = false }, khiTrung) {
-  u.vuot = tr.t + 0.03; g.di ??= 0; const s = Math.min(toc * DT, dai - g.di), sx = Math.sin(u.g), sz = Math.cos(u.g), v = tr.nhich(u, sx * s, sz * s); g.di += s; u.xuyen = !dung;
+  if (u.trongHo > tr.t) dai *= 0.6; u.vuot = tr.t + 0.03; g.di ??= 0; const s = Math.min(toc * DT, dai - g.di), sx = Math.sin(u.g), sz = Math.cos(u.g), v = tr.nhich(u, sx * s, sz * s); g.di += s; u.xuyen = !dung;
   for (const d of tr.dichs(u)) if (!(g.trungNguoi & 1 << d.ben) && !(d.vang > 0) && trongVung({ x: u.x - sx * s, z: u.z - sz * s, g: u.g, dai: s + u.r + 0.1, rong }, d)) { g.trungNguoi |= 1 << d.ben; khiTrung?.(d); if (dung) { u.xuyen = false; return true; } }
   for (const w of tr.vat) if (w.mauMax && (w.u - u.ben) % 2 && !w.het && !(g.daVat ??= new Set()).has(w.id) && kc(u, w) < rong + w.r + 0.3) { g.daVat.add(w.id); tr.danhVat(w, tr.stChieu(u, g.ten), u); }
   if (g.di >= dai - 1e-6 || (v && v.nx * sx + v.nz * sz < -0.7)) { u.xuyen = false; return true; } return false;
@@ -28,7 +28,7 @@ export function noTron(tr, u, x, z, r, st, { loai = 'phep', chieu, day = 0, sau,
 /** Nhảy tức thời tới (x, z), tự chỉnh vào chỗ đứng được */
 export function hien(tr, u, x, z) { const cu = { x: u.x, z: u.z }; u.x = x; u.z = z; tr.nhich(u, 0, 0); u.x0 = u.x; u.z0 = u.z; tr.bao('hienRa', { u: u.ben, x: cu.x, z: cu.z, x1: u.x, z1: u.z }); }
 /** Kéo điểm p vào trong sân */
-export const trongSan = (tr, p, r = 0.5) => ({ x: kep(p.x, r - tr.bien.w, tr.bien.w - r), z: kep(p.z, r - tr.bien.h, tr.bien.h - r) });
+export const trongSan = (tr, p, r = 0.5) => { const V = tr.cois.length && tr.coiTai(p); if (V) { const m = V.nua - r; return { x: V.x + kep(p.x - V.x, -m, m), z: V.z + kep(p.z - V.z, -m, m) }; } return { x: kep(p.x, r - tr.bien.w, tr.bien.w - r), z: kep(p.z, r - tr.bien.h, tr.bien.h - r) }; };
 /** Điểm đang ngắm: theo hướng u.g, cách g.xa (g.xa đã bị chặn ở c.xa) */
 export const diemNgam = (tr, u, g, gan = 0.4) => trongSan(tr, diem(u, u.g, Math.max(gan, g.xa)));
 /** Đi từ u tới p, dừng trước cột đầu tiên */
@@ -61,7 +61,7 @@ export const keoVe = (tr, u, d, o = {}) => nem(tr, u, d, goc(d, u), Math.max(0.0
 /** Báo cho máy một dải thẳng sắp nguy hiểm: D = [x0, z0, x1, z1], nua: nửa bề rộng. Không có hình */
 export const nguyDoan = (tr, u, D, nua, giay, nang = 1.4) => tr.themVat({ loai: 'nguyDoan', u: u.ben, x: (D[0] + D[2]) / 2, z: (D[1] + D[3]) / 2, doan: D, nguy: nua + 0.35, nguyNang: nang, song: giay, dat: false });
 /** Đường thẳng qua p theo hướng h, kéo dài tới hai mép sân: [x0, z0, x1, z1] */
-export function xuyenSan(tr, p, h, du = 0) { const s = Math.sin(h), c = Math.cos(h), W = tr.san.w / 2 + du, H = tr.san.h / 2 + du; const di = k => { let l = 99; if (Math.abs(s) > 1e-6) l = Math.min(l, (W - Math.sign(s) * k * p.x) / Math.abs(s)); if (Math.abs(c) > 1e-6) l = Math.min(l, (H - Math.sign(c) * k * p.z) / Math.abs(c)); return Math.max(0, l); }, a = di(-1), b = di(1); return [p.x - s * a, p.z - c * a, p.x + s * b, p.z + c * b]; }
+export function xuyenSan(tr, p, h, du = 0) { const V = tr.cois.length && tr.coiTai(p); if (V) { const L = V.nua * 1.42 + du, S = Math.sin(h) * L, C = Math.cos(h) * L; return [p.x - S, p.z - C, p.x + S, p.z + C]; } const s = Math.sin(h), c = Math.cos(h), W = tr.san.w / 2 + du, H = tr.san.h / 2 + du; const di = k => { let l = 99; if (Math.abs(s) > 1e-6) l = Math.min(l, (W - Math.sign(s) * k * p.x) / Math.abs(s)); if (Math.abs(c) > 1e-6) l = Math.min(l, (H - Math.sign(c) * k * p.z) / Math.abs(c)); return Math.max(0, l); }, a = di(-1), b = di(1); return [p.x - s * a, p.z - c * a, p.x + s * b, p.z + c * b]; }
 /** Sau t giây thì chạy f(trận, vật) */
 export const hen = (tr, u, t, f) => tr.themVat({ loai: 'hen', u: u.ben, x: u.x, z: u.z, song: t, dat: false, tan: f });
 /** Rào nhốt địch trong vòng tròn. khiCham(trận, địch, hướng) mỗi lần chạm */
@@ -73,11 +73,11 @@ export function rao(tr, u, { loai, x, z, r, giay, khiCham, buoc }) {
 }
 /** Chỗ tường, cột hoặc mép gần p nhất: { k: khoảng cách tới mép người, x, z: chỗ đứng sát, nx, nz: pháp tuyến ra ngoài } */
 export function ganTuong(tr, p) {
-  const W = tr.bien.w - p.r, H = tr.bien.h - p.r; let t = null; const xet = (x, z, nx, nz) => { const k = Math.hypot(p.x - x, p.z - z); if (!t || k < t.k) t = { k, x, z, nx, nz }; };
-  xet(-W, p.z, 1, 0); xet(W, p.z, -1, 0); xet(p.x, -H, 0, 1); xet(p.x, H, 0, -1); for (const c of tr.san.cot) { const l = kc(c, p) || 1, nx = (p.x - c.x) / l, nz = (p.z - c.z) / l; xet(c.x + nx * (c.r + p.r), c.z + nz * (c.r + p.r), nx, nz); } return t;
+  const V = tr.cois.length && tr.coiTai(p), W = (V ? V.nua : tr.bien.w) - p.r, H = (V ? V.nua : tr.bien.h) - p.r, ox = V ? V.x : 0, oz = V ? V.z : 0; let t = null; const xet = (x, z, nx, nz) => { const k = Math.hypot(p.x - x, p.z - z); if (!t || k < t.k) t = { k, x, z, nx, nz }; };
+  xet(ox - W, p.z, 1, 0); xet(ox + W, p.z, -1, 0); xet(p.x, oz - H, 0, 1); xet(p.x, oz + H, 0, -1); for (const c of tr.san.cot) { const l = kc(c, p) || 1, nx = (p.x - c.x) / l, nz = (p.z - c.z) / l; xet(c.x + nx * (c.r + p.r), c.z + nz * (c.r + p.r), nx, nz); } return t;
 }
 /** p có đứng sát tường, cột hay mép sân kín không */
-export const satTuong = (tr, p, xa = 0.6) => tr.san.cot.some(c => kc(c, p) < c.r + p.r + xa) || (!tr.san.vuc && Math.min(tr.bien.w - Math.abs(p.x), tr.bien.h - Math.abs(p.z)) < p.r + xa);
+export const satTuong = (tr, p, xa = 0.6) => { const V = tr.cois.length && tr.coiTai(p); if (V) return Math.min(V.nua - Math.abs(p.x - V.x), V.nua - Math.abs(p.z - V.z)) < p.r + xa; return tr.san.cot.some(c => kc(c, p) < c.r + p.r + xa) || (!tr.san.vuc && Math.min(tr.bien.w - Math.abs(p.x), tr.bien.h - Math.abs(p.z)) < p.r + xa); };
 /** Nhiều nhát liền: mỗi c.nhip giây một nhát, đủ c.so thì thu. nhat(n) */
 export function nhieuNhat(tr, u, g, y, nhat) {
   const c = g.c; if (hetDa(g)) { g.pha = 'dam'; g.t = c.nhip; g.n = 0; } if (g.pha !== 'dam') return; if (y.ngam !== undefined && g.n) u.g = xoayToi(u.g, y.ngam, 0.07);
@@ -96,3 +96,5 @@ export function danDi(tr, u, d, giay, muc, { toc = 0.55, nguoc = false } = {}) {
 /** Ru ngủ: đứng im, bị đánh thì tỉnh. them: đòn đánh thức đau thêm bao nhiêu. Người ru phải gọi tinhNgu trong noi.nhan */
 export function ruNgu(tr, u, d, giay, them = 0) { if (d.mau <= 0 || tr.mien(d)) return; tr.choang(d, giay); if (!(d.choang > 0)) return; d.nho.ngu = { tu: tr.t + 0.12, het: tr.t + d.choang, them }; tr.bao('tpNgu', { u: u.ben, giay: d.choang }); }
 export function tinhNgu(tr, d, phu) { const N = d.nho.ngu; if (!N || phu || tr.t <= N.tu) return 1; d.nho.ngu = null; if (tr.t >= N.het) return 1; d.choang = Math.min(d.choang, 0.08); tr.bao('tpTinh', { u: d.ben, x: d.x, z: d.z }); return 1 + N.them; }
+/** Trả lại mana cho u, tính cả thưởng riêng của tướng (Antony nhận gấp rưỡi) */
+export const traMana = (u, v) => { const cu = u.mana; if (!u.gt.nl) u.mana = Math.min(u.manaMax, u.mana + v * (u.heMana || 1)); return u.mana - cu; };

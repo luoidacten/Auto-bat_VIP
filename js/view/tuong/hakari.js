@@ -1,4 +1,5 @@
 // HAKARI: nữ kiếm khách nhanh nhất. Tóc đuôi ngựa xanh đêm dài ngọn lam, áo haori trắng không tay vẽ sóng, băng quấn cẳng tay, kiếm mảnh lưỡi băng, vỏ kiếm lam sau hông.
+import { theCam } from '../rig.js';
 import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
 import { kho, CHAN } from '../bo.js';
@@ -21,7 +22,7 @@ function dungHaka() {
   const duoi = [0.03, -0.03].map((x, i) => lonToc(k.dau, chat, [x, 0.5, -0.27], 9, 0.082 - i * 0.012, TOC, i ? TOC : TOCD, { min: true, dai: 0.115, cung: 32 + i * 5, can: 5, gio: 0.36, nghi: 0.5 + i * 0.1, ngon: L })), ao = [1, -1].map((s, i) => vatAo(k.hong, chat, [0.08 * s, 0.06, -0.13], 4, 0.15, TR, { dai: 0.12, xoe: 0.012, vienMau: i ? L : LD, vienDay: 0.02, cung: 40 }));
   return { ...K, mat: ganMat(k.dau, MAT), dai: [...duoi, ...ao], bo: BO, cao: 2.02, khoiVuKhi: a, luonNhin: true, khiNhanh(n) { b.visible = !!n?.songKiem; }, nhip(u, dt, h, C) { const n = u.nho?.nhip || 0; if (C && n >= 10 && Math.random() < n * 0.02) C.he.vun(h.x + kh(-0.4, 0.4), kh(0.2, 1.5), h.z + kh(-0.4, 0.4), 1, n >= 20 ? [0xffffff, L] : L, { toa: 0.4, len: 1.6, co: 0.05 + n * 0.0015, song: 0.45 }); } };
 }
-const dung = { hong: [6, -36, 0], nguc: [12, -8, 0], dau: [-12, 42, 0], dt: [-36, 0, 9], gt: [42, 0, 0], bt: [-8, 0, 0], dp: [14, -20, -12], gp: [32, 0, 0], bp: [-42, 0, 6], 'than.p': [0, -0.09, 0], vp: [14, 0, -26], kp: [-46, 0, 0], tp: [56, 0, 0], vt: [-46, 0, 12], kt: [-60, 0, 0], tt: [0, 0, 0] };
+const dung = theCam({ hong: [6, -36, 0], nguc: [12, -8, 0], dau: [-12, 42, 0], dt: [-36, 0, 9], gt: [42, 0, 0], bt: [-8, 0, 0], dp: [14, -20, -12], gp: [32, 0, 0], bp: [-42, 0, 6], 'than.p': [0, -0.09, 0], vp: [14, 0, -26], kp: [-46, 0, 0], tp: [56, 0, 0], vt: [-46, 0, 12], kt: [-60, 0, 0], tt: [0, 0, 0] }, { p: [-0.27, 0.88, 0.16], kiem: [10, 30] }, { hongY: 0.81, lung: 0.145, vaiX: 0.188, vaiY: 0.265, tay: 0.258, cang: 0.246 });
 const K = kho(dung), { T } = K, nham = T({ hong: [0, 0, 0], nguc: [2, 0, 0], dau: [10, 0, 0], ...CHAN.dang, vp: [-60, 26, 0], kp: [-96, 0, 0], tp: [-80, 0, 0], vt: [-60, -26, 0], kt: [-96, 0, 0] });
 const BO = {
   ...K.chung, dung, buoc: 1.2, nghieng: 15, nhipTho: 2.4, giuTay: true, danh: [K.chem, K.chem2], lienTram: K.chem, lienTramB: K.chem2, apSat: K.lao, gatDan: [[0, dung], [1, T({ hong: [0, -10, 0], nguc: [4, 0, 0], dau: [-6, 12, 0], ...CHAN.khuyu, vp: [-86, 0, -8], kp: [-34, 0, 0], tp: [60, 90, 0], vt: [-70, 0, 20], kt: [-70, 0, 0] }), 'giat'], [2, dung]], voTanTram: [[0, dung], [0.7, nham, 'ra'], [1, nham], [1.2, T({ nguc: [-8, 0, 0], dau: [-8, 0, 0], ...CHAN.dang, vp: [0, 0, -84], kp: [-6, 0, 0], tp: [70, 0, 0], vt: [0, 0, 70], kt: [-10, 0, 0] }), 'giat'], [2, dung]],

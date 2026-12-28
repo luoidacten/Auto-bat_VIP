@@ -30,7 +30,7 @@ const CANH = {
 };
 const DOI_NN = { kieu: 'doiNanNhan', tung: 0.02, thu: 0.04, tuThan: true, di: 1 }, GIU_NOI = ['buoc', 'giam', 'chan', 'trungChieu', 'biTrung'], NOI = new Map();
 /** Vài tướng có chiêu cường hóa đòn đánh, phần đó nằm trong nội tại nên phải mượn kèm */
-const KEM = { vesper: ['danh', 'trungDanh'], dahlia: ['danh'], helsa: ['danh'], tsukiyo: ['danh', 'trungDanh'], koda: ['nhan'], vector: ['nhan'], zero: ['nhan', 'trungDanh'], khan: ['danh', 'trungDanh'], phong: ['nhan'], antony: ['trungDanh', 'congST'] };
+const KEM = { vesper: ['danh', 'trungDanh'], dahlia: ['danh'], helsa: ['danh'], tsukiyo: ['danh', 'trungDanh'], koda: ['nhan'], vector: ['nhan'], zero: ['nhan', 'trungDanh'], khan: ['danh', 'trungDanh'], phong: ['nhan'], aurelion: ['trungDanh', 'congST'], arthur: ['danh'] };
 const locNoi = id => NOI.get(id) || NOI.set(id, Object.fromEntries([...GIU_NOI, ...(KEM[id] || [])].filter(k => MA[id].noi[k]).map(k => [k, MA[id].noi[k]]))).get(id);
 /** Chiêu mượn: số theo cấp cap, ăn theo chỉ số lớn hơn của Luca, không tốn mana */
 function doiSo(gt, cap, phep, them = []) { for (const k of ['s1', 's2', 's3', ...them]) { const c = gt.chieu[k]; if (c.daDoi) continue; c.daDoi = true; for (const f in c.theoCap || {}) c[f] = c.theoCap[f][cap - 1]; const t = (c.smvl || 0) + (c.smpt || 0); if (t) { c.smvl = phep ? 0 : t; c.smpt = phep ? t : 0; } c.mana = 0; } }

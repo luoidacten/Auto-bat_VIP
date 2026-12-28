@@ -39,6 +39,19 @@ function goiLinh(tr, u, i, im) {
     truoc(t, w) { w.the = n.the; w.to = n.to > t.t; const M = mauLinh(u) * to(t, u); if (Math.abs(w.mauMax - M) > 1) { w.mau *= M / w.mauMax; w.mauMax = M; } return false; }, vo(t, w) { if (w.het === 'rot' || w.het === 'vo') n.ve[i] = t.t + (u.n.bacThay ? 9 : u.n.tiepVien ? 10 : 14); t.bao('viLinhGuc', { u: u.ben, x: w.x, z: w.z }); } });
   n.ve[i] = 1e9; if (!im) tr.bao('viLinhVe', { u: u.ben, x: v.x, z: v.z }); return v;
 }
+const LOAT = 5, NHIP_AR = 0.045;
+/** Đòn thường thế AR (người dùng yêu cầu 28/12/2026): bóp cò một lần ra 5 viên liền trong 0,18 giây, mỗi viên 1/5 sát thương và tự chỉnh theo địch. Đồ kích khi đánh trúng chỉ tính viên trúng đầu tiên */
+function loatAR(tr, u, g, d) {
+  const n = u.nho, L = { da: false, chi: false }, st = u.cs.smvl / LOAT;
+  const vien = (t, i) => {
+    if (u.mau <= 0 || u.choang > 0 || n.the !== 'ar') return; const khoa = g.khoa && d.mau > 0 && !d.het && !(d.tang > 0) && !(d.vang > 0), h = (khoa ? goc(u, d) : u.g) + [0, 0.03, -0.03, 0.045, -0.045][i]; if (khoa) u.g = goc(u, d);
+    t.banTen(u, { loai: 'loatV', chieu: 'danh', hinh: 'danAR', huong: h, toc: 26, dai: u.cs.tam + (khoa ? 4 : 0.5), rong: 0.12, st: 0, stVat: i ? 0 : u.cs.smvl, dich: khoa ? d : null, khiTrung(q, _, e, p) {
+      if (!L.da) { L.da = true; return void q.trungDanh(u, e, st, p.huong, { sau: (a, b, c, ca, chi) => { L.chi = chi; } }); }
+      if (u.mu > 0) return; const ca = q.satThuong(u, e, st * (L.chi ? u.cs.satChi : 1), 'vl', { chieu: 'danh', huong: p.huong, chi: L.chi }); if (ca && u.cs.hutMau) q.hoiMau(u, ca * u.cs.hutMau, true); } });
+    t.bao('viTachAR', { u: u.ben, i, huong: h });
+  };
+  vien(tr, 0); for (let i = 1; i < LOAT; i++) hen(tr, u, i * NHIP_AR, t => vien(t, i));
+}
 /** Tên lửa chỉ huy: báo 0,5 giây rồi nổ */
 const tenLua = (tr, u, p, st) => { tr.bao('viTenLua', { u: u.ben, x: p.x, z: p.z, r: 1.5, giay: 0.5 }); baoVung(tr, u, p, 1.5, 0.5, 1.3); hen(tr, u, 0.5, t => { t.bao('viNo', { u: u.ben, x: p.x, z: p.z, r: 1.5 }); noTron(t, u, p.x, p.z, 1.5, st, { loai: 'vl', chieu: 's4' }); }); };
 export default {
@@ -51,6 +64,7 @@ export default {
     chieu: { ...BO.co, s4: { kieu: 'menhLenh', ten: 'Mệnh Lệnh Tuyệt Đối', phim: 'R', hoi: [100, 85, 70], mana: 100, tung: 0.25, giay: 8, st: [110, 160, 210], smvl: 0.45, thu: 0.15, tuThan: true, di: 0.5 }, p: { kieu: 'chuyenTheV', ten: 'Chuyển Đổi Quân Lệnh', phim: 'Shift', hoi: [4], mana: 0, tung: 0.03, thu: 0.05, tuThan: true, di: 0.9 } },
   },
   tn: u => [{ chu: { co: '🚩', ar: '🔥', luc: '🔫' }[u.nho.the] || '🚩', mau: '#ffb0a0', n: 0, max: 0 }, { n: u.nho.soL ?? 3, max: soLinh(u), mau: '#e04a4a' }],
+  banDanh(tr, u, g, d) { if (u.nho.the !== 'ar') return false; loatAR(tr, u, g, d); },
   duoc: (tr, u, k) => !(k === 's3' && u.nho.the === 'co' && !linh(tr, u).length),
   nhuDang(tr, u, d) { if (BO[d.the]) vaoThe(null, u, d.the); },
   dau(u) { Object.assign(u.nho, { the: 'co', tam0: u.cs.tam, ve: [0, 0, 0, 0], moi: true, to: 0, soL: 0, thiVe: false, tlLuc: 0, tlCon: 0, phaoHieu: 0, hq: {} }); vaoThe(null, u, 'co'); },
@@ -74,7 +88,8 @@ export default {
     xungPhongV(tr, u, g) {
       if (!hetDa(g)) return; const c = g.c, st = tr.stChieu(u, 's3'); let da = 0; tr.bao('viXung', { u: u.ben }); linh(tr, u).forEach(v => laoDen(tr, v, t => t.dich(u), 15, { lau: 0.6, trung: (t, w, d) => { t.bao('viHuc', { u: u.ben, x: d.x, z: d.z }); t.satThuong(u, d, st, 'vl', { chieu: 's3', huong: goc(w, d) }); const them = Math.min(c.choang, 1 - da); if (them > 0.01 && d.mau > 0) { da += them; t.choang(d, Math.max(0, d.choang) + them); } } })); tr.thuChieu(u, g);
     },
-    loatDan(tr, u, g) { if (!hetDa(g)) return; const c = g.c, st = tr.stChieu(u, 's1') / c.so; for (let i = 0; i < c.so; i++) tr.banTen(u, { loai: 's1', hinh: 'danAR', huong: u.g + (i - (c.so - 1) / 2) * 0.12, toc: c.tocDan, dai: c.dai, rong: c.rong, st, loaiST: 'vl' }); tr.bao('viLoat', { u: u.ben, huong: u.g }); tr.thuChieu(u, g); },
+    loatDan(tr, u, g) { if (!hetDa(g)) return; const c = g.c, st = tr.stChieu(u, 's1') / c.so; const h = u.g, ban = (t, i) => { if (u.mau <= 0) return; const q = h + (i - (c.so - 1) / 2) * 0.12; t.banTen(u, { loai: 's1', hinh: 'danAR', huong: q, toc: c.tocDan, dai: c.dai, rong: c.rong, st, loaiST: 'vl' }); if (i) t.bao('viTachAR', { u: u.ben, i, huong: q }); }; tr.bao('viLoat', { u: u.ben, huong: h }); ban(tr, 0); for (let i = 1; i < c.so; i++) hen(tr, u, i * 0.035, t => ban(t, i));      // quét nòng từ trái sang phải, 5 viên trong 0,14 giây
+      tr.thuChieu(u, g); },
     luuDan(tr, u, g) { if (!hetDa(g)) return; const c = g.c, p = diemNgam(tr, u, g), st = tr.stChieu(u, 's2'), bay = 0.42; baoVung(tr, u, p, c.vungXa, bay, 1.3); tr.bao('viLuu', { u: u.ben, x: u.x, z: u.z, x1: p.x, z1: p.z, giay: bay, r: c.vungXa }); hen(tr, u, bay, t => { t.bao('viNo', { u: u.ben, x: p.x, z: p.z, r: c.vungXa }); noTron(t, u, p.x, p.z, c.vungXa, st, { loai: 'vl', chieu: 's2', day: c.day }); }); tr.thuChieu(u, g); },
     baoLua(tr, u, g) {
       if (!hetDa(g)) return; const c = g.c, p = diemNgam(tr, u, g), st = tr.stChieu(u, 's3') / 6; tr.bao('viBao', { u: u.ben, x: p.x, z: p.z, r: c.vungXa }); const v = vungCham(tr, u, p, { loai: 'baoLuaV', r: c.vungXa, giay: c.giay, m: u.n.luoiDan ? 0.4 : 0.05 }), cu = v.buoc; v.nguyNang = 1.1; v.moc = 0.3; v.buoc = (t, w) => { cu(t, w); if ((w.moc -= DT) > 0) return; w.moc = 0.5; for (const d of t.quetTrung(u, { x: w.x, z: w.z, r: w.r }, st, { quaCot: true }) || []) t.satThuong(u, d, st, 'vl', { chieu: 's3', huong: goc(w, d) }); }; tr.thuChieu(u, g);

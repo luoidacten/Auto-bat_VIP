@@ -6,14 +6,14 @@ export const VAI = {
   dauVL: { ten: 'Đấu Sĩ VL', hinh: '⚔️', nhom: 'dau' }, dauPT: { ten: 'Đấu Sĩ PT', hinh: '🩸', nhom: 'dau', pt: true },
   satVL: { ten: 'Sát Thủ VL', hinh: '🗡️', nhom: 'sat' }, satPT: { ten: 'Sát Thủ PT', hinh: '🌘', nhom: 'sat', pt: true },
   dauHH: { ten: 'Đấu Sĩ Hỗn Hợp', hinh: '👑', nhom: 'dau' },
-  buff: { ten: 'SP Buff', hinh: '💚', nhom: 'sp', pt: true }, tank: { ten: 'SP Tank', hinh: '🛡️', nhom: 'sp' },
+  buff: { ten: 'SP Buff', hinh: '💚', nhom: 'sp', pt: true }, dps: { ten: 'SP DPS', hinh: '🪙', nhom: 'sp' }, tank: { ten: 'SP Tank', hinh: '🛡️', nhom: 'sp' },
   don: { ten: 'Pháp Sư Dồn Dame', hinh: '💥', nhom: 'phap', pt: true }, ria: { ten: 'Pháp Sư Cấu Rỉa', hinh: '🔥', nhom: 'phap', pt: true },
 };
 const XEP = {
-  xaVL: 'elara zero percy raven jack chrono sniper minh', xaPT: 'mira vector seren aurelia helsa yuki',
-  dauVL: 'ryoma theron florian borg boran wukong kazuki clint harika hakari kurena batter classic khan', dauPT: 'luca death dracula galo gorm cassia', dauHH: 'antony',
-  satVL: 'vesper koda tsukiyo kip rinne loiminh', satPT: 'alice mirage dahlia phong', buff: 'olivia aria justus lyra victoria lan mochi', tank: 'valerius gideon ariston ratok regina',
-  don: 'bachdiep caelus joker rannata', ria: 'ignatius roxie tesla july aurum',
+  xaVL: 'kestrel elara zero percy raven jack chrono sniper minh', xaPT: 'mira vector seren aurelia helsa yuki',
+  dauVL: 'yamada ryoma theron florian borg boran wukong kazuki clint harika hakari kurena batter classic khan', dauPT: 'luca death dracula galo gorm cassia livor', dauHH: 'aurelion arthur',
+  satVL: 'vesper koda tsukiyo kip rinne loiminh zafir', satPT: 'euclid cresia alice mirage dahlia phong', buff: 'olivia aria justus lyra victoria lan mochi', tank: 'valerius gideon ariston ratok regina augustus',
+  dps: 'pactum', don: 'antony bachdiep caelus joker rannata belphegor', ria: 'ignatius roxie tesla july aurum lazarus',
 };
 export const VAI_TUONG = Object.fromEntries(Object.entries(XEP).flatMap(([v, ds]) => ds.split(' ').map(id => [id, v])));
 /** Vai của tướng ở hiệp này: Tsukiyo đi nhẫn đạo Kỹ Thuật thì thành Sát Thủ PT */
@@ -27,6 +27,11 @@ const tren = (tr, u, loai, p, them = 0) => tr.vat.some(v => v.loai === loai && v
 /** Mỗi tướng: st [gốc, mỗi cấp, hệ số SMPT] cho mọi đòn; cong: phần tính theo máu; he: nhân khi đạt điều kiện; chi: nhân khi chí mạng;
  *  ke: đòn kế sau chiêu (giữ 4 giây, moi: giây nghỉ, khi(k): chiêu nào tính); luc: đòn khi địch đang dính điều kiện `khi` */
 export const DON_PHEP = {
+  euclid: { st: u => u.nho.euBa ? [25, 5, u.n.luoiMong ? 0.55 : 0.4] : [6, 1, 0.12] },
+  livor: { st: [8, 1.5, 0.15] },
+  lazarus: { st: [5, 1, 0.1], he: (tr, u, d) => d.nho?.lzBi?.u === u.ben && d.nho.lzBi.t > tr.t ? 1.5 : 1 },                  // Búng Xương: đau gấp rưỡi lên kẻ đang bị linh đánh
+  belphegor: { ke: { st: [25, 5, 0.4], moi: 2 } },
+  cresia: { st: [5, 1, 0.1], ke: { st: [30, 6, 0.45], moi: 0, khi: k => k === 's3' } },
   // xạ thủ PT (đòn thứ ba của Mira, súng bắn theo của Aurelia nằm trong file tướng)
   mira: { st: [10, 2, 0.22] },
   vector: { st: [12, 2, 0.3], chi: 1.5 },
@@ -81,7 +86,7 @@ export function donPhep(tr, u, d, o, chi, huong) {
     if (n.dpHet > tr.t) { st += tinh(u, D.ke.st); n.dpHet = 0; n.dpNghi = tr.t + D.ke.moi; manh = true; }
     if (D.luc && tr.t >= (n.dpNghi || 0) && D.luc.khi(tr, u, d)) { st += tinh(u, D.luc.st); n.dpNghi = tr.t + D.luc.moi; manh = true; }
     if (st && D.he) { const h = D.he(tr, u, d); st *= h; if (h > 1.25) manh = true; }
-    if (chi && D.chi) st *= D.chi; if (u.gt.can) st *= u.gt.can[1];
+    if (chi && (D.chi || u.loc)) st *= D.chi || 1.3; if (u.gt.can) st *= u.gt.can[1];
   }
   if (o.phep) { st += o.phep; manh = true; } if (u.lu?.het > tr.t) st += u.lu.st;
   for (const m of u.mon) if (m.donPhep) { const s = m.donPhep(tr, u, d, st); if (s > 0) { st += s; if (m.dau) manh = true; } }

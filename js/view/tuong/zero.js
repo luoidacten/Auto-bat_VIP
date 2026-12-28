@@ -3,7 +3,7 @@ import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../too
 import { ganMat } from '../mat.js';
 import { dungDai } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
-import { moNguoi, dauTran, tayChan, ganHet, sang, nhan, kh } from '../danchung.js';
+import { moNguoi, dauTran, tayChan, ganHet, sang, nhan, kh, camSung } from '../danchung.js';
 import { danVach, loaNong } from '../sung.js';
 const AO = 0x6b7382, AD = 0x474d5a, DEN = 0x23262f, SO = 0xe9edf4, XA = 0x5fb8ff, TOC = 0xdfe6f2, TD = 0xb2bccd, DA = 0xf1cdb0, DO = 0xe0463c, TH = 0xa9b3c4, CAM = 0xff8a3a;
 doSang({ [TOC]: 2, [TH]: 1, [DEN]: 0.35 });
@@ -22,9 +22,9 @@ function dungZero() {
     // tai nghe và cần kính
     [tru(0.055, 0.055, 0.05, 10), DEN, { p: [0.235, 0.22, 0.0], r: [0, 0, Math.PI / 2] }], [hop(0.02, 0.025, 0.2), TH, { p: [0.236, 0.27, 0.12], r: [0, -0.12, 0] }], [hop(0.12, 0.018, 0.02), TH, { p: [0.165, 0.292, 0.222], r: [0, 0.35, 0] }]]);
   const kinh = new THREE.Mesh(new THREE.CircleGeometry(0.062, 6), new THREE.MeshBasicMaterial({ color: XA, transparent: true, opacity: 0.6, side: 2 })), vk = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.009, 5, 6), sang(DEN)); for (const m of [kinh, vk]) { m.position.set(0.094, 0.238, 0.252); m.rotation.set(0, 0.3, 0); m.renderOrder = 4; m.userData.giuMo = true; k.dau.add(m); }
-  const t = tayChan({ ao: AO, tay: AO, gang: DEN, da: DA, quan: DEN, ong: DEN, giay: 0x181a21, vai: AO, to: 1.02, chanTo: 0.94 });
+  const t = tayChan({ sung: 'p', ao: AO, tay: AO, gang: DEN, da: DA, quan: DEN, ong: DEN, giay: 0x181a21, vai: AO, to: 1.02, chanTo: 0.94 });
   for (const s of ['t', 'p']) { t['k' + s].push([tru(0.074, 0.08, 0.06, 9), AD, { p: [0, -0.21, 0] }], [tru(0.082, 0.082, 0.014, 9), XA, { p: [0, -0.175, 0] }]); t['v' + s].push([hop(0.13, 0.03, 0.14, 0.2), AD, { p: [s === 't' ? 0.02 : -0.02, 0.08, 0] }]); t['g' + s].push([hop(0.12, 0.09, 0.05, 0.3), AD, { p: [0, 0.0, 0.085] }], [tru(0.09, 0.08, 0.16, 10), 0x181a21, { p: [0, -0.27, 0] }]); }
-  ganHet(gan, t); const sg = new THREE.Group(), than = luoi(sungLuc(), chat), bang = luoi([[hop(0.044, 0.1, 0.066), DEN, { p: [0, 0.05, 0.01], r: [0.2, 0, 0] }], [hop(0.068, 0.045, 0.108, 0.25), DO, { p: [0, -0.012, -0.004], r: [0.2, 0, 0] }]], chat); bang.position.set(0, -0.145, -0.055); sg.add(than, bang); sg.position.set(0, -0.05, 0.03); sg.scale.setScalar(1.16); k.tp.add(sg);
+  ganHet(gan, t); const sg = new THREE.Group(), than = luoi(sungLuc(), chat), bang = luoi([[hop(0.044, 0.1, 0.066), DEN, { p: [0, 0.05, 0.01], r: [0.2, 0, 0] }], [hop(0.068, 0.045, 0.108, 0.25), DO, { p: [0, -0.012, -0.004], r: [0.2, 0, 0] }]], chat); bang.position.set(0, -0.145, -0.055); sg.add(than, bang); sg.scale.setScalar(1.16); camSung(k, 'tp', sg, [-0.055, -0.035]);
   const den = nhan('sao4', XA, 0.22, 0.85); den.position.set(0, -0.012, 0.3); sg.add(den); den.userData.giuMo = true;
   const ao = [0.085, -0.085].map((x, i) => dungDai(k.hong, [x, 0.03, -0.14], [0, 1, 2, 3].map(j => ({ dai: 0.17, luoi: luoi([[hop(0.18 + j * 0.012, 0.19, 0.028, 0.1), AO, { p: [0, -0.08, 0] }], ...(j === 3 ? [[hop(0.22, 0.03, 0.034), AD, { p: [0, -0.165, 0] }]] : [])], chat) })), chat, { cung: 46 + i * 5, can: 7, gio: 0.3, nghi: 0.16 }));
   return { ...Kh, mat: ganMat(k.dau, MAT), dai: ao, bo: BO, cao: 1.98, khoiVuKhi: than, luonNhin: true,

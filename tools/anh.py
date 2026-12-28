@@ -1,10 +1,11 @@
 """Làm ảnh nhỏ cho game từ bộ ảnh gốc trong "Ảnh chung" (không đụng vào ảnh gốc).
 python tools/anh.py            làm tất cả
 python tools/anh.py koda zero  chỉ làm vài tướng (bảng js/view/boanh.js vẫn ghi đủ)
+python tools/anh.py menu       chỉ ghép lại ảnh menu từ các avatar đã có
 Ra: anh/splash/<id>.webp, anh/avatar/<id>[_dạng].webp (3 cột × 2 hàng), anh/chieu/<id>.webp (dải ô chiêu),
     anh/chandung.webp + .json (ảnh menu; tướng chưa vẽ thì giữ hình chụp từ mẫu 3D) và js/view/boanh.js (ô nào là chiêu nào).
 Cần Pillow, numpy, scipy."""
-import os, sys, json
+import os, sys, json, io, time
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw
@@ -79,19 +80,47 @@ O_CHIEU = {
  'minh': {'icons': 'nt luuDanM bayCongNghe luotChienThuat phuongAnCuoi'},
  'regina': {'icons': 'nt baoHoQ phucSinh baoVeR batDiet ganKetR'},
  'yuki': {'icons': 'nt theCung bangHoa khienTru khienTru:tru bangLong'},
- 'antony': {'icons': 'nt anVuKhi doiVK vuongQuocA tramVuong theThuK boNui gamVang khienXung khienVang', 'icons_phep': 'xuyenVanA kimThuong baoDaoA batLui chongThuong bongVang'},
+ 'antony': {'icons': 'nt goiGiao nemGiaoHet troiLenA khoiHoangKim rangBuocA binhMinhA'},
+ 'augustus': {'icons': 'nt chuyXich - dungTruoc khienDan banPhuocA'},
+ 'aurelion': {'icons': 'nt anVuKhi doiVK vuongQuocA tramVuong theThuK boNui gamVang khienXung khienVang', 'icons_phep': 'xuyenVanA kimThuong baoDaoA batLui chongThuong bongVang'},
+}
+# Tấm chung 5 × 3 = 15 ô ở "Ảnh chung/icon_tuong" (Gemini vẽ, một tấm nhiều tướng): 'tướng:kieu' đọc từ trái sang phải, trên xuống dưới; đè lên hình cũ cùng tên
+CHUNG = {
+ 'i1': 'livor:nt livor:vungAcidL livor:cuaTa livor:gioCuaTa livor:truonL livor:hienHinh yamada:nt yamada:doanNghia yamada:truyHonY yamada:camKiemY yamada:thuKiem yamada:kiemTrungY yamada:tramBaoThu antony:khoiHoangKim antony:troiLenA',
+ 'i2': 'euclid:nt euclid:gieoKhoi euclid:tamTram euclid:hoanDoi euclid:doiO euclid:buocGay euclid:kichNo euclid:tiepTe euclid:thienLao euclid:cungSup pactum:nt pactum:dongXuLan pactum:giaoKeoPC pactum:hetVan pactum:tatTay',
+ 'i3': 'cresia:nt cresia:nguyetQuang cresia:quangTien cresia:buocTrang cresia:nguyetThuc cresia:vongMuaC cresia:amLuu cresia:buocNangC cresia:nhatDieu zafir:nt zafir:vuotBao zafir:manDemZ zafir:baoVoZ zafir:sanDemZ zafir:canCoZ',
+ 'i4': 'kestrel:nt kestrel:ngamBanK kestrel:buongTheK kestrel:muiCat kestrel:catLuu kestrel:thienNhan kestrel:boNhaoK koda:canGiu ariston:tatNguyen phong:locKepP phong:xuongLoc phong:vomNo dahlia:truyVetD aurelia:kenRuy yuki:tuyetRoi',
+ 'i5': 'lazarus:nt lazarus:tayMoLZ lazarus:goiDanLZ lazarus:nghiaDiaLZ lazarus:quanDoanLZ lazarus:noLinhLZ lazarus:doiXacLZ lazarus:voHinhLZ lazarus:troiDayLZ arthur:nt arthur:kiemHiepSiA arthur:kiemQuangA arthur:banTronA arthur:muoiHaiGheA arthur:buocToiA',
+ 'i6': 'arthur:vuongDaoA arthur:dapLoiA arthur:phanQuyetKA arthur:rutKiemA belphegor:nt belphegor:epB belphegor:hatB belphegor:nemDaB belphegor:hutB belphegor:dayB belphegor:doiChoB belphegor:hoDenB belphegor:hoTrangB belphegor:daoTrongLucB belphegor:daoTrongLucB:trang',
+ 'i7': 'lazarus:doiXacLZ lazarus:voHinhLZ arthur:kiemQuangA arthur:buocToiA arthur:vuongDaoA arthur:dapLoiA arthur:phanQuyetKA arthur:rutKiemA belphegor:nt belphegor:doiChoB kestrel:ngamBanK kestrel:buongTheK kestrel:muiCat pactum:hetVan arthur:nt',
 }
 # Chiêu chưa có hình riêng thì mượn hình gần nghĩa nhất của chính tướng đó
 MUON = {'koda': {'canGiu': 'nt'}, 'ariston': {'tatNguyen': 'loiNguyen'}, 'phong': {'locKepP': 'toanPhong', 'xuongLoc': 'toanPhong:N', 'vomNo': 'gioRu:T'}, 'dahlia': {'truyVetD': 'doatRoi'},
         'mira': {'ngocCho': 'reTroi'}, 'seren': {'ngocCho': 'diemDanh'}, 'rinne': {'ngocCho': 'vungDua'}, 'aurelia': {'ngocCho': 'tronAm', 'kenRuy': 'tronAm'}, 'kurena': {'ngocCho': 'dungVo'}, 'mochi': {'ngocCho': 'lotXac'}, 'yuki': {'tuyetRoi': 'nt'}}
-# Ô ghép: hình chính, góc dưới phải có hình phụ thu nhỏ trong vòng tròn. Antony đổi vũ khí: hiện vũ khí sắp lấy và dấu đổi
-GHEP = {'antony': {'bc' + a: (b, 'doiVK') for a, b in (('Kiem', 'tramVuong'), ('Riu', 'boNui'), ('Khien', 'khienXung'), ('Cung', 'xuyenVanA'), ('Thuong', 'kimThuong'), ('Dao', 'baoDaoA'))}}
+# Ô ghép: hình chính, góc dưới phải có hình phụ thu nhỏ trong vòng tròn. Aurelion đổi vũ khí: hiện vũ khí sắp lấy và dấu đổi
+GHEP = {'aurelion': {'bc' + a: (b, 'doiVK') for a, b in (('Kiem', 'tramVuong'), ('Riu', 'boNui'), ('Khien', 'khienXung'), ('Cung', 'xuyenVanA'), ('Thuong', 'kimThuong'), ('Dao', 'baoDaoA'))}}
 # Tấm nào máy không tự nhận đủ khung thì ghi tâm ô (theo phần của chiều ngang, chiều dọc) và cạnh ô (theo chiều ngang)
-TAY = {'rannata/icons': (0.2158, [(x, y) for y in (0.2804, 0.7209) for x in (0.2284, 0.5, 0.7716)]), 'minh/icons': (0.2116, [(0.213, 0.282), (0.499, 0.282), (0.785, 0.282), (0.357, 0.718), (0.643, 0.718)])}
+TAY = {'antony/icons': (0.1475, [(x, 0.301) for x in (0.2415, 0.4131, 0.5858, 0.7574)] + [(x, 0.6447) for x in (0.3279, 0.4995, 0.6721)]), 'rannata/icons': (0.2158, [(x, y) for y in (0.2804, 0.7209) for x in (0.2284, 0.5, 0.7716)]), 'minh/icons': (0.2116, [(0.213, 0.282), (0.499, 0.282), (0.785, 0.282), (0.357, 0.718), (0.643, 0.718)])}
 
 
 # Khuôn mặt nằm ở đâu trong splash (phần trăm ngang, dọc), để cắt ảnh kiểu nào cũng còn thấy mặt
-MAT = dict(alice=(42,18), aria=(34,35), ariston=(54,22), aurelia=(57,18), aurum=(55,22), bachdiep=(55,22), batter=(31,18), boran=(48,22), borg=(35,22), caelus=(48,25), cassia=(42,45), chrono=(40,18), classic=(60,28), clint=(39,20), dahlia=(58,15), death=(48,20), dracula=(42,20), elara=(55,22), florian=(41,20), galo=(47,27), gideon=(53,17), gorm=(52,25), hakari=(50,25), harika=(48,22), helsa=(53,22), ignatius=(53,20), jack=(43,20), joker=(54,27), july=(51,20), justus=(50,22), kazuki=(56,27), kip=(52,22), koda=(61,28), kurena=(52,27), loiminh=(55,30), luca=(47,15), lyra=(53,22), mira=(50,22), mirage=(55,15), mochi=(55,22), olivia=(44,18), percy=(57,20), phong=(54,20), rannata=(47,22), ratok=(47,24), raven=(38,23), rinne=(59,30), roxie=(42,35), ryoma=(55,22), seren=(64,27), sniper=(42,25), tesla=(61,28), theron=(47,25), tsukiyo=(53,22), valerius=(46,18), vector=(41,25), vesper=(41,22), victoria=(50,20), wukong=(50,27), zero=(64,20), antony=(54,18), khan=(54,18), lan=(57,20), minh=(51,19), regina=(55,33), yuki=(70,30))
+MAT = dict(antony=(58,18), augustus=(43,24), pactum=(54,24), zafir=(59,23), euclid=(50,24), kestrel=(58,28), cresia=(57,20), lazarus=(46,24), arthur=(42,21), belphegor=(27,27), livor=(38,22), yamada=(47,20), alice=(42,18), aria=(34,35), ariston=(54,22), aurelia=(57,18), aurum=(55,22), bachdiep=(55,22), batter=(31,18), boran=(48,22), borg=(35,22), caelus=(48,25), cassia=(42,45), chrono=(40,18), classic=(60,28), clint=(39,20), dahlia=(58,15), death=(48,20), dracula=(42,20), elara=(55,22), florian=(41,20), galo=(47,27), gideon=(53,17), gorm=(52,25), hakari=(50,25), harika=(48,22), helsa=(53,22), ignatius=(53,20), jack=(43,20), joker=(54,27), july=(51,20), justus=(50,22), kazuki=(56,27), kip=(52,22), koda=(61,28), kurena=(52,27), loiminh=(55,30), luca=(47,15), lyra=(53,22), mira=(50,22), mirage=(55,15), mochi=(55,22), olivia=(44,18), percy=(57,20), phong=(54,20), rannata=(47,22), ratok=(47,24), raven=(38,23), rinne=(59,30), roxie=(42,35), ryoma=(55,22), seren=(64,27), sniper=(42,25), tesla=(61,28), theron=(47,25), tsukiyo=(53,22), valerius=(46,18), vector=(41,25), vesper=(41,22), victoria=(50,20), wukong=(50,27), zero=(64,20), aurelion=(54,18), khan=(54,18), lan=(57,20), minh=(51,19), regina=(55,33), yuki=(70,30))
+
+
+def ghi(p, chu):
+    """Ghi đè tại chỗ: mở kiểu 'w' đôi lúc bị Windows từ chối khi máy chủ đang đọc tệp"""
+    with open(p, 'r+' if os.path.exists(p) else 'w', encoding='utf8', newline='\n') as f: f.write(chu); f.truncate()
+
+
+def luu(im, p, **k):
+    b = io.BytesIO(); im.save(b, 'WEBP', **k)
+    for lan in range(8):                                            # máy chủ hay trình duyệt đang đọc thì Windows không cho cắt đuôi tệp, chờ rồi thử lại
+        try:
+            with open(p, 'r+b' if os.path.exists(p) else 'wb') as f: f.write(b.getvalue()); f.truncate()
+            return
+        except PermissionError:
+            if lan == 7: raise
+            time.sleep(0.4)
 
 
 def tep(d, ten):
@@ -125,15 +154,16 @@ def khung(im, can):
 
 def lam(id_):
     ra, loi = {'chieu': {}, 'dang': []}, []; p = tep(id_, 'splash')
-    if not p: return id_, None, loi
-    Image.open(p).convert('RGB').resize((1344, 756), Image.LANCZOS).save(os.path.join(RA, 'splash', id_ + '.webp'), quality=80, method=6)
+    if not p and id_ not in O_CHIEU and not any(id_ + ':' in ds for ds in CHUNG.values()): return id_, None, loi
+    if not p: ra['ksp'] = 1                                         # có ô chiêu mà chưa có splash: trong game dùng ảnh chụp từ mẫu 3D
+    else: luu(Image.open(p).convert('RGB').resize((1344, 756), Image.LANCZOS), os.path.join(RA, 'splash', id_ + '.webp'), quality=80, method=6)
     for ten in ('avatar', 'avatar_phuthuy', 'avatar_sao', 'avatar_neo'):
         p = tep(id_, ten)
         if not p: continue
         dang = ten[7:]; im = Image.open(p).convert('RGB'); w, h = im.size; c = min(w / 3, h / 2); T = Image.new('RGB', (AV * 3, AV * 2))
         for i in range(6):
             x, y = (i % 3 + 0.5) * w / 3, (i // 3 + 0.5) * h / 2; r = c * 0.485; T.paste(im.crop((round(x - r), round(y - r), round(x + r), round(y + r))).resize((AV, AV), Image.LANCZOS), (i % 3 * AV, i // 3 * AV))
-        T.save(os.path.join(RA, 'avatar', id_ + ('_' + dang if dang else '') + '.webp'), quality=84, method=6)
+        luu(T, os.path.join(RA, 'avatar', id_ + ('_' + dang if dang else '') + '.webp'), quality=84, method=6)
         if dang: ra['dang'].append(dang)
         else: T.crop((0, 0, AV, AV)).resize((CD, CD), Image.LANCZOS).save(os.path.join(RA, 'avatar', id_ + '.cd.png'))
     o = []
@@ -145,13 +175,24 @@ def lam(id_):
         for k, (x, y) in zip(ds, tam):
             if k == '-': continue
             r = M * 0.405; ra['chieu'][k] = len(o); o.append(im.crop((round(x - r), round(y - r), round(x + r), round(y + r))).resize((O, O), Image.LANCZOS))
+    for tam, ds in CHUNG.items():
+        ds = [q.split(':', 1) for q in ds.split()]; p = tep('icon_tuong', tam)
+        if not any(q[0] == id_ for q in ds): continue
+        if not p: loi.append(f'{id_}: chưa có tấm chung {tam}'); continue
+        import icondo; im = Image.open(p).convert('RGB'); cot, hang = icondo.khung(im)
+        for n, (t, k) in enumerate(ds):
+            if t != id_: continue
+            (x0, x1), (y0, y1) = cot[n % 5], hang[n // 5]; r = (x1 - x0) * 0.405; x, y = (x0 + x1) / 2, (y0 + y1) / 2; q = im.crop((round(x - r), round(y - r), round(x + r), round(y + r))).resize((O, O), Image.LANCZOS)
+            if k in ra['chieu']: o[ra['chieu'][k]] = q
+            else: ra['chieu'][k] = len(o); o.append(q)
     for k, (a, b) in GHEP.get(id_, {}).items():
         q = o[ra['chieu'][a]].copy(); c = round(O * 0.5); p = o[ra['chieu'][b]].crop((8, 8, O - 8, O - 8)).resize((c, c), Image.LANCZOS); m = Image.new('L', (c * 4, c * 4)); ImageDraw.Draw(m).ellipse((10, 10, c * 4 - 10, c * 4 - 10), fill=255)
         v = Image.new('L', (c * 4, c * 4)); ImageDraw.Draw(v).ellipse((0, 0, c * 4 - 1, c * 4 - 1), fill=255); q.paste((20, 18, 31), (O - c, O - c), v.resize((c, c), Image.LANCZOS)); q.paste(p, (O - c, O - c), m.resize((c, c), Image.LANCZOS)); ra['chieu'][k] = len(o); o.append(q)
     if o:
         T = Image.new('RGB', (O * len(o), O))
         for i, q in enumerate(o): T.paste(q, (i * O, 0))
-        T.save(os.path.join(RA, 'chieu', id_ + '.webp'), quality=86, method=6)
+        luu(T, os.path.join(RA, 'chieu', id_ + '.webp'), quality=86, method=6)
+    if not tep(id_, 'avatar'): ra['khuyet'] = 1                    # mới có splash, avatar còn chụp từ mẫu 3D
     ra['so'] = len(o); ra['mat'] = MAT.get(id_, (50, 22))
     for k, v in MUON.get(id_, {}).items(): ra['chieu'].setdefault(k, ra['chieu'].get(v, 0))
     return id_, ra, loi
@@ -167,18 +208,19 @@ if __name__ == '__main__':
         for i, r, loi in ex.map(lam, lam_):
             if r: cu[i] = r
             for q in loi: print('!', q)
-    open(bang, 'w', encoding='utf8', newline='\n').write('// Tự sinh bởi tools/anh.py: tướng nào đã có ảnh vẽ, ô nào trong dải anh/chieu/<id>.webp là chiêu nào. Đừng sửa tay.\nexport const BO_ANH = ' + json.dumps({k: cu[k] for k in sorted(cu)}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    ghi(bang, '// Tự sinh bởi tools/anh.py: tướng nào đã có ảnh vẽ, ô nào trong dải anh/chieu/<id>.webp là chiêu nào. Đừng sửa tay.\nexport const BO_ANH = ' + json.dumps({k: cu[k] for k in sorted(cu)}, ensure_ascii=False, separators=(',', ':')) + ';\n')
     # ảnh menu: ghép ô đầu của avatar; tướng chưa vẽ thì lấy lại hình chụp 3D đang có
     J = os.path.join(RA, 'chandung.json'); j = json.load(open(J)); c0 = Image.open(os.path.join(RA, 'chandung.webp')).convert('RGB'); ten = list(dict.fromkeys(j['ds'] + ds)); cot = 11; T = Image.new('RGB', (cot * CD, -(-len(ten) // cot) * CD)); co = []
     for q in ten:
         p = os.path.join(RA, 'avatar', q + '.cd.png'); n = len(co)
         if os.path.exists(p): im = Image.open(p)
+        elif os.path.exists(os.path.join(RA, 'avatar', q + '.webp')): im = Image.open(os.path.join(RA, 'avatar', q + '.webp')).convert('RGB').crop((0, 0, AV, AV)).resize((CD, CD), Image.LANCZOS)      # đã có avatar vẽ thì luôn dùng, kể cả khi chandung.py vừa chụp đè
         elif q in j['ds']: i = j['ds'].index(q); s = j['co']; im = c0.crop((i % j['cot'] * s, i // j['cot'] * s, i % j['cot'] * s + s, i // j['cot'] * s + s)).resize((CD, CD), Image.LANCZOS)
         else: continue
         T.paste(im, (n % cot * CD, n // cot * CD)); co.append(q)
     for q in ds:
         p = os.path.join(RA, 'avatar', q + '.cd.png')
         if os.path.exists(p): os.remove(p)
-    T.crop((0, 0, cot * CD, -(-len(co) // cot) * CD)).save(os.path.join(RA, 'chandung.webp'), quality=86, method=6); json.dump({'ds': co, 'co': CD, 'cot': cot}, open(J, 'w'))
+    luu(T.crop((0, 0, cot * CD, -(-len(co) // cot) * CD)), os.path.join(RA, 'chandung.webp'), quality=86, method=6); ghi(J, json.dumps({'ds': co, 'co': CD, 'cot': cot}))
     for d in ('splash', 'avatar', 'chieu'): print(d, len(os.listdir(os.path.join(RA, d))), 'tệp', sum(os.path.getsize(os.path.join(RA, d, f)) for f in os.listdir(os.path.join(RA, d))) // 1024, 'KB')
     print('có ảnh:', len(cu), '| chưa có:', ' '.join(q for q in ds if q not in cu))

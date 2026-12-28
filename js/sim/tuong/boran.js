@@ -46,7 +46,7 @@ export default {
     },
     giatXich(tr, u, g, y, d) {
       if (hetDa(g)) { g.pha = 'keo'; g.t = 0; if (kc(u, d) > 10.5) return tr.thuChieu(u, g); tr.bao('boGiat', { u: u.ben }); } if (g.pha !== 'keo') return; const r = phongToi(tr, u, g, d, 26); if (r === false) return;
-      if (r) { tr.gay(u, d, 's1', u.g, 0.5); tr.bao('boDap', { u: u.ben, x: d.x, z: d.z }); if (u.n.bangKhoi) tr.taoKhien(u, 0.12 * u.mauMax, 3); } tr.thuChieu(u, g);
+      if (r) { tr.gay(u, d, 's1', u.g, 0.5); tr.bao('brDap', { u: u.ben, x: d.x, z: d.z }); if (u.n.bangKhoi) tr.taoKhien(u, 0.12 * u.mauMax, 3); } tr.thuChieu(u, g);
     },
     cuongPhongB(tr, u, g, y) { const c = g.c; nhieuNhat(tr, u, g, {}, n => { const co = quat(tr, u, g, { x: u.x, z: u.z, r: c.vungR }, { ten: 's2' }); tr.bao('boXoay', { u: u.ben, n, r: c.vungR, trung: co }); if (co && u.n.doTe) tr.bot(u, 's3', 0.4); }); },
     tuyetLo(tr, u, g) {

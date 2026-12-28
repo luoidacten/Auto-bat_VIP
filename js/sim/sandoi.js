@@ -19,9 +19,9 @@ export class SanDoi {
     for (const m of u.mon) m.guc?.(this.tr, u, this.tr.bans(u));
     if (u.rot || u.daHoi) return; const h = { id: ++this.so, u: u.ben, phe: u.phe, x: u.x, z: u.z, t: DOI.honGiay, dem: 0, r: DOI.honR }; this.hon.push(h); this.tr.bao('honMoi', { u: u.ben, id: h.id, x: h.x, z: h.z, r: h.r });
   }
-  hoiSinh(u) {
+  hoiSinh(u, im = false) {
     Object.assign(u, { guc: false, daHoi: true, mau: u.mauMax * DOI.honMau, gay: null, bay: null, bat: null, rot: null, vo: null, cham: [], nhanh: [], khien: [], dots: {}, giamHoi: null, giamKhien: null, khoaTD: null, dietQ: null, giamGiap: null, toiMat: null, mienST: 1, x0: u.x, z0: u.z, vx: 0, vz: 0, xuyen: false, khongDay: false, quaMep: false, cao: 0, muc: null });
-    for (const k of ['choang', 'cam', 'troi', 'mu', 'kiet', 'truVung', 'khoaMau', 'hoaVang', 'tang', 'vang', 'tung', 'no', 'camLuot']) u[k] = 0; u.ghiNo = null; u.lai = {};
+    for (const k of ['choang', 'cam', 'troi', 'mu', 'kiet', 'truVung', 'khoaMau', 'hoaVang', 'tang', 'vang', 'tung', 'no', 'camLuot']) u[k] = 0; u.ghiNo = null; u.lai = {}; if (im) return;
     this.tr.bao('hoiSinh', { u: u.ben, x: u.x, z: u.z });
   }
   /** Luật chống khóa cứng, chỉ Võ Đài: choáng, trói, ngủ, hất tung cộng lại đủ 3 giây trong 5 giây thì miễn những thứ đó 2 giây */
@@ -30,10 +30,10 @@ export class SanDoi {
     if (q.length * DT >= DOI.kcTran) { q.length = 0; u.choang = u.troi = u.tung = 0; u.mienCung = Math.max(u.mienCung, DOI.kcMien); this.tr.bao('khangKC', { u: u.ben }); }
   }
   buoc() {
-    const tr = this.tr, dung = u => u.mau > 0 && !u.bay && !u.bat && !(u.vang > 0) && !(u.cao > 0.4);
+    const tr = this.tr, dung = u => u.mau > 0 && !u.khach && !u.bay && !u.bat && !(u.vang > 0) && !(u.cao > 0.4);
     for (const u of tr.tuong) { this.khoaCung(u); if (u.dangCuu > 0) u.dangCuu -= DT; if (u.anT > 0) u.anT = Math.max(0, u.anT - DT); }
     for (const h of this.hon) {
-      const u = tr.tuong[h.u], ai = tr.tuong.find(b => b.phe === h.phe && dung(b) && !(b.choang > 0) && kc(b, h) < h.r), chan = tr.tuong.some(e => e.phe !== h.phe && dung(e) && kc(e, h) < h.r), nam = tr.tuong.some(b => b.phe === h.phe && b.mau > 0 && b.choang > 0 && kc(b, h) < h.r); h.cuu = ai ? ai.ben : null; h.chan = chan;
+      const u = tr.tuong[h.u], ai = tr.tuong.find(b => b.phe === h.phe && dung(b) && !(b.choang > 0) && kc(b, h) < h.r), chan = tr.tuong.some(e => e.phe !== h.phe && dung(e) && kc(e, h) < h.r), nam = tr.tuong.some(b => b.phe === h.phe && !b.khach && b.mau > 0 && b.choang > 0 && kc(b, h) < h.r); h.cuu = ai ? ai.ben : null; h.chan = chan;
       if (ai && chan) { ai.dangCuu = 0.2; h.t -= DT * 0.5; if (h.t <= 0) { h.het = true; tr.bao('honTan', { u: h.u, id: h.id, x: h.x, z: h.z }); } }                  // địch đứng trong vòng: tiến độ dừng hẳn, vòng vẫn tàn dần
       else if (ai) { ai.dangCuu = 0.2; if (!h.dem) tr.bao('honCuu', { u: ai.ben, id: h.id }); h.dem += DT; if (h.dem >= DOI.honCuu) { h.het = true; u.x = h.x; u.z = h.z; tr.nhich(u, 0, 0); this.hoiSinh(u); } }       // đang có người cứu thì vòng hồn không tắt
       else if (!nam && h.dem > 0) h.dem = Math.max(0, h.dem - DT * DOI.honTut);                                                                                              // bị đẩy ra khỏi vòng thì tụt dần, bị choáng ngay trong vòng thì chỉ tạm dừng

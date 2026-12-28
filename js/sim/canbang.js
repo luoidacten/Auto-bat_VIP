@@ -65,6 +65,8 @@ export const CAN = {
   lan: [0.723, 0.681],
   yuki: [0.912, 0.9],
   minh: [0.965, 0.959],
-  antony: [0.726, 0.696],
+  aurelion: [0.726, 0.696],
+  antony: [1.05, 1.05], augustus: [0.8, 0.76], livor: [1.04, 1.04], yamada: [1.2, 1.2], pactum: [1.16, 1.12], euclid: [1.35, 1.75], cresia: [1, 0.95], kestrel: [0.93, 0.9], zafir: [1.12, 1.18],
+  lazarus: [1, 1], arthur: [1, 1], belphegor: [1.1, 1.18],
   cassia: [0.706, 0.659],
 };

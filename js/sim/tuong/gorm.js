@@ -27,7 +27,7 @@ export default {
   so: {
     ten: 'Gorm', mau: 0x8a3f7a,
     chiso: { mau: [1550, 170], smvl: [55, 2.9], giap: [31, 3.8], khang: [32, 1.8], tocDanh: [0.65, 2], tocChay: 3.4, tam: 1.8, mana: [320, 40] },
-    danh: { tung: 0.24, thu: 0.32, xa: false, di: 0.5 }, noiTai: { ten: 'Đại Tội Phàm Ăn' }, uuTien: ['s1', 's2', 's3'],
+    danh: { tung: 0.24, thu: 0.32, xa: false, di: 0.5 }, noiTai: { ten: 'Đại Tội: Phàm Ăn' }, uuTien: ['s1', 's2', 's3'],
     chieu: {
       s1: { kieu: 'dichNhay', ten: 'Dịch Nhầy', phim: 'Q', loai: 'phep', hoi: bac(9, 7), mana: 45, tung: 0.24, dai: 7, rong: 0.42, tocDan: 14, st: bac(60, 180), smpt: 0.45, giam: bac(0.15, 0.25), thu: 0.16, di: 0.6 },
       s2: { kieu: 'nghienNat', ten: 'Nghiền Nát', phim: 'E', loai: 'phep', luotDi: true, hoi: bac(13, 10), mana: 55, tung: 0.12, xa: 5, vungXa: 2, bay: 0.5, st: bac(80, 220), smpt: 0.55, theoMau: 0.03, choang: bac(0.7, 1), thu: 0.26 },

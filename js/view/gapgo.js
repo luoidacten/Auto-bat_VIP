@@ -1,20 +1,37 @@
-// LỜI THOẠI VÀ HÌNH KHI HAI THIẾU NỮ GẶP NHAU (DOT_14, mục cuối). Chỉ để ngắm, không đổi luật, không cộng chỉ số.
+// LỜI THOẠI VÀ HÌNH KHI HAI TƯỚNG CÓ CHUYỆN CŨ GẶP NHAU (DOT_14 mục cuối, DOT_16). Chỉ để ngắm, không đổi luật, không cộng chỉ số.
 import { THREE, luoi, cau, tru, tien } from './toon.js';
 import { chatVat, nhan } from './danchung.js';
 const queBanh = () => luoi([[tru(0.014, 0.014, 0.62, 6), 0xe8c890, { r: [Math.PI / 2, 0, 0] }], ...[[0.04, 0x9ed070], [0.17, 0xfff6ee], [0.3, 0xff9ec0]].map(([z, c]) => [cau(0.075, 9, 8), c, { p: [0, 0, z] }])], chatVat(0xffe0d0));
 const tachTra = () => [[tien([[0, 0], [0.05, 0], [0.09, 0.06], [0.1, 0.12], [0.09, 0.12], [0, 0.09]], 14), 0xfff6ee], [tru(0.082, 0.082, 0.012, 14), 0x8a5220, { p: [0, 0.105, 0] }], [tru(0.15, 0.13, 0.016, 16), 0xfff6ee, { p: [0, 0.0, 0] }], [new THREE.TorusGeometry(0.045, 0.012, 5, 12), 0xffd86a, { p: [0.115, 0.06, 0] }]];
 const banTra = () => luoi([[tru(0.62, 0.62, 0.05, 24), 0xfff6ee, { p: [0, 0.5, 0] }], [tru(0.64, 0.64, 0.02, 24), 0xffd86a, { p: [0, 0.47, 0] }], [tru(0.05, 0.05, 0.46, 8), 0xffd86a, { p: [0, 0.24, 0] }], [tru(0.26, 0.3, 0.04, 14), 0xffd86a, { p: [0, 0.03, 0] }], ...[1, -1].flatMap(s => tachTra().map(([a, b, o = {}]) => [a, b, { ...o, p: [(o.p?.[0] || 0) + 0.34 * s, (o.p?.[1] || 0) + 0.54, 0.12] }]))], chatVat(0xffe8f2));
 const banhNho = () => luoi([[tru(0.2, 0.2, 0.12, 18), 0xfff4e2, { p: [0, 0.06, 0] }], [tru(0.21, 0.21, 0.04, 18), 0xff9ec8, { p: [0, 0.12, 0] }], [cau(0.06, 9, 8), 0xf04a5e, { p: [0, 0.19, 0] }]], chatVat(0xffd0ea));
+/** Câu chào lúc vào trận: [a, b, câu của a, câu của b]. Chỉ nói khi hai người khác phe */
+const CHAO = [
+  ['pactum', 'helsa', 'Chào Helsa. Lần này người muốn trao đổi gì nào?', 'Pactum. Hay ta nên gọi là Mammon?'],
+  ['kestrel', 'zafir', 'Cát không giấu được ngươi đâu, báo con.', 'Bảo con chim của ngươi nhắm mắt lại.'],
+  ['livor', 'aurelion', 'Đứng cao thế... ngã xuống đi.'], ['livor', 'gorm', 'Ngươi ăn. Ta thèm.'], ['livor', 'pactum', 'Kho của ngươi, ta muốn hết.'],
+  ['lazarus', 'death', 'Đừng vội gặt. Ta còn dùng.', 'Ngươi nợ ta... bao nhiêu mạng rồi?'],
+  ['arthur', 'aurelion', 'Vua thì cúi xuống được, ngươi thì không.', 'Cúi xuống? Để ta giúp ngươi quen với việc đó.'], ['arthur', 'cresia', 'Điệu múa đó... ta xem trộm từ bé.', 'Vậy hôm nay xem cho hết đi, bệ hạ.'],
+  ['belphegor', 'livor', 'Ngươi ghen với ta? ...Vì cái ghế à?', 'Ngủ được như ngươi... ta thèm.'], ['belphegor', 'pactum', 'Bán ta năm phút yên tĩnh.', 'Năm phút? Giá đó ngươi trả không nổi đâu.'], ['belphegor', 'gorm', 'Đừng ăn cái ghế.', 'Nhưng... nó thơm.'],
+  ['cresia', 'euclid', 'Ngôi đền của ngươi có chỗ để múa không?'],
+];
 export class GapGo {
   constructor() { this.dung(null); }
   dung(tran) {
     const tim = id => tran?.tuong.find(u => u.id === id); this.t = 0; this.xong = {}; this.co = !!tran && [['mira', 'seren'], ['rinne', 'kurena'], ['aurelia', 'mochi']].some(([a, b]) => tim(a) && tim(b));
     this.b = this.co && { mira: tim('mira'), seren: tim('seren'), rinne: tim('rinne'), kurena: tim('kurena'), aurelia: tim('aurelia'), mochi: tim('mochi') };
   }
+  /** Lời chào và lời thoại giữa hai địch thủ */
+  chao(dt, C) {
+    const T = C.tran; if (!T || !dt) return; if (T !== this.tr) { this.tr = T; this.tc = 0; this.noiR = {}; this.ds = CHAO.flatMap(([a, b, x, y]) => { const A = T.tuong.find(u => u.id === a), B = A && T.tuong.find(u => u.id === b && u.phe !== A.phe); return B ? [{ A, B, x, y }] : []; }).slice(0, 1); }
+    if (!this.ds.length) return; this.tc += dt; const { A, B, x, y } = this.ds[0], noi = (k, dk, u, s, cho) => { if (dk && !this.noiR[k]) { this.noiR[k] = true; C.noi(u, s, cho); } };
+    noi('a', this.tc > 0.5, A, x, 2.4); if (y) noi('b', this.tc > 2.5, B, y, 2.4);
+    if (A.id === 'pactum') { noi('danh', this.tc > 5 && A.mau < A.mauMax && A.mau > 0, A, 'Thôi nào, cô vẫn nóng tính nhỉ. Giống hệt hắn.', 2.4); noi('ha', B.mau <= 0 && A.mau > 0, A, 'Đến đây thôi. Tạm biệt, cô bé.', 3); noi('thua', A.mau <= 0 && B.mau > 0, A, 'Khoản này... ta ghi nợ.', 2.4); noi('thua2', A.mau <= 0 && B.mau > 0 && (this.tt = (this.tt || 0) + dt) > 1.3, B, 'Hết giờ trao đổi.', 3); if (A.mau > 0) this.tt = 0; }
+  }
   /** Chạy fn một lần khi dk đúng */
   mot(ten, dk, fn) { if (!this.xong[ten] && dk) { this.xong[ten] = true; fn(); } }
   cap(dt, C) {
-    if (!this.co || !dt) return; this.t += dt; const { mira: M, seren: S, rinne: R, kurena: K, aurelia: A, mochi: B } = this.b, t = this.t;
+    this.chao(dt, C); if (!this.co || !dt) return; this.t += dt; const { mira: M, seren: S, rinne: R, kurena: K, aurelia: A, mochi: B } = this.b, t = this.t;
     if (M && S) {
       const ca = M.dang === 'sao' && S.dang === 'sao'; if (ca) this.haiSao ??= t; const q = this.haiSao === undefined ? -1 : t - this.haiSao;
       this.mot('ms1', q > 0.9, () => C.to(M, '“Cậu ở đây.”', '#fff4d8', 0.7)); this.mot('ms2', q > 2.3, () => { C.to(S, '“Tớ sẽ không để cậu đi nữa.”', '#e0ccff', 0.7); C.he.vet(M.x, M.z, Math.atan2(S.x - M.x, S.z - M.z), Math.hypot(S.x - M.x, S.z - M.z), 0.3, 0xffe8ff, { y: 1.1, song: 0.7 }); });

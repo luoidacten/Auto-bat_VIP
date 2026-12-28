@@ -9,3 +9,5 @@ for l in r.splitlines():
     if l.startswith('{"ds"'):
         o=json.loads(l); b=base64.b64decode(o.pop('anh').split(',')[1]); open('../../anh/chandung.webp','wb').write(b); json.dump(o,open('../../anh/chandung.json','w',encoding='utf8')); print(len(o['ds']),'tướng,',len(b)//1024,'KB')
     elif l.strip(): print(l[:400])
+# tướng đã có avatar vẽ thì trả lại avatar vẽ cho ảnh menu
+subprocess.run([sys.executable,'../anh.py','menu'])

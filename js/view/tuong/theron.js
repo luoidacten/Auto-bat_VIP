@@ -1,7 +1,7 @@
 // THERON: lính giáo Sparta. Mũ đồng mào đỏ, khiên tròn sau lưng, thương dài có dải cờ. Tia đồng thẳng băng, tường nứt.
 import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
-import { dungDai } from '../rig.js';
+import { dungDai, theCam } from '../rig.js';
 import { kho, CHAN, tienNhieu } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chuSan, danKhoi, chatVat, kh, chon } from '../danchung.js';
 const D = 0xa67a34, DD = 0x744c24, DO = 0xb8323a, DOD = 0x7a2a24, DA = 0xd49a72, NAU = 0x5e3a28, GO = 0x7a4a30, TH = 0xe6e2d2, RAU = 0x4a2f24, V = 0xd8a850, V2 = 0xfff0b8;
@@ -24,9 +24,9 @@ function dungTheron() {
   const co = dungDai(k.tp, [0, -0.07, -0.5], [0.1, 0.09, 0.07].map((r, i) => ({ dai: 0.17, luoi: luoi([[hop(r, 0.19, 0.022), i % 2 ? DOD : DO, { p: [0, -0.08, 0] }]], chat) })), chat, { cung: 40, can: 6, gio: 0.4, nghi: 0.4 }), ao = dungDai(k.nguc, [0, 0.33, -0.2], [0.3, 0.34, 0.38].map((r, i) => ({ dai: 0.21, luoi: luoi([[hop(r, 0.24, 0.03, 0.15), i % 2 ? DOD : DO, { p: [0.02, -0.1, -0.1 + i * 0.03] }]], chat) })), chat, { cung: 48, can: 8, gio: 0.24, nghi: 0.2 });
   return { ...K, mat: ganMat(k.dau, MAT), dai: [co, ao], bo: BO, cao: 2.05, khoiVuKhi: th, luonNhin: true };
 }
-const dung = { hong: [6, -32, 0], nguc: [6, -6, 0], dau: [-6, 36, 0], dt: [-28, 0, 10], gt: [32, 0, 0], bt: [-6, 0, 0], dp: [16, -20, -12], gp: [24, 0, 0], bp: [-34, 0, 4], 'than.p': [0, -0.07, 0], vp: [18, 0, -22], kp: [-88, 0, 0], tp: [66, 4, 0], ik: [1, 0, 0] };
+const dung = theCam({ hong: [6, -32, 0], nguc: [6, -6, 0], dau: [-6, 36, 0], dt: [-28, 0, 10], gt: [32, 0, 0], bt: [-6, 0, 0], dp: [16, -20, -12], gp: [24, 0, 0], bp: [-34, 0, 4], 'than.p': [0, -0.07, 0], vp: [18, 0, -22], kp: [-88, 0, 0], tp: [66, 4, 0], ik: [1, 0, 0] }, { p: [-0.24, 0.9, -0.02], kiem: [7, 10] }, { hongY: 0.8, lung: 0.17, vaiX: 0.27, vaiY: 0.3, tay: 0.27, cang: 0.25 });
 const K = kho(dung, { hai: true }), { T } = K;
-const dam = [[0, dung], [0.7, T({ hong: [4, -56, 0], nguc: [6, -16, 0], dau: [-8, 66, 0], vp: [58, 0, -16], kp: [-100, 0, 0], tp: [40, 0, 0], ...CHAN.khuyu }), 'ra'], [1, T({ hong: [14, 24, 0], nguc: [16, 24, 0], dau: [-26, -44, 0], vp: [-90, 0, -4], kp: [-2, 0, 0], tp: [88, 0, 0], ...CHAN.to, 'than.p': [0, -0.17, 0.3] }), 'giat'], [1.5, T({ hong: [12, 14, 0], nguc: [14, 18, 0], dau: [-24, -30, 0], vp: [-80, 0, -4], kp: [-16, 0, 0], tp: [88, 0, 0], ...CHAN.to, 'than.p': [0, -0.15, 0.18] })], [2, dung]];
+const dam = [[0, dung], [0.7, T({ hong: [4, -56, 0], nguc: [6, -16, 0], dau: [-8, 66, 0], vp: [58, 0, -16], kp: [-100, 0, 0], kiem: [4, 4, 1], ...CHAN.khuyu }), 'ra'], [1, T({ hong: [14, 24, 0], nguc: [16, 24, 0], dau: [-26, -44, 0], vp: [-90, -40, -4], kp: [-2, 0, 0], kiem: [0, 0, 1], ...CHAN.to, 'than.p': [0, -0.17, 0.3] }), 'giat'], [1.5, T({ hong: [12, 14, 0], nguc: [14, 18, 0], dau: [-24, -30, 0], vp: [-80, -30, -4], kp: [-16, 0, 0], kiem: [0, 0, 1], ...CHAN.to, 'than.p': [0, -0.15, 0.18] })], [2, dung]];
 const ui = T({ ...CHAN.lao, hong: [30, -14, 0], nguc: [18, -8, 0], dau: [-44, 20, 0], vp: [-30, 0, -14], kp: [-52, 0, 0], tp: [70, 0, 0] });
 const BO = {
   ...K.chung, dung, nam: [0, -0.07, 0.42], buoc: 1.05, nghieng: 10, nhipTho: 2, giuTay: true, danh: [dam, dam], s1: dam, giao: K.nem,

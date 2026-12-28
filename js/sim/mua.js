@@ -12,15 +12,16 @@ export const BO = {
   satVL: { giay: 'giayThuyNgan', mon: ['daoGam', 'vuotTrang', 'kiemSongSinh', 'luoiHai'], tb: 'guomTanBao' },
   satPT: { giay: 'giayPhapSu', mon: ['kiemPhuPhep', 'daoNguyetThuc', 'muDaiPhap', 'hoaTuDa'], tb: 'dongHoCat' },
   buff: { giay: 'giayTinhTam', mon: ['luHuong', 'chenThanh', 'dayDongTam', 'tiengVong'], tb: 'loiNguyen', tbKhac: ['dongHoAnHue', 'tuVaDanLoi'], tich: 'truongThoiDai' },
+  dps: { giay: 'giayCuongNo', mon: ['voCuc', 'sungBao', 'xuyenTam', 'khienSinhTu'], tb: 'phongThan' },
   tank: { giay: 'tuy', mon: ['banThach', 'chuongPhanXu', 'tuongThanh', 'traiTimNui'], tb: 'gangTu', tich: 'huyetTamCo' },
   don: { giay: 'giayPhapSu', mon: ['cauTichTu', 'muDaiPhap', 'nhanBungNo', 'hukhong'], tb: 'dongHoCat', tich: 'truongThoiDai' },
   ria: { giay: 'giayTinhTam', mon: ['sachVanTrang', 'matNa', 'denULinh', 'hukhong'], tb: 'dongHoCat', tich: 'truongThoiDai' },
 };
-const HOI = new Set(['dracula', 'olivia', 'rinne', 'boran', 'ariston', 'gorm', 'regina', 'lan', 'cassia', 'mochi']);                 // địch hồi máu nhiều
+const HOI = new Set(['dracula', 'olivia', 'rinne', 'boran', 'ariston', 'gorm', 'regina', 'lan', 'cassia', 'mochi', 'augustus', 'livor']);                 // địch hồi máu nhiều
 /** Địch sống nhờ khiên: mua đồ có Phá Khiên */
 const KHIEN = new Set(['justus', 'lyra', 'olivia', 'lan', 'aria', 'regina', 'boran', 'borg', 'galo', 'roxie', 'bachdiep', 'july']), MON_KHIEN = new Set(['khienSinhTu', 'huyetKiem', 'thanhLuy', 'tuongThanh', 'voHoMenh', 'vuotTrang', 'huyetGiap', 'mienTranDay', 'aoHoGioi', 'tuVaDanLoi']);
 /** Món giảm hồi máu hợp vai: [món mới, món cũ], bốc một trong hai để trận nào cũng khác */
-const CHAN_HOI = { xaVL: ['noTamDoc', 'daoCatMach'], xaPT: ['noTamDoc', 'sachNguyen'], dauVL: ['rangHutMach', 'daoCatMach'], dauHH: ['rangHutMach', 'denDichHach'], satVL: ['rangHutMach', 'daoCatMach'], dauPT: ['denDichHach', 'giapOnDich'], satPT: ['denDichHach', 'sachNguyen'], don: ['denDichHach', 'sachNguyen'], ria: ['denDichHach', 'sachNguyen'], buff: ['giapOnDich', 'denDichHach'], tank: ['giapOnDich', 'giapGai'] };
+const CHAN_HOI = { dps: ['noTamDoc', 'daoCatMach'], xaVL: ['noTamDoc', 'daoCatMach'], xaPT: ['noTamDoc', 'sachNguyen'], dauVL: ['rangHutMach', 'daoCatMach'], dauHH: ['rangHutMach', 'denDichHach'], satVL: ['rangHutMach', 'daoCatMach'], dauPT: ['denDichHach', 'giapOnDich'], satPT: ['denDichHach', 'sachNguyen'], don: ['denDichHach', 'sachNguyen'], ria: ['denDichHach', 'sachNguyen'], buff: ['giapOnDich', 'denDichHach'], tank: ['giapOnDich', 'giapGai'] };
 const TU_SONG = new Set(['valerius', 'boran', 'regina', 'cassia']);                                                   // đã có cách thoát chết riêng
 const coNhanh = (b, id) => Object.entries(b.nhanh || {}).some(([c, i]) => NHANH[b.id]?.[c]?.[i]?.id === id);
 /** Ngoại lệ theo tướng: sửa danh sách bốn món; trả về ghi đè { tb, giay, tich } nếu có */
@@ -33,6 +34,18 @@ const RIENG = {
   gorm: (b, o) => ({ mon: ['giapPhuVan', 'huyetThu', 'maVucChuy', o.khang >= 80 ? 'hukhong' : 'traiTimNui'], tich: 'huyetTamCo' }),
   regina: (b, o) => ({ mon: o.vd ? ['dayDongTam', 'banThach', 'tuongThanh', 'aoTinhLinh'] : ['banThach', 'buaTamHop', 'chuongPhanXu', 'giapCuongChien'] }),                       // Solo không có ai để che: cần đồ gây sát thương, không thì đánh dai mãi không xong
   lan: (b, o) => ({ mon: o.vd ? ['luHuong', 'chenThanh', 'sachVanTrang', 'tiengVong'] : ['matNa', 'sachVanTrang', 'denULinh', 'hukhong'], tich: 'truongThoiDai' }),                    // Solo không có ai để buff: cần Sức mạnh phép và Tăng tốc chiêu
+  cresia: () => ({ giay: 'giayPhapSu', mon: ['kiemPhuPhep', 'daoNguyetThuc', 'muDaiPhap', 'hukhong'], tb: 'daiTenLua' }),
+  lazarus: () => ({ giay: 'giayTinhTam', mon: ['coLenh', 'sachVanTrang', 'matNa', 'hukhong'], tb: 'dongHoCat' }),
+  arthur: b => ({ giay: (b.cap || 0) % 2 ? 'giayThep' : 'giayThuyNgan', mon: ['kiemSongSinh', 'giapCuongChien', 'huyetKiem', 'luoiHai'], tb: 'riuLoc' }),
+  belphegor: () => ({ giay: 'giayPhapSu', mon: ['cauTichTu', 'muDaiPhap', 'nhanBungNo', 'hukhong'], tb: 'dongHoCat' }),
+  zafir: () => ({ giay: 'giayThuyNgan', mon: ['daoGam', 'luoiHai', 'vuotTrang', 'kiemSongSinh'], tb: 'guomTanBao' }),
+  kestrel: () => ({ giay: 'giayCuongNo', mon: ['voCuc', 'sungBao', 'dietKhongLo', 'khienSinhTu'], tb: 'phongThan' }),
+  euclid: () => ({ mon: ['kiemPhuPhep', 'muDaiPhap', 'hukhong', 'daoNguyetThuc'] }),
+  pactum: (b, o) => { const chac = (b.nhoTran?.pcVat || 0) * 0.003 > 0.4; return o.vd ? { giay: 'giayTinhTam', mon: ['voCuc', 'dayDongTam', chac ? 'dietKhongLo' : 'sungBao', 'khienSinhTu'], tb: 'tuVaDanLoi' } : { mon: ['voCuc', chac ? 'dietKhongLo' : 'sungBao', 'xuyenTam', 'khienSinhTu'] }; },
+  yamada: () => ({ mon: ['riuDoTe', 'huyetKiem', 'giapCuongChien', 'luoiHai'] }),
+  livor: () => ({ mon: ['maVucChuy', 'giapPhuVan', 'hukhong', 'traiTimNui'] }),
+  augustus: () => ({ mon: ['tuongThanh', 'banThach', 'chuongPhanXu', 'traiTimNui'] }),
+  antony: (b, o) => ({ mon: ['loiLinhHai', 'sachVanTrang', o.sat ? 'giapSuoiNguon' : 'muDaiPhap', 'hukhong'], tich: null }),
   khan: () => ({ mon: ['riuDoTe', 'huyetKiem', 'giapCuongChien', 'buaTamHop'] }),
   yuki: () => ({ mon: ['nanhHuVo', 'cungTinhTu', 'kinhNguyet', 'muDaiPhap'] }),
   minh: () => ({ mon: ['voCuc', 'xuyenTam', 'sungBao', 'khienSinhTu'] }),
@@ -50,7 +63,7 @@ const TINH_GOI_Y = { tich: false, o: 0, tb: false, giaySom: true, doi: true, giu
 export function boDo(b, { hiep = 0, cap = 3, vuc = false, dich = [], vd = false, thua = false } = {}, T = TINH_GOI_Y) {
   if (DO_MAY[b.id].mon) return DO_MAY[b.id].mon;                                                             // công cụ cân bằng muốn ép đồ
   const vai = vaiCua(b.id, b.phai), pt = laPT(b.id, b.phai), nhom = VAI[vai].nhom, so = (d, k) => { const c = TUONG[d.id].chiso[k]; return c[0] + c[1] * (cap - 1) + (d.daThay || []).reduce((s, x) => s + (MON[x].cs[k] || 0), 0); };
-  const vaiD = dich.map(d => vaiCua(d.id, d.phai)), o = { vd, giap: Math.max(0, ...dich.map(d => so(d, 'giap'))), khang: Math.max(0, ...dich.map(d => so(d, 'khang'))) };
+  const vaiD = dich.map(d => vaiCua(d.id, d.phai)), o = { vd, sat: vaiD.some(v => VAI[v].nhom === 'sat' || VAI[v].nhom === 'dau'), giap: Math.max(0, ...dich.map(d => so(d, 'giap'))), khang: Math.max(0, ...dich.map(d => so(d, 'khang'))) };
   const R = { ...BO[vai], ...RIENG[b.id]?.(b, o) }, m = [...R.mon], co = x => b.tui?.includes(x), dat = (i, x) => { if (!m.includes(x) && !co(m[i])) m[i] = x; };
   const dichPT = dich.length > 0 && dich.every(d => laPT(d.id, d.phai)), dichDanh = vaiD.some(v => v === 'xaVL' || v === 'dauVL' || v === 'xaPT'), dichDon = vaiD.some(v => v === 'don' || VAI[v].nhom === 'sat'), day = dich.reduce((s, d) => s + Object.values(TUONG[d.id].chieu).filter(c => c.day >= 1.5).length, 0);
   if (T.doi && dich.length) {

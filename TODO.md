@@ -1,6 +1,31 @@
 # Việc sẽ làm
 
 ## Bạn thử giúp (bấm đúp `CHOI_GAME.bat`)
+**Mới ở DOT_17:**
+- [ ] **Lazarus:** Skill 1 giờ trói ngay từ đầu; đủ 10 Vong thì thành nắm đấm hất tung, bàn tay khổng lồ ở cuối đường lôi về giữa. Skill 4 gọi Tử Ảnh của địch (Solo), Nô Lệ hoặc Tàn Hồn (Võ Đài). Đấu Tập có nút nạp Vong.
+- [ ] **Belphegor:** Hút dừng cách 3,6 đv, choáng lâu hơn, hồi chiêu nhanh hơn, máu và sát thương cao hơn. Còn yếu không?
+- [ ] **Arthur:** đủ 100 Xứng Đáng thì tới tảng đá giữa sân, bấm chiêu phụ để rút Excalibur. Có dễ hiểu không?
+- [ ] **Antony:** quả cầu giáo trơn bóng, sau lưng tối đa 12 giáo quay quanh người.
+
+**Ảnh mới vẽ:**
+- [ ] **Sửa theo lời bạn, cho khớp mẫu 3D:** splash Arthur là vua rút Excalibur giữa sân lâu đài, không còn sa mạc; Belphegor da tím ở splash và avatar; avatar Cresia, Lazarus, Pactum, Euclid, Kestrel, Arthur mặc đúng áo cả sáu ô; 15 ô chiêu vẽ lại (Đổi Xác giờ là chính Lazarus). Tấm nào còn lệch thì nhắn tên.
+- [ ] Splash của Lazarus, Cresia là khoảnh khắc đời thường, không phải cảnh đánh nhau. Có hợp ý không?
+
+**Vừa sửa theo lời bạn:**
+- [ ] **Antony:** giáo tan thành vũng vàng nối nhau, Skill 1 gom cầu giáo rồi bắn liên thanh, Skill 2 đẩy khối vàng và cho mọi vũng phun giáo, Skill 3 dựng khối vàng chặn đường, chặn đạn. Đã ra chất bạn muốn chưa? Đấu Tập có nút "Gọi 24 giáo", "Đổ vàng ra sàn".
+- [ ] **Bạch Diệp:** đánh thường có thêm kiếm bay từ sau lưng theo nội tại.
+- [ ] **Livor:** đốt máu chậm lại, chiêu đau hơn. Còn yếu không, hay giờ quá mạnh?
+- [ ] **Yamada:** Skill 3 đứng yên và chém liên tục, dùng Skill 2 để dời vùng, nhánh "Bước Theo" cho đi chậm.
+
+**Mới ở đợt 16:**
+- [ ] **Mẫu 3D dựng lại toàn bộ**, hết khối vuông; tay cầm súng, kiếm, song đao, giáo theo ảnh và tư liệu thật. Tướng nào vẫn xấu, cầm sai hoặc đánh lệch chỗ thì nhắn tên.
+- [ ] **Chín tướng của đợt 16:** Antony (lịch thiệp, giáo vàng), Augustus, Livor, Yamada, Pactum, Euclid, Cresia, Kestrel Dune, Zafir. Bộ sáu vũ khí của Antony cũ giờ là **Aurelion**. Sức mạnh mới đặt thô, ai quá mạnh hay quá yếu thì nhắn.
+- [ ] **Euclid:** Skill 4 kéo địch sang đấu trường riêng, người ngoài chỉ thấy cái hộp nhỏ; Skill 1 kéo dài 12 tới 20 giây; nhánh Hộp Kín ở cấp 6. Còn chỗ nào giật không?
+- [ ] **Hạt Thanh Tẩy của các thiếu nữ:** giờ nhặt là hồi máu, giảm hồi chiêu và mạnh dần. Đã đáng nhặt chưa?
+- [ ] **Victoria:** súng trường bắn loạt 5 viên.
+- [ ] **Lời thoại trên đầu** khi gặp đúng người (Pactum và Helsa, Kestrel và Zafir, các Đại Tội, Cresia và Euclid). Có che sân không?
+
+**Từ các đợt trước:**
 - [ ] **Màn mở đầu:** logo, nút Chơi, nút Cài đặt; bấm Chơi mới ra các chế độ. Bố cục đúng ý chưa? Muốn thêm mục nào vào menu thì nhắn.
 - [ ] **Tự chỉnh nút** (Cài đặt → Nút chạm → Sắp xếp nút, hoặc từ màn Tạm dừng): kéo nút, chỉnh cỡ, độ rõ; cầm ngang và cầm dọc lưu riêng. **Phím bấm** đổi được ở tab bên cạnh. Có nút nào muốn chỉnh mà chưa chỉnh được không?
 - [ ] **HUD mới:** máu của bạn màu xanh lá, đồng đội xanh dương, địch đỏ; chiêu thiếu mana ngả xanh; có dòng báo vòng lửa, rìa sân vỡ. Còn chỗ nào khó đọc?
@@ -14,7 +39,7 @@
 - [ ] **Sáu thiếu nữ phép thuật làm lại hoàn toàn (`DOT_14.md`):** Mira, Seren, Rinne, Aurelia, Kurena, Mochi. Bạn đã chơi thử; chỗ nào chưa ưng thì nhắn theo tên tướng, mình sửa.
   - Phù thủy giờ có bộ chiêu riêng và cây nhánh riêng (tab Nhánh, kéo xuống dưới). Mira, Seren, Rinne chọn nhánh ⭐ ở cấp 3 thì đổi sang dạng ⭐ hoặc gọi hiệp sĩ thay vì hóa phù thủy.
   - Phù thủy của Mochi giữ đầu bánh su, thân macaron của game, không theo mặt búp bê trắng trong tài liệu vì quá giống phim gốc. Có đồng ý không?
-- [ ] **Hai tướng mới: Antony, Cassia (`DOT_13.md`).** Antony đổi sáu vũ khí: giữ Skill 2 để chọn có dễ không?
+- [ ] **Aurelion (Antony cũ) và Cassia (`DOT_13.md`).** Aurelion đổi sáu vũ khí: giữ Skill 2 để chọn có dễ không?
 - [ ] **Bốn tướng làm lại theo `THAY_DOI_1.md`:**
   - Lôi Minh: năm cây thương, cắm xuống rồi gọi tất cả bay về. Có thấy rõ còn mấy cây trên người không? Skill 1 chạm là Lôi Tốc, giữ là Phi Thương.
   - Chrono & Neo: đổi người bằng chiêu phụ, bông sen của hai người khác nhau. Đổi chỗ với ảo ảnh có mượt không?
@@ -46,8 +71,8 @@
 - [ ] **Cân bằng đang tạm ngừng theo lời bạn.** Khi nào muốn làm tiếp thì nhắn, có sẵn danh sách lệch ở mục Nợ nhỏ.
 
 ## Làm tiếp ngay
-- [ ] Sửa theo những gì bạn nhắn sau khi chơi thử menu, nút tự chỉnh, HUD.
-- [ ] Đẩy bản mới lên GitHub khi bạn bảo (chưa commit gì từ bản đầu).
+- [ ] Sửa theo những gì bạn nhắn sau khi chơi thử DOT_16, DOT_17.
+- [ ] Commit DOT_16, DOT_17 khi bạn bảo. Đợt 14 đã commit ở nhánh `dot-14-menu-choi-mang` nhưng chưa đẩy lên GitHub.
 
 ## Các đợt sau
 | Đợt | Việc | Game thử được gì |
@@ -65,6 +90,8 @@ Các dòng về cân bằng dưới đây để đó, chỉ làm khi bạn bảo
 - [ ] Thử trên Edge, Firefox, máy yếu.
 
 ## Đã xong
+- **DOT_17:** Lazarus, Arthur, Belphegor (**đủ 78 tướng**), cầu giáo trơn và 12 giáo quay của Antony; **đủ ảnh 78/78 tướng** (splash, avatar, ô chiêu).
+- **Đợt 16:** dựng lại toàn bộ mẫu 3D và cách cầm vũ khí, chín tướng mới (**đủ 75 tướng**), Aurelion tách khỏi Antony, cõi riêng của Euclid, vai trò SP DPS, hai món đồ mới, Hạt Thanh Tẩy có giá trị, mô tả chiêu đủ cho mọi tướng, lời thoại khi gặp nhau.
 - **Đợt 14:** chơi mạng (phòng, mã 4 số, Solo và Võ Đài, rớt mạng thì máy đánh thay rồi vào lại được), Đấu Tập với nút biến hình, cụm nút điện thoại gọn, dò lại cân bằng 66 tướng, màn mở đầu, chọn chế độ bằng thẻ, HUD mới, tự chỉnh nút và phím, icon vẽ cho đồ, phép, Lõi, lệnh; đủ ảnh 66/66 tướng.
 - `THAY_DOI_2.md`, ảnh vẽ của bạn, giao diện mới, mẫu 3D theo splash.
 - DOT_13 (Antony, Cassia) và DOT_14 (sáu thiếu nữ phép thuật làm lại): **đủ 66 tướng**, hai cây tiến hóa, dạng ⭐, hiệp sĩ Song Tấu, lời thoại khi gặp nhau.

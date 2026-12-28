@@ -16,10 +16,10 @@ export const theCheDo = () => Object.entries(CHE_DO).map(([k, t]) => the(t, `val
 export const theMang = () => the(CHE_MANG, 'id="nmang"');
 
 /** Tên vai trò đọc là hiểu (trong luật vẫn dùng tên ngắn VL, PT, SP) */
-export const VAI_RO = { xaVL: 'Xạ thủ vật lý', xaPT: 'Xạ thủ phép', dauVL: 'Đấu sĩ vật lý', dauPT: 'Đấu sĩ phép', dauHH: 'Đấu sĩ hỗn hợp', satVL: 'Sát thủ vật lý', satPT: 'Sát thủ phép', buff: 'Hỗ trợ', tank: 'Đỡ đòn', don: 'Pháp sư dồn sát thương', ria: 'Pháp sư cấu rỉa' };
+export const VAI_RO = { xaVL: 'Xạ thủ vật lý', xaPT: 'Xạ thủ phép', dauVL: 'Đấu sĩ vật lý', dauPT: 'Đấu sĩ phép', dauHH: 'Đấu sĩ hỗn hợp', satVL: 'Sát thủ vật lý', satPT: 'Sát thủ phép', buff: 'Hỗ trợ', dps: 'Hỗ trợ gây sát thương', tank: 'Đỡ đòn', don: 'Pháp sư dồn sát thương', ria: 'Pháp sư cấu rỉa' };
 export const vaiRo = id => VAI_RO[VAI_TUONG[id]] || TUONG[id]?.vai || '';
 /** Sáu nhóm để lọc: sáu nút có hình thay cho mười hai nút viết tắt */
-export const nhomVai = id => { const v = VAI_TUONG[id]; return v === 'buff' || v === 'tank' ? v : VAI[v]?.nhom; };
+export const nhomVai = id => { const v = VAI_TUONG[id]; return v === 'dps' ? 'buff' : v === 'buff' || v === 'tank' ? v : VAI[v]?.nhom; };
 const net = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 export const HINH_VAI = {
   xa: net('<path d="M6 3c11 1 14 4 15 15M6 3 4 5m17 13-2 2M6 3l15 15M3 21 14 10m0 0h-4m4 0v4"/>'),

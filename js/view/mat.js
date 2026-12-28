@@ -24,6 +24,9 @@ export const CAM_XUC = {
   nhayMat: { mi: 0.24, duoi: 0.06, xech: 0.02, may: 0.09, ti: 1, mieng: 'cuoi', nham: 1 },            // nháy một mắt
   nham: { kieu: 'nham', xech: -0.06, may: 0.06, mieng: 'mim' },                                      // khẽ nhắm mắt
   tuTin: { mi: 0.28, duoi: 0.06, xech: 0.16, may: 0.05, ti: 1, mieng: 'nhech' },                      // nhếch mép
+  buonNgu: { mi: 0.54, duoi: 0.12, xech: -0.1, may: 0.01, ti: 0.95, mieng: 'thang' },                // mí sụp, nhìn cho có (Belphegor)
+  ngap: { kieu: 'nham', xech: -0.2, may: 0.07, mieng: 'ha', moHoi: false },                           // ngáp dài
+  ngu: { kieu: 'nham', xech: -0.08, may: 0.02, mieng: 'tho' },
   thang: { kieu: 'cuoi', xech: -0.08, may: 0.08, mieng: 'cuoi' },
 };
 
@@ -46,7 +49,7 @@ function veCham(g, s, e, c, nhin, chop) {
 }
 function veMat(g, s, e, c, nhin, chop) {
   if (c.cham) return veCham(g, s, e, c, nhin, chop);
-  const w = c.matW, h = c.matH; g.save(); g.translate(s * 0.4, 0);
+  const lech = c.lech ? (s > 0 ? c.lech : 0.78) : 1, w = c.matW * lech, h = c.matH * lech; g.save(); g.translate(s * 0.4, 0);                 // lech: mắt trái to hơn mắt phải
   const kieu = chop || e.nham === s ? 'nham' : e.kieu;
   if (kieu === 'dau') { net(g, 0.075); duong(g, [[s * w * 0.95, -h * 0.75], [-s * w * 0.75, 0.02], [s * w * 0.95, h * 0.7]]); g.stroke(); }
   else if (kieu === 'nham') { net(g, 0.07); g.beginPath(); g.moveTo(-w, 0.02); g.quadraticCurveTo(0, h * 0.62, w, 0.02); g.stroke(); if (c.mi) { net(g, 0.045); duong(g, [[s * w, 0.02], [s * w * 1.35, 0.09]]); g.stroke(); } }
@@ -110,10 +113,11 @@ export function veMatMui(g, n, ten, c, { nhin = { x: 0, y: 0 }, chop = false } =
 }
 
 /** Gắn mặt vào khớp đầu. Trả về hàm dat(tên cảm xúc, {nhin, chop}). */
+export const CO_DAU = 1.0;            // cỡ đầu so với thân, chung cho mọi tướng
 export function ganMat(dau, c) {
   const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'), t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData.rieng = true;
-  const chat = toon({ map: t, trong: true }); chat.alphaTest = 0.02; chat.depthWrite = false; chat.polygonOffset = true; chat.polygonOffsetFactor = -2; chat.polygonOffsetUnits = -2;
-  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14, Math.PI / 2 - 1.05, 2.1, Math.PI / 2 - 0.85, 1.7), chat); m.position.set(...c.p); m.scale.set(...c.s); m.renderOrder = 3; dau.add(m); dau.scale.setScalar(1.13);   // đầu to hơn chút để thấy nét mặt trên màn nhỏ
+  const chat = toon({ map: t, trong: true }); chat.emissive.setScalar(0.3); chat.emissiveMap = t; chat.alphaTest = 0.02; chat.depthWrite = false; chat.polygonOffset = true; chat.polygonOffsetFactor = -2; chat.polygonOffsetUnits = -2;
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20, Math.PI / 2 - 1.05, 2.1, Math.PI / 2 - 0.85, 1.7), chat); m.position.set(...c.p); m.scale.set(...c.s); m.renderOrder = 3; dau.add(m); dau.scale.setScalar(CO_DAU);
   let khoa = '';
-  return (ten, { nhin = { x: 0, y: 0 }, chop = false } = {}) => { const q = { x: Math.round(nhin.x * 5) / 5, y: Math.round(nhin.y * 3) / 3 }, k = `${ten}|${q.x}|${q.y}|${chop}`; if (k === khoa) return; khoa = k; veMatMui(g, N, ten, c, { nhin: q, chop }); t.needsUpdate = true; };
+  const dat = (ten, { nhin = { x: 0, y: 0 }, chop = false } = {}) => { const q = { x: Math.round(nhin.x * 5) / 5, y: Math.round(nhin.y * 3) / 3 }, k = `${ten}|${q.x}|${q.y}|${chop}`; if (k === khoa) return; khoa = k; veMatMui(g, N, ten, c, { nhin: q, chop }); t.needsUpdate = true; }; dat.ve = () => { khoa = ''; }; return dat;                 // ve(): vẽ lại lần tới dù cảm xúc không đổi
 }

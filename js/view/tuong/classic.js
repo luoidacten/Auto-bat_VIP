@@ -32,7 +32,7 @@ function dungClassic() {
   } };
 }
 const dung = { hong: [2, -26, 0], nguc: [6, -8, 0], dau: [-4, 32, 0], dt: [-26, 0, 9], gt: [30, 0, 0], bt: [-4, 0, 0], dp: [12, -14, -11], gp: [22, 0, 0], bp: [-26, 0, 0], 'than.p': [0, -0.05, 0], vt: [-52, 0, 12], kt: [-88, 0, 0], tt: [0, 0, 0], vp: [-30, 0, -14], kp: [-112, 0, 0], tp: [0, 0, 0] };
-const K = kho(dung), { T } = K, thu = T({ hong: [0, -52, 0], nguc: [6, -26, 0], dau: [-4, 72, 0], ...CHAN.khuyu, vp: [58, 0, -20], kp: [-118, 0, 0], vt: [-86, 0, 6], kt: [-30, 0, 0] }), tung = T({ hong: [14, 34, 0], nguc: [18, 32, 0], dau: [-24, -58, 0], ...CHAN.to, 'than.p': [0, -0.17, 0.32], vp: [-94, 0, 5], kp: [-2, 0, 0], vt: [22, 0, 22], kt: [-116, 0, 0] });
+const K = kho(dung, { vuot: true }), { T } = K, thu = T({ hong: [0, -52, 0], nguc: [6, -26, 0], dau: [-4, 72, 0], ...CHAN.khuyu, vp: [58, 0, -20], kp: [-118, 0, 0], vt: [-86, 0, 6], kt: [-30, 0, 0] }), tung = T({ hong: [14, 34, 0], nguc: [18, 32, 0], dau: [-24, -58, 0], ...CHAN.to, 'than.p': [0, -0.17, 0.32], vp: [-94, 0, 5], kp: [-2, 0, 0], vt: [22, 0, 22], kt: [-116, 0, 0] });
 const trai = [[0, dung], [0.65, T({ hong: [0, 24, 0], nguc: [4, 20, 0], dau: [-2, -38, 0], vt: [20, 0, 24], kt: [-124, 0, 0] }), 'ra'], [1, T({ hong: [8, -34, 0], nguc: [14, -26, 0], dau: [-14, 56, 0], vt: [-94, 0, -4], kt: [-4, 0, 0], vp: [-20, 0, -20], kp: [-120, 0, 0], ...CHAN.to, 'than.p': [0, -0.1, 0.14] }), 'giat'], [1.4, T({ hong: [6, -30, 0], nguc: [10, -22, 0], dau: [-10, 50, 0], vt: [-84, 0, 2], kt: [-20, 0, 0] })], [2, dung]];
 const BO = {
   ...K.chung, dung, buoc: 0.96, nghieng: 9, nhipTho: 2.4, giuTay: true, danh: [trai, K.danh], damThang: [[0, dung], [0.75, thu, 'ra'], [1, tung, 'giat'], [1.5, T({ ...tung, 'than.p': [0, -0.14, 0.22] })], [2, dung]],

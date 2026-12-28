@@ -67,6 +67,18 @@ import lan from './lan.js';
 import yuki from './yuki.js';
 import minh from './minh.js';
 import antony from './antony.js';
+import augustus from './augustus.js';
+import livor from './livor.js';
+import yamada from './yamada.js';
+import pactum from './pactum.js';
+import euclid from './euclid.js';
+import cresia from './cresia.js';
+import kestrel from './kestrel.js';
+import zafir from './zafir.js';
+import lazarus from './lazarus.js';
+import arthur from './arthur.js';
+import belphegor from './belphegor.js';
+import aurelion from './aurelion.js';
 import cassia from './cassia.js';
 export const MA = {};
 export function khai(...ds) { for (const t of ds) { TUONG[t.id] = t.so; NHANH[t.id] = t.nhanh; LENH_RIENG[t.id] = t.lenh; DO_MAY[t.id] = t.may; MA[t.id] = t; } }
@@ -81,6 +93,8 @@ khai(mira, seren, rinne, aurelia, kurena, mochi);                               
 khai(dracula, batter, tesla, loiminh, rannata, july);                                  // DOT_9
 khai(sniper, aurum, classic);                                                          // DOT_10
 khai(helsa, gorm, regina);                                                             // DOT_11
-khai(antony, cassia);                                                                    // DOT_13
+khai(aurelion, cassia);                                                                  // DOT_13
+khai(antony, augustus, livor, yamada, pactum, euclid, cresia, kestrel, zafir);                                                                            // DOT_16
 khai(khan, lan, yuki, minh);                                                                // DOT_12
+khai(lazarus, arthur, belphegor);                                                      // DOT_17
 for (const id in TUONG) { TUONG[id].can = CAN[id] || null; TUONG[id].vai = VAI[VAI_TUONG[id]].ten; }

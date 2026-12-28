@@ -3,7 +3,7 @@ export const DT = 1 / 60;
 
 export const LUAT = {
   banKinhTuong: 0.5,          // 1 đv = bề ngang một tướng
-  manaHoi: 6,
+  manaHoi: 6, manaHoiPt: 0.01,          // tướng dùng mana hồi 1% mana tối đa mỗi giây (đợt 16), tài nguyên riêng thì dùng hoiNL hoặc 6
   suyDanh: 0.25, suyCham: 0.15,          // Suy Yếu
   choangTuong: 0.5, choangMoiDv: 0.1, choangToiDa: 1,
   satThuongTuong: 40, satThuongTuongCap: 10, hoiDapTuong: 4,

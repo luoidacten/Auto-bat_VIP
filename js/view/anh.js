@@ -3,11 +3,14 @@
 import { BO_ANH } from './boanh.js';
 import { MO_TA } from './mota.js';
 import { CO } from './avatar.js';
-export const coAnh = id => !!BO_ANH[id];
-export const splash = id => BO_ANH[id] ? `anh/splash/${id}.webp` : null;
+/** Đã có splash vẽ; ksp là có ô chiêu nhưng chưa có splash, khi đó dùng ảnh chụp từ mẫu 3D */
+export const coAnh = id => !!BO_ANH[id] && !BO_ANH[id].ksp;
+/** Đã có đủ 6 avatar vẽ; tướng mới có splash thì avatar vẫn chụp từ mẫu 3D */
+export const coAv = id => !!BO_ANH[id] && !BO_ANH[id].khuyet;
+export const splash = id => coAnh(id) ? `anh/splash/${id}.webp` : null;
 /** Kiểu nền cho một ô cắt từ splash mà vẫn giữ khuôn mặt trong khung */
 export const TAM = {};                                                               // ảnh nền tạm chụp từ mẫu 3D cho tướng chưa có splash
-export const nenSplash = id => { if (!BO_ANH[id] && TAM[id]) return `background-image:url(${TAM[id]});background-position:50% 25%`; const B = BO_ANH[id]; return B ? `background-image:url(anh/splash/${id}.webp);background-position:${B.mat[0]}% ${B.mat[1]}%` : ''; };
+export const nenSplash = id => { if (!coAnh(id) && TAM[id]) return `background-image:url(${TAM[id]});background-position:50% 25%`; const B = coAnh(id) && BO_ANH[id]; return B ? `background-image:url(anh/splash/${id}.webp);background-position:${B.mat[0]}% ${B.mat[1]}%` : ''; };
 const CHUNG = new Map(); for (const id in BO_ANH) for (const k in BO_ANH[id].chieu) if (k !== 'nt' && k !== 'ngocCho') CHUNG.set(k, id);      // Luca mượn chiêu của ai thì lấy hình của người đó
 /** Ô chiêu đã vẽ. kieu có thể kèm dạng: 'kiemQuyet:AB' */
 export function oVe(id, kieu) {

@@ -21,7 +21,7 @@ export function thuTap(bai) {
       } catch (e) { loi.push(`${ten}: ${e.message} ${(e.stack || '').split('\n')[1]?.trim() || ''}`); B.ben[0].tap.kieu = 'yen'; }
     }
   }
-  bai(`Đấu Tập: ${so} lần bấm nút biến hình của 66 tướng, không lỗi, không số hỏng`, !loi.length, loi.slice(0, 12).join(' | '));
+  bai(`Đấu Tập: ${so} lần bấm nút biến hình của ${Object.keys(TUONG).length} tướng, không lỗi, không số hỏng`, !loi.length, loi.slice(0, 12).join(' | '));
   bai('Đấu Tập: nút nào ghi là đổi dạng thì đổi dạng thật', !khongDang.length, khongDang.join(', ')); bai('Đấu Tập: nút chiêu cuối luôn tung được, kể cả cấp 3 và hết tài nguyên', !cam.length, cam.join(', '));
   { const kem = []; for (const id of Object.keys(TUONG)) for (const k of ['s1', 's2', 's3', 's4', 'p']) { const B = new BanTap(['valerius', id], SAN_DA, 9), t = dung(B), d = t.tuong[1]; chay(t, 0.3); if (!epChieu(t, d, k)) continue; const sk = chay(t, 2.4); if (!sk.some(e => e.k === 'chieu' && e.u === 1 && e.ten === k)) kem.push(`${id} ${k}`); } bai('Đấu Tập: ép địch đứng yên tung từng chiêu', kem.filter(x => !/ p$/.test(x)).length === 0, kem.join(', ')); }
   { const B = new BanTap(['koda', 'valerius'], SAN_DA, 9); B.ben[1].tap.kieu = 'yen'; B.ben[1].tap.tuHoi = false; const t = dung(B), d = t.tuong[1]; d.mau = 5; chay(t, 6); const song = !t.xong && d.mau >= 1; B.ben[1].tap.tuHoi = true; B.ben[0].tap.kieu = 'yen'; chay(t, 7); bai('Không chết: bị đánh mãi vẫn còn 1 máu; ngừng tay 3 giây thì tự hồi đầy', song && d.mau > 0.99 * d.mauMax, `${Math.round(d.mau)}/${Math.round(d.mauMax)}`); B.ben[1].tap.khongChet = false; B.ben[1].tap.tuHoi = false; d.mau = 5; B.ben[0].tap.kieu = 'may'; chay(t, 15); bai('Tắt Không chết thì vẫn gục như thường', t.xong?.thang === 0); }

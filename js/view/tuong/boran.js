@@ -1,7 +1,7 @@
 // BORAN: chiến binh băng cổ. Lưng trần khoác lông thú trắng, râu bện, hai rìu băng nối xích. Nộ đủ thì mọc sừng, lưng đâm gai băng, thân to ra.
 import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
-import { dungDai } from '../rig.js';
+import { dungDai, theCam } from '../rig.js';
 import { kho, CHAN, latKhoa, tienNhieu } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, dayXich, gaiTroi, mangSan, kh } from '../danchung.js';
 import { CO_TUONG } from '../tuonghinh.js';
@@ -41,7 +41,7 @@ function dungBoran() {
     },
     nhuom(u, m) { const no = u.manaMax ? u.mana / 100 : 0; if (u.nho?.hoa) { m.color.r *= 0.86; m.color.b *= 1.14; m.emissive.b += 0.1; } else if (no > 0.5) { const w = (no - 0.5) * 0.5; m.color.g *= 1 - w * 0.35; m.color.b *= 1 - w * 0.4; } mat.copy(m.color); } };
 }
-const dung = { hong: [8, -26, 0], nguc: [16, -4, 0], dau: [-20, 30, 0], dt: [-34, 0, 14], gt: [42, 0, 0], bt: [-8, 0, 0], dp: [10, -18, -16], gp: [36, 0, 0], bp: [-40, 0, 5], 'than.p': [0, -0.11, 0], vp: [-14, 0, -34], kp: [-66, 0, 0], tp: [52, -16, 0], vt: [-44, 0, 30], kt: [-70, 0, 0], tt: [58, 16, 0] };
+const dung = theCam({ hong: [8, -26, 0], nguc: [16, -4, 0], dau: [-20, 30, 0], dt: [-34, 0, 14], gt: [42, 0, 0], bt: [-8, 0, 0], dp: [10, -18, -16], gp: [36, 0, 0], bp: [-40, 0, 5], 'than.p': [0, -0.11, 0], vp: [-14, 0, -34], kp: [-66, 0, 0], tp: [52, -16, 0], vt: [-44, 0, 30], kt: [-70, 0, 0], tt: [58, 16, 0] }, { p: [-0.36, 0.92, 0.2], kiem: [12, 44], t: [0.34, 1.0, 0.3], kiem2: [-16, 38] }, { hongY: 0.8, lung: 0.2, vaiX: 0.34, vaiY: 0.35, tay: 0.3, cang: 0.27 });
 const K = kho(dung), { T } = K;
 const dang = T({ ...CHAN.dang, hong: [4, 0, 0], nguc: [6, 0, 0], dau: [-6, 0, 0], vp: [-6, 0, -86], kp: [-4, 0, 0], tp: [84, 0, 0], vt: [-6, 0, 86], kt: [-4, 0, 0], tt: [84, 0, 0], 'than.p': [0, -0.14, 0] });
 const bo2 = T({ hong: [24, 0, 0], nguc: [42, 0, 0], dau: [-46, 0, 0], vp: [-64, 0, 12], kp: [-4, 0, 0], tp: [96, 0, 0], vt: [-64, 0, -12], kt: [-4, 0, 0], tt: [96, 0, 0], ...CHAN.khuyu, 'than.p': [0, -0.32, 0.1] });
@@ -79,7 +79,7 @@ export default {
   xl: {
     boQuet(e, u, d, C) { C.keu('chemTrung'); C.he.chem(u.x, u.z, e.huong, 2.1, -1.1, 1.1, SANG, { day: 0.45, song: 0.22, y: 0.8 }); bangVo(C, u.x + Math.sin(e.huong) * 1.1, u.z + Math.cos(e.huong) * 1.1, 5); },
     boGiat(e, u, d, C) { C.keu('xich'); C.keu('lao'); const l = Math.hypot(d.x - u.x, d.z - u.z), g = Math.atan2(d.x - u.x, d.z - u.z); C.he.vet(u.x, u.z, g, l, 0.8, BANG, { y: 0.9, song: 0.32 }); C.he.vet(u.x, u.z, g, l, 0.2, 0xffffff, { y: 1, song: 0.26 }); C.he.bui(u.x, u.z, 6, { co: 0.55, hx: -Math.sin(g), hz: -Math.cos(g) }); },
-    boDap(e, u, d, C) { C.keu('danhNang'); C.khung(0.07); C.rung(5, 0.16); C.rungMay(35); C.he.no(e.x, 1, e.z, SANG, 1.7); bangVo(C, e.x, e.z, 12); C.he.vong(e.x, e.z, 1.5, BANG, { song: 0.3 }); },
+    brDap(e, u, d, C) { C.keu('danhNang'); C.khung(0.07); C.rung(5, 0.16); C.rungMay(35); C.he.no(e.x, 1, e.z, SANG, 1.7); bangVo(C, e.x, e.z, 12); C.he.vong(e.x, e.z, 1.5, BANG, { song: 0.3 }); },
     boXoay(e, u, d, C) { C.keu(e.n % 2 ? 'xoay' : 'gio'); const s = e.n * 1.3; for (const q of [0, Math.PI]) { C.he.chem(u.x, u.z, s + q, e.r + 0.35, -1.5, 1.4, e.n % 2 ? BANG : SANG, { day: 0.6, song: 0.3, y: 0.95 + (e.n % 3) * 0.12 }); } C.he.chem(u.x, u.z, s + 1, e.r - 0.3, -1.4, 1.4, 0xffffff, { day: 0.2, song: 0.24, y: 1.3 }); C.he.bui(u.x, u.z, 2, { co: 0.6, toa: e.r, mau: 0xe6f6ff }); if (e.trung) { C.khung(0.02); bangVo(C, d.x, d.z, 5); C.keu('chemTrung'); } },
     boLo(e, u, d, C) { C.keu('dapDat'); C.keu('noTo'); C.rung(9, 0.28); C.rungMay(55); C.khung(0.05); gaiTroi(C, e.x, e.z, e.r, { n: 18, cao: 1.25 }); C.he.nutSan(e.x, e.z, e.r * 1.7); C.he.vong(e.x, e.z, e.r + 0.4, BANG, { song: 0.4 }); C.he.bui(e.x, e.z, 12, { co: 0.8, toa: e.r, mau: 0xe6f6ff }); bangVo(C, e.x, e.z, 18, 0.5); },
     boMa(e, u, d, C) { C.keu('gam'); C.keu('set'); C.khung(0.1); C.rung(9, 0.35); C.rungMay(70); C.toi(0.4); gaiTroi(C, u.x, u.z, 1.9, { n: 14, cao: 1.5, song: 0.9 }); C.he.no(u.x, 1.2, u.z, SANG, 2.6); C.he.vong(u.x, u.z, 3.2, BANG, { song: 0.5 }); C.he.vong(u.x, u.z, 2, 0xffffff, { song: 0.4 }); bangVo(C, u.x, u.z, 22); C.to(u, 'BĂNG MA!', '#a6ecff', 1.2); C.san.hoReo(1.6); },

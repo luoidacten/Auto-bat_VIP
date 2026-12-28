@@ -27,7 +27,7 @@ function dungBorg() {
   return { ...K, mat: ganMat(k.dau, MAT), dai: khan, bo: BO, cao: 2.05, luonNhin: true, nhuom(u, m) { const q = Math.max(0, 1 - u.mau / u.mauMax), g = u.gay?.pha === 'gong' ? 0.4 : 0, w = Math.min(1, q * 0.9 + g); m.color.r *= 1 + 0.16 * w; m.color.g *= 1 - 0.36 * w; m.color.b *= 1 - 0.4 * w; } };
 }
 const dung = { hong: [6, -30, 0], nguc: [14, -6, 0], dau: [-16, 36, 0], dt: [-34, 0, 13], gt: [40, 0, 0], bt: [-8, 0, 0], dp: [12, -20, -15], gp: [34, 0, 0], bp: [-40, 0, 5], 'than.p': [0, -0.1, 0], vt: [-66, 0, 16], kt: [-96, 0, 0], tt: [0, 0, 0], vp: [-40, 0, -18], kp: [-122, 0, 0], tp: [0, 0, 0] };
-const K = kho(dung), { T } = K;
+const K = kho(dung, { vuot: true }), { T } = K;
 const gong = T({ hong: [10, 0, 0], nguc: [18, 0, 0], dau: [-12, 0, 0], ...CHAN.dang, 'than.p': [0, -0.1, 0], vt: [-78, -46, 0], kt: [-104, 0, 0], vp: [-70, 46, 0], kp: [-104, 0, 0] });
 const vo = T({ ...CHAN.lao, hong: [26, 0, 0], nguc: [24, 0, 0], dau: [-44, 0, 0], vt: [-100, 0, 26], kt: [-14, 0, 0], vp: [-100, 0, -26], kp: [-14, 0, 0] });
 const thang = [[0, dung], [0.75, T({ hong: [0, -56, 0], nguc: [2, -30, 0], dau: [-6, 78, 0], ...CHAN.khuyu, vp: [56, 0, -26], kp: [-126, 0, 0], vt: [-84, 0, 4], kt: [-40, 0, 0] }), 'ra'], [1, T({ hong: [16, 36, 0], nguc: [20, 34, 0], dau: [-26, -64, 0], ...CHAN.to, 'than.p': [0, -0.19, 0.34], vp: [-94, 0, 8], kp: [0, 0, 0], vt: [20, 0, 30], kt: [-112, 0, 0] }), 'giat'], [1.55, T({ hong: [14, 34, 0], nguc: [18, 32, 0], dau: [-24, -60, 0], ...CHAN.to, 'than.p': [0, -0.17, 0.26], vp: [-92, 0, 8], kp: [-4, 0, 0], vt: [20, 0, 30], kt: [-112, 0, 0] })], [2, dung]];

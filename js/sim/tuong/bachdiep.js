@@ -4,6 +4,8 @@ import { goc, kc, diem } from '../toan.js';
 import { hetDa, bac, truot, huongLuot, diemNgam, baoVung, noTron, hen, trongSan } from '../chieuchung.js';
 import { nghiChung, dangRaChieu, huongThoat } from '../maychung.js';
 const themKiem = (tr, u, n) => { const cu = u.nho.kiem; u.nho.kiem = Math.max(0, Math.min(20, cu + n)); if (u.nho.kiem !== cu) tr.bao('bdKiem', { u: u.ben, n: u.nho.kiem, them: u.nho.kiem > cu }); };
+/** Đánh thường phóng thêm mấy thanh từ sau lưng: cứ bốn Kiếm một thanh, tối đa 5. Thanh thứ hai trở đi trúng cùng người còn 60% */
+export const kiemKem = k => Math.min(5, Math.ceil(k / 4)), stKem = u => 4 + 0.8 * u.cap + 0.05 * u.cs.smpt;
 const themMana = (u, v) => { u.mana = Math.min(u.manaMax, u.mana + v); };
 /** Đang đứng trong Lục Tinh Kiếm Trận của mình */
 const trongLuc = (tr, u) => tr.vat.some(v => v.loai === 'lucTinh' && v.u === u.ben && !v.het && kc(u, v) < v.r);
@@ -40,8 +42,12 @@ export default {
     trungDanh(tr, u) { const n = u.nho; n.trungB = tr.t; themMana(u, 12); if (++n.dem >= (u.n.tuKiem ? 3 : 4)) { n.dem = 0; themKiem(tr, u, 1); } },
     trungChieu(tr, u) { const n = u.nho; n.trungB = tr.t; if (n.maTrung !== u.soChieu) { n.maTrung = u.soChieu; themKiem(tr, u, 1); } },
   },
-  /** Thiên Vũ Thăng Hoa: mỗi đòn bắn thêm hai tia kiếm */
+  /** Vạn Kiếm: kiếm sau lưng bay theo mỗi đòn đánh thường. Thiên Vũ Thăng Hoa: mỗi đòn bắn thêm hai tia kiếm */
   banDanh(tr, u, g, d) {
+    const k = kiemKem(u.nho.kiem); if (k) {
+      const h = g.khoa ? goc(u, d) : u.g, dich = g.khoa && !(d.tang > 0) ? d : null, st = stKem(u), dem = {}; u.nho.phongB = { t: tr.t, so: k }; tr.bao('bdPhong', { u: u.ben, so: k, huong: h });
+      for (let i = 0; i < k; i++) hen(tr, u, 0.03 + i * 0.045, () => { if (u.mau <= 0) return; tr.banTen(u, { loai: 'kiemSau', hinh: 'kiemSau', thu: i, tong: k, huong: dich && dich.mau > 0 ? goc(u, dich) : h, dich, toc: 22, dai: u.cs.tam + (dich ? 6 : 1), rong: 0.13, st: 0, stVat: st, khiTrung: (t, _, q, p) => { dem[q.ben] = (dem[q.ben] || 0) + 1; t.satThuong(u, q, st * (dem[q.ben] > 1 ? 0.6 : 1), 'phep', { chieu: 'kiemSau', huong: p.huong }); } }); });
+    }
     if (u.nho.thang > tr.t) { const S = u.gt.chieu.s4, st = S.stTia[u.capC.s4 - 1] + S.smptTia * u.cs.smpt, h = g.khoa ? goc(u, d) : u.g; for (const s of [1, -1]) tr.banTen(u, { loai: 'tiaThang', hinh: 'kiemBang', huong: h + 0.16 * s, dich: g.khoa && !(d.tang > 0) ? d : null, toc: 23, dai: u.cs.tam + 3, rong: 0.14, st: 0, stVat: st, khiTrung: (t, _, q, p) => t.satThuong(u, q, st, 'phep', { chieu: 'tiaThang', huong: p.huong, khienHe: 1.3 }) }); }
     return false;
   },

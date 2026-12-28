@@ -1,7 +1,7 @@
 // RATOK: đao phủ móc sắt. Thân bè, mặt nạ sắt hàn chỉ hở mắt và hàm, tạp dề da, tay phải búa xích, tay trái quấn xích móc câu, lưng đeo neo tàu.
 import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
-import { dungDai } from '../rig.js';
+import { dungDai, theCam } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, dayXich, kh } from '../danchung.js';
 const DA = 0xb88a6c, DD = 0x8c6650, SAT = 0x5e5a5e, SD = 0x3c3a40, RI = 0x7a4428, RID = 0x50301e, DAY = 0x4a3426, DAD = 0x30241c, VAI = 0x55483e, CAM = 0xff8a3a, VC = 0xffc36a, XG = 0xb9bfcc, MUC = 0x14121f;
@@ -36,7 +36,7 @@ function dungRatok() {
     nhip(u) { const g = u.gay, m = u.nho?.moc, dang = m && !m.dut && m.het > (u.nho.tp0 ?? 0) && u.lai?.s1; mc.visible = !(dang || g?.pha === 'xich'); neo.visible = !(g?.c?.kieu === 'tanPha' && (g.pha === 'neo' || g.pha === 'bay')); } };
 }
 function khoiNeo(co) { return [[tru(0.075 * co, 0.085 * co, 1.15 * co, 8), SD], [hop(0.6 * co, 0.1 * co, 0.1 * co, 0.2), SAT, { p: [0, 0.36 * co, 0] }], [new THREE.TorusGeometry(0.13 * co, 0.04 * co, 6, 14), SAT, { p: [0, 0.68 * co, 0] }], [new THREE.TorusGeometry(0.46 * co, 0.075 * co, 7, 20, Math.PI), SD, { p: [0, -0.18 * co, 0], r: [0, 0, Math.PI] }], ...[1, -1].map(s => [tam([[0, 0.24], [0.13, 0], [0, -0.05], [-0.13, 0]].map(([x, y]) => [x * co, y * co]), 0.09 * co, 0.02), RI, { p: [0.46 * s * co, -0.12 * co, 0], r: [0, 0, 0.35 * s] }]), [non(0.12 * co, 0.24 * co, 6), RI, { p: [0, -0.7 * co, 0], r: [Math.PI, 0, 0] }]]; }
-const dung = { hong: [10, -30, 0], nguc: [18, -6, 0], dau: [-20, 34, 0], dt: [-34, 0, 14], gt: [42, 0, 0], bt: [-8, 0, 0], dp: [10, -18, -16], gp: [36, 0, 0], bp: [-40, 0, 5], 'than.p': [0, -0.1, 0], vp: [-4, 0, -30], kp: [-50, 0, 0], tp: [24, -20, 0], vt: [-26, 0, 34], kt: [-74, 0, 0], tt: [0, 0, 0] };
+const dung = theCam({ hong: [10, -30, 0], nguc: [18, -6, 0], dau: [-20, 34, 0], dt: [-34, 0, 14], gt: [42, 0, 0], bt: [-8, 0, 0], dp: [10, -18, -16], gp: [36, 0, 0], bp: [-40, 0, 5], 'than.p': [0, -0.1, 0], vp: [-4, 0, -30], kp: [-50, 0, 0], tp: [24, -20, 0], vt: [-26, 0, 34], kt: [-74, 0, 0], tt: [0, 0, 0] }, { p: [-0.38, 0.9, 0.2], kiem: [8, 12] }, { hongY: 0.74, lung: 0.2, vaiX: 0.37, vaiY: 0.35, tay: 0.31, cang: 0.29 });
 const K = kho(dung), { T } = K;
 const nemT = [[0, dung], [0.8, T({ hong: [0, 44, 0], nguc: [-6, 34, 0], dau: [0, -66, 0], vt: [-150, 0, 40], kt: [-70, 0, 0], tt: [-20, 0, 0], ...CHAN.khuyu }), 'ra'], [1, T({ hong: [10, -30, 0], nguc: [20, -28, 0], dau: [-24, 52, 0], vt: [-88, 0, 0], kt: [0, 0, 0], tt: [-60, 0, 0], ...CHAN.to }), 'giat'], [1.5, T({ hong: [8, -26, 0], nguc: [16, -26, 0], dau: [-20, 48, 0], vt: [-84, 0, 2], kt: [-6, 0, 0], tt: [-50, 0, 0] })], [2, dung]];
 const giat = T({ ...CHAN.khuyu, hong: [-14, 30, 0], nguc: [-16, 26, 0], dau: [4, -50, 0], vt: [30, 0, 30], kt: [-130, 0, 0], tt: [0, 0, 0] });

@@ -15,6 +15,7 @@ export class DiaHinh {
     }
     if (this.phu.length) for (const u of tr.tuong) u.mon.push(MON_PHU);
   }
+  themNguoi(u) { u.mon.push(MON_PHU); }
   datThung(q) {
     const tr = this.tr; q.v = tr.themVat({ loai: 'thungNo', u: 0.5, dia: true, x: q.x, z: q.z, r: 0.42, mauMax: 1, don: true, can: { x: q.x, z: q.z, r: 0.42 }, dat: true, vo: (t, v, vi) => { q.v = null; q.luc = t.t + DH.thungLai; if (vi === 'rot') q.luc = 1e9; else this.chamNgoi(q); } });
   }

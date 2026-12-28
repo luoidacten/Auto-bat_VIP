@@ -1,7 +1,7 @@
 // KAZUKI: song kiếm vô niệm. Áo kiếm sĩ trắng xanh, tóc đen buộc cao, mắt lạnh. Tay trái đoản kiếm trắng mảnh, tay phải trường kiếm xanh to bản.
 import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
-import { dungDai } from '../rig.js';
+import { dungDai, theCam } from '../rig.js';
 import { kho, CHAN, latKhoa } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, chuSan, mangSan, kh } from '../danchung.js';
 const TR = 0xf2f5fb, TRD = 0xc7d2e6, XA = 0x2c3f70, XD = 0x1d2a4a, DEN = 0x1e2135, DA = 0xf0c8a8, TOC = 0x1b1b26, TD = 0x2c2e44, C1 = 0x9ad0ff, C2 = 0x3f7fe8, TH = 0xeaf4ff, BAC = 0xb7c3d6, MUC = 0x14121f;
@@ -27,7 +27,7 @@ function dungKazuki() {
   const ta = [0.12, -0.12].map((x, j) => dungDai(k.hong, [x, 0.06, -0.15], Array.from({ length: 5 }, (_, i) => ({ dai: 0.13, luoi: luoi([[hop(0.15 + i * 0.006, 0.145, 0.026, 0.2), TR, { p: [0, -0.065, 0] }], [hop(0.026, 0.145, 0.034), j ? C2 : C1, { p: [x > 0 ? 0.075 : -0.075, -0.065, 0] }]], chat) })), chat, { cung: 55, can: 7, gio: 0.3, nghi: 0.4 }));
   return { ...K, mat: ganMat(k.dau, MAT), dai: [duoi, ...ta], bo: BO, cao: 1.95, luonNhin: true, khoiVuKhi: kp };
 }
-const dung = { hong: [6, -28, 0], nguc: [12, -6, 0], dau: [-12, 34, 0], dt: [-34, 0, 11], gt: [38, 0, 0], bt: [-6, 0, 0], dp: [18, -20, -14], gp: [30, 0, 0], bp: [-42, 0, 6], 'than.p': [0, -0.09, 0], vp: [-6, 0, -34], kp: [-46, 0, 0], tp: [40, -24, 0], vt: [-40, 0, 22], kt: [-70, 0, 0], tt: [40, 30, 0] };
+const dung = theCam({ hong: [6, -28, 0], nguc: [12, -6, 0], dau: [-12, 34, 0], dt: [-34, 0, 11], gt: [38, 0, 0], bt: [-6, 0, 0], dp: [18, -20, -14], gp: [30, 0, 0], bp: [-42, 0, 6], 'than.p': [0, -0.09, 0], vp: [-6, 0, -34], kp: [-46, 0, 0], tp: [40, -24, 0], vt: [-40, 0, 22], kt: [-70, 0, 0], tt: [40, 30, 0] }, { p: [-0.2, 0.92, 0.26], kiem: [16, 30], t: [0.22, 0.98, 0.32], kiem2: [-18, 34] }, { hongY: 0.82, lung: 0.16, vaiX: 0.25, vaiY: 0.3, tay: 0.28, cang: 0.26 });
 const K = kho(dung), { T } = K;
 const xe = T({ hong: [0, 0, 0], nguc: [24, 0, 0], dau: [-20, 0, 0], ...CHAN.to, vp: [-58, 0, -70], kp: [-6, 0, 0], tp: [70, 0, 0], vt: [-58, 0, 70], kt: [-6, 0, 0], tt: [70, 0, 0] }), cheo = T({ hong: [6, 0, 0], nguc: [16, 0, 0], dau: [-20, 0, 0], ...CHAN.khuyu, vp: [-72, 34, 30], kp: [-80, 0, 0], tp: [-10, 40, 0], vt: [-72, -34, -30], kt: [-80, 0, 0], tt: [-10, -40, 0] });
 const thu = T({ hong: [4, -40, 0], nguc: [6, -10, 0], dau: [-6, 48, 0], ...CHAN.khuyu, vp: [-80, 20, 24], kp: [-96, 0, 0], tp: [-30, 60, 0], vt: [-84, -10, -10], kt: [-50, 0, 0], tt: [-16, -70, 0] });

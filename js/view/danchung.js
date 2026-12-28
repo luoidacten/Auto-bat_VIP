@@ -1,9 +1,8 @@
 // Đồ nghề hình dùng chung cho nhiều tướng: đạn phát sáng, chữ mực trên sàn, thân người dựng sẵn.
-import { THREE, luoi, hop, cau, tru, nang, toon } from './toon.js';
+import { THREE, luoi, toon } from './toon.js';
 /** Chất vẽ cho vật trên sân, cùng kiểu 2 tông với tướng */
 export const chatVat = (vien = 0xffffff) => toon({ theoDinh: true, vien, doVien: 0.3 });
 import { ANH } from './hieuung.js';
-import { dungKhung } from './rig.js';
 export const sang = c => new THREE.MeshBasicMaterial({ color: c });
 export const nhan = (ten, mau, co, mo = 1) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ANH[ten], color: mau, transparent: true, depthWrite: false, opacity: mo })); s.scale.set(co, co, 1); s.renderOrder = 8; return s; };
 export const kh = (a, b) => a + Math.random() * (b - a);
@@ -46,20 +45,5 @@ export function mangSan(r, mau, vien, { n = 26, rang = 0.12, mo = 0.4 } = {}) {
   return { g, dat(k) { for (const [m, o] of ds) m.material.opacity = o * k; } };
 }
 
-// ---------- thân người dựng sẵn, mỗi tướng chỉ thay màu, cỡ và đồ mặc ----------
-/** { gan, k, chat, kh }: gan(khớp, [[hình, màu, {p,r,s}]], tùy chọn) */
-export function moNguoi(khung, vien) { const kh = dungKhung(khung, vien), { k, chat } = kh; return { kh, k, chat, gan: (j, ds, o) => { const m = luoi(ds, chat, o); k[j].add(m); return m; } }; }
-/** Đầu trần: cổ, sọ, hàm, mũi, tai. nu: mặt thon hơn */
-export const dauTran = (DA, { nu = false, tai = 'thuong', ham = 1, mui = null } = {}) => [
-  [tru(nu ? 0.062 : 0.09, nu ? 0.072 : 0.105, 0.13), DA, { p: [0, 0.02, 0] }], [cau(nu ? 0.225 : 0.232, 16, 12), DA, { p: [0, 0.235, 0.01], s: [0.94, 1.03, 0.96] }],
-  nu ? [cau(0.13), DA, { p: [0, 0.112, 0.072], s: [0.92, 0.76, 0.86] }] : [hop(0.25 * ham, 0.15, 0.22, 0.3), DA, { p: [0, 0.125, 0.05] }],
-  [hop(nu ? 0.028 : 0.038, nu ? 0.045 : 0.065, 0.035, 0.3), mui ?? new THREE.Color(DA).multiplyScalar(0.9), { p: [0, nu ? 0.168 : 0.185, nu ? 0.222 : 0.24] }],
-  ...(tai === 'thuong' ? [1, -1].map(s => [cau(0.042, 8, 6), DA, { p: [0.222 * s, 0.215, 0] }]) : tai === 'nhon' ? [1, -1].map(s => [new THREE.ConeGeometry(0.05, 0.22, 6), DA, { p: [0.24 * s, 0.25, -0.03], r: [-0.3, 0, -1.1 * s], s: [1, 1, 0.5] }]) : []),
-];
-/** Tay chân cơ bản theo màu và độ to. Trả về bảng khớp → khối để gán hoặc nối thêm */
-export const tayChan = ({ ao, tay = ao, gang, da, quan, ong = quan, giay, to = 1, chanTo = 1, vai = null }) => { const r = 0.062 * to, c = 0.092 * chanTo; const b = {};
-  for (const s of ['t', 'p']) {
-    b['v' + s] = [[cau(r * 1.45, 10, 8), vai ?? ao], [nang(r, 0.17), ao, { p: [0, -0.13, 0] }]]; b['k' + s] = [[nang(r * 0.9, 0.16), tay ?? da, { p: [0, -0.12, 0] }]]; b['t' + s] = [[hop(0.1 * Math.sqrt(to), 0.125, 0.11 * Math.sqrt(to), 0.3), gang ?? da, { p: [0, -0.05, 0] }]];
-    b['d' + s] = [[tru(c * 1.12, c * 0.86, 0.36, 10), quan, { p: [0, -0.16, 0] }], [cau(c * 0.86, 8, 6), quan, { p: [0, -0.34, 0] }]]; b['g' + s] = [[tru(c * 0.92, c * 0.7, 0.33, 10), ong, { p: [0, -0.17, 0] }]]; b['b' + s] = [[hop(0.135 * Math.sqrt(chanTo), 0.12, 0.29, 0.3), giay, { p: [0, -0.01, 0.055] }]];
-  } return b; };
-export const ganHet = (gan, b) => { for (const j in b) gan(j, b[j]); };
+// Thân người dựng sẵn nằm ở than.js
+export * from './than.js';

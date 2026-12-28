@@ -31,7 +31,7 @@ export const cung = d => Math.max(d.choang, d.troi, d.bay ? 0.2 : 0);
 export const voiThat = (u, k) => { const c = u.gt.chieu[k]; return c.tam ? c.tam : c.dai ? c.dai : c.xa ? c.xa + (c.vungXa || 0) * 0.5 : c.vungR || c.vungBan || c.tamXa || 2.4; };
 export const laKC = c => 'choang' in c || 'troi' in c || 'hat' in c, laDay = c => c.day > 0 || Array.isArray(c.day);
 // chiêu khống chế ngầm (đập tường, theo điều kiện), đo bằng `tools/may/kc_an.py`. Hạng 2: từ 40% số lần tung; hạng 1: 25–40%
-const AN2 = { wukong: ['p', 's3'], theron: ['p'], boran: ['s3'], batter: ['s2'], aria: ['s4'], death: ['s1'], ratok: ['s4'], tesla: ['s2', 's4'], lyra: ['s4'], gorm: ['s4'], alice: ['s4'], vesper: ['s3'], mochi: ['s2'], khan: ['s2'] };
+const AN2 = { wukong: ['p', 's3'], theron: ['p'], boran: ['s3'], batter: ['s2'], aria: ['s4'], death: ['s1'], ratok: ['s4'], tesla: ['s2', 's4'], lyra: ['s4'], gorm: ['s4'], alice: ['s4'], vesper: ['s3'], mochi: ['s2'], khan: ['s2'], lazarus: ['s4'], belphegor: ['s2', 's4'] };
 const AN1 = { roxie: ['s3'], victoria: ['s2', 's3'], joker: ['s4'], jack: ['s1'], phong: ['s1', 's4'], kurena: ['s1', 's4'], vesper: ['s2'], galo: ['p'], july: ['s1'], aurelia: ['s1', 's3'], tsukiyo: ['s2'], aria: ['s2'], seren: ['s3'], koda: ['p'], kazuki: ['s3'], borg: ['s3'], kip: ['s1'], lyra: ['s2'], lan: ['p'], minh: ['s4'] };
 /** Chiêu k của u có khống chế không. hang 1: tính cả chiêu chỉ thỉnh thoảng choáng */
 export const gayKC = (u, k, hang = 2) => { const c = u.gt.chieu[k]; return !!c && (laKC(c) || !!AN2[u.id]?.includes(k) || (hang < 2 && !!AN1[u.id]?.includes(k))); };
@@ -75,7 +75,7 @@ export class NaoDoi {
   doiThe(the) { if (this.the === the) return; this.the = the; this.theLuc = this.tran.t; if (this.tran.t - this.baoLuc > 1.1) { this.baoLuc = this.tran.t; for (const u of this.song(this.ta)) this.tran.bao('theDoi', { u: u.ben, the }); } }
   /** Chiêu địch vừa dùng, cả hai cùng nhìn thấy thì ghi chung. Nhận ra sau 0,25 giây */
   nhin() {
-    const tr = this.tran, ta = this.song(this.ta); for (const d of this.dich) { const g = d.gay, cu = this.thay.get(d); if (g && g.c?.hoi && g !== cu?.g && ta.some(u => tr.thay(u, d))) this.thay.set(d, { g, t: tr.t }); else if (cu && !cu.ghi && tr.t - cu.t > 0.25) { cu.ghi = true; const h = cu.g.c.hoi, k = cu.g.ten; this.hoiCua(d)[k] = cu.t + (h[Math.min(h.length, d.capC[k] || 1) - 1] || 8) * (0.9 + tr.rnd() * 0.2); this.dung.push({ t: cu.t, d, k, luot: !!cu.g.c.luotDi, s4: k === 's4' }); } }
+    const tr = this.tran, ta = this.song(this.ta); for (const d of this.dich) { const g = d.gay, cu = this.thay.get(d); if (g && g.c?.hoi && g !== cu?.g && ta.some(u => tr.thay(u, d))) this.thay.set(d, { g, t: tr.t }); else if (cu && !cu.ghi && tr.t - cu.t > 0.25) { cu.ghi = true; const k = cu.g.ten, h = cu.g.c.hoi || d.gt.chieu[k]?.hoi || [8];     /* chiêu có thể đổi c giữa chừng (Cưỡi Lốc của Phong) */ this.hoiCua(d)[k] = cu.t + (h[Math.min(h.length, d.capC[k] || 1) - 1] || 8) * (0.9 + tr.rnd() * 0.2); this.dung.push({ t: cu.t, d, k, luot: !!cu.g.c.luotDi, s4: k === 's4' }); } }
     this.dung = this.dung.filter(x => tr.t - x.t < 4);
   }
   hoiCua(d) { let h = this.hoiD.get(d); if (!h) this.hoiD.set(d, h = {}); return h; }

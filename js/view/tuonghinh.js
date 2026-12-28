@@ -12,12 +12,15 @@ import { LUAT } from '../sim/data.js';
 /** Hình vùng trúng của một chiêu, dùng cho cả lúc gồng lẫn lúc giữ nút xem trước */
 export const hinhVung = (C, r) => C.khiDai ? { kieu: 0, dai: C.khiDai, rong: C.khiRong * 2 } : C.xa ? { kieu: 2, dai: C.vungXa || 1.2, lech: C.xa } : C.huc ? { kieu: 0, dai: C.huc + r + 0.15, rong: C.rong * 2 } : C.goc ? { kieu: 1, dai: C.tam + r, goc: C.goc } : C.dai ? { kieu: 0, dai: C.dai, rong: Math.max(0.5, C.rong * 2) } : { kieu: 2, dai: C.tam ? C.tam + r : 0.9 };
 /** Từ (x,z) đi theo hướng g thì bao xa tới mép sân, để vùng báo không tràn ra ngoài */
-export const xaMep = (san, x, z, g) => { const s = Math.sin(g), c = Math.cos(g); return Math.max(0.3, Math.min(s ? (Math.sign(s) * san.w / 2 - x) / s : 99, c ? (Math.sign(c) * san.h / 2 - z) / c : 99)); };
+export const xaMep = (san, x, z, g) => { if (x > 100) { x -= 200 + 60 * Math.round((x - 200) / 60); san = COI5; } const s = Math.sin(g), c = Math.cos(g); return Math.max(0.3, Math.min(s ? (Math.sign(s) * san.w / 2 - x) / s : 99, c ? (Math.sign(c) * san.h / 2 - z) / c : 99)); };
+const COI5 = { w: 10, h: 10 };                                                       // trong cõi riêng của Euclid
 export const CO_TUONG = 0.86;     // tướng nhỏ lại cho vừa mắt, luật không đổi
 
 /** Dấu Trợ Lực trên vũ khí: quầng đỏ, một hoặc hai vạch mực */
 const veTroLuc = n => g => { const l = g.createRadialGradient(0, 0, 0.1, 0, 0, 1); l.addColorStop(0, 'rgba(255,90,60,.75)'); l.addColorStop(0.55, 'rgba(224,60,50,.3)'); l.addColorStop(1, 'rgba(224,60,50,0)'); g.fillStyle = l; g.fillRect(-1, -1, 2, 2); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 0.42; for (const [w, c] of [[0.27, '#14121f'], [0.15, '#ff5a44']]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.moveTo(x + 0.16, -0.55); g.quadraticCurveTo(x - 0.02, -0.05, x - 0.14, 0.55); g.stroke(); } } }, vTL = new THREE.Vector3();
 const XANH_BANG = new THREE.Color(0x58d4ff), K0 = g => g.c?.kieu, SAI = new Set();
+const vM = new THREE.Matrix4(), mB = new THREE.Matrix4(), hopB = new THREE.Box3();
+const MA_XANH = new THREE.Color(0x6fe89c);
 export class TuongHinh {
   constructor(scene, he, u) {
     this.s = scene; this.he = he; this.V = VE[u.id]; this.m = this.m0 = this.V.dung(); this.CO = CO_TUONG * (u.co || 1); this.m0.cao *= this.CO; this.dangCu = null; this.goc = new THREE.Group(); this.goc.add(this.m.goc); this.goc.scale.setScalar(this.CO); scene.add(this.goc);
@@ -41,7 +44,7 @@ export class TuongHinh {
     this.goc.remove(this.m.goc); this.goc.add(m.goc); this.m = this.m0 = m; this.kho = null; this.dangCu = null; this.moCu = undefined; this.hh = new HoatHinh(m, m.bo); this.hh.dauX = cu.dauX; this.hh.dauY = cu.dauY; this.khoaThang = null;
   }
   /** Tàng hình: 1 là thấy rõ. Mờ thì bỏ viền mực cho ra dáng bóng ma */
-  mo(v) { if (Math.abs(v - (this.moCu ?? 1)) < 0.01) return; this.moCu = v; this.m.goc.traverse(o => { if (o.userData.laVien) o.visible = v > 0.95; else if (o.material && !o.userData.giuMo) { o.material.userData.trong0 ??= o.material.transparent; o.material.transparent = v < 0.99 || o.material.userData.trong0; o.material.opacity = v; o.castShadow &&= v > 0.5; if (v > 0.99 && o.userData.bong0) o.castShadow = true; else if (o.castShadow) o.userData.bong0 = true; } }); }
+  mo(v) { if (Math.abs(v - (this.moCu ?? 1)) < 0.01) return; this.moCu = v; this.m.goc.traverse(o => { if (o.userData.laVien) o.visible = v > 0.95; else if (o.material && !o.userData.giuMo) { for (const m of Array.isArray(o.material) ? o.material : [o.material]) { m.userData.trong0 ??= m.transparent; m.transparent = v < 0.99 || m.userData.trong0; m.opacity = v; } o.castShadow &&= v > 0.5; if (v > 0.99 && o.userData.bong0) o.castShadow = true; else if (o.castShadow) o.userData.bong0 = true; } }); }
   bo() { for (const o of [this.goc, this.vo, this.vong, this.bong, ...this.sao, this.troL]) if (o) { this.s.remove(o); thaHinh(o); } this.vb?.tat(); }
   /** Hiệu ứng đi kèm dáng thắng: Valerius cắm kiếm nứt sàn, Elara có sao rơi quanh mình */
   hinhThang(u, a, b, x, z) {
@@ -51,6 +54,29 @@ export class TuongHinh {
   }
   /** Luật dời người trong một bước, hình thì trượt từ chỗ cũ (x0, z0) tới trong `giay` giây */
   luotMuot(x0, z0, x1, z1, giay = 0.11) { this.bu = { dx: x0 - x1, dz: z0 - z1, t: 0, giay }; }
+  /** Đầu vũ khí theo trục +Z của một bàn tay (tọa độ bàn tay). Không cầm gì thì là lòng bàn tay */
+  dauVK(j) {
+    const tay = this.m.k[j]; let z = 0, P = null; vM.copy(tay.matrixWorld).invert();
+    tay.traverseVisible(o => { if (!o.isMesh || o.userData.laVien) return; const g = o.geometry; g.boundingBox || g.computeBoundingBox(); hopB.copy(g.boundingBox).applyMatrix4(mB.multiplyMatrices(vM, o.matrixWorld)); if (hopB.max.z > z) { z = hopB.max.z; P = [(hopB.min.x + hopB.max.x) / 2, (hopB.min.y + hopB.max.y) / 2, z]; } });
+    return z > 0.2 ? P : [0, -0.09, 0.05];
+  }
+  /** Chỗ đạn bay ra: đầu vũ khí hoặc bàn tay đang vươn ra trước nhất */
+  nong() {
+    this.goc.updateMatrixWorld(true); const s = Math.sin(this.g), c = Math.cos(this.g); let tot = null, xa = -9;
+    for (const j of ['tp', 'tt']) { const p = new THREE.Vector3(...this.dauVK(j)); this.m.k[j].localToWorld(p); const d = (p.x - this.x) * s + (p.z - this.z) * c; if (d > xa) { xa = d; tot = p; } }
+    return xa > 0.15 && tot.y > 0.25 ? tot : null;
+  }
+  /** Đường đi thật của vũ khí trong đòn đánh thứ i, để vệt chém khớp với động tác: chém ngang, bổ dọc hay đâm thẳng */
+  vetDanh(i) {
+    const B = this.m.bo, K = B.danh[i] || B.danh[0], kho = this.khoVet ??= new Map(); if (kho.has(K)) return kho.get(K);
+    const h = new HoatHinh(this.m, B), D = {}; for (const j of ['tp', 'tt']) D[j] = []; const g0 = this.goc.position.clone(), r0 = this.goc.rotation.clone(), G = this.m.goc, gr = G.rotation.clone(), gp = G.position.clone(); this.goc.position.set(0, 0, 0); this.goc.rotation.set(0, 0, 0); G.rotation.set(0, 0, 0); G.position.set(0, 0, 0);
+    let M = null; for (const p of [0.62, 0.75, 0.88, 1, 1.12, 1.25, 1.35]) { const t = layTuThe(K, p); h.ap(t, 1); h.capNhat(0, t, { giuChan: true }); this.goc.updateMatrixWorld(true); M ??= { tp: this.dauVK('tp'), tt: this.dauVK('tt') }; for (const j in D) D[j].push(this.m.k[j].localToWorld(new THREE.Vector3(...M[j]))); }
+    this.goc.position.copy(g0); this.goc.rotation.copy(r0); G.rotation.copy(gr); G.position.copy(gp);
+    const dai = ds => ds.reduce((s, p, q) => q ? s + p.distanceTo(ds[q - 1]) : 0, 0), P = dai(D.tt) > dai(D.tp) * 1.15 ? D.tt : D.tp, kep = (x, a) => Math.max(-a, Math.min(a, x)), goc_ = P.map(p => Math.atan2(p.x, p.z)); for (let q = 1; q < goc_.length; q++) goc_[q] = goc_[q - 1] + lechGoc(goc_[q], goc_[q - 1]);
+    const n = P.length - 1, bu = goc_[3] - lechGoc(goc_[3], 0), a0 = goc_[0] - bu, a1 = goc_[n] - bu, y = P[3].y, dy = P[n].y - P[0].y, nga = P.map(p => Math.atan2(p.y - 1.1, Math.hypot(p.x, p.z) * Math.sign(p.z || 1)));
+    const r = Math.abs(a1 - a0) > 0.75 && Math.abs(dy) < 1.5 ? { kieu: 'chem', a0: kep(a0, 2), a1: kep(a1, 2), y, nghieng: kep(Math.asin(kep(dy / (1.6 * (Math.sin(kep(a1, 1.5)) - Math.sin(kep(a0, 1.5))) || 1), 0.6)), 0.6) } : Math.abs(nga[n] - nga[0]) > 0.8 ? { kieu: 'chem', a0: kep(nga[0], 1.9), a1: kep(nga[n], 1.4), y: 1, nghieng: 1.45 } : { kieu: 'dam', y, x: P[3].x };
+    kho.set(K, r); return r;
+  }
   /** a: tỉ lệ nội suy giữa hai bước; dt = 0 khi đang khựng đòn */
   capNhat(tran, u, a, dt) {
     if (u.id !== (this.idNay ??= u.id)) this.doiNguoi(u); if (u.dang !== this.dangCu && (u.dang || this.dangCu)) this.doiDang(u); let x = u.x0 + (u.x - u.x0) * a, z = u.z0 + (u.z - u.z0) * a; if (this.bu) { const b = this.bu, p = (b.t += dt) / b.giay; if (p >= 1) this.bu = null; else { x += b.dx * (1 - p) ** 2; z += b.dz * (1 - p) ** 2; } } const d = tran.dich(u), g = u.gay, B = this.m.bo, dong = u.nho.ngung > tran.t && u.choang > 0 && !u.bay; const tuongV = u.nho.vangA > tran.t && u.choang > 0 && !u.bay, dt0 = dt; if (dong || tuongV) dt = 0; this.xam = (this.xam || 0) + ((dong ? 0.92 : u.suy?.het > tran.t && !u.guc ? 0.34 : 0) - (this.xam || 0)) * 0.25; if (this.m.chat.userData.xam) this.m.chat.userData.xam.value = this.xam; this.x = x; this.z = z; this.t += dt;
@@ -60,7 +86,8 @@ export class TuongHinh {
     if (ranh && !(d.tang > 0) && !(this.lung ??= tran.tuong.some(q => MA[q.id]?.lung)) && (this.m.luonNhin || kc(u, d) < 4)) h = goc(u, d);
     if (this.thang) h = 0;
     this.g += lechGoc(h, this.g) * (1 - Math.exp(-(g ? 40 : this.thang ? 5 : 15) * dt));
-    this.goc.position.set(x, u.tung > 0 && !this.thang ? (0.6 + 0.7 * (u.tungLau || 0.75)) * Math.sin(Math.PI * Math.min(1, u.tung / (u.tungLau || 0.75))) : u.bat ? 1.5 * Math.sin(Math.PI * Math.min(1, u.bat.t / LUAT.mayGiay)) : (this.caoV = (this.caoV || 0) + ((this.thang ? 0 : u.cao || 0) - (this.caoV || 0)) * (1 - Math.exp(-32 * dt))), z); this.goc.rotation.y = this.g; this.m.uT = u; this.m.nhip?.(u, dt, this, this.C);
+    this.goc.position.set(x, u.tung > 0 && !this.thang ? (0.6 + 0.7 * (u.tungLau || 0.75)) * Math.sin(Math.PI * Math.min(1, u.tung / (u.tungLau || 0.75))) : u.bat ? 1.5 * Math.sin(Math.PI * Math.min(1, u.bat.t / LUAT.mayGiay)) : (this.caoV = (this.caoV || 0) + ((this.thang ? 0 : u.cao || 0) - (this.caoV || 0)) * (1 - Math.exp(-32 * dt))), z); this.goc.rotation.y = this.g; if (this.moc > 0) { this.moc -= dt; this.goc.position.y -= 2.3 * Math.max(0, this.moc / 0.7) ** 2; } this.m.uT = u;                             // xác trồi lên từ mộ
+    this.m.nhip?.(u, dt, this, this.C);
     if (u.phong) { this.phong = (this.phong || 1) + (u.phong - (this.phong || 1)) * (1 - Math.exp(-7 * dt0)); this.cao0 ??= this.m.cao; this.m.cao = this.cao0 * this.phong; this.goc.scale.setScalar(this.CO * this.phong); this.vong.scale.setScalar((u.co || 1) * this.phong); }      // ăn càng nhiều càng to (Gorm)
     if (u.rot) {                                                                      // rớt đài: văng thêm ra ngoài, xoay, nhỏ dần rồi lóe ở đáy
       const r = this.tRot = (this.tRot || 0) + dt, o = this.goc; o.position.set(x + u.rot.dx * r * 2.6, 0.5 * r - 6.5 * r * r, z + u.rot.dz * r * 2.6); o.rotation.x = -r * 3; o.scale.setScalar(Math.max(0.01, this.CO * (1 - r * 0.42))); o.visible = r < 1.5;
@@ -68,7 +95,7 @@ export class TuongHinh {
     }
     const c = Math.cos(this.g), s = Math.sin(this.g), vt = u.vx * s + u.vz * c, vn = u.vx * c - u.vz * s;
 
-    const rieng = B.chon?.(u, tran); let dich = rieng ? rieng[0] : u.nho.bam && B.tua ? B.tua : B.dung, nhanh = rieng?.[1] || 16, giu = !!rieng?.[2], ngoi = 0, keo = 0, coTen = false, lon = 0, quay = 0;
+    const rieng = B.chon?.(u, tran); let dich = rieng ? rieng[0] : u.nho.bam && B.tua ? B.tua : B.dung, nhanh = rieng?.[1] || 16, giu = !!rieng?.[2], ngoi = 0, keo = 0, coTen = false, lon = 0, quay = 0, ngamT = 0;
     if (u.rot || u.bat) { dich = B.bay; nhanh = 20; giu = true; }
     else if (u.guc) { dich = B.guc; nhanh = 9; giu = true; }
     else if (this.thang) { const truoc = this.tThang || 0; this.tThang = truoc + dt; this.khoaThang ??= B.thangDong(); dich = this.tThang < 1.8 ? layTuThe(this.khoaThang, this.tThang) : B.thang; nhanh = this.tThang < 1.8 ? 26 : 6; giu = true; this.hinhThang(u, truoc, this.tThang, x, z); }
@@ -76,7 +103,7 @@ export class TuongHinh {
     else if (u.choang > 0) { if (!rieng?.[2]) { dich = B.choang; nhanh = 13; } giu = true; }
     else if (g) {
       nhanh = 45;
-      if (g.ten === 'danh') { const p = g.t < g.tung ? g.t / g.tung : 1 + (g.t - g.tung) / (g.het - g.tung); dich = layTuThe(B.danh[g.dem], p); giu = p < 1; keo = p < 1 ? p * 0.6 : 0; coTen = p < 1; }
+      if (g.ten === 'danh') { const p = g.t < g.tung ? g.t / g.tung : 1 + (g.t - g.tung) / (g.het - g.tung); dich = layTuThe(B.danh[g.dem], p); giu = p < 1.4; keo = p < 1 ? p * 0.6 : 0; coTen = p < 1; if (u.gt.danh.xa) ngamT = Math.min(1, Math.max(0, p < 1.2 ? (p - 0.3) / 0.3 : (1.6 - p) / 0.4)); }
       else {
         let p = 0; const C = g.c, K = C.kieu;
         if (K === 'khien') p = g.pha === 'gio' ? Math.min(1, g.t / C.gio) : g.pha === 'huc' ? 1 + Math.min(1, g.di / C.huc) : 2 + g.t / C.thu;
@@ -89,7 +116,7 @@ export class TuongHinh {
         if (!Number.isFinite(p)) { if (!SAI.has(K)) { SAI.add(K); console.warn('tiến độ hỏng ở chiêu ' + K + ' pha ' + g.pha); } p = 1.2; }        // một số hỏng ở đây là cả người biến mất tới hết trận
         if (g.pha === 'tung' && (K === 'non' || K === 'lien' || K === 'thantien')) { keo = K === 'non' ? p * 0.6 : K === 'lien' ? 0.55 : p; coTen = true; }
         const LN = B.lonN?.[K]; if (LN && g.pha === LN[0]) lon = Math.min(1, g.t / LN[1]) * (Math.cos(lechGoc(g.h ?? this.g, this.g)) > -0.3 ? -1 : 1);                                                  // lộn nhào về phía đang lướt: tới thì lộn xuôi, lui thì lộn ngược
-        if (K === 'nhay' && g.pha === 'nhay') lon = p; if (K === 'xoay') quay = Math.min(1, g.pha === 'tung' ? p * 0.3 : 0.3 + (p - 1) * 0.75);
+        if (C.dai && C.tocDan) ngamT = Math.min(1, Math.max(0, p < 1.2 ? (p - 0.3) / 0.3 : (1.6 - p) / 0.4)); if (K === 'nhay' && g.pha === 'nhay') lon = p; if (K === 'xoay') quay = Math.min(1, g.pha === 'tung' ? p * 0.3 : 0.3 + (p - 1) * 0.75);
         dich = K === 'hucLao' ? (g.ten === 's1' ? layTuThe(B.s3, p < 1 ? 0.75 + p * 0.25 : p < 1.5 ? 1 + (p - 1) * 2 : 2 + (p - 1.5) * 2) : layTuThe(B.s2, p)) : K === 'diaChan' ? layTuThe(B.s3, p < 1 ? 0.2 + p * 0.8 : p + 0.15) : layTuThe(B[K] || B[g.ten] || [[0, B.dung]], p); const di = Math.hypot(u.vx, u.vz) > 0.3; giu = !((g.pha === 'gio' || g.pha === 'tich' || K === 'xoay' || C.di) && di); if (!di) ngoi = 0; else ngoi = Math.max(ngoi, K === 'khien' ? 0.7 : ngoi);
       }
     }
@@ -97,25 +124,29 @@ export class TuongHinh {
     { const Q = g && (g !== this.quayG || (g.mua && !this.quayM)) && B.quay?.[g.mua || K0(g)]; if (g !== this.quayG) this.quayM = false; if (Q) { this.quayG = g; this.quayM = !!g.mua; this.quayT = 0.0001; this.quayL = Q; } if (this.quayT) { this.quayT += dt / this.quayL; if (this.quayT >= 1) this.quayT = 0; else if (!u.guc && !u.bay && !(u.choang > 0)) quay = this.quayT * this.quayT * (3 - 2 * this.quayT); } }
     // mặt: chọn cảm xúc, nhìn theo địch, chớp mắt; đầu hơi ngước và nghiêng về phía người xem
     this.dau = Math.max(0, this.dau - dt); const p0 = u.mau / u.mauMax, no = u.no > 0;
-    this.camXuc = dong || tuongV ? this.camXuc : u.rot ? 'hoang' : u.guc ? 'guc' : this.thang ? B.thangMat.find(m => (this.tThang || 0) < m[0])[1] : u.bay ? 'hoang' : u.choang > 0 ? 'choang' : this.dau > 0 ? 'dau' : u.matLai ? 'no3' : no ? 'no' : g && g.ten !== 'danh' && (g.pha !== 'thu' || g.t < 0.2) ? (B.matChieu?.[K0(g)] || B.matChieu?.[g.ten] || ['gong', 'thet'])[['tung', 'gio', 'tich'].includes(g.pha) ? 0 : 1] : d.guc ? 'tuTin' : p0 < 0.25 ? 'nguy' : u.suy?.tu && u.suy.het > tran.t ? 'met' : g ? B.matNen || 'quyet' : p0 < 0.6 ? 'met' : kc(u, d) < 7 ? B.matNen || 'quyet' : B.matXa || 'thuong';       // matNen: nét mặt thường trực của tướng (Alice, Joker lúc nào cũng cười mỉm)
+    this.camXuc = dong || tuongV ? this.camXuc : u.rot ? 'hoang' : u.guc ? 'guc' : this.thang ? B.thangMat.find(m => (this.tThang || 0) < m[0])[1] : u.bay ? 'hoang' : u.choang > 0 ? 'choang' : this.dau > 0 ? 'dau' : u.matLai || u.khach ? 'no3' : no ? 'no' : g && g.ten !== 'danh' && (g.pha !== 'thu' || g.t < 0.2) ? (B.matChieu?.[K0(g)] || B.matChieu?.[g.ten] || ['gong', 'thet'])[['tung', 'gio', 'tich'].includes(g.pha) ? 0 : 1] : d.guc ? 'tuTin' : p0 < 0.25 ? 'nguy' : u.suy?.tu && u.suy.het > tran.t ? 'met' : g ? B.matNen || 'quyet' : p0 < 0.6 ? 'met' : kc(u, d) < 7 ? B.matNen || 'quyet' : B.matXa || 'thuong';       // matNen: nét mặt thường trực của tướng (Alice, Joker lúc nào cũng cười mỉm)
     const ve0 = lechGoc(0, this.g), dY = u.guc || this.thang ? 0 : Math.abs(ve0) > 2.5 ? 0 : Math.max(-20, Math.min(20, ve0 * 15)); if (dt) { const q = 1 - Math.exp(-8 * dt); this.hh.dauY += (dY - this.hh.dauY) * q; this.hh.dauX += ((u.guc ? 0 : -11) - this.hh.dauX) * q; }
     this.chopMat -= dt; if (this.chopMat < -0.11) this.chopMat = 1.8 + (this.t * 7.3 % 1) * 3;
     const ld = lechGoc(goc(u, d), this.g) - this.hh.dauY * Math.PI / 180; this.m.mat(this.camXuc, { nhin: this.camXuc === 'choang' ? { x: this.t * 2 % 2, y: 0 } : this.thang ? { x: 0, y: 0 } : { x: Math.max(-1, Math.min(1, Math.sin(ld) * 1.5)), y: 0.2 }, chop: this.chopMat < 0 });
     // lộn ngược quanh hông, hoặc xoay một vòng
     { const a = -lon * Math.PI * 2, H = 0.9, o = this.m.goc; o.rotation.set(a, -quay * Math.PI * 2, 0); const l = Math.abs(lon); o.position.set(0, H - H * Math.cos(a) + 4 * l * (1 - l) * 0.75, -H * Math.sin(a)); }
-    this.hh.capNhat(dt, dich, { nhanh, vt, vn, giuChan: giu, t: this.t, ngoi });
+    this.hh.capNhat(dt, dich, { nhanh, vt, vn, giuChan: giu, t: this.t, ngoi, ngam: ngamT });
     const xoay = dt ? lechGoc(this.g, this.gt) / dt : 0; this.gt = this.g;
     const bx = u.bay ? u.bay.dx * 9 : u.vx, bz = u.bay ? u.bay.dz * 9 : u.vz;
     if (dt) for (const dd of this.m.dai) lacDai(dd, dt, u.guc ? 0 : bx * s + bz * c, bx * c - bz * s, Math.max(-12, Math.min(12, xoay)), this.t);
     this.m.capNhatDay?.(keo, coTen, g?.ten && !coTen && g.t < 0.5 ? Math.sin(this.t * 90) * 0.025 : 0);
     if (this.m.kyHieu) { const p = g?.pha === 'gio' ? g.t / g.c.gio : 0, n = Math.floor(p * 3 + 0.001) / 3; this.m.kyHieu.color.setHex(p ? 0xffffff : 0xeaf4ff); this.m.kyHieu.emissive.setRGB(0.25 * n, 0.55 * n, 1 * n); }
     this.chop = Math.max(0, this.chop - (dong || tuongV ? 1 / 60 : dt) * 9); const V = u.khoaMau > 0 ? 1 : u.hoaVang > 0 || tuongV ? 1.7 : 0, nhay = 0.5 + 0.5 * Math.sin(this.t * 9); this.vang = (this.vang || 0) + (V - (this.vang || 0)) * (1 - Math.exp(-10 * dt0)); const e = this.chop * 0.7, w = this.vang;
-    this.m.chat.emissive.setRGB(e + w * (0.36 + 0.1 * nhay), e + w * (0.23 + 0.07 * nhay), e); this.m.chat.color.setRGB(1 + w * 0.15, 1 - w * 0.06, 1 - w * 0.5); this.m.nhuom?.(u, this.m.chat); { const b = u.nho.tenBang, n = b?.het > tran.t ? b.n : 0; this.lanhMau = (this.lanhMau || 0) + (n * 0.09 - (this.lanhMau || 0)) * (1 - Math.exp(-8 * dt0)); if (this.lanhMau > 0.01) this.m.chat.color.lerp(XANH_BANG, this.lanhMau); }          // giáp phủ vàng
+    this.m.chat.emissive.setRGB(e + w * (0.36 + 0.1 * nhay), e + w * (0.23 + 0.07 * nhay), e); this.m.chat.color.setRGB(1 + w * 0.15, 1 - w * 0.06, 1 - w * 0.5); this.m.nhuom?.(u, this.m.chat); { const b = u.nho.tenBang, n = b?.het > tran.t ? b.n : 0; this.lanhMau = (this.lanhMau || 0) + (n * 0.09 - (this.lanhMau || 0)) * (1 - Math.exp(-8 * dt0)); if (this.lanhMau > 0.01) this.m.chat.color.lerp(XANH_BANG, this.lanhMau); } if ((u.khach || u.tanHon) && !u.guc) { this.m.chat.color.lerp(MA_XANH, u.khach ? 0.62 : 0.4); this.m.chat.emissive.g += 0.13 + 0.06 * nhay; this.m.chat.emissive.b += 0.05; if (dt && Math.random() < 0.14) this.he.vun(x + Math.random() - 0.5, 0.5 + Math.random(), z + Math.random() - 0.5, 1, [0x5fd08a, 0xc4ffd8], { toa: 0.2, len: 1.4, co: 0.06, song: 0.7, dep: 0 }); }          // giáp phủ vàng; Nô Lệ, Tử Ảnh, Tàn Hồn nhuộm xanh ma
     const s4 = this.V.bong && g?.ten === 's4' && g.pha === 'tung' ? Math.min(1, g.t / g.c.tung) : 0, kn = this.V.bong?.[0] === 'kySi', mo = !this.V.bong ? 0 : kn ? Math.max(s4 * 0.5, (u.khoaMau > 0 ? w : 0) * (0.5 + 0.12 * nhay)) : Math.max(s4 * 0.9, u.no > 0 && !u.choang ? Math.min(1, u.no) * 0.7 : 0);
     this.bongMo = (this.bongMo || 0) + ((u.guc ? 0 : mo) - (this.bongMo || 0)) * (1 - Math.exp(-14 * dt)); this.bong.visible = this.bongMo > 0.02; this.bong.material.opacity = this.bongMo; const cb = kn ? 3.5 : 2.2 + s4 * 1.1; this.bong.scale.set(cb, cb, 1); this.bong.position.set(x - (kn ? 0 : s * 0.4), kn ? 2.05 : 1.35, z - (kn ? 0.75 : 0.35));
 
+    if (u.kPhep?.length || this.voP) {                                                     // Khiên Phép: vỏ lục giác mỏng, hai lớp thì hai vỏ
+      if (!this.voP) { this.voP = new THREE.Group(); for (const r of [0.86, 0.98]) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(r, 1)), new THREE.LineBasicMaterial({ color: 0xbdf5ff, transparent: true, opacity: 0.42 })); e.scale.y = 1.15; this.voP.add(e); } this.voP.position.y = 0.95; this.m.goc.add(this.voP); }
+      const n = u.guc ? 0 : u.kPhep?.length || 0; this.voP.visible = n > 0; this.voP.children[1].visible = n > 1; this.voP.children[0].rotation.y += dt * 0.6; this.voP.children[1].rotation.y -= dt * 0.8;
+    }
     const kh = u.guc ? 0 : u.khien.reduce((q, k) => q + k.v, 0); this.voMo = (this.voMo || 0) + ((kh > 1 ? 1 : 0) - (this.voMo || 0)) * (1 - Math.exp(-14 * dt)); this.vo.visible = this.voMo > 0.03; this.vo.material.uniforms.mo.value = this.voMo; this.vo.position.set(x, 0.9, z);
-    this.vong.position.set(x, 0.025, z); this.vong.rotation.z = this.g; this.vong.visible = !u.guc && (!(u.vang > 0) || u.hienV); const nh = this.nhinPhe ?? null, tranTa = nh !== null && u.phe !== nh, thay = tranTa && tran.doi2 ? tran.dichs(u).some(q => tran.thayMo(q, u)) : tran.thayMo(d, u), bui = !!tran.san.bui && !thay && (tranTa || nh === null) && !!tran.trongBui(u), an = u.tang > 0 || bui || (d.toiMat?.t > 0 && !thay); const che = an && !(u.tang > 0) && !bui; this.mo(!an || (che && u.phe === nh) ? 1 : che && nh === null ? 0.62 : u.phe === nh ? 0.4 : thay ? 0.3 : bui && (nh === null || this.xemMay) ? 0.45 : nh === null || this.xemMay ? 0.13 : 0); this.goc.visible = !(u.vang > 0 && !u.hienV && !this.m.hienKhiVang) && !u.hopKin && (this.goc.visible || !u.rot) && !(an && this.moCu === 0 && !this.m.loTia); if (an && this.moCu === 0) this.vong.visible = false;
+    this.vong.position.set(x, 0.025, z); this.vong.rotation.z = this.g; this.vong.visible = !u.guc && (!(u.vang > 0) || u.hienV); const nh = this.nhinPhe ?? null, tranTa = nh !== null && u.phe !== nh, thay = tranTa && tran.doi2 ? tran.dichs(u).some(q => tran.thayMo(q, u)) : tran.thayMo(d, u), bui = !!tran.san.bui && !thay && (tranTa || nh === null) && !!tran.trongBui(u), an = u.tang > 0 || bui || (d.toiMat?.t > 0 && !thay); const che = an && !(u.tang > 0) && !bui; this.mo(!an || (che && u.phe === nh) ? 1 : che && nh === null ? 0.62 : u.phe === nh ? 0.4 : thay ? 0.3 : bui && (nh === null || this.xemMay) ? 0.45 : nh === null || this.xemMay ? 0.13 : 0); this.goc.visible = !(u.vang > 0 && !u.hienV && !this.m.hienKhiVang) && !u.hopKin && !(u.khach && u.guc) && (this.goc.visible || !u.rot) && !(an && this.moCu === 0 && !this.m.loTia); if (an && this.moCu === 0) this.vong.visible = false;
     const ch = u.choang > 0 && !u.bay && !u.guc && !dong && !tuongV;
     { const m = u.troLucs && !u.guc && !this.thang && this.goc.visible && (this.moCu ?? 1) > 0.5 ? tran.troLucCua(u) : 0; if (m > 0 || this.troL?.visible) { const S = this.troL ??= (o => { o.renderOrder = 8; this.s.add(o); return o; })(new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false }))), n = m >= 0.12 ? 2 : 1; S.visible = m > 0; if (m > 0) { const v = this.m.khoiVuKhi || this.m.k.tp; S.material.map = anhVe('troLuc' + n, veTroLuc(n), 128); v.getWorldPosition(vTL); S.position.set(vTL.x, vTL.y + 0.12, vTL.z + 0.1); const c = 0.72 + 0.07 * Math.sin(this.t * 7); S.scale.set(c, c, 1); } } }
     this.sao.forEach((o, i) => { o.visible = ch; if (ch) { const w = this.t * 4.5 + i * 2.094; o.position.set(x + Math.cos(w) * 0.42 + Math.sin(this.g) * 0.25, this.m.cao + 0.12 + Math.sin(w * 2) * 0.05, z + Math.sin(w) * 0.42 + Math.cos(this.g) * 0.25); const k = 0.27 + 0.06 * Math.sin(w); o.scale.set(k, k, 1); } });

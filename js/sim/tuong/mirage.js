@@ -19,7 +19,7 @@ function hoan(tr, u, d, ai = u, he = 1) {
 function noAn(tr, u, d, he = 1) { if (!(d.nho.aoAn > tr.t) || d.mau <= 0) return; d.nho.aoAn = 0; tr.bao('miNoAn', { u: u.ben, x: d.x, z: d.z }); tr.satThuong(u, d, (25 + 5 * u.cap + 0.2 * u.cs.smpt) * he, 'phep', { chieu: 'mon' }); if (u.n.aoAnM) { tr.bot(u, 's1', 1); tr.bot(u, 's2', 1); } }
 /** Đặt hộp hẹn giờ. st, chieu: null là hộp của phân thân */
 function datHop(tr, u, p, he, ai) {
-  const c = u.gt.chieu.s3, st = tr.stChieu(u, 's3') * he * (ai ? u.gt.can?.[1] ?? 1 : 1); tr.bao('miDat', { u: u.ben, x: p.x, z: p.z });
+  const c = u.gt.chieu.s3, st = tr.stChieu(u, 's3') * he * (ai ? u.gt.can?.[1] ?? 1 : 1); tr.bao('mrDat', { u: u.ben, x: p.x, z: p.z });
   return tr.themVat({ loai: 'hopTu', u: u.ben, x: p.x, z: p.z, r: c.vungXa, nguy: c.vungXa + 0.2, nguyNang: 0.8, song: c.bao, dat: false, tan(t, v) { t.bao('miHop', { u: u.ben, x: v.x, z: v.z, r: v.r }); noTron(t, u, v.x, v.z, v.r, st, { chieu: ai ? 'mon' : 's3', sau: d => { choangM(t, u, d, c.choang * he, ai); if (ai) noAn(t, u, d, he); } }); if (u.n.noKep) vungCham(t, u, v, { loai: 'khoiHong', r: 2.6, giay: 2.5, m: 0.4 }); } });
 }
 /** PHÂN THÂN HOÀN HẢO: một Mirage thứ hai tự đi, tự đánh, có đủ S1 S2 S3 với hồi chiêu riêng, he là phần hiệu quả. Hai người chung một mưu: đứng hai phía của địch, hộp của ai cũng dùng được */

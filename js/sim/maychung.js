@@ -15,14 +15,14 @@ export function boiCanh(tran, u, d, thay, m) {
     chet: (t, he = 1) => uoc(tran, u, d, t) * he > d.mau - (tran.nao?.[u.phe]?.gop(u, d) || 0), hoiD: t => (m.hoi[t] || 0) - tran.t };
 }
 /** Hướng thoáng nhất để lướt ra xa địch */
-export function huongThoat(tran, u, d, dai) { const h = goc(u, d) + Math.PI; let tot = h, x = -9; for (let i = -4; i <= 4; i++) { const g = h + i * 0.35, l = Math.min(dai, xaTuong(tran, u, g, dai)), X = u.x + Math.sin(g) * l, Z = u.z + Math.cos(g) * l, s = Math.hypot(X - d.x, Z - d.z) - Math.hypot(X, Z) * 0.12; if (s > x) { x = s; tot = g; } } return tot; }
+export function huongThoat(tran, u, d, dai) { const h = goc(u, d) + Math.PI; let tot = h, x = -9; for (let i = -4; i <= 4; i++) { const g = h + i * 0.35, l = Math.min(dai, xaTuong(tran, u, g, dai)), X = u.x + Math.sin(g) * l, Z = u.z + Math.cos(g) * l, O = tran.tamSan(u), s = Math.hypot(X - d.x, Z - d.z) - Math.hypot(X - O.x, Z - O.z) * 0.12; if (s > x) { x = s; tot = g; } } return tot; }
 
 /** Yuki trượt băng: máy chọn hướng ngang hoặc ra xa để giữ cự ly; địch cận chiến đuổi thì để đường băng nằm giữa; không trượt về phía vực dưới 4 đv */
 export function huongTruotY(o) {
-  const { tran, u, d } = o, xaD = o.sat ? 5.6 : 6; let tot = o.h + Math.PI, x = -99; for (let i = 0; i < 16; i++) { const a = o.h + i * Math.PI / 8, l = Math.min(3.5, xaTuong(tran, u, a, 3.5)), p = diem(u, a, l), k = kc(p, d); let s = -Math.abs(k - xaD) - (3.5 - l) * 0.8 - Math.hypot(p.x, p.z) * 0.06; if (k < 3) s -= 3; if (tran.san.vuc && Math.min(tran.bien.w - Math.abs(p.x), tran.bien.h - Math.abs(p.z)) < 1.6) s -= 5; if (s > x) { x = s; tot = a; } } return tot;
+  const { tran, u, d } = o, xaD = o.sat ? 5.6 : 6; let tot = o.h + Math.PI, x = -99; for (let i = 0; i < 16; i++) { const a = o.h + i * Math.PI / 8, l = Math.min(3.5, xaTuong(tran, u, a, 3.5)), p = diem(u, a, l), k = kc(p, d); let s = -Math.abs(k - xaD) - (3.5 - l) * 0.8 - Math.hypot(p.x - tran.tamSan(u).x, p.z) * 0.06; if (k < 3) s -= 3; if (tran.san.vuc && Math.min(tran.bien.w - Math.abs(p.x), tran.bien.h - Math.abs(p.z)) < 1.6) s -= 5; if (s > x) { x = s; tot = a; } } return tot;
 }
 /** Đứng yên ở đây có an toàn không: không đá sắp rơi, không lửa, không bãi nguy hiểm, không mép đang vỡ */
-export const anToan = (tran, u) => !(tran.lua !== null && Math.hypot(u.x, u.z) > tran.lua - 0.6) && !tran.da.some(o => kc(o, u) < o.r + 0.6) && !tran.vat.some(v => v.nguy && (u.ben === undefined || (v.u - u.ben) % 2) && kcBai(v, u) < v.nguy + 0.3) && !(tran.sapVo && (Math.abs(u.x) > tran.sapVo.w - 0.4 || Math.abs(u.z) > tran.sapVo.h - 0.4)) && !(tran.song && Math.abs(u.z - tran.song.z) < tran.san.song.rong / 2 + 0.6);
+export const anToan = (tran, u) => !(tran.lua !== null && !(u.x > 100) && Math.hypot(u.x, u.z) > tran.lua - 0.6) && !tran.da.some(o => kc(o, u) < o.r + 0.6) && !tran.vat.some(v => v.nguy && (u.ben === undefined || (v.u - u.ben) % 2) && kcBai(v, u) < v.nguy + 0.3) && !(tran.sapVo && !(u.x > 100) && (Math.abs(u.x) > tran.sapVo.w - 0.4 || Math.abs(u.z) > tran.sapVo.h - 0.4)) && !(tran.song && Math.abs(u.z - tran.song.z) < tran.san.song.rong / 2 + 0.6);
 /** Địch đang vung một chiêu (không tính đánh thường) mà mình đã kịp nhận ra */
 export const dangRaChieu = o => !!o.thay && o.thay.ten !== 'danh' && ['tung', 'lao', 'dam', 'nem', 'tich'].includes(o.thay.pha);
 

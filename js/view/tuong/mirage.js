@@ -1,4 +1,5 @@
 // MIRAGE: bậc thầy hoán vị. Quý ông áo choàng bạc lót tím, nửa mặt nạ gương, tóc trắng chải ngược, gương vỡ bay quanh, dao soi.
+import { theCam } from '../rig.js';
 import { BAN, DICH } from '../hieuung.js';
 import { THREE, luoi, doSang, hop, cau, tru, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
@@ -23,7 +24,7 @@ function dungMirage() {
   const guong = Array.from({ length: 5 }, (_, i) => { const m = luoi([[manh(0.13 + i % 2 * 0.05), i % 2 ? GU : GUS]], chat, { bong: false }); K.goc.add(m); return m; }); let t0 = 0;
   return { ...K, mat: ganMat(k.dau, MAT), dai: ao, bo: BO, cao: 2.02, luonNhin: true, khoiVuKhi: dao, nhip(u, dt) { t0 += dt * (u.no > 0 ? 2.4 : 1); const hut = u.gay?.pha === 'tung' ? 0.75 : 1; guong.forEach((m, i) => { const a = t0 * 0.9 + i * 1.2566, r = (0.62 + 0.06 * Math.sin(t0 * 2 + i)) * hut; m.position.set(Math.sin(a) * r, 1.05 + Math.sin(t0 * 1.6 + i * 2) * 0.35, Math.cos(a) * r); m.rotation.set(t0 + i, a, i); }); } };
 }
-const dung = { hong: [0, -26, 0], nguc: [-6, -6, 0], dau: [2, 32, 0], dt: [-10, 0, 7], gt: [8, 0, 0], bt: [2, 0, 0], dp: [8, -20, -9], gp: [10, 0, 0], bp: [-14, 0, 4], 'than.p': [0, -0.01, 0], vp: [-20, 0, -18], kp: [-70, 0, 0], tp: [40, 0, 0], vt: [20, 0, 14], kt: [-104, -30, 0], tt: [0, 0, 0] };
+const dung = theCam({ hong: [0, -26, 0], nguc: [-6, -6, 0], dau: [2, 32, 0], dt: [-10, 0, 7], gt: [8, 0, 0], bt: [2, 0, 0], dp: [8, -20, -9], gp: [10, 0, 0], bp: [-14, 0, 4], 'than.p': [0, -0.01, 0], vp: [-20, 0, -18], kp: [-70, 0, 0], tp: [40, 0, 0], vt: [20, 0, 14], kt: [-104, -30, 0], tt: [0, 0, 0] }, { p: [-0.2, 1.0, 0.28], kiem: [6, 26] }, { hongY: 0.84, lung: 0.16, vaiX: 0.22, vaiY: 0.29, tay: 0.27, cang: 0.25 });
 const K = kho(dung), { T } = K, bung = T({ hong: [0, -10, 0], nguc: [-10, 10, 0], dau: [0, 4, -8], vt: [-104, 10, 14], kt: [-60, 0, 0], tt: [-30, 0, 0], vp: [10, 0, -20], kp: [-30, 0, 0] });
 const BO = {
   ...K.chung, dung, matNen: 'lanh', buoc: 0.95, nghieng: 6, nhipTho: 1.6, danh: [K.nem, K.niem], daoGuong: K.nem, hopTu: K.niem, bienAnh: [[0, dung], [1, bung, 'giat'], [2, dung]], doiPhan: [[0, dung], [1, bung, 'giat'], [2, dung]],
@@ -61,7 +62,7 @@ export default {
     miAn(e, u, d, C) { C.he.hinh('sao4', 0xc9a0ff, d.x, 1.7, d.z, 0.8, { song: 0.35 }); }, miNoAn(e, u, d, C) { C.keu('saoRoi'); C.he.no(e.x, 1.4, e.z, 0xc9a0ff, 1.3); vun(C, e.x, 1.4, e.z, 7); },
     miGam(e, u, d, C) { C.keu('tapTrung'); if (e.phan) return void C.to(d, 'DÍNH DAO', '#d8c4ff', 0.7); C.to(d, 'DÍNH DAO', '#d8c4ff', 0.8); const v = nam(mang(new THREE.RingGeometry(0.8, 0.88, 4), 0xbfe4ff, 0.9)); C.he.them(v, e.giay, p => { v.visible = u.nho.gam > C.tran.t && d.mau > 0; v.position.set(d.x, 0.06, d.z); v.rotation.z = p * 12; v.material.opacity = 0.9 * (1 - p * 0.5); }); },
     miBung(e, u, d, C) { C.keu('tach'); if (!e.ok) { C.to(u, 'KHÔNG ĐỔI ĐƯỢC', '#c9c2e8', 0.8); return; } C.keu('chuong'); C.khung(0.1); C.to(u, 'TÁCH!', '#e8d8ff', 1.3); khungGuong(C, e.x, e.z); khungGuong(C, d.x, d.z); vun(C, e.x, 1.2, e.z, 8); vun(C, d.x, 1.2, d.z, 8); C.san.hoReo(0.8); },
-    miDat(e, u, d, C) { C.keu('coKhi'); C.he.bui(e.x, e.z, 5, { co: 0.5, mau: 0x6a4aa8 }); }, miHop(e, u, d, C) { noLon(C, e.x, e.z, e.r, { mau: 0xc9a0ff, loi: 0xffffff, khoi: 0x4a3a78, vun: KIEU, nut: true, tieng: 'noTo', rung: 6 }); C.keu('vo'); C.khung(0.07); vun(C, e.x, 1, e.z, 22, { toa: 4 }); },
+    mrDat(e, u, d, C) { C.keu('coKhi'); C.he.bui(e.x, e.z, 5, { co: 0.5, mau: 0x6a4aa8 }); }, miHop(e, u, d, C) { noLon(C, e.x, e.z, e.r, { mau: 0xc9a0ff, loi: 0xffffff, khoi: 0x4a3a78, vun: KIEU, nut: true, tieng: 'noTo', rung: 6 }); C.keu('vo'); C.khung(0.07); vun(C, e.x, 1, e.z, 22, { toa: 4 }); },
     miPhan(e, u, d, C) { C.toi(0.45); C.keu('tuThan'); C.keu('vo'); khungGuong(C, u.x, u.z, 0.9); vun(C, u.x, 1.4, u.z, 18); C.san.hoReo(1.2); },
   },
   thang(he, { x, z, qua }) { if (qua(0.8)) { he.hinh('sao4', 0xffffff, x + 0.35, 1.7, z + 0.3, 1.6, { song: 0.3 }); he.vun(x, 2, z, 24, KIEU, { toa: 3, len: 3.6, co: 0.12, song: 1.4, dep: 0.2 }); } if (qua(1.6)) he.vong(x, z, 1.8, 0xc9a0ff, { song: 0.6 }); },

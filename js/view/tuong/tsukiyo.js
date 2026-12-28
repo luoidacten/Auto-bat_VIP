@@ -3,7 +3,7 @@ import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../too
 import { ganMat } from '../mat.js';
 import { phaiO, phaiChinh } from '../../sim/tuong/tsukiyo.js';
 import { hinhDongDoi } from '../dongdoi.js';
-import { dungDai } from '../rig.js';
+import { dungDai, theCam } from '../rig.js';
 import { kho, CHAN, latKhoa } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, sang, nhan, chuSan, danCau, noLon, mangSan, kh } from '../danchung.js';
 const AO = 0x33375e, AD = 0x20233e, DEN = 0x1b1c30, DA = 0xf4d2ba, TOC = 0xa9a2dc, TD = 0x8078bc, TH = 0xd8dcf2, V = 0xd8b45a, BANG = 0xb8aec4, MUC = 0x14121f;
@@ -42,7 +42,7 @@ function dungTsukiyo() {
     doiMau(p) { const c = PH[p] || PH.kyThuat; chatP.color.setHex(c.m); an.material.color.setHex(c.m); },
     nhip(u, dt2, h) { t0 += dt2; const chinh = PH[phaiO(u, u.chieuCuoi)] && u.gay ? phaiO(u, u.chieuCuoi) : phaiChinh(u); if (chinh !== cuoi) { cuoi = chinh; this.doiMau(cuoi); lo = 1; } lo = Math.max(0, lo - dt2 * 2); chatP.emissive.copy(chatP.color).multiplyScalar(lo * 0.6 + (u.no > 0 ? 0.25 + 0.1 * Math.sin(t0 * 9) : 0)); const nem = u.gt.danh.xa; dp.visible = dt.visible = !nem || !!u.gay?.c?.goc; an.material.opacity = u.gay?.pha === 'tung' && u.gay.c?.loai === 'phep' ? 0.95 : 0; an.material.rotation += dt2 * 8; if (u.gay?.pha === 'quay') h.goc.rotation.y += (t0 * 26) % 6.283; } };
 }
-const dung = { hong: [12, -34, 0], nguc: [22, -8, 0], dau: [-30, 42, 0], dt: [-52, 0, 13], gt: [64, 0, 0], bt: [-14, 0, 0], dp: [18, -20, -16], gp: [50, 0, 0], bp: [-60, 0, 6], 'than.p': [0, -0.17, 0], vp: [30, 0, -34], kp: [-70, 0, 0], tp: [30, 0, 0], vt: [-50, 0, 20], kt: [-90, 0, 0], tt: [20, 0, 0] };
+const dung = theCam({ hong: [12, -34, 0], nguc: [22, -8, 0], dau: [-30, 42, 0], dt: [-52, 0, 13], gt: [64, 0, 0], bt: [-14, 0, 0], dp: [18, -20, -16], gp: [50, 0, 0], bp: [-60, 0, 6], 'than.p': [0, -0.17, 0], vp: [30, 0, -34], kp: [-70, 0, 0], tp: [30, 0, 0], vt: [-50, 0, 20], kt: [-90, 0, 0], tt: [20, 0, 0] }, { p: [-0.3, 1.06, 0.06], kiem: [12, 24], khuyu: -1.2, t: [0.12, 0.84, 0.36], kiem2: [-38, 12] }, { hongY: 0.78, lung: 0.15, vaiX: 0.21, vaiY: 0.27, tay: 0.26, cang: 0.25 });
 const K = kho(dung), { T } = K;
 const anKet = T({ hong: [6, 0, 0], nguc: [10, 0, 0], dau: [-14, 0, 0], ...CHAN.khuyu, vp: [-66, 22, 24], kp: [-96, 0, 0], tp: [-50, 0, 0], vt: [-66, -22, -24], kt: [-96, 0, 0], tt: [-50, 0, 0], 'than.p': [0, -0.13, 0] });
 const xoe = T({ hong: [0, 0, 0], nguc: [14, 0, 0], dau: [-16, 0, 0], ...CHAN.dang, vp: [-40, 0, -84], kp: [-8, 0, 0], tp: [60, 0, 0], vt: [-40, 0, 84], kt: [-8, 0, 0], tt: [60, 0, 0], 'than.p': [0, -0.14, 0] });

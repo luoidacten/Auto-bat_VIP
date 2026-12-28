@@ -34,7 +34,7 @@ export class Solo {
   benDau() { this.chotNhanh(); for (const b of this.ben) b.daThay = [...b.tui]; return this.ben.map(b => ({ id: b.id, phai: b.phai, cap: this.cap, do: [...b.tui], nhanh: Object.entries(b.nhanh).filter(([c]) => this.moCay(b, +c)).map(([c, i]) => NHANH[b.id][c][i].id), phep: b.phep, hoiPhep: b.hoiPhep, loi: b.loi, lenh: b.lenh, nhoTran: b.nhoTran ??= {} })); }
   /** Ghi kết quả hiệp. Trả về true nếu cả trận đã xong. */
   ketHiep(tran) {
-    const w = tran.xong.thang; tran.tuong.forEach((u, i) => { this.ben[i].hoiPhep = Math.max(0, u.hoi.phep - 30); });
+    const w = tran.xong.thang; tran.tuong.slice(0, 2).forEach((u, i) => { this.ben[i].hoiPhep = Math.max(0, u.hoi.phep - 30); });
     if (w === null) { this.ben.forEach(b => { b.moiMua = []; }); return false; }                                             // hòa: đánh lại, không cộng vàng
     this.ben.forEach(b => this.lonThem(b)); this.thang[w]++; if (this.thang[w] >= 3) { this.xong = { thang: w }; return true; }
     this.hiep = Math.min(HIEP.length - 1, this.hiep + 1); this.vaoChuanBi(1 - w); return false;

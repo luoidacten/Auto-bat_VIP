@@ -4,7 +4,7 @@ import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../too
 import { ganMat } from '../mat.js';
 import { dungDai, HoatHinh, layTuThe } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
-import { moNguoi, dauTran, tayChan, ganHet, danKhoi, noLon, kh, sang, nhan, chatVat } from '../danchung.js';
+import { moNguoi, dauTran, tayChan, ganHet, danKhoi, noLon, kh, sang, nhan, chatVat, camSung } from '../danchung.js';
 import { lechGoc } from '../../sim/toan.js';
 const V = 0xffb030, VD = 0xc9781c, X = 0x3f6ea8, XD = 0x2c4c78, TR = 0xf6efe2, DA = 0xf2c6a2, TOC = 0xe8603a, TOC2 = 0xc94a2c, SAT = 0x8794a6, SATD = 0x4c566a, TH = 0xd3dce8, DEN = 0x2b2833, DO = 0xe04a3a, XX = 0x8fe3ff;
 doSang({ [SAT]: 0.9, [TH]: 1, [SATD]: 0.6, [V]: 0.7, [VD]: 0.5, [TOC]: 2, [TOC2]: 2 });
@@ -26,9 +26,9 @@ function dungRoxie() {
   gan('dau', [...dauTran(DA, { nu: true }), [cau(0.247, 16, 12), TOC, { p: [0, 0.275, -0.04], s: [1, 0.96, 0.98] }], [tam([[-0.21, 0], [-0.17, 0.13], [0.0, 0.17], [0.18, 0.13], [0.21, -0.01], [0.12, 0.03], [0.05, -0.05], [-0.03, 0.045], [-0.13, -0.05]], 0.05, 0.014), TOC, { p: [0, 0.325, 0.19], r: [-0.4, 0, 0] }], [nang(0.032, 0.13), TOC, { p: [0.2, 0.18, 0.09], r: [0.1, 0, -0.1] }], [nang(0.032, 0.13), TOC, { p: [-0.2, 0.18, 0.09], r: [0.1, 0, 0.1] }],
     // kính bảo hộ đẩy lên trán
     [new THREE.TorusGeometry(0.245, 0.024, 6, 20), 0x6e4a34, { p: [0, 0.38, -0.02], r: [Math.PI / 2 - 0.35, 0, 0], s: [1, 0.98, 1] }], ...[1, -1].flatMap(s => [[tru(0.085, 0.085, 0.07, 12), V, { p: [0.092 * s, 0.43, 0.19], r: [Math.PI / 2 - 0.62, 0, -0.18 * s] }], [tru(0.063, 0.063, 0.075, 12), XX, { p: [0.093 * s, 0.434, 0.196], r: [Math.PI / 2 - 0.62, 0, -0.18 * s] }]]), ...[1, -1].map(s => [tru(0.05, 0.05, 0.05, 8), DO, { p: [0.24 * s, 0.33, -0.1], r: [0, 0, 1.3 * s] }])]);
-  const t = tayChan({ ao: TR, tay: DA, gang: 0x8a5c3e, da: DA, quan: X, ong: X, giay: 0x6e4a34, vai: TR, chanTo: 1.05 });
+  const t = tayChan({ sung: 'p', ao: TR, tay: DA, gang: 0x8a5c3e, da: DA, quan: X, ong: X, giay: 0x6e4a34, vai: TR, chanTo: 1.05 });
   for (const s of ['t', 'p']) { t['v' + s] = [[cau(0.088, 10, 8), TR], [tru(0.07, 0.075, 0.13, 8), TR, { p: [0, -0.07, 0] }], [nang(0.052, 0.12), DA, { p: [0, -0.16, 0] }]]; t['k' + s].push([tru(0.075, 0.062, 0.1, 8), 0x8a5c3e, { p: [0, -0.18, 0] }], [tru(0.078, 0.078, 0.022, 8), V, { p: [0, -0.13, 0] }]); t['g' + s] = [[tru(0.1, 0.088, 0.14, 10), X, { p: [0, -0.06, 0] }], [tru(0.104, 0.104, 0.04, 10), XD, { p: [0, -0.13, 0] }], [tru(0.082, 0.088, 0.18, 10), 0x6e4a34, { p: [0, -0.23, 0] }]]; t['b' + s] = [[hop(0.16, 0.14, 0.32, 0.3), 0x6e4a34, { p: [0, 0, 0.06] }], [hop(0.165, 0.045, 0.33), DEN, { p: [0, -0.06, 0.06] }], [hop(0.15, 0.08, 0.1, 0.3), SAT, { p: [0, 0.01, 0.18] }]]; }
-  ganHet(gan, t); const sg = sungCoLe(chat); k.tp.add(sg);
+  ganHet(gan, t); const sg = sungCoLe(chat); camSung(k, 'tp', sg, [-0.17, -0.02], [-0.13, 0.36], [0.02, -0.27, 0.2, -0.1]);
   // đồ lắp thêm của nhánh Cyborg: hai tay thép và vai pháo
   const tay = ['vt', 'vp'].map(j => { const s = j === 'vt' ? 1 : -1, m = luoi([[hop(0.24, 0.24, 0.26, 0.25), V, { p: [0.06 * s, 0.05, 0] }], [hop(0.26, 0.05, 0.28), SATD, { p: [0.06 * s, -0.03, 0] }]], chat); k[j].add(m); return m; }), nam = ['kt', 'kp'].map(j => { const m = luoi([[hop(0.2, 0.22, 0.22, 0.2), SAT, { p: [0, -0.14, 0] }], [hop(0.25, 0.22, 0.27, 0.25), V, { p: [0, -0.31, 0] }], [hop(0.26, 0.05, 0.2), SATD, { p: [0, -0.42, 0.02] }]], chat); k[j].add(m); return m; }), cyb = [...tay, ...nam]; cyb.forEach(m => m.visible = false);
   const bim = [1, -1].map(s => dungDai(k.dau, [0.27 * s, 0.33, -0.1], [0.075, 0.085, 0.07, 0.045].map((r, i) => ({ dai: 0.12, luoi: luoi([[cau(r, 8, 6), i % 2 ? TOC2 : TOC, { p: [0, -0.06, 0], s: [1, 1.2, 1] }], ...(i === 3 ? [[tru(0.045, 0.045, 0.03, 8), V, { p: [0, -0.01, 0] }]] : [])], chat) })), chat, { cung: 55, can: 7, gio: 0.24, nghi: 0.2 }));

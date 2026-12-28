@@ -1,0 +1,5 @@
+# python thieumota.py [ngắn] : chiêu nào ở sảnh chưa có mô tả, hoặc mô tả ngắn hơn [ngắn] chữ cái
+import json,subprocess,sys,os
+os.chdir(os.path.dirname(os.path.abspath(__file__))); f=f'tmt{os.getpid()}.json'; n=int(sys.argv[1]) if len(sys.argv)>1 else 0
+js="""(async()=>{const [{moTa},{TUONG}]=await Promise.all([import('/js/view/anh.js'),import('/js/sim/data.js')]);const L=[],cb=__thu.cacBo;for(const id in TUONG){const t=TUONG[id];for(const b of cb(id)){const ds=[['nt',{ten:t.noiTai?.ten}],...['p','s1','s2','s3','s4'].filter(k=>b.c[k]||t.chieu[k]).map(k=>[k,b.c[k]||t.chieu[k]])];for(const [k,c] of ds){const m=moTa(id,c.ten);if(!m||m.length<NGAN)L.push([id,b.ten||'',k,c.ten||'?',c.kieu||'',m].join(' | '))}}}return L.length?[...new Set(L)].join('\\n'):'ĐỦ'})()""".replace('NGAN',str(n))
+json.dump([{"co":[600,400]},{"mo":"http://127.0.0.1:8771/index.html"},{"js":js}],open(f,'w',encoding='utf8')); print(subprocess.run([sys.executable,'lai.py',f],capture_output=True).stdout.decode('utf8','replace').strip()); os.remove(f)

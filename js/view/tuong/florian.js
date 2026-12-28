@@ -1,7 +1,7 @@
 // FLORIAN: kiếm sĩ bạc hào hoa. Áo đuôi tôm trắng, nơ lụa, tóc dài buộc nơ, kiếm mảnh. Ấn cánh hoa vỡ như kính, nốt nhạc.
 import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../toon.js';
 import { ganMat } from '../mat.js';
-import { dungDai, HoatHinh } from '../rig.js';
+import { dungDai, HoatHinh, theCam } from '../rig.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, hoaBay, danKhoi, chatVat, sang, nhan, kh } from '../danchung.js';
 const TR = 0xf2f0ff, B = 0xc3c8ea, XD = 0x3a4070, XT = 0x262a4e, DA = 0xf5d3ba, TOC = 0xf0d890, TH = 0xe8ecfa, V = 0xe9c766, HG = 0xff9ab8, M = 0xe0e0ff;
@@ -24,7 +24,7 @@ function dungFlorian() {
   const vai = dungDai(k.vt, [0.05, 0.03, -0.05], [0.22, 0.24, 0.24].map((r, i) => ({ dai: 0.19, luoi: luoi([[hop(r, 0.22, 0.028, 0.15), XD, { p: [0, -0.09, -0.03] }], [hop(r, 0.03, 0.034), V, { p: [0, -0.18, -0.03] }]].slice(0, i === 2 ? 2 : 1), chat) })), chat, { cung: 50, can: 8, gio: 0.24, nghi: 0.2 });
   return { ...K, mat: ganMat(k.dau, MAT), dai: [...duoiAo, toc, vai], bo: BO, cao: 1.98, khoiVuKhi: ki, luonNhin: true };
 }
-const dung = { hong: [0, -58, 0], nguc: [-4, 2, 0], dau: [2, 54, 0], dt: [-22, 26, 10], gt: [26, 0, 0], bt: [-4, 0, 0], dp: [14, -28, -12], gp: [22, 0, 0], bp: [-32, 0, 4], 'than.p': [0, -0.06, 0], vp: [-46, 54, -10], kp: [-36, 0, 0], tp: [62, 0, 0], vt: [36, 0, 34], kt: [-96, 0, 0] };
+const dung = theCam({ hong: [0, -58, 0], nguc: [-4, 2, 0], dau: [2, 54, 0], dt: [-22, 26, 10], gt: [26, 0, 0], bt: [-4, 0, 0], dp: [14, -28, -12], gp: [22, 0, 0], bp: [-32, 0, 4], 'than.p': [0, -0.06, 0], vp: [-46, 54, -10], kp: [-36, 0, 0], tp: [62, 0, 0], vt: [36, 0, 34], kt: [-96, 0, 0] }, { p: [-0.13, 1.06, 0.36], kiem: [2, 14], t: [0.2, 1.32, -0.34] }, { hongY: 0.84, lung: 0.16, vaiX: 0.225, vaiY: 0.29, tay: 0.28, cang: 0.26 });
 const K = kho(dung), { T } = K;
 const lao = T({ hong: [14, -66, 0], nguc: [8, 0, 0], dau: [-8, 64, 0], dt: [-74, 36, 6], gt: [52, 0, 0], bt: [10, 0, 0], dp: [48, -20, -8], gp: [8, 0, 0], bp: [-10, 0, 0], 'than.p': [0, -0.26, 0.34], vp: [-88, 66, 0], kp: [-2, 0, 0], tp: [88, 0, 0], vt: [54, 0, 50], kt: [-30, 0, 0] });
 const dam = [[0, dung], [0.7, T({ hong: [-6, -64, 0], nguc: [-8, 0, 0], dau: [4, 60, 0], ...CHAN.khuyu, vp: [-50, 40, -20], kp: [-104, 0, 0], tp: [74, 0, 0] }), 'ra'], [1, lao, 'giat'], [1.4, lao], [2, dung]];
