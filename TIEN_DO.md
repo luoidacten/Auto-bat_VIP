@@ -4,7 +4,7 @@ Bắt đầu 29/12/2026. Hết phiên giữa chừng thì đọc mục "Đang �
 Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_DAI.md`, `PHAN_UNG_TUONG.md`, `DO_HOA.md` mục 8.1.
 
 ## Đang ở đâu
-Bước 5 xong. Đang làm các việc người dùng nhắn thêm (mục dưới), rồi tới bước 6.
+**Bản đồ làm lại theo lời người dùng (29/12/2026), đè lên `BAN_DO_MOI.md`:** mỗi sân một đặc trưng, bố cục cố định, ngẫu nhiên chỉ là lối này hiệp này mở, hiệp sau bịt (`chan` trong `bando.js`). Tám sân cũ đã làm lại xong; đang dựng bảy sân mới ở `js/sim/sanmoi.js`, `js/view/sanmoi.js`, `js/sim/maymoi.js`, rồi tới bước 7.
 
 ## Kế hoạch
 | Bước | Việc | Xong khi | Trạng thái |
@@ -16,6 +16,7 @@ Bước 5 xong. Đang làm các việc người dùng nhắn thêm (mục dướ
 | 4 | Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh; máy chọn việc lớn, cách đổi đòn | Bài thử 6, 7, 8, 14 | ✅ |
 | 5 | Nguy hiểm mới của 8 sân cũ, từng sân một | Bài thử 9 và bài riêng từng sân | ✅ |
 | 5b | Người dùng nhắn thêm: sân rộng hơn, địa hình khó, một loại cây ✅; Ngụy Trang; sửa Elara, Lucy, Grimm, Zafir, Kestrel, Raven, Vector | Bài riêng cho từng món | ✅ |
+| 5c | Làm lại tám sân theo lời chê: Đấu Trường tường mọc chông; Rừng đánh đổ cây; Mê Cung hai vòng tường quay; Đảo mây sụp sau lưng; Đền rào điện đổi hình; Hỏa Sơn dung nham ngập, giành chỗ trên đá; Bến Cảng nấp sóng thần; Ngai chiếm Ấn gọi tượng chém | Bài riêng từng sân, biến thể nào cũng còn đường đi | ✅ |
 | 6 | Bảy sân mới: Đồi Gió, Đảo Rune, Đồng Cỏ Gvant, Con Tàu Lucas, Xưởng Cơ Khí, Học Viện, Đảo Latter | Bài thử 10–13, 15–17 | |
 | 7 | Tính cách và phản ứng 81 tướng | Bài thử của `PHAN_UNG_TUONG` | |
 
@@ -43,11 +44,14 @@ Lỗi đã sửa: ai chọn Sniper ở Miệng Hỏa Sơn thì hỏng trận (ha
 
 **Bước 5b, phần Ngụy Trang và bảy tướng (29/12/2026).** Luật ở `js/sim/nguytrang.js`: viền tím dưới chân là khoảng bị lộ, đỏ khi đã lộ; con mắt hiện trên đầu người đang bị kẻ ngụy trang lại gần; chấm than trên đầu kẻ ngụy trang khi bị thấy. Máy thấy con mắt thì đoán chỗ nấp quanh mình. Bài thử: `luat1-3`, `d18`, `san1-4`, `mang1-8` đạt; `cham.py` bảy tướng không lỗi; `ben.py` tám tướng có hình không lỗi.
 
+**Bước 5c (29/12/2026).** Bỏ hết món phụ của bản trước (cửa sập, hàng gai, lầy, băng tải nhỏ, sàn trơn, hoa nuốt, công tắc trăng, Lõi Lửa, cần cẩu, đá lở nằm lại, bệ bật, ngọc phù, cổng dịch chuyển ở các sân đấu); luật của thùng nổ, cổng, ngọc phù vẫn còn trong máy cho ai muốn đặt lại. Mỗi sân giờ chỉ có một luật, hai Cây Sức Mạnh và một Hoa Sinh Mệnh đặt cố định.
+Bài kiểm tra: `luat1` 164, `luat2` 160, `luat3` 177 + 1 (bài Số 7 đổi sang sân trống vì nó đo tướng chứ không đo sân), `d18` 66, `san1-4` 83, đều đạt. Máy đấu máy 6 trận mỗi sân: không lỗi, chạm mặt lần đầu 3,4–4,6 giây, không thấy nhau 13–20% hiệp. `tools/may/toansan.py` chụp toàn cảnh sân để soát bố cục.
+Chưa thử: Võ Đài trên sân mới, chạm trên điện thoại.
+
 ## Cần hỏi
 - Con mắt đặt trên đầu người đang bị lại gần, cả hai bên đều thấy. Tàng hình thật (không lộ khi lại gần) thì không có viền, không có mắt. Đúng ý không?
 - Vector bắn xuyên tường ở mọi lúc, không chỉ khi bật Radar.
 - Kestrel: một mũi Ngắm Bắn = 3 lần tổng ba mũi thường (324→360% SMVL).
-- Cần cẩu ở Bến Cảng thả vào địch đang thấy trong 9 đv; không thấy ai thì thả theo chỗ người chơi đang ngắm. Có đúng ý không?
-- Tượng Võ Thần ở Ngai chém dài 20 đv (tài liệu 14), vì 14 đv không với tới chỗ đặt Ấn.
+- Tượng Võ Thần ở Ngai chém dài 22 đv (tài liệu 14), vì 14 đv không với tới chỗ đặt Ấn.
 - Người ngồi xem mặc định thấy theo mắt phe xanh, bấm nút con mắt để xem cả sân. Có muốn mặc định là cả sân không?
 - `DO_HOA.md` ghi Arthur có thanh Vương Nộ thay mana, nhưng Arthur trong game (theo `DOT_17.md`) dùng mana và Xứng Đáng. Tôi giữ mana, đưa Xứng Đáng xuống hàng nội tại. Có cần đổi không?

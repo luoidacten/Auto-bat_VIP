@@ -2,7 +2,7 @@
 // Giáp mặt rồi thì máy riêng của từng tướng đánh; file này chỉ chen vào khi khuất mắt, khi rút, khi đuổi quá hạn và khi có việc đáng làm hơn đánh.
 import { DT } from './data.js';
 import { kc, goc, hyp, diem, lechGoc, xaDoan, kep, tiMau } from './toan.js';
-import { nemLoi } from './mayrieng.js';
+
 import { VIEC, DUOI, SOI, MO, VUNG, DO_TIM } from './triso.js';
 import { stTrong, voiThat } from './naodoi.js';
 import { uoc, xaTuong } from './ai.js';
@@ -98,7 +98,7 @@ export function nghiSuong(tran, T, u, m, d, that, y0, chonHuong) {
   const mat = q.viec === 'danh' && !thay, thayMoi = thay && !q.thayT; q.thayT = thay; if (t - q.nghiT >= V.nhip || mat || thayMoi) {
     q.nghiT = t; const ds = q.ds = chamViec(tran, T, u, m, q, h), cu = ds.find(x => x.k === q.viec), moi = ds[0]; if (!cu || thayMoi || (moi.k !== q.viec && moi.d > cu.d + V.doi && t - q.viecT >= V.giu)) { if (q.viec !== moi.k) { q.viec = moi.k; q.viecT = t; q.soi = null; q.duongP = null; q.nap = null; q.doi = false; } } q.o = ds.find(x => x.k === q.viec);
   }
-  q.tt = q.viec === 'do' && !thay && T.rong(h) < VUNG.hep ? 'truy' : TT[q.viec] || 'loi'; const k = q.viec, y = { ...y0 }; if (thay) giuCuoi(u, h.o, y); if (u.loiLua) nemLoi(tran, u, h, y);
+  q.tt = q.viec === 'do' && !thay && T.rong(h) < VUNG.hep ? 'truy' : TT[q.viec] || 'loi'; const k = q.viec, y = { ...y0 }; if (thay) giuCuoi(u, h.o, y);
   const mD = q.mD && q.mD.goc === m ? q.mD : (q.mD = Object.assign(Object.create(m), { goc: m, h: null, giuHuong: 0, luc: t })); mD.giuHuong -= t - mD.luc; mD.luc = t;
   if (tich) { const r = q.o?.lam?.(tran, T, u, mD, q, d, h, y, chonHuong, diToi); if (r) { y.mx = r.mx; y.mz = r.mz; } return y; } if (q.o?.lam) { const r = q.o.lam(tran, T, u, mD, q, d, h, y, chonHuong, diToi); if (r) return r; }
   if (k === 'rut') { const r = rut(tran, T, u, mD, q, d, h, chonHuong); if (y.chieu && u.gt.chieu[y.chieu]?.luotDi && Math.cos(lechGoc(Math.atan2(r.mx || 0, r.mz || 0), goc(u, h.thay ? h.o : T.diem(h)))) > 0.3) delete y.chieu; return { ...y, mx: 0, mz: 0, ...r }; }

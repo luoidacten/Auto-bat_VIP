@@ -6,7 +6,7 @@ const rnd = (() => { let s = 11; return () => (s = s * 16807 % 2147483647) / 214
 const SAC = {
   dao_thien_khong: { DA: 0xb9b6c9, MACH: 0x77759a, VANG: 0xd9b56a, DAT: 0x6d6890, sao: [0x8f8cb4, 0x5f86c9], cot: [0x9d9ab8, 0xcfccdc, 0xe2dfec], troi: 0x6f8cc9, may: [0x8fa6d8, 0xa9bbe6, 0xc6d3f2], la: [0x6fae7c, 0x84c08d], mep: 0xfff1c4 },
   mieng_hoa_son: { DA: 0x5e5560, MACH: 0x3a323f, VANG: 0xe0703a, DAT: 0x3f3440, sao: [0x4a3f4c, 0x9c4632], cot: [0x4c434f, 0x6a5f6b, 0x857886], troi: 0x5a2530, may: [0xb5402a, 0xe0702c, 0xf6a53e], la: [0x4a3d48, 0xe0702c], mep: 0xffb04a },
-  ben_cang_bao_to: { DA: 0x9a7f66, MACH: 0x5b4a44, VANG: 0xcdb98a, DAT: 0x4d4a5c, sao: [0x7d6552, 0x4f7f96], cot: [0x5b4a44, 0x86705c, 0xb39a7c], troi: 0x3b5470, may: [0x2f5a78, 0x3f7391, 0x6ba0b8], la: [0x7d6552, 0xb84a45], mep: 0xe8f2ff },
+  ben_cang_bao_to: { DA: 0x9a7f66, MACH: 0x5b4a44, VANG: 0xcdb98a, DAT: 0x4d4a5c, sao: [0x7d6552, 0x4f7f96], cot: [0x5b4a44, 0x86705c, 0xb39a7c], tuong: [0x8a4a34, 0xc9875a, 0x4a3a34], troi: 0x3b5470, may: [0x2f5a78, 0x3f7391, 0x6ba0b8], la: [0x7d6552, 0xb84a45], mep: 0xe8f2ff },
 };
 
 export function dungDao(scene, san) {
@@ -18,11 +18,13 @@ export function dungDao(scene, san) {
     ds.push([hop(w - 0.02, 0.5, h - 0.02, 0.03), doi(MACH, 1), { p: [x0 + w / 2 - cx, -0.31, z0 + h / 2 - cz] }]);
     for (let i = 0; i < w; i += 2) for (let j = 0; j < h; j += 2) { const a = Math.min(2, w - i), b = Math.min(2, h - j); ds.push([hop(a - 0.07, 0.14, b - 0.07, 0.05), doi(DA, 0.9 + rnd() * 0.12), { p: [x0 + i + a / 2 - cx, -0.07, z0 + j + b / 2 - cz] }]); }
   };
-  const [lw, lh] = nac[nac.length - 1]; o1(-lw, -lh, 2 * lw, 2 * lh, loi);
+  /** Sân hai đầu là tường ('doc'): mỗi mảng ở sát đầu sân mang theo khúc tường của mình, mảng rơi thì tường rơi theo */
+  const khucTuong = (ds, dau, z0, z1, cx = 0, cz = 0) => { if (san.vuc !== 'doc') return; const [T, M, D] = SC.tuong, n = Math.max(1, Math.round((z1 - z0) / 2.2)), l = (z1 - z0) / n; for (let i = 0; i < n; i++) { const z = z0 + (i + 0.5) * l - cz, x = dau * (san.w / 2 + 0.5) - cx, h = 1.35 + (i % 2) * 0.12; ds.push([hop(1, h, l - 0.05, 0.05), doi(T, 0.92 + rnd() * 0.16), { p: [x, h / 2, z] }], [hop(1.1, 0.16, l, 0.06), M, { p: [x, h + 0.04, z] }], [hop(1.08, 0.14, l - 0.02, 0.04), D, { p: [x, 0.3, z] }], [hop(1.08, 0.1, l - 0.02, 0.04), D, { p: [x, h * 0.66, z] }]); } };
+  const [lw, lh] = nac[nac.length - 1]; for (const s of [-1, 1]) khucTuong(loi, s, -lh, lh); o1(-lw, -lh, 2 * lw, 2 * lh, loi);
   loi.push([new THREE.ConeGeometry(4.6, 6, 9).rotateX(Math.PI), DAT, { p: [0, -3.5, 0], s: [lw / 4.6 * 0.95, 1, lh / 4.6 * 0.95], phang: true }]);
   tron(luoi(loi, chat, { vien: false })).receiveShadow = true;
   for (let n = 0; n < nac.length - 1; n++) {
-    const [W, H] = nac[n], [w, h] = nac[n + 1], them = (x, z, a, b) => { if (a < 0.1 || b < 0.1) return; const ds = [], cx = x + a / 2, cz = z + b / 2; o1(x, z, a, b, ds, cx, cz);
+    const [W, H] = nac[n], [w, h] = nac[n + 1], them = (x, z, a, b) => { if (a < 0.1 || b < 0.1) return; const ds = [], cx = x + a / 2, cz = z + b / 2; o1(x, z, a, b, ds, cx, cz); if (x <= -san.w / 2 + 0.01) khucTuong(ds, -1, z, z + b, cx, cz); if (x + a >= san.w / 2 - 0.01) khucTuong(ds, 1, z, z + b, cx, cz);
       for (let i = 0; i < Math.max(a, b) / 1.6; i++) { const r = 0.35 + rnd() * 0.4, cao = 0.8 + rnd() * 1.6; ds.push([new THREE.ConeGeometry(r, cao, 6).rotateX(Math.PI), doi(DAT, 0.85 + rnd() * 0.25), { p: [(rnd() - 0.5) * Math.max(0, a - 0.8), -0.5 - cao / 2, (rnd() - 0.5) * Math.max(0, b - 0.8)], phang: true }]); }
       const m = luoi(ds, chat, { vien: false }); m.receiveShadow = true; m.position.set(cx, 0, cz); g.add(m); manh.push({ m, n, cx, cz, roi: 0, q: rnd() * 6, tre: rnd() * 0.3 }); };
     const doan = (tu, den, f) => { const c = (tu + den) / 2; f(tu, c - tu); f(c, den - c); };        // chẻ đôi cho mỗi cạnh rơi thành hai mảng
@@ -58,7 +60,7 @@ export function dungDao(scene, san) {
       for (const b of bien) { b.m.position.x += b.v * dt; if (b.m.position.x > 30 + san.w / 2) b.m.position.x = -30 - san.w / 2; } nho.forEach((n, i) => { n.o.position.y = n.y + Math.sin(t * 0.6 + i * 2) * 0.3; });
       if (!tran) return; const { w, h } = tran.bien, S = tran.sapVo;
       if (w !== cuW || h !== cuH) { cuW = w; cuH = h; datKhung(dai, w, h, 0.09, 0.02); [[0, -h, 2 * w], [0, h, 2 * w], [-w, 0, 2 * h], [w, 0, 2 * h]].forEach(([x, z, l], i) => { rao[i].position.set(x, 0, z); rao[i].scale.x = l; }); }
-      const a = Math.max(0, Math.min(1, (LUAT.raoGiay - tran.t) / 0.6)); mRao.uniforms.a.value = a; mRao.uniforms.t.value = t; rao.forEach(r => { r.visible = a > 0; });
+      const a = Math.max(0, Math.min(1, (LUAT.raoGiay - tran.t) / 0.6)); mRao.uniforms.a.value = a; mRao.uniforms.t.value = t; rao.forEach((r, i) => { r.visible = a > 0 && (san.vuc !== 'doc' || i < 2); }); if (san.vuc === 'doc') dai[2].visible = dai[3].visible = false;
       nguy.forEach(n => { n.visible = !!S; }); if (S) { mNguy.opacity = 0.25 + 0.3 * (Math.sin(t * 16) > 0 ? 1 : 0); [[0, -(h + S.h) / 2, 2 * w, h - S.h], [0, (h + S.h) / 2, 2 * w, h - S.h], [-(w + S.w) / 2, 0, w - S.w, 2 * S.h], [(w + S.w) / 2, 0, w - S.w, 2 * S.h]].forEach(([x, z, p, q], i) => { nguy[i].position.set(x, 0.03, z); nguy[i].scale.set(Math.max(p, 0.001), 1, Math.max(q, 0.001)); }); }
       for (const m of manh) {
         const vo = m.n < tran.nacVo; if (!vo) { m.roi = 0; m.m.visible = true; const r = S && m.n === tran.nacVo ? 0.05 : 0; m.m.position.set(m.cx + Math.sin(t * 70 + m.q) * r, Math.sin(t * 53 + m.q) * r * 0.5, m.cz); m.m.rotation.set(0, 0, 0); continue; }

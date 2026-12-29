@@ -108,7 +108,7 @@ thu(() => {
   const g = dung('so7', { dx: 7, trau: 99999, dich: 'elara' }); bam(g, 'p', 0.4); bam(g, 's2', 0.4, { ngam: -Math.PI / 2 }); const m = g.d.mau; g.t.banTen(g.d, { loai: 's1', huong: -Math.PI / 2, toc: 20, dai: 14, rong: 0.2, st: 300 }); const s = chay(g.t, 1.2); bai('Số 7: lốc mảnh vỡ phản đạn về phía người bắn', co1(s, 'b7Phan') && g.d.mau < m);
 });
 thu(() => {
-  let doi = 0, dai = 0, day = [], loi = 0; for (let i = 0; i < 6; i++) { const t = new TranDau({ ben: [{ id: 'so7', cap: 9 }, { id: ['ryoma', 'valerius', 'zero'][i % 3], cap: 9 }], dieuKhien: [taoMay('kho'), taoMay('kho')], hat: 31 + i }); let l = null; while (!t.xong && t.t < 90) { t.suKien = []; t.buoc(); if (t.thay(t.tuong[0], t.tuong[1])) dai += 1 / 60; for (const e of t.suKien) { if (e.k === 'b7Doi' && e.u === 0) doi++; if (e.k === 'b7Day') l ??= t.t; } } if (l) day.push(l); }
+  let doi = 0, dai = 0, day = [], loi = 0; for (let i = 0; i < 6; i++) { const t = new TranDau({ ben: [{ id: 'so7', cap: 9 }, { id: ['ryoma', 'valerius', 'zero'][i % 3], cap: 9 }], dieuKhien: [taoMay('kho'), taoMay('kho')], hat: 31 + i, san: SD }); let l = null; while (!t.xong && t.t < 90) { t.suKien = []; t.buoc(); if (t.thay(t.tuong[0], t.tuong[1])) dai += 1 / 60; for (const e of t.suKien) { if (e.k === 'b7Doi' && e.u === 0) doi++; if (e.k === 'b7Day') l ??= t.t; } } if (l) day.push(l); }
   bai('Số 7: máy đổi vũ khí đều tay, đầy thanh Giải Phóng trong trận', doi / dai * 20 >= 3.5 && day.length >= 2 && !loi, `${(doi / dai * 20).toFixed(1)} lần mỗi 20 giây thấy địch, đầy lúc ${day.map(x => x.toFixed(0)).join(' ')}s`);
 });
 // Lucy

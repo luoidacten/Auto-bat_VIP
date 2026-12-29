@@ -24,13 +24,13 @@ export const LUAT = {
   daTu: 12, daMoi: 9, daBao: 1.2, daR: 1.25, daChoang: 0.5, daLech: 1.8,
 };
 
-import { tg, doi, SAN_GOC, SAN_THEM, PHONG } from './bando.js'; import { moRong } from './bandokho.js';                                  // số liệu 15 sân nằm ở bando.js
+import { tg, doi, SAN_GOC, SAN_THEM, PHONG, phongTo } from './bando.js';                                  // số liệu các sân nằm ở bando.js
 /** Tường cao rải thêm chuỗi cột nhỏ (`w` trỏ về bức tường) vào `cot`, để mọi luật về tầm nhìn và đường đạn chạy sẵn. Va chạm thì tính theo đoạn thẳng cho mượt */
 export function raiTuong(tuong) { return tuong.flatMap(w => { if (w.thap) return []; const L = w.nua - w.day * 0.4, n = Math.max(1, Math.ceil(2 * L / 0.42)); return Array.from({ length: n + 1 }, (_, i) => { const l = -L + 2 * L * i / n; return { x: w.x + w.dx * l, z: w.z + w.dz * l, r: w.day, w, l }; }); }); }
 const rai = s => { if (s.tuong) s.cot = [...s.cot.filter(c => !c.w), ...raiTuong(s.tuong)]; return s; };
 /** Các sân đang chơi được. Sân của SAN_THEM thêm vào đây khi đã có luật và hình */
 const DA_XONG = [];
-export const SAN = Object.fromEntries([...SAN_GOC, ...SAN_THEM.filter(s => DA_XONG.includes(s.id))].map(s => [s.id, rai(moRong(s))]));
+export const SAN = Object.fromEntries([...SAN_GOC, ...SAN_THEM.filter(s => DA_XONG.includes(s.id))].map(s => [s.id, rai({ ...s })]));
 export const SAN_DA = SAN.dau_truong_da;
 export { tg, doi };
 /** Thứ tự sân của một trận: `dau` là sân mở màn (người chơi chọn, không có thì bốc), mỗi hiệp sau sang một sân khác, hết danh sách thì quay vòng. Còn chọn được thì sân có vực và sân có tường xen kẽ nhau */
@@ -39,11 +39,8 @@ export function xepSan(rnd, { dau = null, cam = [], voDai = false } = {}) {
   while (con.length) { const hop = r.length ? con.filter(k => !!SAN[k].vuc !== !!SAN[r.at(-1)].vuc) : con, D = hop.length ? hop : con, k = D[Math.floor(rnd() * D.length)]; con.splice(con.indexOf(k), 1); r.push(k); }
   return r.map(k => voDai ? sanVoDai(SAN[k]) : SAN[k]);
 }
-/** Sân Solo phóng to cho Võ Đài: vị trí và chiều dài tường nhân PHONG; cột, bụi, vật thể, vùng nguy hiểm giữ nguyên cỡ. Mỗi bên hai người đứng ở z ±1,5 quanh chỗ cũ */
-export function sanVoDai(s) {
-  if (s.voDai) return s; const k = PHONG, Q = ds => ds?.map(([x, z, ...q]) => [x * k, z * k, ...q]), P = o => ({ ...o, x: o.x * k, z: o.z * k }), [[x0, z0], [x1, z1]] = s.xuatPhat.map(p => p.map(v => v * k));
-  return rai({ ...s, w: s.w * k, h: s.h * k, voDai: true, phong: k, cot: s.cot.filter(c => !c.w).map(P), tuong: s.tuong?.map(w => ({ ...P(w), nua: w.nua * k })), thung: Q(s.thung), cong: Q(s.cong), phu: Q(s.phu), may: s.may?.map(P), bui: s.bui?.map(P), lay: s.lay?.map(P), tron: s.tron?.map(P), gai: s.gai?.map(w => ({ ...P(w), nua: w.nua * k })), dong: s.dong?.map(w => ({ ...P(w), nua: w.nua * k })), bang: s.bang?.map(b => ({ ...P(b), nua: b.nua * k })), mon: s.mon && Object.fromEntries(Object.entries(s.mon).map(([m, ds]) => [m, Q(ds)])), voCo: s.voCo?.map(p => p.map(v => v * k)), ho: s.ho && { ...s.ho, r: s.ho.r + 1, rong: s.ho.rong.map(r => r + 1) }, xuatPhat: [[x0, z0 - 1.5], [x1, z1 - 1.5], [x0, z0 + 1.5], [x1, z1 + 1.5]] });
-}
+/** Sân Solo phóng to cho Võ Đài (PHONG). Mỗi bên hai người đứng ở z ±1,5 quanh chỗ cũ */
+export function sanVoDai(s) { if (s.voDai) return s; const r = phongTo(s, PHONG), [[x0, z0], [x1, z1]] = r.xuatPhat; return rai({ ...r, voDai: true, phong: PHONG, xuatPhat: [[x0, z0 - 1.5], [x1, z1 - 1.5], [x0, z0 + 1.5], [x1, z1 + 1.5]] }); }
 
 // chiso: [cấp 1, tăng mỗi cấp]; tocDanh tăng theo %
 // chiêu: kieu là cách chạy trong sim.js; hoi, st là mảng theo cấp chiêu

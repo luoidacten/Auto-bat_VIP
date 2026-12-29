@@ -11,11 +11,12 @@ const SAC = {
 const mu = (m, k) => new THREE.Color(m).multiplyScalar(k), doi = m => mu(m, 0.92 + Math.random() * 0.16);
 /** Các khối của một bức tường nằm dọc trục x, tâm ở gốc */
 function khoiTuong(w, S) {
-  const D = [], L = 2 * w.nua + 2 * w.day * 0.7, r = 2 * w.day;
-  if (S.kieu === 'go' && w.thap) {                                                // thân cây đổ
+  const D = [], L = 2 * w.nua + 2 * w.day * 0.7; let r = 2 * w.day;
+  if (S.kieu === 'go' && (w.thap || w.thanCay)) { if (w.thanCay) r *= 1.7;                       // thân cây đổ
     D.push([tru(r * 0.52, r * 0.62, L, 12), S.than, { p: [0, r * 0.5, 0], r: [0, 0, Math.PI / 2] }], [tru(r * 0.44, r * 0.44, L + 0.03, 12), S.mat, { p: [0, r * 0.5, 0], r: [0, 0, Math.PI / 2] }], [tru(r * 0.25, r * 0.25, L + 0.05, 10), mu(S.mat, 0.8), { p: [0, r * 0.5, 0], r: [0, 0, Math.PI / 2] }]);
     for (let i = 0; i < 5; i++) D.push([cau(0.17, 8, 6), i % 2 ? S.vet : 0x5f8453, { p: [kh(-w.nua, w.nua), r * 0.98, kh(-0.1, 0.1)], s: [kh(1, 1.9), 0.4, 0.9] }]); D.push([tru(0.05, 0.08, 0.4, 6), S.than, { p: [w.nua * 0.5, r * 1.1, 0.05], r: [0.3, 0, -0.5] }]); return D;
   }
+  if (w.chanLoi && S.kieu !== 'thung') return raoChan(w, S);
   const cao = w.thap ? 0.42 : w.xoay ? 1.7 : 1.2, n = Math.max(2, Math.round(L / (S.kieu === 'thung' ? 1.05 : 0.8))), b = L / n;
   for (let i = 0; i < n; i++) {
     const x = -L / 2 + b * (i + 0.5), h = cao + (w.nut ? kh(-0.22, 0.05) : kh(-0.04, 0.04));
@@ -26,6 +27,12 @@ function khoiTuong(w, S) {
   if (!w.thap && S.kieu !== 'thung' && !w.nut) for (const s of [-1, 1]) D.push([hop(0.34, cao + 0.34, r + 0.2, 0.08), mu(S.than, 0.86), { p: [s * (L / 2 - 0.1), (cao + 0.34) / 2, 0] }], [tien([[0, 0], [0.24, 0], [0.3, 0.14], [0, 0.3]], 6), S.vet, { p: [s * (L / 2 - 0.1), cao + 0.36, 0] }]);
   if (w.xoay) D.push([tru(0.46, 0.56, cao + 0.5, 10), mu(S.than, 0.8), { p: [0, (cao + 0.5) / 2, 0] }], [cau(0.34, 14, 10), S.vet, { p: [0, cao + 0.72, 0] }], [new THREE.TorusGeometry(0.46, 0.06, 6, 22), S.mat, { p: [0, cao + 0.72, 0], r: [1.2, 0, 0] }]);
   return D;
+}
+/** Rào chặn lối (biến thể của hiệp): cọc gỗ vót nhọn bó đai sắt, nhìn khác hẳn tường đá để biết "hiệp này lối này bị bịt" */
+function raoChan(w, S) {
+  const D = [], n = Math.round(w.nua * 2 / 0.36), G = [0x8a6242, 0x77523a, 0x9a7150]; for (let i = 0; i < n; i++) { const x = -w.nua + 0.18 + i * (w.nua * 2 - 0.36) / (n - 1), h = 1.35 + (i % 3) * 0.09; D.push([tru(0.16, 0.17, h, 8), G[i % 3], { p: [x, h / 2, 0] }], [non(0.16, 0.36, 8), 0xc9a878, { p: [x, h + 0.17, 0] }]); }
+  for (const y of [0.42, 1.05]) for (const s of [-1, 1]) D.push([hop(w.nua * 2 + 0.1, 0.13, 0.07, 0.02), 0x3a3e49, { p: [0, y, s * 0.19] }]); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) D.push([cau(0.045, 6, 5), 0x9aa5b4, { p: [-w.nua + 0.3 + i * (w.nua * 2 - 0.6) / 4, i % 2 ? 0.42 : 1.05, s * 0.24] }]);
+  for (const s of [-1, 1]) D.push([hop(w.nua * 1.5, 0.15, 0.09, 0.02), 0x5a3f2c, { p: [0, 0.74, s * 0.2], r: [0, 0, s * 0.42 / Math.max(1, w.nua * 0.6)] }]); return D;
 }
 /** Vết nứt chạy hai mặt tường, càng trúng đòn càng nhiều */
 function vetNut(w, muc) { const D = []; for (const s of [-1, 1]) for (let i = 0; i < 2 + muc * 2; i++) { let x = kh(-w.nua, w.nua), y = kh(0.75, 1.05); for (let j = 0; j < 4; j++) { const a = kh(-0.6, 0.6), l = kh(0.14, 0.28); D.push([hop(0.035 + muc * 0.012, l + 0.04, 0.02, 0.1), 0x17141f, { p: [x + Math.sin(a) * l / 2, y - Math.cos(a) * l / 2, s * (w.day + 0.012)], r: [0, 0, a] }]); x += Math.sin(a) * l; y -= Math.cos(a) * l; } } return D; }
@@ -47,10 +54,13 @@ export const VAT_DIA = {
 
 export class DiaHinhVe {
   constructor(scene, he) { this.s = scene; this.he = he; this.t = 0; this.tuong = []; this.cong = []; this.phu = new Map(); }
-  xoa() { for (const o of [...this.tuong.map(q => q.g), ...this.cong.map(q => q.g), ...this.phu.values()]) { this.s.remove(o); thaHinh(o); } this.tuong = []; this.cong = []; this.phu.clear(); }
+  xoa() { for (const o of [...this.tuong.map(q => q.g), ...this.cong.map(q => q.g), ...this.phu.values(), ...(this.loi || [])]) { this.s.remove(o); thaHinh(o); } this.tuong = []; this.cong = []; this.loi = []; this.phu.clear(); }
   dung(tran) {
     this.xoa(); const S = this.S = SAC[tran.san.id] || SAC.dau_truong_da;
     this.tuong = (tran.san.tuong || []).filter(w => !w.cua).map(w => { const m = toon({ theoDinh: true }), g = new THREE.Group(), o = luoi(khoiTuong(w, S), m); g.add(o); const q = { w, g, o, m, mo: 1, con: w.con, rung: 0, nut: null }; if (w.nut) { q.nut = luoi(vetNut(w, 0), m, { vien: false, bong: false }); g.add(q.nut); } g.position.set(w.x, 0, w.z); this.s.add(g); return q; });
+    // mỗi lối có thể bị bịt đều có hai trụ đèn: xanh là hiệp này đi được, đỏ là đã bịt. Bến Cảng thì là ô sơn vàng để thùng, Rừng thì để trơn
+    if (S.kieu !== 'go') for (const c of tran.san.chan || []) for (const w of c.ds || []) { const dong = tran.san.bt === c, g = new THREE.Group(), m = dong ? 0xff5a4a : 0x7ff08a; if (S.kieu === 'thung') { const n = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.45, depthWrite: false })); for (const [x, z, a, b] of [[0, -0.6, w.nua * 2 + 0.6, 0.1], [0, 0.6, w.nua * 2 + 0.6, 0.1], [-w.nua - 0.25, 0, 0.1, 1.2], [w.nua + 0.25, 0, 0.1, 1.2]]) { const q = new THREE.Mesh(n.geometry, n.material); q.position.set(x, 0.02, z); q.scale.set(a, 1, b); g.add(q); } }
+      else for (const s of [-1, 1]) { const o = luoi([[hop(0.42, 0.16, 0.42, 0.04), mu(S.than, 0.75), { p: [0, 0.08, 0] }], [tru(0.1, 0.13, 0.75, 8), S.than, { p: [0, 0.5, 0] }], [hop(0.3, 0.09, 0.3, 0.02), S.mat, { p: [0, 0.9, 0] }]], toon({ theoDinh: true })), d = new THREE.Mesh(cau(0.12, 10, 8), sang(m)), h = nhan('tia', m, 0.9, 0.5); d.position.y = h.position.y = 1.03; o.add(d, h); o.position.x = s * (w.nua + 0.12); g.add(o); } g.position.set(w.x, 0, w.z); g.rotation.y = -Math.atan2(w.dz, w.dx); this.s.add(g); this.loi.push(g); }
     this.cong = (tran.dia?.cong || []).map((c, i) => { const mau = i ? 0xff8ae0 : 0x5ad8ff, g = new THREE.Group(), s = xoay(mau), d = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), s), dung = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.3), s), D = []; d.rotation.x = -Math.PI / 2; d.position.y = 0.05; dung.position.set(0, 1.25, -0.15); for (let j = 0; j < 14; j++) { const a = j / 14 * 6.283; D.push([hop(0.27, 0.34, 0.22, 0.1), j % 2 ? S.mat : S.than, { p: [Math.cos(a) * 0.95, 1.25 + Math.sin(a) * 1.25, -0.15], r: [0, 0, a] }]); } D.push([cau(0.13, 10, 8), mau, { p: [0, 2.62, -0.15] }]); g.add(d, dung, luoi(D, toon({ theoDinh: true }))); g.position.set(c.x, 0, c.z); this.s.add(g); return { g, s, c }; });
   }
   capNhat(tran, hinh, dt) {
@@ -58,8 +68,8 @@ export class DiaHinhVe {
     for (const q of this.tuong) {
       const w = q.w; q.g.rotation.y = -Math.atan2(w.dz, w.dx); if (w.vo) { q.g.visible = false; continue; }
       if (w.nut && q.con !== w.con) { q.con = w.con; q.rung = 0.25; q.g.remove(q.nut); thaHinh(q.nut); q.nut = luoi(vetNut(w, w.nut - w.con), q.m, { vien: false, bong: false }); q.g.add(q.nut); }
-      q.rung = Math.max(0, q.rung - dt); q.g.position.x = w.x + (q.rung ? Math.sin(t * 70) * 0.05 : 0);
-      if (w.thap) continue; const che = tran.nhinXuyen > tran.t || hinh.some(u => { const s = Math.max(-w.nua, Math.min(w.nua, (u.x - w.x) * w.dx + (u.z - w.z) * w.dz)), z = w.z + w.dz * s; return z > u.z && z - u.z < 2 && Math.abs(w.x + w.dx * s - u.x) < 0.7; });
+      q.rung = Math.max(0, q.rung - dt); q.g.position.x = w.x + (q.rung ? Math.sin(t * 70) * 0.05 : 0); q.g.position.z = w.z;
+      if (w.thap) continue; const che = hinh.some(u => { const s = Math.max(-w.nua, Math.min(w.nua, (u.x - w.x) * w.dx + (u.z - w.z) * w.dz)), z = w.z + w.dz * s; return z > u.z && z - u.z < 2 && Math.abs(w.x + w.dx * s - u.x) < 0.7; });
       q.mo += ((che ? 0.34 : 1) - q.mo) * (1 - Math.exp(-10 * dt)); const trong = q.mo < 0.98; if (q.m.transparent !== trong) { q.m.transparent = trong; q.m.needsUpdate = true; q.o.children[0].visible = !trong; } q.m.opacity = trong ? q.mo : 1;
     }
     for (const q of this.cong) { q.s.uniforms.t.value = t; const ngoai = Math.abs(q.c.x) > tran.bien.w || Math.abs(q.c.z) > tran.bien.h; q.g.visible = !ngoai; if (!ngoai && Math.random() < dt * 5) this.he.hinh('sao4', q.s.uniforms.m.value.getHex(), q.c.x + kh(-0.7, 0.7), kh(0.3, 2.2), q.c.z, 0.4, { song: 0.5, no: 0.5 }); }

@@ -126,7 +126,7 @@ export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, t
     if (v) { s -= hyp(v.x - p.x, v.z - p.z) * 1.2; p.x = v.x; p.z = v.z; }
     s -= toi ? kc(p, toi) * 1.1 : Math.abs(kc(p, d) - cuLy) * 1.1;
     if (vuc) {                                                                   // giữ khoảng cách với mép lớn hơn quãng đẩy của địch, trừ khi địch hết chiêu đẩy
-      const l = vuc === 'nua' ? Math.min(H - p.z, p.z > 0 ? W - Math.abs(p.x) : 99) : Math.min(W - Math.abs(p.x), H - Math.abs(p.z)), can = tran.lap.length && tran.trenLap({ x: p.x, z: p.z, phe: u.phe }, 0.6) ? 0 : Math.min(dayDuoc ? MEP.giu : MEP.sat, H * 0.45); if (l < can) s -= (can - l) * MEP.nang; if (l < 0.35 && can) s -= 2 + (0.35 - l) * 6;
+      const K = tran.rieng?.coKeo ? tran.rieng.keo(p) : null, px = K ? p.x + K.x * 0.8 : p.x, pz = K ? p.z + K.z * 0.8 : p.z, l = vuc === 'nua' ? Math.min(H - pz, pz > 0 ? W - Math.abs(px) : 99) : vuc === 'doc' ? H - Math.abs(pz) : Math.min(W - Math.abs(px), H - Math.abs(pz)), can = tran.lap.length && tran.trenLap({ x: p.x, z: p.z, phe: u.phe }, 0.6) ? 0 : Math.min(dayDuoc ? MEP.giu : MEP.sat, H * 0.45); if (l < can) s -= (can - l) * MEP.nang; if (l < 0.35 && can) s -= 2 + (0.35 - l) * 6;
       for (const q of tran.may) if (!q.hoi && kc(p, q) < 1.3) s -= vong && kc(u, d) < MEP.maySo ? -MEP.mayVao : MEP.mayNe;        // bệ mây: bị dí thì nhảy vào, không thì tránh
     }
     if (tran.ho.length && !u.vq && !coi) for (const q of tran.ho) if (q.mo) { const l = kc(p, q) - q.r, can = dayDuoc ? MEP.giu : MEP.sat; if (l < can) s -= (can - l) * MEP.nang; if (l < 0.4) s -= 2 + (0.4 - l) * 6; }                       // lỗ thủng trên sàn cũng là vực

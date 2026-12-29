@@ -22,7 +22,7 @@ export class Tri {
     for (let j = 0; j < this.mz; j++) for (let i = 0; i < this.mx; i++) {
       const c = j * this.mx + i, p = { x: this.ox + (i + 0.5) / 2, z: this.oz + (j + 0.5) / 2, r: 0.5, ben: this.phe }, v = tr.chamVat(p); L[c] = v && hyp(v.x - p.x, v.z - p.z) > 0.12 ? 1 : 0; if (!L[c]) D[(j >> 1) * this.nx + (i >> 1)] = 1;
       let g = 0; for (const w of W) for (const s of [-1, 1]) { const k = hyp(p.x - w.x - w.dx * w.nua * s, p.z - w.z - w.dz * w.nua * s); if (k < 2.4) g = Math.max(g, 2.2 - k * 0.75); }                       // mở góc rộng: đi sát đầu tường thì đắt
-      if (vuc) { const l = Math.min(tr.san.w / 2 - Math.abs(p.x), tr.san.h / 2 - Math.abs(p.z)); if (l < 2) g += (2 - l) * 0.8; } const S = tr.san; if (S.gai) for (const w of S.gai) if (xaDoan(p, w.x - w.dx * w.nua, w.z - w.dz * w.nua, w.x + w.dx * w.nua, w.z + w.dz * w.nua) < 0.8) g += 6; if (S.lay) for (const q of S.lay) if (kc(p, q) < q.r) g += 0.9; G[c] = Math.max(0, g);
+      if (vuc) { const l = Math.min(vuc === 'doc' ? 99 : tr.san.w / 2 - Math.abs(p.x), tr.san.h / 2 - Math.abs(p.z)); if (l < 2) g += (2 - l) * 0.8; } G[c] = Math.max(0, g);
     }
   }
   /** Phe mình có đang nhìn rõ ô c không. Bụi thì phải ở cùng bụi, lại gần 2,2 đv hoặc có đèn soi */
