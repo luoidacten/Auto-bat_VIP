@@ -1,5 +1,7 @@
 # Ý tưởng các đợt tiếp theo (29/12/2026), chờ bạn duyệt
 
+**Sửa ngày 30/12/2026 theo lời bạn:** luật mốc 6 và 12 (C1), Ryoma mốc 6 ô 2 và mốc 12 ô 1, cả hàng 12 của Elara (C3), viết lại toàn bộ Bản Ngọc theo chủ đề (Đợt D).
+
 Chưa có dòng nào trong đây được làm. Bạn sửa thẳng vào file hoặc nhắn lại "đợt A được, đợt C đổi chỗ này". Câu tôi cần bạn trả lời nằm ở cuối.
 
 | Đợt | Việc | Vì sao xếp ở đây |
@@ -84,17 +86,29 @@ Nhờ vậy có lựa chọn thật: hiệp 2 mua ngay món thường, hay nhị
 Tôi đếm thử theo câu mô tả: khoảng **7 trong 10** lựa chọn hiện nay chỉ đổi một con số ("tầm +20%", "hồi nhanh hơn 1,5 giây"). Vì vậy chúng nhạt.
 
 ### C1. Luật mới
-| Mốc | Loại được phép | Việc của mốc |
-|---|---|---|
-| **3** | Nội tại | **Chọn lối chơi cho cả trận.** Ba lựa chọn là ba kiểu đánh khác hẳn |
-| **6** | Biến đổi | **Thay hẳn một chiêu** hoặc đổi cách chiêu hoạt động |
-| **9** | Chỉ số, hoặc đổi nhỏ | Làm mạnh thứ đã chọn ở 3 và 6 |
-| **12** | Biến đổi | **Thay đổi lớn nhất**, thường ở chiêu cuối |
-| **15** | Chỉ số | Mốc mới, chọn trước hiệp 5. Nay chưa có |
+| Mốc | Việc của mốc |
+|---|---|
+| **3** | **Chọn lối chơi.** Ba lựa chọn là ba kiểu đánh khác nhau, thường là nội tại |
+| **6** | **Làm một chiêu đang có thấy mới và mạnh hơn** |
+| **9** | Chỉ số hoặc đổi nhỏ, làm mạnh thứ đã chọn ở 3 và 6 |
+| **12** | Như mốc 6 nhưng **rõ và mạnh nhất**, thường quanh chiêu cuối hoặc cả combo |
+| **15** | Chỉ số. Mốc mới, chọn trước hiệp 5, nay chưa có |
+
+**Mốc 6 và 12 không bắt buộc phải ra chiêu mới.** Có bốn cách, xếp theo thứ tự nên nghĩ tới trước:
+1. **Thêm nội tại cho chiêu cũ:** chiêu vẫn bấm như vậy, nhưng trúng đúng lúc, đúng người thì có thêm chuyện xảy ra.
+2. **Làm chiêu cũ dễ dùng hơn:** nối vào chiêu khác mượt hơn, kéo nhanh hơn, dễ trúng hơn.
+3. **Nâng cấp chiêu cũ:** to hơn, đau hơn, và nhìn phải thấy khác.
+4. **Đổi hẳn chiêu:** chỉ khi chiêu mới vẫn nối được với các chiêu còn lại.
+
+**Một nhánh phải qua đủ bốn câu này mới được nhận:**
+- Vào trận có **thấy khác ngay** không, hay chỉ là con số?
+- Có **nối combo** được với các chiêu khác, và có lúc bấm đúng lúc thì sướng tay không?
+- Nhìn vào còn nhận ra **đúng tướng đó** không?
+- Có **trùng tướng nào** không? Chỉ được giống khi cốt truyện có liên quan (cha con, thầy trò, cùng tông môn).
 
 ### C2. Nhìn là biết hợp
-- Màu và biểu tượng riêng: **Chỉ số** xanh dương, **Nội tại** tím, **Biến đổi** cam viền sáng.
-- Thẻ Biến đổi vẽ **ô chiêu cũ → ô chiêu mới**.
+- Màu và biểu tượng riêng: **Chỉ số** xanh dương, **Nội tại** tím, **Nâng cấp chiêu** vàng, **Đổi chiêu** cam viền sáng.
+- Thẻ Đổi chiêu vẽ **ô chiêu cũ → ô chiêu mới**. Thẻ Nâng cấp vẽ ô chiêu cũ có viền sáng và dòng combo gợi ý, ví dụ "S3 → S2".
 - Dưới thẻ có tối đa ba nhãn: *Dồn*, *Bền*, *Rỉa*, *Kéo dài*, *Khống chế*, *Bầy đàn*.
 - Dấu **"👍 Hợp"** hiện khi thẻ ăn với nhánh, ngọc hoặc đồ đang có, kèm lý do ngắn: "Hợp vì bạn đã chọn Hai Kíp Lái". Có dấu "Khắc địch này" khi hợp để đánh đối thủ trước mặt.
 
@@ -104,37 +118,55 @@ Tôi đếm thử theo câu mô tả: khoảng **7 trong 10** lựa chọn hiệ
 | Mốc | Lựa chọn 1 | Lựa chọn 2 | Lựa chọn 3 |
 |---|---|---|---|
 | 3 Nội tại | **Công Trường:** đứng trong tầm ụ súng thì cả hai bắn nhanh hơn | **Xe Đồ Nghề:** ụ súng mọc bánh, lăn theo Roxie | **Phế Liệu:** ụ vỡ thì nổ và rơi gấp đôi bánh răng |
-| 6 Biến đổi | S1 thành **Ụ Phun Lửa**, tầm ngắn, quét quạt | S2 thành **Boom Dính**, ném rồi bấm nổ lúc nào cũng được | S3 thành **Móc Cẩu**, bắn dây kéo mình tới ụ súng |
+| 6 | S1 thành **Ụ Phun Lửa**, tầm ngắn, quét quạt | S2 thành **Boom Dính**, ném rồi bấm nổ lúc nào cũng được | S3 thành **Móc Cẩu**, bắn dây kéo mình tới ụ súng |
 | 9 | +25% máu ụ | Giữ tối đa 14 bánh răng | Robot +15% máu |
-| 12 Biến đổi | **Thiết Vệ Tự Hành:** T-Zero tự đi, tự đánh bên cạnh, Roxie vẫn ở ngoài với bộ chiêu cũ. Yếu hơn 35% so với tự lái | **Hai Kíp Lái:** đang trong Thiết Vệ, bấm chiêu phụ để đổi qua lại giữa bộ chiêu robot và bộ chiêu Roxie | **Quá Tải:** như hiện nay, mở thêm hai mốc nâng cấp cuối của T-Zero |
+| 12 | **Thiết Vệ Tự Hành:** T-Zero tự đi, tự đánh bên cạnh, Roxie vẫn ở ngoài với bộ chiêu cũ. Yếu hơn 35% so với tự lái | **Hai Kíp Lái:** đang trong Thiết Vệ, bấm chiêu phụ để đổi qua lại giữa bộ chiêu robot và bộ chiêu Roxie | **Quá Tải:** như hiện nay, mở thêm hai mốc nâng cấp cuối của T-Zero |
 | 15 | SMPT | Máu cho máy | Tăng tốc chiêu |
 
 **Ryoma**
 | Mốc | Lựa chọn 1 | Lựa chọn 2 | Lựa chọn 3 |
 |---|---|---|---|
 | 3 Nội tại | **Một Nhát:** không đánh 3 giây thì đòn kế rất đau | **Liên Hoàn:** trúng ba chiêu khác nhau liên tiếp thì hồi một chiêu | **Thủ Thế:** đứng yên 0,5 giây thì đỡ và chém trả đòn thường kế |
-| 6 Biến đổi | Đột Thích thành **Cư Hợp**, tụ rồi chém xuyên 7 đv | Thuấn Bộ để lại **tàn ảnh**, bấm lại để đổi chỗ | Kiếm Khí thành **Vòng Gió**, xoay quanh người, chặn đạn |
+| 6 | Đột Thích thành **Cư Hợp**, tụ rồi chém xuyên 7 đv | **Đúng Nhịp** *(nội tại cho combo)* | Kiếm Khí thành **Vòng Gió**, xoay quanh người, chặn đạn |
 | 9 | Hồi Thuấn Bộ | Tầm Nhất Đao | Combo giảm hồi chiêu cuối |
-| 12 Biến đổi | Vô Ảnh Trảm thành **Quyết Đấu**, chỉ hai người trong vòng, không ai ra được 4 giây | Vô Ảnh Trảm **chia thành 3 lượt** bấm riêng | **Song Kiếm:** 8 giây mọi chiêu lặp thêm một nhát bóng |
+| 12 | **Nhất Bút Tam Họa** *(nội tại cho combo)* | Vô Ảnh Trảm **chia thành 3 lượt** bấm riêng | **Song Kiếm:** 8 giây mọi chiêu lặp thêm một nhát bóng |
 | 15 | SMVL | Xuyên giáp | Máu |
+
+*Hồn của Ryoma:* tay liên tục nối hai chiêu thành một nhát lớn, nét mực, khăn đỏ. Hai ô mới giữ nguyên cả bộ chiêu, chỉ thưởng cho người múa giỏi:
+- **Đúng Nhịp (6):** chiêu trúng địch thì khăn đỏ và viền nút chiêu **lóe sáng 0,3 giây**. Bấm chiêu nối đúng lúc lóe thì combo ra bản **chuẩn nhịp**: đau hơn 35%, sinh 2 Kiếm Khí thay vì 1, nét mực dày gấp đôi, có tiếng kiếm ngân. Bấm lệch thì combo vẫn ra như thường, không bị phạt.
+- **Nhất Bút Tam Họa (12):** Nhất Đao, Đột Thích, Thuấn Bộ để lại vệt mực trên sàn 2 giây. Ra combo xong mà trúng tiếp bằng **loại chiêu thứ ba chưa dùng** thì mọi vệt mực cùng rực đỏ và chém lại một lần, 60% sát thương, ai còn đứng trên vệt là trúng. Ví dụ: Thuấn Bộ lướt qua → Nhất Đao → Đột Thích để chốt. Múa đúng thứ tự và giữ địch trên vệt mới ăn đủ.
+- Hai ô cộng được với nhau: chốt đúng nhịp thì vệt mực cũng ra bản chuẩn nhịp.
 
 **Elara**
 | Mốc | Lựa chọn 1 | Lựa chọn 2 | Lựa chọn 3 |
 |---|---|---|---|
 | 3 Nội tại | **Thợ Săn:** địch đang chạy trốn chịu thêm sát thương | **Bắn Tỉa:** càng xa càng đau, đứng gần thì yếu đi | **Vũ Điệu:** né hay lướt xong thì bắn ba mũi liền |
-| 6 Biến đổi | Kéo Căng Dây thành **Mũi Tên Dây Leo**, trói thay vì xuyên | Liên Xạ thành **Mưa Tên**, rơi vào vùng chọn | Tên Hình Nón thành **Bẫy Gai** đặt xuống đất |
+| 6 | Kéo Căng Dây thành **Mũi Tên Dây Leo**, trói thay vì xuyên | Liên Xạ thành **Mưa Tên**, rơi vào vùng chọn | Tên Hình Nón thành **Bẫy Gai** đặt xuống đất |
 | 9 | Tầm đánh | Hồi Liên Xạ | Tốc chạy |
-| 12 Biến đổi | Thần Tiễn **lái được** giữa đường bay | Thần Tiễn thành **Rừng Cổ**, vùng cây chặn tầm nhìn, đứng trong đó thì tàng hình | Thần Tiễn chia **ba mũi nhỏ**, giữ được để bắn dần |
+| 12 | **Sao Đã Chọn** *(nội tại cho Thần Tiễn)* | **Lùi Là Để Bắn** *(Kéo Căng Dây dễ dùng hơn)* | **Mũi Tên Của Percy** *(nâng Nhắm Chuẩn)* |
 | 15 | Tốc đánh | Chí mạng | Máu |
+
+*Hồn của Elara:* cung thủ sao băng, giữ khoảng cách, nhắm đúng một người rồi bắn. Ba ô mới là ba cách dùng đúng bộ chiêu đang có:
+- **Sao Đã Chọn:** Thần Tiễn trúng kẻ **đang bị Nhắm Chuẩn** thì luôn được tính như đã bay hết quãng xa nhất: đủ +40% sát thương, choáng đủ 1,25 giây, dù bắn sát mặt. Một ngôi sao rơi theo mũi tên xuống đúng người đó. Combo: Liên Xạ → Thần Tiễn.
+- **Lùi Là Để Bắn:** Sao Băng Lùi vừa đáp mà bấm Kéo Căng Dây trong 1,2 giây thì dây **đã kéo sẵn một nửa**; cú lùi trúng ai thì kéo đầy ngay. Kẻ lao vào bị trả một mũi xuyên tường, đẩy 2 đv. Combo: Sao Băng Lùi → Kéo Căng Dây.
+- **Mũi Tên Của Percy:** Percy là cha của Lucy và Aria, biến mất đã trăm năm. Túi tên nỏ Percy để lại là chi tiết tôi thêm. Cứ đòn thường **thứ ba** lên kẻ bị Nhắm Chuẩn thì bắn kèm một mũi tên nỏ ghim lại trên người; đủ 3 mũi thì nổ, làm chậm và gia hạn Nhắm Chuẩn. Đây là chỗ cố ý giống tên ghim của Percy. Gặp Percy trong trận thì có câu thoại riêng.
 
 **Valerius**
 | Mốc | Lựa chọn 1 | Lựa chọn 2 | Lựa chọn 3 |
 |---|---|---|---|
 | 3 Nội tại | **Tường Đồng:** đỡ đòn tích lực, đủ thì đòn kế hất bay | **Đấu Sĩ:** càng ít máu đánh càng nhanh | **Người Gác:** đứng gần tường, cột thì cứng hơn |
-| 6 Biến đổi | Chém Vòng Cung thành **Húc Khiên** lao tới | Đâm Thẳng thành **Ném Khiên**, bay đi rồi quay về | Khiên Chắn thành **Dựng Tường Khiên** đứng lại trên sân |
+| 6 | Chém Vòng Cung thành **Húc Khiên** lao tới | Đâm Thẳng thành **Ném Khiên**, bay đi rồi quay về | Khiên Chắn thành **Dựng Tường Khiên** đứng lại trên sân |
 | 9 | Khiên hồi nhanh | Húc xa hơn | Máu |
-| 12 Biến đổi | Chiến Thần Bất Tử thành **Lời Thề**: nhận thay mọi đòn, hết giờ dội lại 40% | Cuồng Phong **vừa xoay vừa đi**, hút địch vào | **Bỏ Khiên:** cầm hai tay, mất Khiên Chắn, đánh xa và đau hơn |
+| 12 | Chiến Thần Bất Tử thành **Lời Thề**: nhận thay mọi đòn, hết giờ dội lại 40% | Cuồng Phong **vừa xoay vừa đi**, hút địch vào | **Bỏ Khiên:** cầm hai tay, mất Khiên Chắn, đánh xa và đau hơn |
 | 15 | Giáp, kháng phép | SMVL | Tăng tốc chiêu |
+
+**Mấy ô khác tôi thấy cũng dễ trùng.** Bạn chưa chê nên tôi chưa đổi, chờ bạn quyết ở câu 3:
+| Ô | Giống ai |
+|---|---|
+| Ryoma 12 ô 3, Song Kiếm lặp nhát bóng | Đòn bóng vàng của Aurelion |
+| Elara 6 ô 1, tên dây leo trói | Rễ của Lan |
+| Elara 6 ô 3, Bẫy Gai | Bẫy của Minh |
+| Valerius 12 ô 2, vừa xoay vừa đi | Cuồng Phong của Boran |
 
 Bốn mẫu còn lại tôi đề xuất Mira, Antony, Percy, Số 7, để đủ thiếu nữ, pháp sư, xạ thủ, sát thủ.
 
@@ -142,29 +174,111 @@ Bốn mẫu còn lại tôi đề xuất Mira, Antony, Percy, Số 7, để đ�
 
 ## Đợt D. Bản Ngọc
 
-Chọn **1 Ngọc Chính + 2 Ngọc Phụ** ở màn chọn tướng, giữ cả trận. Không viên nào cộng chỉ số. Mỗi tướng có một bộ gợi ý sẵn, người mới bấm là chơi. Máy cũng dùng ngọc.
+### D1. Cách chọn
+- Chọn ở màn chọn tướng, giữ cả trận: **một chủ đề → 1 Ngọc Chính → 3 Ngọc Phụ**. Ngọc Chính chỉ đi với Ngọc Phụ **cùng chủ đề**.
+- **Ngọc được cộng chỉ số.** Ngọc Chính đổi cách đánh; Ngọc Phụ có viên cộng số, có viên cho lợi thế nhỏ theo tình huống.
+- Mỗi tướng có một bộ gợi ý sẵn, người mới bấm là chơi. Máy cũng dùng ngọc.
+- "Sát thương thích ứng" = tự thành SMVL hoặc SMPT, theo thứ tướng đó dùng.
+- Con số dưới đây là tôi đề xuất, chưa thử.
 
+### D2. 🏹 Thợ Săn (theo mẫu của bạn)
 | Ngọc Chính | Làm gì |
 |---|---|
-| **Ba Nhịp** | Ba đòn hoặc chiêu khác nhau trúng trong 3 giây: nổ thêm sát thương, chạy nhanh 1 giây |
-| **Săn Đêm** | Đánh từ chỗ địch không thấy: đòn đầu câm lặng 0,5 giây |
-| **Dấu Chân Lửa** | Lướt để lại vệt lửa 2 giây |
-| **Vỏ Sò** | Bị khống chế thì nhận khiên bằng máu mất trong lúc đó |
-| **Nợ Máu** | Hút một phần sát thương vừa nhận nếu đánh trả trong 2 giây |
-| **Sao Chổi** | Chiêu trúng thì sao rơi xuống chỗ địch vừa đứng, đứng yên mới trúng |
-| **Tay Giữ** | Đánh thường lúc đang đỡ hoặc đứng yên thì kéo địch lại 0,8 đv |
-| **Cộng Hưởng** | Hồi máu hay khiên cho bạn thì đòn kế của bạn đó gây thêm sát thương |
+| **Chuẩn Sát** | Cứ 10 giây, đòn đầu tiên gây thêm sát thương chuẩn bằng 4% máu tối đa của địch |
+| **Viễn Trinh** | Địch vào trong 10 đv thì tự lộ diện 5 giây, kể cả đang nấp bụi. Hồi 20 giây |
+| **Tiền Thưởng** | Mỗi mạng hạ gục được 200 vàng, hỗ trợ được 100. Solo: 300 cho mỗi hiệp thắng |
 
 | Ngọc Phụ | Làm gì |
 |---|---|
+| **Cơ Động** | +2% tốc chạy, ngoài giao tranh thành +6% |
+| **Sát** | +10 sát thương thích ứng, thêm 1 mỗi cấp |
+| **Lợi Thế Vô Ảnh** | Đánh lúc địch không thấy bạn: +8% sát thương |
+| **Bụi Rậm** | Đang trong bụi hoặc tàng hình, và 1,5 giây sau khi ra: +6% sát thương |
+| **Đột Kích** | Trong 2 giây sau khi lướt hay dịch chuyển: đòn kế +10% sát thương |
+| **Thợ Săn và Con Mồi** | +8% sát thương lên kẻ dưới 40% máu |
+| **Săn** | Mỗi mạng hoặc hỗ trợ: +4 sát thương thích ứng tới hết trận, tối đa 10 lần. Solo: +10 mỗi hiệp thắng |
+
+*Lợi Thế Vô Ảnh và Bụi Rậm hay cùng xảy ra. Tôi đề xuất cho cộng cả hai, vì chọn cả hai là đã bỏ hai ô cho một lối chơi.*
+
+### D3. ⚔️ Võ Sĩ: đánh gần, đánh liên tục
+| Ngọc Chính | Làm gì |
+|---|---|
+| **Ba Nhịp** | Ba đòn hoặc chiêu **khác nhau** trúng cùng một người trong 3 giây: nổ thêm sát thương, chạy nhanh 1 giây |
+| **Nợ Máu** | Đánh trả trong 2 giây sau khi trúng đòn: hồi lại 15% máu vừa mất |
+| **Không Lùi** | Đứng trong 3 đv quanh địch: mỗi giây +3% sát thương, tối đa 15%. Rời ra 2 giây thì mất hết |
+
+| Ngọc Phụ | Làm gì |
+|---|---|
+| **Tay Nhanh** | +10% tốc đánh |
+| **Lực** | +10 sát thương thích ứng, thêm 1 mỗi cấp |
+| **Khát** | +4% hút máu, tính cả chiêu |
+| **Nối Tay** | Chiêu trúng thì đòn thường kế vung nhanh hơn 30% |
+| **Áp Sát** | +5% tốc chạy khi chạy về phía địch |
+| **Lì Đòn** | Dưới 35% máu: nhận ít hơn 8% sát thương |
+
+### D4. 🔮 Bí Thuật: sống bằng chiêu
+| Ngọc Chính | Làm gì |
+|---|---|
+| **Sao Chổi** | Chiêu trúng thì sao rơi xuống chỗ địch vừa đứng, đứng yên mới trúng. Hồi 8 giây |
+| **Khắc Ấn** | Cùng một chiêu trúng cùng một người lần thứ hai trong 8 giây: lần đó +15% sát thương |
+| **Dòng Chảy** | Chiêu cuối trúng tướng: các chiêu còn lại hồi ngay 30% thời gian đang chờ |
+
+| Ngọc Phụ | Làm gì |
+|---|---|
+| **Uyên Bác** | +10 sát thương thích ứng, thêm 1 mỗi cấp |
+| **Nhẹ Tay** | +8 tăng tốc chiêu |
+| **Mạch Nước** | +15% mana và hồi mana. Tướng không dùng mana: +5 tăng tốc chiêu |
+| **Xuyên Thấu** | Chiêu bỏ qua 6% giáp và kháng phép |
+| **Hai Hơi** | Dùng phép bổ trợ xong, chiêu kế miễn mana và +8% sát thương |
+| **Đọc Vị** | Thấy khi nào chiêu cuối của địch hồi xong |
+
+### D5. 🛡️ Thành Trì: đỡ đòn, giữ người
+| Ngọc Chính | Làm gì |
+|---|---|
+| **Vỏ Sò** | Vừa hết bị khống chế: nhận khiên bằng 60% máu mất trong lúc đó |
+| **Tay Giữ** | Đứng yên 1 giây hoặc đang giơ đỡ: đòn thường kế kéo địch lại 0,8 đv |
+| **Gốc Đa** | Ở yên trong một vòng 3 đv quá 3 giây: +15% giáp, kháng phép, bị đẩy ít hơn một nửa |
+
+| Ngọc Phụ | Làm gì |
+|---|---|
+| **Gân Cốt** | +80 máu, thêm 12 mỗi cấp |
+| **Xương Thép** | +8 giáp và kháng phép |
+| **Bình Tĩnh** | Hết bị khống chế thì chạy nhanh 20% trong 1 giây |
+| **Trả Miếng** | Bị đánh thường thì phản lại 4% máu cộng thêm của mình, mỗi giây một lần |
+| **Tựa Tường** | Cạnh tường hoặc cột: nhận ít hơn 6% sát thương |
+| **Cầm Hơi** | 5 giây không trúng đòn: hồi 1% máu mỗi giây |
+
+### D6. 🏟️ Chủ Sân: thắng nhờ địa hình
+| Ngọc Chính | Làm gì |
+|---|---|
+| **Dội Tường** | Đập địch vào tường: nứt tường, mảnh văng thêm 40% sát thương đập ra chung quanh |
+| **Người Bản Địa** | Bẫy và đặc trưng của sân hại mình ít hơn một nửa; địch dính thì mình được 2 giây +10% sát thương lên kẻ đó |
+| **Hái Lộc** | Cây Sức Mạnh, Hoa Sinh Mệnh, Đá Tỏa Sáng: phần thưởng thêm 40% |
+
+| Ngọc Phụ | Làm gì |
+|---|---|
+| **Đế Giày** | +3% tốc chạy |
+| **Vững Chân** | Bị đẩy ngắn hơn 20% |
+| **Tay Đẩy** | Đẩy địch xa hơn 12% |
+| **Bám Mép** | Mỗi hiệp một lần, rớt vực thì bám được mép 1 giây |
 | **Mắt Cú** | Thấy địch trong bụi từ xa hơn 1 đv |
 | **Chân Mèo** | Đi trong bụi không lay cỏ, không tiếng bước |
-| **Thợ Phá Đá** | Đập địch vào tường làm nứt, bay mảnh gây sát thương |
-| **Kẻ Nhặt Nhạnh** | Hoa, Cây Sức Mạnh cho thêm một lần dùng nhỏ |
-| **Hai Hơi** | Sau khi dùng phép bổ trợ, chiêu kế miễn tốn mana |
-| **Bám Mép** | Mỗi hiệp một lần, rớt vực thì bám được mép 1 giây |
-| **Đọc Vị** | Thấy khi nào chiêu cuối của địch hồi xong |
-| **Bình Tĩnh** | Hết bị khống chế thì chạy nhanh 1 giây |
+
+### D7. 🤝 Đồng Hành: lo cho bạn
+| Ngọc Chính | Làm gì | Trong Solo |
+|---|---|---|
+| **Cộng Hưởng** | Hồi máu hay tạo khiên cho bạn: đòn kế của bạn đó gây thêm sát thương | Tính cho chính mình, còn 60% |
+| **Dây Cứu Sinh** | Cứu bạn nhanh hơn 30%, bạn dậy có thêm khiên | Dưới 25% máu: một khiên, mỗi hiệp một lần |
+| **Cùng Một Mục Tiêu** | Đánh kẻ mà bạn mình vừa đánh trong 2 giây: cả hai +6% sát thương | Kẻ vừa trúng chiêu của mình chịu +4% từ đòn thường |
+
+| Ngọc Phụ | Làm gì |
+|---|---|
+| **Tay Ấm** | +8% hồi máu và khiên tạo ra |
+| **Bền Lòng** | +60 máu, +5 tăng tốc chiêu |
+| **Tay Níu** | Làm chậm mạnh hơn 10% |
+| **Vai Kề Vai** | Đứng trong 4 đv quanh bạn: cả hai +6 giáp và kháng phép. Solo: +4 cho mình |
+| **Chạy Tới Đây** | +10% tốc chạy khi chạy về phía bạn dưới 40% máu. Solo: khi chính mình dưới 40% |
+| **Chia Phần** | Bạn hạ ai thì mình hồi 5% máu. Solo: chiêu cuối trúng thì hồi 3% |
 
 ---
 
@@ -204,10 +318,10 @@ Chọn **1 Ngọc Chính + 2 Ngọc Phụ** ở màn chọn tướng, giữ cả
 
 1. **Thứ tự** A → B → C → D → E được chưa, hay muốn đợt nào trước?
 2. **Tiến hóa:** làm 8 tướng mẫu cho bạn chơi thử rồi mới làm 73 tướng còn lại, đúng ý không?
-3. **Tiến hóa cũ:** cái nào hay sẵn (ví dụ Cư Hợp của Ryoma) thì giữ lại và xếp vào loại mới. Hay bạn muốn bỏ hết làm mới?
+3. **Tiến hóa:** Ryoma và Elara bản mới đã đúng hồn chưa? Bốn ô dễ trùng ở cuối C3 có đổi luôn không? Tiến hóa cũ cái nào hay sẵn (ví dụ Cư Hợp) thì tôi giữ lại.
 4. **Sáu thiếu nữ** có thêm cây phù thủy và cây ⭐. Giữ hai cây đó và chỉ làm lại cây chính, được không?
 5. **Hiệp 1 không có đồ** ngoài giày: áp dụng cho cả Solo lẫn Võ Đài, hay chỉ một chế độ?
 6. **Huyền Thoại** tối đa 1 món mỗi tướng, hay không giới hạn?
-7. **Bản Ngọc:** 1 chính + 2 phụ là vừa chưa? Có cho đổi ngọc giữa trận không? (Tôi đề xuất không.)
+7. **Bản Ngọc:** 1 chính + 3 phụ cùng chủ đề, sáu chủ đề, có đúng ý không? Có cho đổi ngọc giữa trận không? (Tôi đề xuất không.)
 8. **Đọc Vị** và các viên cho thêm thông tin: máy cầm thì cũng được biết thêm đúng thứ đó, bạn chịu không?
 9. **Thời gian chuẩn bị** Võ Đài 75 giây có quá dài khi chơi mạng với bạn bè không?

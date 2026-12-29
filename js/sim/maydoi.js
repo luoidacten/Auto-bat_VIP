@@ -127,10 +127,14 @@ export function doiNguKhuat(tran, u, d, m, y, chonHuong) {
   if (viecChung(tran, u, d, m, y, chonHuong, n) || y.mon) return;
   if (b && !y.chieu && kc(u, b) > 7) Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: b }));
 }
+/** Việc đáng để lội qua vùng chiêu (SO.loi trong maydia.js) */
+const VIEC_DANG = { 'cứu bạn': 'cuu', 'canh vòng': 'canh', 'chặn vòng': 'canh' };
+/** Mẹo cứu bạn: thả vùng này lên vòng hồn cho địch ngại bước vào, rồi lao vào cứu */
+const VUNG_CUU = { olivia: 's3', minh: 's1', bachdiep: 's2', death: 's3', galo: 's2', justus: 's4' };
 /** Vòng hồn, hoa, Ấn: việc ai cũng làm, có bộ não thì biết nhường nhau. Trả về true nếu đã lo xong đường đi */
 function viecChung(tran, u, d, m, y, chonHuong, n = null) {
   const S = tran.doi, [b] = tran.bans(u), pU = phanMau(u), ds = tran.dichs(u), ganNhat = p => ds.reduce((x, e) => Math.min(x, kc(e, p)), 99), ran = !u.gay || u.gay.ten === 'danh', L = n?.lenh?.k, thu = n?.thu || {};
-  const di = (p, o = {}, ten = '') => { u.viec = ten; if (o.lao) m.giuHuong = 0; Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: p, ...o })); if (y.chieu && u.gt.chieu[y.chieu]?.luotDi && kc(u, p) < 2) delete y.chieu; return true; };
+  const di = (p, o = {}, ten = '') => { u.viec = ten; if (o.lao) m.giuHuong = 0; if (VIEC_DANG[ten]) u.quyet = { k: VIEC_DANG[ten], het: tran.t + 0.35 }; Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: p, ...o })); if (y.chieu && u.gt.chieu[y.chieu]?.luotDi && kc(u, p) < 2) delete y.chieu; return true; };
   // cứu đồng đội đang nằm
   const h = tran.phoiHop?.[u.phe] !== false && S.hon.find(h => h.phe === u.phe && !h.het); if (h && ran && L !== 'boMang' && !(b && b.dangCuu > 0)) {
     const con = Math.max(0, kc(u, h) - h.r * 0.6), den = con / u.cs.tocChay, ganH = ds.filter(e => kc(e, h) < 4.2 && cung(e) < 0.8), so = ganH.length, voi = ds.some(e => kc(e, u) < (e.gt.danh.xa ? e.cs.tam : 3)), ep = L === 'cuuDay', trong = ds.some(e => kc(e, h) < h.r);
@@ -139,6 +143,7 @@ function viecChung(tran, u, d, m, y, chonHuong, n = null) {
       const vao = !so || h.dem > 1 || (so === 1 && pU > (n ? thu.pCuu1 || 0.15 : 0.28)) || (so === 2 && pU > (n ? thu.pCuu || 0.25 : 0.6)) || ep;
       if (n && trong && kc(u, h) < 6 && !thu.dayHon) { const e = ds.find(e => kc(e, h) < h.r), q = e && cung(e) < 0.3 && n.chonGo(u, e, h, true); if (q) { n.datRieng(u, e, 0.7); if (u.muc === e) { y.chieu = q; y.giu = !!u.gt.chieu[q].giu; y.ngamDat = goc(u, e); m.lech = 0; } } }         // địch đứng trong vòng thì phải đẩy nó ra trước
       const H = n && !thu.gianh && S.hon.find(x => x.phe !== u.phe && !x.het), E = H && ds[0]; if (E && !y.chieu && kc(E, H) < H.r && H.dem > 0.4 && cung(E) < 0.2) { const q = n.chonGo(u, E, H, true); if (q) { y.chieu = q; y.giu = !!u.gt.chieu[q].giu; y.ngamDat = goc(u, E); m.lech = 0; } }      // hai bên cùng đang cứu bạn: khống chế địch rồi mới đứng vòng
+      { const q = n && vao && so && !y.chieu && VUNG_CUU[u.id], c = q && u.gt.chieu[q]; if (c && !u.gay && tran.daRa(u) && tran.dungDuoc(u, q) && kc(u, h) < c.xa + 0.8 && den < 2.2) { y.chieu = q; y.giu = false; y.ngamDat = goc(u, h); y.xaDat = Math.min(c.xa, kc(u, h)); m.lech = 0; u.viec = 'thả vùng che vòng'; } }
       if (vao) { if (kc(u, h) < h.r && ds.length && ganNhat(u) < 5 && !y.phep && u.phep?.id === 'laChan' && tran.duocDo(u, 'phep')) y.phep = true; return di(choDung(u, h, ds, n && !thu.mepVong), { lao: !!n && !thu.nhat }, 'cứu bạn'); }                 // đã quyết cứu thì đi thẳng: chạy hay đứng thì địch cũng bám sát như nhau
       if (n && !thu.keoXa && !b && h.t > 5 && so && kc(u, h) < 5) { const e = ganH[0]; return di(diem(h, goc(e, h) + 0.8 * m.vong, 6.5)); }                                                            // địch còn đông: kéo nó ra xa vòng rồi quay lại
     }

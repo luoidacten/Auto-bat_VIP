@@ -379,6 +379,7 @@ const XL = {
   chamTuong(e) { he.bui(e.x, e.z, 4); },
   choang(e) { if (e.giay >= 0.5) keu('choang'); },
   phanUng(e, u) { if (e.th !== 'L') return; hinh[e.u]?.giatMinh(e.kieu); if (!an0()) gd.themSo(u.x, 2.5, u.z, e.kieu === 'cuoi' ? '…' : '!', e.kieu === 'hoang' ? '#8cc4ff' : '#ffd84a', 0.6); },
+  nghiNgo(e, u) { if (!an0()) gd.themSo(u.x, 2.5, u.z, '?', '#cfa8ff', 0.7); }, nghiTrung(e, u) { if (!an0()) gd.themSo(u.x, 2.5, u.z, '!', '#ffd84a', 0.8); },
   lamDang(e, u) { const h = hinh[e.u]; if (h) h.tuTin = tran.t + 1.2; },
   hoangSo(e, u) { keu('choang'); gd.themSo(u.x, 2.3, u.z, 'HOẢNG SỢ', '#ff8a9a', 1); he.vong(u.x, u.z, 0.8, 0xff6a7c, { song: 0.4 }); he.bui(u.x, u.z, 6, { co: 0.5 }); },
   chanDay(e, u) { gd.themSo(u.x, 2.3, u.z, 'KHÔNG ĐẨY ĐƯỢC', '#bfe0ff', 0.8); he.loeKhien(); },

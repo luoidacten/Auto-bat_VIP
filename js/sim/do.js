@@ -87,7 +87,7 @@ export const NHANH = {
 
 export const LOI_DANH = {
   canBang: { ten: 'Cân bằng', mota: 'Đổi chiêu khi có lợi' }, laoVao: { ten: 'Lao vào', mota: 'Rút ngắn khoảng cách, xả chiêu sớm' }, thaDieu: { ten: 'Thả diều', mota: 'Giữ mép tầm đánh, vừa lùi vừa bắn' },
-  rinhRap: { ten: 'Rình rập', mota: 'Chờ địch dùng chiêu thủ hoặc chiêu né rồi mới vào' }, sanMep: { ten: 'Săn mép', mota: 'Đứng phía trong, tìm góc đẩy địch vào tường' },
+  rinhRap: { ten: 'Rình rập', mota: 'Chờ địch dùng chiêu thủ hoặc chiêu né rồi mới vào' }, sanMep: { ten: 'Săn mép', mota: 'Đứng phía trong, tìm góc đẩy địch vào tường' }, vaoRut: { ten: 'Vào – Rút – Vào lại', mota: 'Tung hết chiêu thì rút ra ngoài, chờ hồi rồi vào đợt nữa' },
 };
 export const LENH = {
   tatTay: { ten: 'Tất tay!', hinh: '📣', giay: 4, mota: '4s chỉ tiến và xả chiêu, không né' }, rutLui: { ten: 'Rút lui!', hinh: '🏃', giay: 3, mota: '3s chạy ra xa, giữ chiêu' }, giuCuoi: { ten: 'Giữ chiêu cuối!', hinh: '✋', giay: 999, mota: 'Khóa chiêu cuối tới khi bấm lại' },

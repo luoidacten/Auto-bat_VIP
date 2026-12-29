@@ -11,6 +11,7 @@ import { Solo } from '../js/sim/solo.js';
 import { VoDai } from '../js/sim/vodai.js';
 import { goi, moGoi } from '../js/sim/goi.js';
 import { Tri } from '../js/sim/tri.js';
+import { mucRut } from '../js/sim/mayrut.js';
 import { kcLon } from '../js/sim/naodoi.js';
 const DS_TUONG = Object.keys(TUONG), im = () => ({}), gan = (a, b, s = 0.02) => Math.abs(a - b) <= s;
 const trong = (s, o = {}) => ({ ...s, cot: [], tuong: [], bui: undefined, thung: [], cong: [], phu: [], may: [], hai: null, song: null, chong: false, coThu: false, vong: null, thuLoi: false, dungNham: null, daiTrieu: false, chan: null, xuong: false, gio: false, laser: false, ho: undefined, truc: null, giang: null, vien: null, songNL: null, mayQuet: null, baoDem: null, tauLac: false, congDung: undefined, mon: {}, ...o });
@@ -22,7 +23,7 @@ const viec = (t, i = 0) => t.tri?.[i & 1]?.nguoi.get(t.tuong[i].ben)?.viec;
 export function thuTinh(bai, luot) {
 const thu = (ten, f) => { if (!luot()) return; try { f(); } catch (e) { bai(ten + ': lỗi khi chạy', false, e.message + ' ' + (e.stack || '').split('\n').slice(1, 4).join(' ')); } };
 thu('Bảy nút', () => {
-  const sai = [...DS_TUONG.filter(k => !TINH[k]).map(k => 'thiếu ' + k), ...Object.entries(TINH).filter(([k, v]) => v.length !== 8 || v.slice(0, 7).some(x => x < 1 || x > 10 || x % 1) || !v[7]).map(([k]) => k)]; bai('Tính cách: đủ 81 tướng, mỗi tướng bảy nút 1–10', Object.keys(TINH).length === 81 && !sai.length, sai.join(' '));
+  const sai = [...DS_TUONG.filter(k => !TINH[k]).map(k => 'thiếu ' + k), ...Object.entries(TINH).filter(([k, v]) => v.length !== 9 || v.slice(0, 8).some(x => x < 1 || x > 10 || x % 1) || !v[8]).map(([k]) => k)]; bai('Tính cách: đủ 81 tướng, mỗi tướng tám nút 1–10', Object.keys(TINH).length === 81 && !sai.length, sai.join(' '));
   const o = id => { const t = dung(id); chay(t, 0.2); return t.tuong[0]; }, b = o('borg'), m = o('vesper'), e = o('sniper'); bai('Nút Liều, Gan, Kiên: Borg chỉ rút dưới 10% máu, Vesper từ 31%; Borg chịu thua thế 32%, Sniper 11%; Sniper giữ một việc 2 giây', gan(mocRut(b), 0.1) && gan(mocRut(m), 0.31) && gan(chiuThua(b), 0.68) && gan(chiuThua(e), 0.89) && gan(giuViec(e), 2), `${mocRut(b)} ${mocRut(m)} ${chiuThua(b)} ${chiuThua(e)} ${giuViec(e)}`);
 });
 thu('Thế 25% máu', () => {
@@ -123,6 +124,19 @@ thu('Võ Đài: Vương Quốc đóng khi chủ gục', () => {
   // lỗi cũ: chủ gục thì vùng mất mà người bên trong vẫn bị coi là đang ở trong, mù và đứng im tới hết trận
   const t = new TranDau({ ben: ['aurelion', 'borg', 'valerius', 'elara'].map(id => ({ id, cap: 11, khongCan: true, tinhDau: { trung: true } })), dieuKhien: [() => Y, im, im, im], san: BAI, hat: 5, doi2: true }); let Y = {}; t.t = 9; const [u, d, b, e] = t.tuong; dat(u, 0, 0); dat(d, 2, 0.3); dat(b, -1.5, 1); dat(e, 3, -1); chay(t, 0.1); u.nho.chon = null; u.mana = 1e4; for (const k in u.hoi) u.hoi[k] = 0; Y = { chieu: 's4', ngam: Math.PI / 2 }; chay(t, 1.2); const trong = !!d.vq; Y = {}; t.satThuong(d, u, 1e7, 'chuan'); chay(t, 0.3);
   bai('Vương Quốc của Aurelion: chủ gục thì mọi người bên trong ra ngoài, lại thấy nhau', trong && u.mau <= 0 && !d.vq && !b.vq && t.thay(d, b) && t.thay(b, d), `${trong} ${u.mau} ${!!d.vq} ${!!b.vq}`);
+});
+thu('Đa Nghi', () => {
+  // địch vừa chui vào bụi rồi đứng im trong đó; người đa nghi ném thử chiêu vào, kẻ vô tư thì không
+  const SB = trong(SAN.dau_truong_da, { bui: [{ x: 3, z: 3, r: 1.5 }, { x: 3, z: -3, r: 1.5 }] }), r = {}, chi = [];
+  for (const id of ['minh', 'raven', 'yuki', 'caelus', 'borg', 'mochi']) { let n = 0, tr = 0; for (let i = 0; i < 4; i++) { const t = dung(id, { b: 'theron', san: SB, hat: 21 + i, kho: 'kho' }), [u, d] = t.tuong; t.sanYen = true; t.t = 20; dat(u, -2.5, 0); dat(d, 3, 3); chay(t, 0.1); const T = t.tri[0], h = T.hs.get(1); T.dat(h, 3, 3); h.gap = true; chay(t, 7, () => t.thay(u, d) || d.biTu?.[0]); const M = T.nguoi.get(0)?.mo; n += (M?.lan || 0) + (M?.danhLan || 0); if (d.biTu?.[0]) tr++; } r[id] = n; chi.push(`${id} ${n} phát, trúng ${tr}/4`); r[id + 'T'] = tr; }
+  bai('Đa Nghi: Minh, Raven, Yuki, Caelus ném thử vào bụi đáng ngờ, có phát trúng; Borg, Mochi không bao giờ', ['minh', 'raven', 'yuki', 'caelus'].filter(k => r[k] >= 2).length >= 3 && r.minhT + r.ravenT + r.yukiT + r.caelusT >= 2 && !r.borg && !r.mochi, chi.join(' · '));
+  const t = dung('borg', { them: { tinhDau: [{ chinh: { nghi: 2 } }] } }); bai('Huấn luyện viên chỉnh được nút Nghi', tinhCua(t, t.tuong[0]).n.nghi === TINH.borg[7] + 2);
+});
+thu('Vào, rút, vào lại', () => {
+  const dem = (id, o = {}, b = 'theron') => { let lui = 0, xa = 0, lai = 0, ve = 0; for (let i = 0; i < 3; i++) { const t = dung(id, { b, san: BAI, hat: 31 + i, cap: 9, kho: 'kho', dk1: taoMay('vua'), them: o.them }), [u, d] = t.tuong; t.sanYen = true; t.t = 5; d.tap = u.tap = { khongChet: true }; dat(u, -3, 0); dat(d, 3, 0); let luc = null, x0 = 0, daXa = false; for (let k = 0; k < 22 * 60; k++) { t.suKien = []; t.lua = null; if (u.mau < 0.6 * u.mauMax) u.mau = 0.8 * u.mauMax; d.mau = Math.max(d.mau, (o.mau || 0.7) * d.mauMax); if (o.mau) d.mau = o.mau * d.mauMax; t.buoc(); const e = t.suKien.find(e => e.k === 'luiHoi' && e.u === 0); if (e) { lui++; luc = t.t; x0 = kc(u, d); daXa = false; } if (luc !== null) { if (!daXa && kc(u, d) > x0 + 1.5) { daXa = true; xa++; } if (t.t - luc > 0.6 && t.suKien.some(q => q.k === 'chieu' && q.u === 0 && ['s1', 's2', 's3', 's4'].includes(q.ten)) && kc(u, d) < 9) { lai++; luc = null; } } } } return { lui, xa, lai }; };
+  const v = dem('vesper'), z = dem('zafir'), k = dem('tsukiyo'), r = dem('ryoma'), b = dem('borg'), h = dem('hakari'), yeu = dem('vesper', { mau: 0.1 }), T = x => `${x.lui}/${x.xa}/${x.lai}`, ds = [v, z, k];
+  bai('Vào – Rút – Vào lại: Vesper, Zafir, Tsukiyo hết chiêu thì rút ra xa rồi quay lại; Borg, Hakari ở lại; địch sắp chết thì khỏi rút', ds.every(x => x.lui >= 1) && ds.reduce((s, x) => s + x.lui, 0) >= 9 && ds.reduce((s, x) => s + x.lai, 0) >= 6 && ds.reduce((s, x) => s + x.xa, 0) >= 5 && !b.lui && !h.lui && !yeu.lui, `lui/xa/lai: vesper ${T(v)} zafir ${T(z)} tsukiyo ${T(k)} ryoma ${T(r)} borg ${T(b)} hakari ${T(h)} địch yếu ${T(yeu)}`);
+  const m = {}; for (const id of DS_TUONG) { const t = dung(id); tinhCua(t, t.tuong[0]); (m[mucRut(t.tuong[0], 'canBang')] ??= []).push(id); } bai('Mức rút chia đều: có đủ ba kiểu, chọn lối đánh Vào – Rút thì ai cũng rút, Lao vào thì không ai rút', [0, 1, 2].every(i => m[i]?.length >= 10) && mucRut({ id: 'borg' }, 'vaoRut') === 2 && mucRut({ id: 'vesper' }, 'laoVao') === 0, [0, 1, 2].map(i => `${i}: ${m[i]?.join(' ')}`).join(' | '));
 });
 //<<THÊM TÍNH>>
 }

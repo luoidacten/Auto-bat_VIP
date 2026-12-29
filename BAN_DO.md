@@ -47,7 +47,7 @@
 
 | Món | Tác dụng |
 |---|---|
-| **Cây Sức Mạnh** `Y` (hai cây) | Từ giây 15. Mỗi đòn đánh thường vào cây (gần cây 3 đv trở lại): hồi 7% máu, 12% mana, giáp ảo 6% máu, bớt hồi chiêu, và một tầng +12 giáp, +8% tốc chạy trong 5 giây, tối đa 3 tầng. Cây chịu ba đòn rồi nghỉ 35 giây |
+| **Cây Sức Mạnh** `Y` (hai cây) | Từ giây 15. Mỗi đòn đánh thường vào cây (đánh từ xa cũng được, miễn trong tầm đánh; chiêu thì không tính): hồi 7% máu, 12% mana, giáp ảo 6% máu, bớt hồi chiêu, và một tầng +12 giáp, +8% tốc chạy trong 5 giây, tối đa 3 tầng. Cây chịu ba đòn rồi nghỉ 35 giây |
 | **Hoa Sinh Mệnh** `H` | Giây 25 ra nụ, giây 35 nở. Đứng yên 3 giây thì ăn được: hồi 20% máu và một lần Hồi Sinh (gục thì dậy với 30% máu) |
 | **Đá Tỏa Sáng** `D` | Chỉ ở sân có bụi rậm. Đánh một đòn thì soi sáng 8 đv quanh đá trong 6 giây cho phe mình |
 
