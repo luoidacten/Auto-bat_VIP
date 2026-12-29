@@ -4,7 +4,7 @@ import { Solo } from './solo.js';
 import { VoDai } from './vodai.js';
 import { SAN, sanVoDai } from './data.js';
 /** Những gì một người tự chọn trong lúc chuẩn bị */
-const RIENG = ['vang', 'tui', 'moiMua', 'nhanh', 'loi', 'lenh', 'phep', 'phai', 'loiNC', 'moiLoi', 'phep2'];
+const RIENG = ['vang', 'tui', 'moiMua', 'nhanh', 'loi', 'lenh', 'phep', 'phai', 'loiNC', 'moiLoi', 'phep2', 'chinh'];
 export const chep = o => o === undefined ? undefined : JSON.parse(JSON.stringify(o));
 /** nhoTran có một bảng khóa bằng chính nhoTran của người khác (Hồ Sơ của Minh): đổi thành số thứ tự */
 const goiNho = (S, n) => { const { mhHoSo, ...con } = n || {}; if (mhHoSo) con.mhHoSo = [...mhHoSo].map(([k, v]) => [S.ben.findIndex(b => b.nhoTran === k), v]).filter(([i]) => i >= 0); return con; };

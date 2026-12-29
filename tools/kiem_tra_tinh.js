@@ -7,6 +7,10 @@ import { TINH, NUT, TAM } from '../js/sim/tinhcach.js';
 import { tinhCua, mocRut, chiuThua, giuViec, datTam } from '../js/sim/maytinh.js';
 import { RIENG, CHUNG } from '../js/sim/phanung.js';
 import { doc, THAI_DO } from '../js/sim/mayphan.js';
+import { Solo } from '../js/sim/solo.js';
+import { VoDai } from '../js/sim/vodai.js';
+import { goi, moGoi } from '../js/sim/goi.js';
+import { Tri } from '../js/sim/tri.js';
 const DS_TUONG = Object.keys(TUONG), im = () => ({}), gan = (a, b, s = 0.02) => Math.abs(a - b) <= s;
 const trong = (s, o = {}) => ({ ...s, cot: [], tuong: [], bui: undefined, thung: [], cong: [], phu: [], may: [], hai: null, song: null, chong: false, coThu: false, vong: null, thuLoi: false, dungNham: null, daiTrieu: false, chan: null, xuong: false, gio: false, laser: false, ho: undefined, mon: {}, ...o });
 const BAI = trong(SAN.dau_truong_da), NEP = { ...BAI, cot: [{ x: -4, z: 5, r: 1.2 }, { x: 4, z: -5, r: 1.2 }, { x: -4, z: -5, r: 1.2 }, { x: 4, z: 5, r: 1.2 }], tuong: [{ x: -8, z: 0, nua: 2.5, day: 0.4, dx: 0, dz: 1 }, { x: 8, z: 0, nua: 2.5, day: 0.4, dx: 0, dz: 1 }] };
@@ -61,6 +65,32 @@ thu('Không tự rớt vực', () => {
 thu('Không nhìn nhau mãi', () => {
   const r = []; for (let i = 0; i < 4; i++) { const t = dung('belphegor', { b: 'sniper', san: SAN.dau_truong_da, hat: 40 + i, dk1: taoMay('vua') }); let lau = 0, cuoi = 0; chay(t, 60, () => { const c = Math.max(...t.tuong.map(u => Math.max(u.biDanhLuc ?? 0, u.trungLuc ?? 0))); if (c > cuoi) { lau = Math.max(lau, c - cuoi); cuoi = c; } }); r.push(+Math.max(lau, t.xong ? 0 : t.t - cuoi).toFixed(1)); }
   bai('Belphegor gặp Sniper: không quá 25 giây liền mà chưa ai chạm ai (sau 15 giây cả hai Tham +4)', r.every(x => x <= 25), r.join(' '));
+});
+thu('Nhớ giữa các hiệp', () => {
+  const S = new Solo([{ id: 'jack', may: true }, { id: 'percy', may: true }], () => 0.4, SAN.dau_truong_da), het = (w, chet) => { const t = new TranDau({ ben: S.benDau(), dieuKhien: [im, im], san: SAN.dau_truong_da, hat: 3 }); if (chet !== null) { t.tuong[chet].mau = 0; t.tuong[chet].biTu = { [1 - chet]: 5 }; } t.xong = { thang: w }; S.ketHiep(t); return S.benDau(); };
+  const a = het(1, 0), b = het(1, 0), c = moGoi(goi(S)); c.rnd = () => 0.4; const e = c.benDau(), t = new TranDau({ ben: e, dieuKhien: [taoMay('vua'), im], san: BAI, hat: 4 }); chay(t, 0.3);
+  bai('Nhớ qua hiệp: thua hai hiệp thì vào hiệp ba với Đường cùng, nhớ ai đã hạ mình hai lần; địch thắng hai hiệp liền thì Hăng; gói mạng giữ nguyên', !a[0].tinhDau.tam && b[0].tinhDau.tam === 'cung' && b[0].tinhDau.thu[0] === 1 && b[1].tinhDau.tam === 'hang' && JSON.stringify(e.map(x => x.tinhDau)) === JSON.stringify(b.map(x => x.tinhDau)) && t.tuong[0].tc.tam?.k === 'cung' && t.tuong[0].tc.n.lieu > TINH.jack[6], JSON.stringify([a[0].tinhDau, b[0].tinhDau, b[1].tinhDau]));
+  const d = het(0, 1); bai('Hạ lại được kẻ thù thì hết thù', !d[0].tinhDau.thu.length, JSON.stringify(d[0].tinhDau));
+  const V = new VoDai([['yamada', 'elara'], ['borg', 'zero'], ['ryoma', 'vesper'], ['theron', 'percy']], () => 0.4, SAN.dau_truong_da, { tay: false }), C = V.cap2[0], P = V.soCap(C), x = V.tranNgam(C, { hat: 5 }), y = x.tuong.findIndex(u => u.id === 'yamada'); if (y >= 0) { const g = (y & 1 ^ 1) + 2; x.tuong[y].mau = 0; x.tuong[y].biTu = { [g]: 9 }; x.xong = { thang: 1 - (y & 1) }; V.ghi(C, x); const o = V.benTran(C)[y].tinhDau; bai('Võ Đài: Yamada nhớ kẻ đã hạ mình ở vòng trước, đúng chỗ ngồi của kẻ đó', o.han === g, JSON.stringify([P, y, g, o])); }
+});
+thu('Thói quen của địch', () => {
+  const thoi = p => ({ boi: 0, san: 'dau_truong_da', phia: p, nup: [1] }), tao = (kho, L) => { const t = new TranDau({ ben: [{ id: 'borg', cap: 9 }, { id: 'elara', cap: 9, thoi: L }], dieuKhien: [im, im], san: SAN.dau_truong_da, hat: 1 }); return new Tri(t, 0, kho).quen[1]; };
+  const k = tao('kho', [thoi(1), thoi(1)]), v = tao('vua', [thoi(1), thoi(1)]), d = tao('de', [thoi(1), thoi(1)]), l = tao('kho', [thoi(1), thoi(-1)]); bai('Nhớ thói quen: Khó biết địch hai hiệp liền chạy một phía và bụi nó hay rình, Vừa chỉ nhớ hiệp trước, Dễ không nhớ', k?.phia === 1 && k.nup[1] && v?.phia === 0 && v.nup[1] && !d && l.phia === 0, JSON.stringify([k, v, d, l]));
+  // địch biến mất sau tường: phe nhớ thói quen dồn vùng nghi về đúng phía nó hay chạy
+  const lech = p => { const t = new TranDau({ ben: [{ id: 'borg', cap: 9, khongCan: true }, { id: 'elara', cap: 9, khongCan: true, thoi: p ? [thoi(p), thoi(p)] : [] }], dieuKhien: [taoMay('kho'), im], san: { ...BAI, id: 'dau_truong_da' }, hat: 9 }), [u, d] = t.tuong; t.t = 9; dat(u, -6, 0); dat(d, 0, 0); chay(t, 0.3); const T = t.tri[0], h = T.hs.get(1); h.thay = false; T.dat(h, 0, 0); let s = 0; for (let i = 0; i < 8; i++) { T.ta = [u]; T.lan(h); } for (let c = 0; c < T.n; c++) s += h.G[c] * T.o(c).z; return s; };
+  const a = lech(0), b = lech(1), c = lech(-1); bai('Địch hai hiệp liền chạy một phía: máy Khó nghi nghiêng về phía đó', Math.sign(b - a) === -Math.sign(c - a) && Math.abs(b - c) > 0.6, [a, b, c].map(x => x.toFixed(2)).join(' '));
+});
+thu('Người quen', () => {
+  const nut = (bon, i = 0) => { const t = dung(null, { bon, san: BAI }); for (const u of t.tuong) tinhCua(t, u); return t.tuong[i].tc; }, loi = [];
+  if (nut(['percy', 'borg', 'elara', 'justus']).n.ban !== 10) loi.push('Percy cùng Elara'); if (nut(['gorm', 'borg', 'livor', 'justus']).n.ban !== 1) loi.push('hai Đại Tội'); if (nut(['alice', 'borg', 'luca', 'justus']).n.ban !== 10) loi.push('Alice cùng Luca'); const D = nut(['dahlia', 'borg', 'joker', 'mirage']); if (D.n.ban !== Math.max(1, TINH.dahlia[5] - 3) || !D.voi[3]?.loi || D.voi[1]) loi.push('Dahlia');
+  const H = dung('helsa', { b: 'dracula', san: BAI }), [u, d] = H.tuong; H.t = 6; dat(u, -3, 0); dat(d, 3, 0); chay(H, 0.4); if (u.tc.n.duoi !== Math.min(10, TINH.helsa[2] + 3)) loi.push('Helsa đuổi ' + u.tc.n.duoi); const A = dung('arthur', { b: 'aurelion', san: BAI }), [x, y] = A.tuong; A.t = 6; dat(x, -3, 0); dat(y, 3, 0); chay(A, 0.4); x.mau = 0.2 * x.mauMax; let rut = 0; chay(A, 3, () => { if (viec(A) === 'rut') rut++; }); if (rut || !x.tc.khongLui) loi.push('Arthur rút ' + rut);
+  const E = dung('elara', { b: 'percy', san: BAI }), [e, p] = E.tuong; E.t = 6; dat(e, -2.5, 0); dat(p, 2.5, 0); const s = chay(E, 1.7).filter(q => q.u === 0 && (q.k === 'chieu' || q.k === 'danh')).length, s2 = chay(E, 2.5).length, sau = E.tuong[1].mau < E.tuong[1].mauMax; if (s || !sau) loi.push(`Elara gặp Percy ${s} ${sau}`);
+  const G = dung('borg', { b: 'borg', san: BAI }); for (const q of G.tuong) tinhCua(G, q); if (G.tuong.some(q => NUT.reduce((k, n, i) => k + (q.tc.lech[n] ? 1 : 0), 0) !== 1)) loi.push('hai Borg'); bai('Người quen: gia đình Elara, Alice và Luca, Dahlia, Helsa, Đại Tội, Arthur và Aurelion, hai bản của cùng một tướng', !loi.length, loi.join(' | '));
+});
+thu('Chặn hướng quen', () => {
+  // địch khuất sau bức tường dài, hai đầu tường đều ra được; hai hiệp trước nó luôn ra một đầu
+  let n = 0; const o = []; for (let i = 0; i < 10; i++) { const p = i % 2 ? 1 : -1, th = { boi: 0, san: 'x', phia: p, nup: [] }, t = new TranDau({ ben: [{ id: 'borg', cap: 9, khongCan: true, tinhDau: { trung: true } }, { id: 'elara', cap: 9, khongCan: true, thoi: [th, th] }], dieuKhien: [taoMay('kho'), im], san: { ...BAI, tuong: [{ x: 1, z: 0, nua: 3.2, day: 0.5, dx: 0, dz: 1 }] }, hat: 30 + i }), [u, d] = t.tuong; t.t = 9; dat(u, -5, 0); dat(d, -1.5, 0); chay(t, 0.15); dat(d, 3, 0); chay(t, 2.6); if (u.z * -p > 0.8) n++; o.push((u.z * -p).toFixed(1)); }
+  bai('Địch hai hiệp liền thoát một phía: hiệp ba máy Khó ra chặn đúng phía đó (10 lần, cần 6)', n >= 6, o.join(' '));
 });
 //<<THÊM TÍNH>>
 }

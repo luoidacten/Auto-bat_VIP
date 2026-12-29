@@ -7,11 +7,15 @@ const BUOC = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -
 
 export class Tri {
   constructor(tran, phe, kho = 'vua') {
-    this.tr = tran; this.phe = phe; this.kho = kho; this.K = TRI_KHO[kho]; this.S = tran.suong; this.hs = new Map(); this.nguoi = new Map(); this.daSoi = new Map(); this.danCu = new Set(); this.t = -1; this.tLan = -1; this.tDuong = -1; this.quen = tran.quen?.[phe] || null;
+    this.tr = tran; this.phe = phe; this.kho = kho; this.K = TRI_KHO[kho]; this.S = tran.suong; this.hs = new Map(); this.nguoi = new Map(); this.daSoi = new Map(); this.danCu = new Set(); this.t = -1; this.tLan = -1; this.tDuong = -1; this.quen = {}; this.thayQuen = new Map();
     const W = tran.san.w, H = tran.san.h; this.nx = Math.ceil(W); this.nz = Math.ceil(H); this.ox = -this.nx / 2; this.oz = -this.nz / 2; this.n = this.nx * this.nz; this.mx = this.nx * 2; this.mz = this.nz * 2;
     this.lucO = new Float32Array(this.n).fill(-3); this.bui = new Int8Array(this.n).fill(-1); (tran.san.bui || []).forEach((b, i) => { for (let c = 0; c < this.n; c++) if (kc(this.o(c), b) < b.r) this.bui[c] = i; });
-    this.capLuoi(); for (const d of tran.tuong) if (d.phe !== phe) this.hs.set(d.ben, this.hoSo(d));
+    this.capLuoi(); for (const d of tran.tuong) if (d.phe !== phe) { this.hs.set(d.ben, this.hoSo(d)); this.docQuen(tran, d); }
   }
+  /** Thói quen của địch từ các hiệp trước (nhohiep.js): Dễ không nhớ, Vừa nhớ một hiệp, Khó nhớ cả trận. nup: bụi nó hay rình trên đúng sân này; phia: hai hiệp liền chạy về cùng một phía */
+  docQuen(tran, d) { const L = (tran.thoi?.[d.ben] || []).slice(-this.K.quen || 99); if (!this.K.quen || !L.length) return; const nup = {}; for (const x of L) if (x.san === tran.san.id) for (const i of x.nup) nup[i] = true; const [a, b] = L.slice(-2); this.quen[d.ben] = { nup, phia: b && a.phia && a.phia === b.phia ? a.phia : 0 }; }
+  /** Ghi lại thói quen đang thấy: biến mất về phía nào so với mắt mình, chui ra từ bụi nào */
+  ghiQuen(h, mat) { const g = this.thayQuen.get(h.ben) || { phia: 0, nup: {} }, d = h.o; this.thayQuen.set(h.ben, g); if (!mat) { const i = this.bui[this.cua(d.x, d.z)]; if (i >= 0 && this.tr.t - h.t > 1.5) g.nup[i] = 1; return; } const u = this.ta[0], v = hyp(h.vx, h.vz); if (!u || v < 1.2) return; const s = (h.vx * (h.z - u.z) - h.vz * (h.x - u.x)) / (v * (kc(u, h) || 1)); if (Math.abs(s) > 0.35) g.phia += s; }
   /** Đầu hiệp ai cũng biết địch đứng ở đầu sân bên kia, đủ máu */
   hoSo(d) { const h = { o: d, ben: d.ben, x: d.x, z: d.z, vx: 0, vz: 0, g: d.g, mau: d.mauMax, mana: d.manaMax ?? d.mana, t: this.tr.t, thay: false, gap: false, hoi: {}, an: 0, G: new Float32Array(this.n) }; h.G[this.cua(d.x, d.z)] = 1; return h; }
   cua(x, z) { return kep(Math.floor(x - this.ox), 0, this.nx - 1) + kep(Math.floor(z - this.oz), 0, this.nz - 1) * this.nx; }
@@ -35,7 +39,7 @@ export class Tri {
     const ta = this.ta = tr.tuong.filter(u => u.phe === this.phe && u.mau > 0);
     for (const h of this.hs.values()) {
       const d = h.o; if (d.mau <= 0) { h.chet = true; h.thay = false; continue; } if (h.chet) { h.chet = false; this.dat(h, d.x, d.z); }
-      const thay = !(d.vang > 0) && ta.some(u => tr.thay(u, d)); h.truoc = h.thay; h.thay = thay;
+      const thay = !(d.vang > 0) && ta.some(u => tr.thay(u, d)); h.truoc = h.thay; h.thay = thay; if (thay && !h.truoc && h.gap) this.ghiQuen(h, false); else if (!thay && h.truoc) this.ghiQuen(h, true);
       if (thay) { h.t = T; h.gap = true; h.x = d.x; h.z = d.z; h.vx = d.vx; h.vz = d.vz; h.g = d.g; h.mau = d.mau; h.mana = d.mana; h.toc = d.cs.tocChay; h.an = 0; h.lanDau ??= T; if (d.gay !== h.gay) { h.gay = d.gay; const g = d.gay; if (g?.c?.hoi && g.ten !== 'danh') { h.raK = g.ten; h.raT = T; const H = (g.c.hoi[Math.min(g.c.hoi.length, d.capC[g.ten] || 1) - 1] || 8) * (0.9 + tr.rnd() * 0.2); if (g.c.luot > 1) { const L = (h.luotN ??= {})[g.ten] ??= { n: g.c.luot, t: T }; while (L.n < g.c.luot && T - L.t >= H) { L.n++; L.t += H; } if (L.n >= g.c.luot) L.t = T; L.n = Math.max(0, L.n - 1); h.hoi[g.ten] = L.n > 0 ? T : L.t + H; } else h.hoi[g.ten] = T + H; } } h.sach = true; continue; }
       if (h.truoc) { h.G.fill(0); h.G[this.cua(h.x, h.z)] = 1; h.gay = null; h.an = d.tang > 0 ? T + 6 : 0; h.sach = false; if (!h.an && this.nhinO(this.cua(h.x, h.z))) this.vut(h); }                    // đúng lúc biến mất thì thấy nó tàng hình hay là phóng ra khỏi tầm mắt
       else if (h.sach) { h.G.fill(0); h.G[this.cua(h.x, h.z)] = 1; h.sach = false; }
@@ -52,13 +56,13 @@ export class Tri {
   dat(h, x, z) { h.G.fill(0); h.G[this.cua(x, z)] = 1; h.x = x; h.z = z; h.vx = h.vz = 0; h.t = this.tr.t; }
   /** Khả năng lan ra ô kề: nhân theo hướng đang chạy, chỗ nấp, món nó đang cần, tránh phe mình khi yếu */
   lan(h) {
-    const tr = this.tr, T = tr.t, { nx, nz, di, bui } = this, G = h.G, N = this.nhap ??= new Float32Array(this.n), khuat = T - h.t, yeu = this.mauTin(h) < LAN.yeu * h.o.mauMax, v = hyp(h.vx, h.vz), hx = v > 1 && khuat < LAN.huongGiay ? h.vx / v : 0, hz = hx || v > 1 && khuat < LAN.huongGiay ? h.vz / v : 0, toc = Math.min(0.92, (h.toc || 3.6) * LAN.nhip * 0.95), hut = this.hut?.(h, yeu) || [], Q = this.quen?.nup?.[h.o.id]; N.fill(0);
+    const tr = this.tr, T = tr.t, { nx, nz, di, bui } = this, G = h.G, N = this.nhap ??= new Float32Array(this.n), khuat = T - h.t, yeu = this.mauTin(h) < LAN.yeu * h.o.mauMax, v = hyp(h.vx, h.vz), hx = v > 1 && khuat < LAN.huongGiay ? h.vx / v : 0, hz = hx || v > 1 && khuat < LAN.huongGiay ? h.vz / v : 0, toc = Math.min(0.92, (h.toc || 3.6) * LAN.nhip * 0.95), hut = this.hut?.(h, yeu) || [], Q = this.quen[h.ben]?.nup, ph = khuat < 4 ? this.quen[h.ben]?.phia || 0 : 0, mt = ph && this.ta[0]; N.fill(0);
     for (let c = 0; c < this.n; c++) {
       const g = G[c]; if (g < 1e-5) continue; const x = c % nx, z = (c - x) / nx, w = []; let s = 0; const bk = bui[c] >= 0 && yeu ? LAN.bui : 1, o = { x: this.ox + x + 0.5, z: this.oz + z + 0.5 };
       for (let k = 0; k < 8; k++) {
         const X = x + BUOC[k][0], Z = z + BUOC[k][1]; if (X < 0 || Z < 0 || X >= nx || Z >= nz) { w.push(0); continue; } const n = Z * nx + X; if (!di[n] || (k & 1 && !(di[z * nx + X] && di[Z * nx + x]))) { w.push(0); continue; }
         let m = k & 1 ? CHEO * 0.7 : 1; const cos = (BUOC[k][0] * hx + BUOC[k][1] * hz) * (k & 1 ? CHEO : 1); if (cos > 0.3) m *= 1 + (LAN.huong - 1) * cos * 1.6; else if (cos < -0.3) m *= 0.35;
-        if (bui[n] >= 0) m *= yeu ? LAN.bui : 1.2; if (Q && bui[n] >= 0 && Q[bui[n]]) m *= LAN.quen; const p = { x: o.x + BUOC[k][0], z: o.z + BUOC[k][1] }; for (const q of hut) if (kc(p, q) < kc(o, q)) m *= q.n; if (yeu) for (const u of this.ta) if (kc(u, p) < 7 && kc(u, p) < kc(u, o)) m *= LAN.ganDich;
+        if (bui[n] >= 0) m *= yeu ? LAN.bui : 1.2; if (Q && bui[n] >= 0 && Q[bui[n]]) m *= LAN.quen; if (mt && ((BUOC[k][0] * (o.z - mt.z) - BUOC[k][1] * (o.x - mt.x)) * ph) > 0.35 * hyp(o.x - mt.x, o.z - mt.z)) m *= LAN.phia; const p = { x: o.x + BUOC[k][0], z: o.z + BUOC[k][1] }; for (const q of hut) if (kc(p, q) < kc(o, q)) m *= q.n; if (yeu) for (const u of this.ta) if (kc(u, p) < 7 && kc(u, p) < kc(u, o)) m *= LAN.ganDich;
         w.push(m); s += m;
       }
       const o0 = 3.4 * (hx || hz ? 0.35 : 1) * bk, ra = toc * s / (s + o0 * (1 - toc) + 0.4); N[c] += g * (1 - (s ? ra : 0)); if (s) for (let k = 0; k < 8; k++) if (w[k]) N[(z + BUOC[k][1]) * nx + x + BUOC[k][0]] += g * ra * w[k] / s;

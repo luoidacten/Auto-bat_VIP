@@ -23,7 +23,7 @@ export function soThe(tran, T, u, h) { const d = h.thay ? h.o : T.bong(h.ben), g
 export const nguoiCua = (T, u) => { let q = T.nguoi.get(u.ben); if (!q) T.nguoi.set(u.ben, q = { ben: u.ben, viec: 'do', viecT: -9, nghiT: -9, tt: 'do', ds: [], soiDem: 0, nghiSoi: -9, boT: -9, dich: null, duong: [], xet: new Map(), nem: new Map() }); return q; };
 
 /** Địch mình lo lúc này: đang thấy thì người đang nhắm, không thì kẻ có vùng nghi đáng tới nhất */
-function chonHS(tran, T, u, that) { const h0 = T.hs.get(that.ben); if (h0?.thay) return h0; let r = null, x = -1e9; for (const h of T.hs.values()) { if (h.chet) continue; if (h.thay) return h; const v = T.vung(h, u), s = v.p * VUNG.xs - kc(u, v) * VUNG.xa; if (s > x) { x = s; r = h; } } return r || h0; }
+function chonHS(tran, T, u, that) { const h0 = T.hs.get(that.ben), hU = u.tc?.uuTien !== null && T.hs.get(u.tc?.uuTien); if (h0?.thay) return h0; if (hU && !hU.chet && ![...T.hs.values()].some(h => h.thay)) return hU; let r = null, x = -1e9; for (const h of T.hs.values()) { if (h.chet) continue; if (h.thay) return h; const v = T.vung(h, u), s = v.p * VUNG.xs - kc(u, v) * VUNG.xa; if (s > x) { x = s; r = h; } } return r || h0; }
 
 /** Chấm điểm các việc lớn (mục 6). Trả về danh sách xếp từ cao xuống thấp */
 function chamViec(tran, T, u, m, q, h) {

@@ -2,6 +2,7 @@
 import { MON, NHANH, LENH, DO_MAY, conCho } from './do.js';
 import { MA } from './tuong/index.js';
 import { boDo, bocTinh } from './mua.js';
+import { ganNho, ghiNho } from './nhohiep.js';
 export const HIEP = [{ cap: 3, moi: 3 }, { cap: 6, moi: 6 }, { cap: 9, moi: 9 }, { cap: 12, moi: 12 }, { cap: 15, moi: null }];
 export const VANG_HIEP = 3000, VANG_THUA = 400, LUOT_LENH = 4, CACH_LENH = 6, GIAY_CHUAN_BI = 30;
 
@@ -33,10 +34,10 @@ export class Solo {
   /** Người chơi quên chọn thì lấy nhánh đầu tiên dùng được */
   chotNhanh() { for (const b of this.ben) for (const c of this.nhanhCho(b)) b.nhanh[c] = NHANH[b.id][c].findIndex(n => !n.chiVoDai || this.voDai); }
   /** Thông tin để dựng TranDau của hiệp này */
-  benDau() { this.chotNhanh(); for (const b of this.ben) b.daThay = [...b.tui]; return this.ben.map(b => ({ id: b.id, phai: b.phai, cap: this.cap, do: [...b.tui], nhanh: Object.entries(b.nhanh).filter(([c]) => this.moCay(b, +c)).map(([c, i]) => NHANH[b.id][c][i].id), phep: b.phep, hoiPhep: b.hoiPhep, loi: b.loi, lenh: b.lenh, nhoTran: b.nhoTran ??= {} })); }
+  benDau() { this.chotNhanh(); for (const b of this.ben) b.daThay = [...b.tui]; const r = this.ben.map(b => ({ id: b.id, phai: b.phai, cap: this.cap, do: [...b.tui], nhanh: Object.entries(b.nhanh).filter(([c]) => this.moCay(b, +c)).map(([c, i]) => NHANH[b.id][c][i].id), phep: b.phep, hoiPhep: b.hoiPhep, loi: b.loi, lenh: b.lenh, nhoTran: b.nhoTran ??= {} })); return this.voDai ? r : ganNho(this, r, [0, 1], [0, 1], [this.thang[1] >= 2, this.thang[0] >= 2]); }
   /** Ghi kết quả hiệp. Trả về true nếu cả trận đã xong. */
   ketHiep(tran) {
-    const w = tran.xong.thang; tran.tuong.slice(0, 2).forEach((u, i) => { this.ben[i].hoiPhep = Math.max(0, u.hoi.phep - 30); });
+    ghiNho(this, tran, [0, 1], [0, 1]); const w = tran.xong.thang; tran.tuong.slice(0, 2).forEach((u, i) => { this.ben[i].hoiPhep = Math.max(0, u.hoi.phep - 30); });
     if (w === null) { this.ben.forEach(b => { b.moiMua = []; }); return false; }                                             // hòa: đánh lại, không cộng vàng
     this.ben.forEach(b => this.lonThem(b)); this.thang[w]++; if (this.thang[w] >= 3) { this.xong = { thang: w }; return true; }
     this.hiep = Math.min(HIEP.length - 1, this.hiep + 1); this.san = this.sanHiep(this.hiep); this.vaoChuanBi(1 - w); return false;

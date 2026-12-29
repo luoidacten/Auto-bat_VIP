@@ -6,7 +6,7 @@ export const TRI_KHO = {
   kho: { giu: 12, vet: 2, soi: 0.95, nho: 3, mau: 2, quen: 9 },
 };
 /** Mục 3: khả năng lan lệch về phía nào, nhân mấy */
-export const LAN = { nhip: 0.25, huong: 2, huongGiay: 2.5, bui: 2.5, cay: 2, hoa: 2, quen: 1.5, ganDich: 0.3, yeu: 0.4, tron: 0.3, vet: 0.75 };
+export const LAN = { nhip: 0.25, huong: 2, huongGiay: 2.5, bui: 2.5, cay: 2, hoa: 2, quen: 1.5, phia: 2.4, ganDich: 0.3, yeu: 0.4, tron: 0.3, vet: 0.75 };
 /** Chấm vùng 3 × 3 ô: khả năng × xs − quãng đường × xa − nguy hiểm */
 export const VUNG = { xs: 100, xa: 2, nguy: 12, hep: 6 };
 /** Vùng nghi đã rộng quá `rong` đv thì hết manh mối: đi xem chỗ lâu chưa nhìn (moi điểm mỗi giây, tối đa toiDa giây), ưu tiên phía giữa sân */

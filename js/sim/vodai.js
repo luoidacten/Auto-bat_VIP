@@ -6,6 +6,7 @@ import { LOI_NC } from './loinc.js';
 import { VAI, VAI_TUONG, laPT } from './vaitro.js';
 import { Solo } from './solo.js';
 import { TranDau } from './sim.js';
+import { ganNho, ghiNho } from './nhohiep.js';
 import { taoMay } from './ai.js';
 import { LENH_DOI } from './naodoi.js';
 export const VD = { mau: 100, dau: 3000, vang: 2000, mat: v => v <= 3 ? 15 : v <= 6 ? 25 : 35, loi: { 2: 1, 4: 2, 6: 2, 8: 3 }, giay: 45 };
@@ -60,11 +61,12 @@ export class VoDai extends Solo {
   chotLoi() { for (const b of this.ben) if (b.moiLoi && this.doi[b.doi].hp > 0) this.chonLoi(b, 0); }
   /** Bốn tướng của cặp c theo thứ tự ben 0..3 (chẵn: đội a, lẻ: đội b) */
   benTran(c) {
-    this.chotLoi(); const tatCa = this.benDau(); return [0, 1].flatMap(i => [c.a, c.b].map((s, phe) => {
+    this.chotLoi(); const tatCa = this.benDau(), mat = VD.mat(this.vong + 1), P = [c.a, c.b]; return ganNho(this, [0, 1].flatMap(i => [c.a, c.b].map((s, phe) => {
       const n = s * 2 + i, b = this.ben[n]; b.nhoTran.vong = this.vong;
       return { ...tatCa[n], loiNC: [...b.loiNC], phep2: b.loiNC.includes('haiPhep') ? b.phep2 : null, hoiPhep2: b.hoiPhep2, nhoTran: c.ma && phe ? { ...b.nhoTran, tich: { ...b.nhoTran.tich }, mhHoSo: new Map(b.nhoTran.mhHoSo) } : b.nhoTran, nguoi: false };
-    }));
+    })), this.soCap(c), P, P.map((d, p) => !(c.ma && p) && this.doi[d].hp <= mat));
   }
+  soCap(c) { return [c.a * 2, c.b * 2, c.a * 2 + 1, c.b * 2 + 1]; }
   /** Dựng trận máy đấu máy của cặp c để chạy ngầm từng chút một, không cần hình */
   tranNgam(c, them = {}) { return new TranDau({ ben: this.benTran(c), dieuKhien: [0, 1, 2, 3].map(() => taoMay(this.kho)), hat: Math.floor(this.rnd() * 1e9), san: this.san, ...this.doiTran(c), ...them }); }
   /** Phần của đội mang vào trận: chiến thuật đã chọn, 4 lệnh, và trí nhớ về đúng đối thủ này */
@@ -73,7 +75,7 @@ export class VoDai extends Solo {
   doiLenh(d, k) { const L = d.lenh, doi = x => !!LENH_DOI[x], n = L.filter(doi).length; if (L.includes(k)) { if (L.length > 2 && !(doi(k) && n <= 2)) d.lenh = L.filter(x => x !== k); return; } const r = [...L, k]; while (r.length > 4) { const i = r.findIndex(x => x !== k && !(doi(x) && r.filter(doi).length <= 2)); r.splice(Math.max(0, i), 1); } d.lenh = r; }
   /** Ghi kết quả một cặp: tran là TranDau đã xong */
   ghi(c, tran) {
-    const w = tran.xong.thang, mat = VD.mat(this.vong + 1), P = [c.a, c.b]; c.kq = w; c.mat = [0, 0];
+    const w = tran.xong.thang, mat = VD.mat(this.vong + 1), P = [c.a, c.b]; if (!c.ma) ghiNho(this, tran, this.soCap(c), P); c.kq = w; c.mat = [0, 0];
     if (w === null) c.mat = [Math.round(mat / 2), c.ma ? 0 : Math.round(mat / 2)]; else if (!(c.ma && w === 0)) c.mat[1 - w] = mat;                    // hòa thì mỗi bên mất một nửa (tự chọn). Thắng Bóng Ma không được gì, thua vẫn mất
     [0, 1].forEach(p => { const N = tran.nao?.[p], q = this.doi[P[p]]?.nho[P[1 - p]]; if (!N || !q) return; if (w === 1 - p) q.thua[N.ct] = (q.thua[N.ct] || 0) + 1; else if (w === p) q.thua[N.ct] = Math.max(0, (q.thua[N.ct] || 0) - 1); if (N.chetTruoc) q.chet[N.chetTruoc] = (q.chet[N.chetTruoc] || 0) + 1; });      // thua với chiến thuật nào thì lần sau gặp lại trừ điểm nó
     tran.tuong.slice(0, 4).forEach((u, i) => { if (c.ma && i % 2) return; const b = this.ben[P[i % 2] * 2 + (i >> 1)]; b.hoiPhep = Math.max(0, u.hoi.phep - 30); b.hoiPhep2 = Math.max(0, (u.hoi.phep2 || 0) - 30); });
