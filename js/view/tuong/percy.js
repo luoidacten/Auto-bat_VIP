@@ -42,7 +42,14 @@ const BO = {
   thang: T({ hong: [0, -10, 0], nguc: [-6, 0, 0], dau: [-4, 14, 8], ...CHAN.dang, vt: [-168, 0, 26], kt: [-10, 0, 0], tt: [0, 0, 0], vp: [-20, 0, -40], kp: [-110, 0, 0], tp: [20, 0, 0], ...X }),
 };
 const tenNo = () => luoi([[tru(0.02, 0.02, 0.46, 5), GO, { r: [Math.PI / 2, 0, 0] }], [non(0.055, 0.16, 4), 0xffffff, { p: [0, 0, 0.28], r: [Math.PI / 2, 0, 0] }], ...[0, 1, 2].map(i => [hop(0.012, 0.09, 0.13), NG, { p: [Math.sin(i * 2.09) * 0.035, Math.cos(i * 2.09) * 0.035, -0.18], r: [0, 0, -i * 2.09] }])], chatVat(NG));
-let mauTen = null;
+let mauTen = null, mauGhim = null;
+/** Tên ghim trên người địch: mỗi mũi một chỗ, cắm chếch vào thân, lắc theo bước chạy. Nổ hoặc hết giờ thì biến mất. */
+const CHO_GHIM = Array.from({ length: 10 }, (_, i) => { const a = i * 2.4 + 0.5; return [Math.sin(a) * 0.2, 0.62 + (i * 0.37 % 1) * 0.68, Math.cos(a) * 0.17, a, -0.5 + (i % 3) * 0.32]; });
+function ghim(C, d) {
+  const h = C.hinhCua(d.ben); if (!h || h.peG) return h?.peG; const T = C.tran, goc = new THREE.Group(), ds = CHO_GHIM.map(([x, y, z, a, b]) => { mauGhim ??= luoi([[tru(0.016, 0.016, 0.34, 5), GO, { p: [0, 0, -0.17], r: [Math.PI / 2, 0, 0] }], ...[0, 1, 2].map(i => [hop(0.012, 0.075, 0.11), NG, { p: [Math.sin(i * 2.09) * 0.03, Math.cos(i * 2.09) * 0.03, -0.3], r: [0, 0, -i * 2.09] }])], chatVat(NG)); const m = mauGhim.clone(); m.position.set(x, y, z); m.rotation.set(b, a + Math.PI, 0, 'YXZ'); m.visible = false; goc.add(m); return m; });
+  goc.traverse(o => { if (o.geometry) o.geometry.userData.chung = true; }); const G = h.peG = { goc, ds, e: null }; G.e = C.he.them(goc, 9e9, (p, o, dt) => { const g = d.nho?.peGhim, co = C.tran === T && d.mau > 0 && g?.het > T.t && h.goc.visible && (h.moCu ?? 1) > 0.5 && !d.trongBung ? Math.floor(g.n) : 0; o.position.set(h.x, d.y || 0, h.z); o.rotation.y = h.g || 0; ds.forEach((m, i) => { const v = i < co; if (v && !m.visible) m.scale.setScalar(1.5); m.visible = v; m.scale.setScalar(1 + (m.scale.x - 1) * Math.exp(-14 * (dt || 0))); }); if (C.tran !== T || d.mau <= 0) { G.e.t = G.e.song; h.peG = null; } });
+  return G;
+}
 export default {
   dung: dungPercy, dan: 'tenNo', bong: ['canh', 0x9af5e6], tieng: { trung: 'tenTrung' }, khung: { mocDap: 0.05 }, chup: { xa: 1, y: 0.03 },
   icon: {
@@ -65,6 +72,9 @@ export default {
   },
   xl: {
     peCam(e, u, d, C) { C.keu('dapDat'); C.he.vong(u.x, u.z, e.r + 0.5, NG, { song: 0.55, r0: 0.6 }); C.to(u, 'CẮM CHỐT!', '#9af5e6', 0.85); },
+    peDay(e, u, d, C) { C.keu('napDan'); C.keu('coKhi'); C.he.vong(u.x, u.z, 1.3, V, { song: 0.4 }); C.he.vun(u.x, 1.3, u.z, 8, [V, NG], { toa: 1.8, len: 2.6, co: 0.06 }); C.to(u, 'DỒN DẬP!', '#ffd24a', 0.95); },
+    peGhim(e, u, d, C) { const D = C.tran.tuong[e.d]; ghim(C, D); if (e.so >= 8) C.he.hinh('sao4', V, D.x, 1.2, D.z + 0.3, 0.5, { song: 0.14 }); },
+    peNo(e, u, d, C) { C.keu('no'); C.keu('vo'); C.khung(0.04); C.rung(5, 0.16); C.rungMay(25); C.he.no(e.x, 1.05, e.z, V, 1.7); C.he.vong(e.x, e.z, e.r + 0.4, NG, { song: 0.4 }); C.he.vun(e.x, 1.05, e.z, 14, [GO, NG, V], { toa: 3.4, len: 3, co: 0.08, song: 0.6 }); for (let i = 0; i < 6; i++) C.he.vet(e.x, e.z, i * 1.047 + 0.3, 1.5, 0.14, i % 2 ? 0xffffff : NG, { y: 1, song: 0.22 }); C.he.bui(e.x, e.z, 6, { co: 0.5 }); C.to(C.tran.tuong[e.d], 'TÊN GHIM NỔ', '#ffd24a', 0.95); },
     peGap(e, u, d, C) { C.keu('coKhi'); }, peMat(e, u, d, C) { C.he.hinh('khoi', 0xaab4bf, u.x, 1.9, u.z, 0.5, { song: 0.3 }); },
     pePhao(e, u, d, C) { C.keu('no'); C.rung(5, 0.14); for (let i = -2; i < 3; i++) C.he.vet(u.x, u.z, e.huong + i * 0.26, 3.4, 0.4, i % 2 ? 0xffffff : NG, { y: 0.95, song: 0.26 }); C.he.bui(u.x + Math.sin(e.huong), u.z + Math.cos(e.huong), 8, { co: 0.7, hx: Math.sin(e.huong) * 2, hz: Math.cos(e.huong) * 2 }); },
     peMoc(e, u, d, C) { C.keu('xich'); C.khung(0.05); C.he.no(e.x, 1.05, e.z, NG, 1.2); C.he.vun(e.x, 1.05, e.z, 6, [TH, NG], { toa: 2.4 }); }, peLuoi(e, u, d, C) { C.keu('set'); C.to(d, 'LƯỚI ĐIỆN', '#9af5e6', 0.9); for (let i = 0; i < 4; i++) C.he.hinh('sao4', NG, e.x + kh(-0.5, 0.5), kh(0.3, 1.5), e.z + 0.2, 1, { song: 0.5 }); C.he.vong(e.x, e.z, 1.1, NG, { song: 0.7 }); },

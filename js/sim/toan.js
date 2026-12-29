@@ -15,6 +15,8 @@ export const tiMau = u => (u.mau + (u.nho?.xam || 0)) / u.mauMax;
 /** d đang ở phía sau lưng của ai đó nhìn hướng g: đòn bay theo hướng `huong` trúng từ cung `cung` độ phía sau */
 export const tuSauLung = (huong, gMat, cung = 120) => Math.abs(lechGoc(huong, gMat)) < cung * Math.PI / 360;
 /** H: {x, z, g, dai, rong} đường thẳng | {x, z, g, tam, goc} quạt | {x, z, r} tròn. t có chạm vùng này không */
+/** Chiêu giữ càng lâu bắn càng xa (Kéo Căng Dây của Elara): từ `daiDau` tới `dai` khi đầy */
+export const tamKeo = (c, t) => c.daiDau ? c.daiDau + (c.dai - c.daiDau) * Math.min(1, t / c.tich) : c.dai;
 export function trongVung(H, t) {
   if (H.dai) { const s = Math.sin(H.g), c = Math.cos(H.g), dx = t.x - H.x, dz = t.z - H.z, doc = dx * s + dz * c; return doc > -t.r * 0.5 && doc - t.r <= H.dai && Math.abs(dx * c - dz * s) < H.rong + t.r; }
   const k = kc(H, t); if (H.goc) return k - t.r <= H.tam && (k < t.r || Math.abs(lechGoc(goc(H, t), H.g)) <= H.goc * Math.PI / 360 + Math.asin(Math.min(1, t.r / k)));

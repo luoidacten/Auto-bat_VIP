@@ -23,7 +23,7 @@ Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_
 | 6d | Người dùng nhắn: avatar chỗ thấy địch lần cuối đổi theo máu đã mất lúc còn thấy | Chụp | ✅ |
 | 6e | Người dùng nhắn: tường chỉ tập trung quanh giữa sân, rìa ngoài và bên ngoài sân trống quá | Bài sân, máy đấu máy, chụp | ✅ |
 | 6f | Người dùng nhắn: Gvant nhiều cỏ hơn nữa, cháy mỗi hiệp một lần rồi mọc lại thật nhiều; Đồi Gió thêm cối xay gió và chướng ngại vật | Bài sân, máy đấu máy, chụp | ✅ |
-| 6g | Người dùng nhắn: Percy (10 tầng, ba mũi liên tiếp, tên ghim nổ); Elara S2 giữ càng lâu càng xa, tối đa gấp 1,5 | Bài tướng, chụp | |
+| 6g | Người dùng nhắn: Percy (10 tầng, ba mũi liên tiếp, tên ghim nổ); Elara S2 giữ càng lâu càng xa, tối đa gấp 1,5 | Bài tướng, chụp | ✅ |
 | 7 | Tính cách và phản ứng 81 tướng | Bài thử của `PHAN_UNG_TUONG` | |
 
 ## Cách dựng (để lần sau không phải tìm lại)
@@ -62,6 +62,8 @@ Chưa thử: Võ Đài trên bảy sân mới, điện thoại thật.
 Đã chụp: máy tính, 844×390, 390×844, Solo và Võ Đài. Chưa thử điện thoại thật.
 
 **Bước 6e, 6f (29/12/2026).** Mười bốn sân có thêm tường gắn sát viền (đánh dấu `// rìa` trong `bando.js`), Con Tàu Lucas thì không vì mạn tàu đã kín. Bên ngoài sân có cảnh riêng ở `js/view/ngoaisan.js`, chỉ là hình. Gvant từ 14 lên 40 bụi cỏ và cỏ thấp trang trí; đánh đổ một chum là chum kia cũng tắt, cỏ cháy mọc lại sau 9 giây, bo thu thì cỏ mọc rộng ra. Đồi Gió có bốn cối xay đứng trong sân (chắn gió, cánh quay nhanh theo sức gió), sáu tảng đá, sáu đoạn rào thấp. Bài sân 111 đạt, 0 hỏng; `suong.py` 13 sân, mỗi sân 3 trận: chạm mặt sau 3,4–5,1 giây, không trận nào quá giờ. Chưa đo tốc độ khung hình của Gvant trên điện thoại thật.
+
+**Bước 6g (29/12/2026).** Percy: Dồn Dập 10 tầng, mỗi tầng +5,5% sát thương (trước là 8 tầng × 7%, tổng gần như nhau); đủ tầng thì +60% tốc đánh và mỗi lần bắn ra ba mũi nối đuôi, mũi sau 45%, cả ở Trận Địa Nỏ, cộng được với Liên Châu. Nội tại S1 Tên Ghim: 10 mũi thì nổ 25→85 +40% SMVL, lan 1,6 đv một nửa, chậm 35% trong 1,2 giây, hai lần nổ cách nhau ít nhất 0,6 giây; tên phụ của Liên Châu tính nửa mũi. Số ở `DON`, `GHIM` trong `percy.js`, đều tự chọn. Elara S2: tầm 12 → 18 đv theo thời gian giữ. Bài luật 505 đạt, 0 hỏng; `cham.py`, `tap.py`, `ben.py` cho hai tướng không lỗi. Sức mạnh chưa đo.
 
 ## Cần hỏi
 - Con mắt đặt trên đầu người đang bị lại gần, cả hai bên đều thấy. Tàng hình thật (không lộ khi lại gần) thì không có viền, không có mắt. Đúng ý không?

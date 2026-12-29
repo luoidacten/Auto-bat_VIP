@@ -264,7 +264,12 @@
   "khan": {
     "Phong Bộ": "Lướt 4 đv, giáp ảo 75→215 +30% SMVL +5% máu tối đa, trong 2s."
   },
+  "percy": {
+    "Dồn Dập": "Mỗi phát trúng +5.5% sát thương, tối đa <b>10 tầng</b>; 2.5s không trúng thì mất hết. <b>Đủ 10 tầng: +60% tốc đánh, mỗi lần bắn ra 3 mũi nối đuôi nhau</b> (mũi 2 và 3 mỗi mũi 45%), cả đánh thường lẫn Trận Địa Nỏ. Cộng dồn được với Liên Châu",
+    "Trận Địa Nỏ": "Đứng yên tối đa 4→6s: mỗi 0.2s bắn một tên vào địch trong 7 đv, 14→22% SMVL +4→10; tốc đánh càng cao bắn càng nhanh. Di chuyển là dừng. <b>Nội tại — Tên Ghim</b>: đánh thường, Trận Địa và Liên Châu trúng địch thì ghim tên lên người nó 5s. <b>Đủ 10 mũi thì nổ</b>: 25/40/55/70/85 +40% SMVL, kẻ đứng trong 1.6 đv chịu 50%, chậm 35% trong 1.2s"
+  },
   "elara": {
+    "Kéo Căng Dây": "Giữ tối đa 1.5s (chậm 40%), <b>giữ càng lâu bắn càng xa: 12 → 18 đv</b>, xuyên thấu: 50→100% của 70/110/150/190/230 +100% SMVL. Tích đầy: <b>đẩy 2 đv</b>",
     "Liên Xạ": "3 mũi liên tiếp, mỗi mũi 15/22/30/37/45 +40% SMVL. <b>Nội tại — Nhắm Chuẩn</b> (hồi 5s): tướng bị Elara đánh trúng dính Nhắm Chuẩn 4s: <b>lộ diện suốt 4s</b> dù nấp sau sương, trong bụi hay tàng hình, chịu thêm 8/10/12/14/16% sát thương từ Elara, và Elara <b>đánh thường tới nó ở bất kỳ khoảng cách nào</b>"
   },
   "vector": {

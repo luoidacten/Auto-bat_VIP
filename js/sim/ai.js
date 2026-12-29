@@ -218,14 +218,14 @@ function nghiElara(tran, u, d, thay, m) {
   const nhin = !tran.biChan(u, d, 0.3), cung = d.choang > 0.3 || (d.bay && k > 2.6), sat = !d.gt.danh.xa;
   if (u.gay?.pha === 'tich') {                                                    // đang kéo dây
     const day = u.gay.t >= C.s2.tich, gap = sat && k < 2.8 && u.gay.t > 0.35;
-    y.giu = !(gap || (day && !truocKhien && !tran.biChan(u, d, 0.2)));
+    y.giu = !(gap || (day && !truocKhien && k < C.s2.dai - 0.5 && !tran.biChan(u, d, 0.2)));
   } else if (!khien) {
     const s4 = co('s4') && nhin && k < 15 && !(m.loi === 'rinhRap' && !ho(tran, m) && mauU > 0.4), giet = s4 && uoc(tran, u, d, 's4') > d.mau;
     if (co('p') && k - d.r < 3 && (k < (m.loi === 'sanMep' ? 1.8 : 2.7) || xaTuong(tran, d, h, 2) < C.p.day)) y.chieu = 'p';
     else if (sat && co('s3') && k < 3 && lui > 1.8) y.chieu = 's3';
     else if (tran.san.vuc && sat && co('s3') && k < 2.6 && thoatChe(tran, u, d, h) !== null) { y.chieu = 's3'; m.ngamNhay = { g: thoatChe(tran, u, d, h) + Math.PI, het: tran.t + 0.3 }; }   // hết đường lùi: nhảy chéo vào trong
     else if (s4 && k > 2.4 && (giet || d.choang > 0.45 || (thay?.pha === 'tich' && thay.t < 0.9) || (mauU < 0.35 && k > 3) || mauU < 0.15 || (k > 8 && mauD < 0.8) || (d.cham.length && k > 4 && mauD < 0.6) || (m.loi === 'laoVao' && k > 3))) y.chieu = 's4';
-    else if (co('s2') && nhin && k < 11 && (k > 5 || cung || (d.cham.length && k > 3.2) || (!sat && k > 3))) { y.chieu = 's2'; y.giu = true; }
+    else if (co('s2') && nhin && k < C.s2.dai - 2 && (k > 5 || cung || (d.cham.length && k > 3.2) || (!sat && k > 3))) { y.chieu = 's2'; y.giu = true; }
     else if (co('s1') && nhin && k < C.s1.dai - 0.7 && k > 2 && (u.hoi.danh > 0.25 || k > u.cs.tam)) y.chieu = 's1';
     else if (!sat && co('s3') && nhin && k < 4.4 && lui > 2.5) y.chieu = 's3';
   }

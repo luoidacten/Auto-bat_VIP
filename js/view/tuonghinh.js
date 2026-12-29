@@ -1,4 +1,5 @@
 // Nối một tướng trong luật đấu với mẫu 3D: chọn tư thế theo việc đang làm, vòng chân, sao choáng, vùng báo.
+import { tamKeo } from '../sim/toan.js';
 import { THREE, luoi } from './toon.js';
 import { noBuom } from './tiemmay.js';
 import { anhVe } from './phepchung.js';
@@ -169,6 +170,6 @@ export class TuongHinh {
     const can = g && !this.sg && !(g.c?.haiKieu && g.t < g.c.tich) && (g.pha === 'gio' || g.pha === 'tich' || (g.pha === 'tung' && (g.c?.kieu === 'thantien' || g.c?.ne || (g.c?.tung >= 0.3 && !g.c.tuThan && (g.c.dai || g.c.goc) && !this.V.koBao)))) ? g : null;
     if (this.vb && this.vbG !== can) { this.vb.tat(); this.vb = null; this.vb2?.tat(); this.vb2 = null; }
     if (can && !this.vb) { this.vbG = can; this.vb = this.he.vungBao({ ...hinhVung(can.c, u.r), mau: this.phe }); if (can.c.vungBan) this.vb2 = this.he.vungBao({ kieu: 2, dai: can.c.vungBan, mau: 0xffd880 }); }
-    const L = can && hinhVung(can.c, u.r).lech ? can.xa || 0 : 0; this.vb?.dat(x + Math.sin(this.g) * L, z + Math.cos(this.g) * L, this.g, can ? Math.min(1, can.t / (can.c.gio || can.c.tich || can.c.tung)) : 1, can && hinhVung(can.c, u.r).kieu === 2 ? hinhVung(can.c, u.r).dai : Math.min(can ? hinhVung(can.c, u.r).dai : 1, xaMep(tran.san, x, z, this.g))); this.vb2?.dat(x + Math.sin(this.g) * L, z + Math.cos(this.g) * L, this.g, 0);
+    const L = can && hinhVung(can.c, u.r).lech ? can.xa || 0 : 0; this.vb?.dat(x + Math.sin(this.g) * L, z + Math.cos(this.g) * L, this.g, can ? Math.min(1, can.t / (can.c.gio || can.c.tich || can.c.tung)) : 1, can && hinhVung(can.c, u.r).kieu === 2 ? hinhVung(can.c, u.r).dai : Math.min(can ? can.c.daiDau ? tamKeo(can.c, can.t) : hinhVung(can.c, u.r).dai : 1, xaMep(tran.san, x, z, this.g))); this.vb2?.dat(x + Math.sin(this.g) * L, z + Math.cos(this.g) * L, this.g, 0);
   }
 }

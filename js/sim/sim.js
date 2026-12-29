@@ -6,7 +6,7 @@ import { DT, LUAT, SAN_DA, TUONG, capChieu, raiTuong } from './data.js';
 import { MON, PHEP, NHANH } from './do.js';
 import { LOI_NC } from './loinc.js';
 import { donPhep, napDonKe, laPT } from './vaitro.js';
-import { kc, goc, lechGoc, kep, xoayToi, trongVung, hyp, xaDoan } from './toan.js';
+import { kc, goc, lechGoc, kep, xoayToi, trongVung, hyp, xaDoan, tamKeo } from './toan.js';
 import { MA } from './tuong/index.js';                 // luật riêng của từng tướng
 import { BONG } from './bong.js';                      // khách: tướng thứ ba, thứ tư đứng dậy giữa trận (chiêu cuối của Lazarus)
 import { COI } from './coi.js';                        // đấu trường riêng nằm xa sân thật (Thiên Lao của Euclid)
@@ -661,11 +661,11 @@ export class TranDau {
     if (p >= 1 && !g.day) { g.day = true; this.bao('tichDay', { u: u.ben }); }
     if (y.giu && g.t < c.tich + 2) return;               // giữ dây tối đa thêm 2 giây
     if (g.t < 0.15) return;
-    const st = (0.5 + 0.5 * p) * this.stChieu(u, g.ten);
-    this.banTen(u, { loai: 's2', huong: u.g, toc: c.tocDan, dai: c.dai, rong: c.rong, st, xuyen: true, xuyenCot: !!c.xuyenCot, day: p >= 1 ? c.day : 0 });
+    const st = (0.5 + 0.5 * p) * this.stChieu(u, g.ten), dai = tamKeo(c, g.t);                                       // giữ càng lâu bắn càng xa
+    this.banTen(u, { loai: 's2', huong: u.g, toc: c.tocDan, dai, rong: c.rong, st, xuyen: true, xuyenCot: !!c.xuyenCot, day: p >= 1 ? c.day : 0 });
     if (p >= 1 && u.n.huKhong) {                             // Mũi Tên Hư Không: hút địch về đường bay
       for (const d of this.dichs(u)) { const sx = Math.sin(u.g), sz = Math.cos(u.g), dx = d.x - u.x, dz = d.z - u.z, doc = dx * sx + dz * sz, ng = dx * sz - dz * sx;
-      if (doc > 1.5 && doc < c.dai && Math.abs(ng) > d.r && Math.abs(ng) < 2.5 + d.r) { this.bao('hut', { u: d.ben }); this.day(d, Math.atan2(-ng * sz, ng * sx), Math.min(1.95, Math.abs(ng) - 0.2), u); } }
+      if (doc > 1.5 && doc < dai && Math.abs(ng) > d.r && Math.abs(ng) < 2.5 + d.r) { this.bao('hut', { u: d.ben }); this.day(d, Math.atan2(-ng * sz, ng * sx), Math.min(1.95, Math.abs(ng) - 0.2), u); } }
     }
     this.thuChieu(u, g);
   }
