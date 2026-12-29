@@ -3,7 +3,7 @@ import { thuKet } from '../js/sim/thuket.js';
 import { thuMang } from './kiem_tra_mang.js';
 import { thuTap } from './kiem_tra_tap.js';
 import { thuDot17 } from './kiem_tra_17.js';
-import { thuDot18 } from './kiem_tra_18.js'; import { thuSan } from './kiem_tra_san.js';
+import { thuDot18 } from './kiem_tra_18.js'; import { thuSan } from './kiem_tra_san.js'; import { thuTinh } from './kiem_tra_tinh.js';
 import { TranDau as TD, kc } from '../js/sim/sim.js';
 import { KHO_VK, chiSoA } from '../js/sim/tuong/aurelion.js';
 import { MA } from '../js/sim/tuong/index.js';
@@ -30,7 +30,7 @@ import { latLa as LAT_LA, raLa as RA_LA } from '../js/sim/tuong/joker.js';
 const DS_TUONG = Object.keys(TUONG);
 
 // ?phan=luat|moi|solo|dao|cap1|cap2|mang|tap để chạy riêng từng phần (mở nhiều trang song song cho nhanh). Không ghi thì chạy hết.
-const PHAN = new URLSearchParams(location.search).get('phan'), co = p => !PHAN || PHAN === p || (p === 'luat' && /^luat\d/.test(PHAN)) || ((p === 'san' || p === 'mang') && /^(san|mang)\d/.test(PHAN) && PHAN.startsWith(p));
+const PHAN = new URLSearchParams(location.search).get('phan'), co = p => !PHAN || PHAN === p || (p === 'luat' && /^luat\d/.test(PHAN)) || ((p === 'san' || p === 'mang' || p === 'tinh') && /^(san|mang|tinh)\d/.test(PHAN) && PHAN.startsWith(p));
 /** Phần luật chia ba cho nhanh: ?phan=luat1|luat2|luat3. Không ghi số thì chạy cả */
 let khoiSo = 0; const LP = /^luat(\d+)(?:\.(\d+))?$/.exec(PHAN || ''), luat = () => { const i = khoiSo++ % (+LP?.[2] || 3) + 1; return !PHAN || PHAN === 'luat' || +LP?.[1] === i; };      // luat2 là phần 2 trong 3, luat2.6 là phần 2 trong 6
 const kq = []; let nhom = 'luat', gioBai = performance.now(); const bai = (ten, dat, them = '') => { const g = performance.now(); if (co(nhom)) kq.push({ ten, dat: !!dat, them, ms: Math.round(g - gioBai) }); gioBai = g; };
@@ -613,6 +613,7 @@ if (co('moi')) {
 }
 
 if (co('san')) { nhom = 'san'; let so = 0; const L = /^san(\d+)\.(\d+)$/.exec(PHAN || ''); thuSan(bai, () => !L || so++ % +L[2] + 1 === +L[1]); }
+if (co('tinh')) { nhom = 'tinh'; let so = 0; const L = /^tinh(\d+)\.(\d+)$/.exec(PHAN || ''); thuTinh(bai, () => !L || so++ % +L[2] + 1 === +L[1]); }
 if (co('mang')) { nhom = 'mang'; let so = 0; const L = /^mang(\d+)\.(\d+)$/.exec(PHAN || ''); thuMang(bai, () => !L || so++ % +L[2] + 1 === +L[1]); }
 if (co('tap')) { nhom = 'tap'; thuTap(bai); }
 

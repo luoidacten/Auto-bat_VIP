@@ -23,7 +23,8 @@ export function ngauNhien(hat) {
 export class TranDau {
   /** ben: [{id, cap, batTu}, {…}], dieuKhien: [hàm(tran, tuong) → ý định, …].
    *  Hai tướng là 1 đấu 1. Bốn tướng là 2 đấu 2: số chẵn (0, 2) một phe, số lẻ (1, 3) phe kia; `u.ben` là số thứ tự, `u.phe` là phe. */
-  constructor({ ben, dieuKhien, hat = 1, san = SAN_DA, phoiHop = null, chienThuat = null, nhoDoi = null, lenhDoi = null }) {
+  constructor({ ben, dieuKhien, hat = 1, san = SAN_DA, phoiHop = null, chienThuat = null, nhoDoi = null, lenhDoi = null, tinhDau = null, quen = null }) {
+    this.tinhDau = tinhDau; this.quen = quen;                                         // tính cách (maytinh.js) và thói quen của địch (tri.js) mang từ hiệp trước
     this.phoiHop = phoiHop; this.chienThuat = chienThuat; this.nhoDoi = nhoDoi; this.lenhDoi = [0, 1].map(i => ({ luot: 5, sau: 0, ds: lenhDoi?.[i] || [] })); this.nao = null;      // Võ Đài: bộ não đội (naodoi.js), chiến thuật và lệnh mỗi phe mang vào
     this.san = san; this.hanhQuan = !!san.mon; this.t = 0; this.doi2 = this.nhieu = ben.length > 2; this.soGoc = ben.length; this.L = this.doi2 ? LUAT_DOI : LUAT; if (san.luat) this.L = { ...this.L, ...san.luat }; this.tam = null; this.bien = { w: san.w / 2, h: san.h / 2 }; this.sapVo = null; this.nacVo = 0; this.may = (san.may || []).map(m => ({ ...m, hoi: 0 })); this.rnd = ngauNhien(hat); if (san.chan || san.vong) this.san = san = bienThe(san, this.rnd, raiTuong);                    // lối nào bị chặn hiệp này
     this.dan = []; this.vungMua = []; this.da = []; this.lua = null; this.choDa = san.hai?.tu ?? 0; this.song = null; this.soSong = 0; this.trungCuoi = 0; this.lap = []; this.vat = []; this.choHoa = null; this.suKien = []; this.xong = null; this.dieuKhien = dieuKhien; this.soDan = 0; this.can = []; this.cois = []; this.sanThat = null;

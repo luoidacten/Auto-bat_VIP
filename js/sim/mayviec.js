@@ -4,6 +4,7 @@ import { kc, goc, hyp, diem, tiMau, kep } from './toan.js';
 import { VIEC, RINH } from './triso.js';
 import { MS } from './monso.js';
 import { xaTuong } from './ai.js';
+import { themRinh } from './maytinh.js';
 const K4 = ['s1', 's2', 's3', 's4'], K5 = [...K4, 'p'];
 const dung0 = { mx: 0, mz: 0 }, trongLua = (tran, p) => tran.lua !== null && hyp(p.x, p.z) > tran.lua - 0.8;
 const ngoaiSan = (tran, p) => Math.abs(p.x) > tran.bien.w - 0.6 || Math.abs(p.z) > tran.bien.h - 0.6;
@@ -36,7 +37,7 @@ function anHoa(tran, T, u, m, q, d, h, y, chonHuong, diToi) {
 /** Nằm chờ ở chỗ khuất gần món địch sắp tới */
 const nap = H => (tran, T, u, m, q, d, h, y, chonHuong, diToi) => {
   if (h.thay && (kc(u, h.o) < Math.max(u.cs.tam, 4) || h.o.anHoa > 0)) { q.nghiT = -9; return null; } if (!q.rinhP || q.rinhP.H !== H) { let b = null, x = 1e9; for (const p of [...(T.nap || []), ...(tran.san.bui || [])]) { const l = kc(p, H); if (l < 2.6 || l > 6.5 || ngoaiSan(tran, p) || trongLua(tran, p)) continue; const s = kc(u, p) + Math.abs(l - 4.5) * 1.5 - (p.r || p.bui !== undefined ? 3 : 0); if (s < x) { x = s; b = p; } } q.rinhP = { ...(b || diem(H, goc(H, u), 4.5)), H }; q.rinhT = null; }
-  if (kc(u, q.rinhP) < 0.6) { q.rinhT ??= tran.t; if (tran.t - q.rinhT > RINH.toiDa) { q.rinhNghi = tran.t + 8; q.nghiT = -9; } return { ...y, mon: 'rình', ...dung0, danh: false, danhKhong: false, chieu: undefined }; } return { ...y, mon: 'rình', ...dung0, danh: false, danhKhong: false, ...diToi(tran, T, u, m, q, d, q.rinhP, chonHuong) };
+  if (kc(u, q.rinhP) < 0.6) { q.rinhT ??= tran.t; if (tran.t - q.rinhT > Math.max(1, RINH.toiDa + themRinh(u))) { q.rinhNghi = tran.t + 8; q.nghiT = -9; } return { ...y, mon: 'rình', ...dung0, danh: false, danhKhong: false, chieu: undefined }; } return { ...y, mon: 'rình', ...dung0, danh: false, danhKhong: false, ...diToi(tran, T, u, m, q, d, q.rinhP, chonHuong) };
 };
 /** Phá: chạy thẳng tới kẻ đang ăn, vào tầm thì để máy của tướng đánh */
 const pha = H => (tran, T, u, m, q, d, h, y, chonHuong, diToi) => { const e = tran.dichs(u).find(e => e.anHoa > 0); if (!e) { q.nghiT = -9; return null; } if (kc(u, e) - e.r <= u.cs.tam + 0.2 && !tran.biChan(u, e)) return { ...y, mon: 'phá hoa', danh: true }; if (y.chieu) return { ...y, mon: 'phá hoa' }; return { ...y, mon: 'phá hoa', ...dung0, ...diToi(tran, T, u, m, q, d, e, chonHuong) }; };

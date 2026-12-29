@@ -8,6 +8,7 @@ import { stTrong, voiThat } from './naodoi.js';
 import { uoc, xaTuong } from './ai.js';
 import { doiDon, giuCuoi } from './doidon.js';
 import { MA } from './tuong/index.js';
+import { capTinh, chinhDiem, chonViec, giuViec, mocRut, chiuThua, themDuoi, thieuChuoi, phatTrong, thaiDo } from './maytinh.js';
 const K3 = ['s1', 's2', 's3'], K4 = ['s1', 's2', 's3', 's4'], K5 = [...K4, 'p'];
 export const TEN_TT = { do: '🔍 Dò', truy: '👣 Truy', danh: '⚔ Đánh', rinh: '🌫 Rình', rut: '🏃 Rút', loi: '🌳 Lấy lợi' };
 const mauO = u => u.mau + u.khien.reduce((q, k) => q + k.v, 0), hoiGoc = (u, k) => { const h = u.gt.chieu[k]?.hoi; return h ? h[Math.min(h.length, u.capC[k] || 1) - 1] : 99; };
@@ -26,11 +27,11 @@ function chonHS(tran, T, u, that) { const h0 = T.hs.get(that.ben); if (h0?.thay)
 /** Chấm điểm các việc lớn (mục 6). Trả về danh sách xếp từ cao xuống thấp */
 function chamViec(tran, T, u, m, q, h) {
   const t = tran.t, V = VIEC, pU = tiMau(u), khuat = h.thay ? 0 : t - h.t, thay = h.thay, pD = T.mauTin(h) / h.o.mauMax, san = K5.filter(k => sanU(u, k, 0.6)).length, the = q.the = soThe(tran, T, u, h), r = [], them = (k, d, o = {}) => r.push({ k, d, ...o });
-  if (thay) { let s = V.danh.goc + (the > 1.2 ? V.danh.hon : 0) + (san >= 3 ? V.danh.du : 0) + (!T.conThoat(h) && K5.some(k => (h.hoi[k] || 0) > t + 1) ? V.danh.phi : 0); if (h.o.khoaMau > 0.3) s += V.danh.batTu; if (san < 2) s += V.danh.het; if (q.boT > t) s -= 45; them('danh', s); }
+  if (thay) { let s = V.danh.goc + (the > 1.2 ? V.danh.hon : 0) + (san >= 3 ? V.danh.du : thieuChuoi(u)) + (!T.conThoat(h) && K5.some(k => (h.hoi[k] || 0) > t + 1) ? V.danh.phi : 0); if (h.o.khoaMau > 0.3) s += V.danh.batTu; if (san < 2) s += V.danh.het; if (q.boT > t) s -= 45; them('danh', s); }
   else if (h.gap) them('truy', V.truy.goc + (pD < 0.35 ? V.truy.yeu : 0) + (!T.conThoat(h) ? V.truy.hetThoat : 0) + (pU < 0.4 ? V.truy.minhYeu : 0) + V.truy.lau * Math.max(0, khuat - V.truy.lauSau));
   const vang = [...T.hs.values()].some(x => x.thay) ? 0 : Math.min(...[...T.hs.values()].filter(x => !x.chet).map(x => t - x.t)); them('do', V.do.goc + V.do.giay * Math.min(8, vang) + (pU < 0.4 ? V.do.yeu : 0));
-  if (h.gap && (thay || khuat < 9)) them('rut', V.rut.goc + (pU < 0.25 ? V.rut.mau : 0) + (san === 0 ? V.rut.het : 0) + (pD < 0.25 ? V.rut.chung : 0) + (the < 0.8 ? 10 : 0) - (thay ? 0 : 3 * khuat));
-  for (const f of tran.viecSan || []) f(tran, T, u, m, q, h, them); return r.sort((a, b) => b.d - a.d);
+  if (h.gap && (thay || khuat < 9)) them('rut', V.rut.goc + (pU < mocRut(u) ? V.rut.mau : 0) + (san === 0 ? V.rut.het : 0) + (pD < 0.25 ? V.rut.chung : 0) + (the < chiuThua(u) ? 10 : 0) - (thay ? 0 : 3 * khuat));
+  for (const f of tran.viecSan || []) f(tran, T, u, m, q, h, them); return chinhDiem(u, r);
 }
 const TT = { danh: 'danh', truy: 'truy', rut: 'rut', rinh: 'rinh', do: 'do' };
 
@@ -43,8 +44,8 @@ function diToi(tran, T, u, m, q, d, p, chonHuong) {
 const nghiBui = (tran, T, i) => (T.daSoi.get(i) || -9) > tran.t - T.K.nho ? 0 : T.trongBui(i);
 /** Bụi có khả năng từ 10% trở lên mà chưa soi: đi lệch cách mép 2,5 đv (mục 5.1) */
 function phatBui(tran, T, u, q, p) {
-  const B = tran.san.bui; if (!B) return null; const yeu = u.mau < SOI.yeu * u.mauMax ? 0.5 : 1, ds = []; for (let i = 0; i < B.length; i++) { if (kc(p, B[i]) < B[i].r + 0.6 || kc(u, B[i]) < B[i].r + 0.4) continue; const s = nghiBui(tran, T, i); if (s >= SOI.m1 * yeu) ds.push({ b: B[i], n: 1.5 + Math.min(4, s * 10) }); }
-  return ds.length ? c => { const o = T.pN(c); let g = 0; for (const { b, n } of ds) { const k = hyp(o.x - b.x, o.z - b.z) - b.r; if (k < SOI.le) g = Math.max(g, n * (1 - Math.max(0, k) / (SOI.le + 0.6))); } return g; } : null;
+  const B = tran.san.bui, kin = phatTrong(tran, T, u); if (!B) return kin; const yeu = u.mau < SOI.yeu * u.mauMax ? 0.5 : 1, ds = []; for (let i = 0; i < B.length; i++) { if (kc(p, B[i]) < B[i].r + 0.6 || kc(u, B[i]) < B[i].r + 0.4) continue; const s = nghiBui(tran, T, i); if (s >= SOI.m1 * yeu) ds.push({ b: B[i], n: 1.5 + Math.min(4, s * 10) }); }
+  return ds.length ? c => { const o = T.pN(c); let g = kin ? kin(c) : 0; for (const { b, n } of ds) { const k = hyp(o.x - b.x, o.z - b.z) - b.r; if (k < SOI.le) g = Math.max(g, n * (1 - Math.max(0, k) / (SOI.le + 0.6))); } return g; } : kin;
 }
 /** Có cần soi bụi nào trên đường sắp đi không */
 function canSoi(tran, T, u, q, h, p) {
@@ -75,8 +76,8 @@ function rut(tran, T, u, m, q, d, h, chonHuong) {
 /** Đuổi quá hạn (mục 4.1): 3 giây không gần thêm mà không có hai lý do để đuổi tiếp thì bỏ */
 function xetDuoi(tran, T, u, q, h) {
   const t = tran.t; if (!h.thay) { q.duoi = null; return; } const d = h.o, k = kc(u, d) - d.r, v = hyp(d.vx, d.vz), chay = v > 1.5 && Math.cos(lechGoc(Math.atan2(d.vx, d.vz), goc(u, d))) > 0.25; if (k < u.cs.tam + 0.6 || !chay || d.gay) { q.duoi = null; return; }
-  const D = q.duoi ??= { k, t }; if (k < D.k - 0.5) { D.k = k; D.t = t; } if (t - D.t < DUOI.han) return; const li = [tiMau(d) < 0.4, u.cs.tocChay > d.cs.tocChay + 0.05 || K5.some(x => u.gt.chieu[x]?.luotDi && sanU(u, x, 0.5)), !T.conThoat(h), xaTuong(tran, d, goc(u, d), 4) < 3.5].filter(Boolean).length;
-  if ((li >= 2 && t - D.t < DUOI.han * 2 && u.mau > DUOI.yeu * u.mauMax) || tran.lua !== null) return; q.boT = t + DUOI.nghi; q.duoi = null; q.nghiT = -9;
+  const D = q.duoi ??= { k, t }, han = DUOI.han + themDuoi(u); if (k < D.k - 0.5) { D.k = k; D.t = t; } if (t - D.t < han) return; const li = [tiMau(d) < 0.4, u.cs.tocChay > d.cs.tocChay + 0.05 || K5.some(x => u.gt.chieu[x]?.luotDi && sanU(u, x, 0.5)), !T.conThoat(h), xaTuong(tran, d, goc(u, d), 4) < 3.5].filter(Boolean).length;
+  if ((li >= 2 && t - D.t < han * 2 && u.mau > DUOI.yeu * u.mauMax) || tran.lua !== null) return; q.boT = t + DUOI.nghi; q.duoi = null; q.nghiT = -9;
 }
 /** Dồn: chạy lệch về phía lối thoát của kẻ đang chạy, để nó chỉ còn hướng ra góc hoặc mép */
 function don(tran, u, d) { const g = Math.atan2(d.vx, d.vz), a = xaTuong(tran, d, g + 0.9, 6), b = xaTuong(tran, d, g - 0.9, 6), s = Math.abs(a - b) < 0.6 ? 0 : a > b ? 1 : -1, p = diem(d, g, Math.min(2.2, kc(u, d) * 0.35)); return diem(p, g + Math.PI / 2 * s, s ? 1.1 : 0); }
@@ -94,11 +95,11 @@ function dichTim(tran, T, u, q, h) {
 /** Mỗi nhịp nghĩ 0,1 giây. y0: ý định của máy riêng (khi đang thấy địch). Trả về ý định đã sửa */
 export function nghiSuong(tran, T, u, m, d, that, y0, chonHuong) {
   // hướng đang giữ khi đi làm việc riêng tách khỏi hướng của máy đánh, không thì hai bên giành nhau và đi lạc
-  const t = tran.t, q = nguoiCua(T, u), h = chonHS(tran, T, u, that), thay = h.thay, V = VIEC, tich = u.gay && u.gay.ten !== 'danh'; xetDuoi(tran, T, u, q, h); q.h = h.ben;
+  const t = tran.t, q = nguoiCua(T, u), h = chonHS(tran, T, u, that), thay = h.thay, V = VIEC, tich = u.gay && u.gay.ten !== 'danh'; capTinh(tran, T, u, h); xetDuoi(tran, T, u, q, h); q.h = h.ben;
   const mat = q.viec === 'danh' && !thay, thayMoi = thay && !q.thayT; q.thayT = thay; if (t - q.nghiT >= V.nhip || mat || thayMoi) {
-    q.nghiT = t; const ds = q.ds = chamViec(tran, T, u, m, q, h), cu = ds.find(x => x.k === q.viec), moi = ds[0]; if (!cu || thayMoi || (moi.k !== q.viec && moi.d > cu.d + V.doi && t - q.viecT >= V.giu)) { if (q.viec !== moi.k) { q.viec = moi.k; q.viecT = t; q.soi = null; q.duongP = null; q.nap = null; q.doi = false; } } q.o = ds.find(x => x.k === q.viec);
+    q.nghiT = t; const ds = q.ds = chamViec(tran, T, u, m, q, h), cu = ds.find(x => x.k === q.viec), doi = !cu || thayMoi || (ds[0].k !== q.viec && ds[0].d > cu.d + V.doi && t - q.viecT >= V.giu * giuViec(u)), moi = doi ? chonViec(tran, ds) : ds[0]; if (doi) { if (q.viec !== moi.k) { q.viec = moi.k; q.viecT = t; q.soi = null; q.duongP = null; q.nap = null; q.doi = false; } } q.o = ds.find(x => x.k === q.viec);
   }
-  q.tt = q.viec === 'do' && !thay && T.rong(h) < VUNG.hep ? 'truy' : TT[q.viec] || 'loi'; const k = q.viec, y = { ...y0 }; if (thay) giuCuoi(u, h.o, y);
+  q.tt = q.viec === 'do' && !thay && T.rong(h) < VUNG.hep ? 'truy' : TT[q.viec] || 'loi'; const k = q.viec, y = { ...y0 }; if (thay) { giuCuoi(u, h.o, y); if (!tich) { const c = u.gt.chieu.s4, r = thaiDo(tran, T, u, h, y, !!c && !c.luotDi && sanU(u, 's4') && tran.dungDuoc(u, 's4') && kc(u, h.o) - h.o.r <= voiThat(u, 's4') && !tran.biChan(u, h.o, 0.2)); if (r) return r; } }
   const mD = q.mD && q.mD.goc === m ? q.mD : (q.mD = Object.assign(Object.create(m), { goc: m, h: null, giuHuong: 0, luc: t })); mD.giuHuong -= t - mD.luc; mD.luc = t;
   if (tich) { const r = q.o?.lam?.(tran, T, u, mD, q, d, h, y, chonHuong, diToi); if (r) { y.mx = r.mx; y.mz = r.mz; } return y; } if (q.o?.lam) { const r = q.o.lam(tran, T, u, mD, q, d, h, y, chonHuong, diToi); if (r) return r; }
   if (k === 'rut') { const r = rut(tran, T, u, mD, q, d, h, chonHuong); if (y.chieu && u.gt.chieu[y.chieu]?.luotDi && Math.cos(lechGoc(Math.atan2(r.mx || 0, r.mz || 0), goc(u, h.thay ? h.o : T.diem(h)))) > 0.3) delete y.chieu; return { ...y, mx: 0, mz: 0, ...r }; }

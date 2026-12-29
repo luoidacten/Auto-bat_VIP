@@ -2,6 +2,8 @@
 import { kc, goc, diem, lechGoc } from './toan.js';
 import { layNao, phanMau, cung, laKC, laDay, gayKC, coGo, voiThat, conDanh } from './naodoi.js';
 import { uoc, xaTuong } from './ai.js';
+import { nut } from './maytinh.js';
+import { TC } from './tinhcach.js';
 const CUNG = ['choang', 'troi', 'hat', 'camLang'];                                    // tên trường khống chế trong bảng số của chiêu
 const coKC = c => CUNG.some(k => k in c);
 /** Chiêu cứu đồng đội: tướng nào, chiêu nào, khi nào (b: đồng đội, pB: phần máu còn lại, sat: có địch áp sát đồng đội) */
@@ -26,7 +28,7 @@ export function doiNgu(tran, u, d, m, y, chonHuong) {
   const di = (p, o = {}) => { Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: p, ...o })); if (y.chieu && u.gt.chieu[y.chieu]?.luotDi && kc(u, p) < 2) delete y.chieu; }, xaDich = (cuLy, vong = 0) => Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy, vong }));
   if (!lenh && !thu.loc) loc(tran, u, d, b, n, y, v, ds);
   // 1. cứu bạn: xét trước mọi việc của đội, trừ khi mình kết liễu được ngay
-  const kl = d.mau > 0 && d.mau < uocNhanh(tran, u, d), hoa = b && !thu.cuu && (keuB >= 2 || (keuB >= 1 && ((L?.k === 'baoVe' && L.b === b) || (!thu.go1 && v.bk && b.gt.danh.xa && n.gan[b.ben] && !n.gan[b.ben].gt.danh.xa && kc(n.gan[b.ben], b) < 2.8 && (phanMau(b) < 0.9 || ct === 'baoKe' || n.sat > 0))))) && !kl && cuuDuoc(tran, u, b, n, keuB);
+  const tinhB = nut(u, 'ban'), kl = tinhB < TC.cuuHet && d.mau > 0 && d.mau < uocNhanh(tran, u, d), hoa = b && !thu.cuu && !(tinhB <= TC.cuuTien && kc(u, b) > TC.tien && n.gan[b.ben] !== d) && (keuB >= (tinhB >= 8 ? 1 : tinhB <= 3 ? 3 : 2) || (keuB >= 1 && ((L?.k === 'baoVe' && L.b === b) || (!thu.go1 && v.bk && b.gt.danh.xa && n.gan[b.ben] && !n.gan[b.ben].gt.danh.xa && kc(n.gan[b.ben], b) < 2.8 && (phanMau(b) < 0.9 || ct === 'baoKe' || n.sat > 0))))) && !kl && cuuDuoc(tran, u, b, n, keuB);
   if (b && ran && !lenh && !kl) {
     const sat = ds.some(e => kc(e, b) < 3.4); for (const [q, khi, ngam] of CUU[u.id] || []) if (tran.dungDuoc(u, q) && khi(u, b, phanMau(b), sat)) { y.chieu = q; delete y.ngamDat; if (ngam) { y.ngamDat = goc(u, b); m.lech = 0; y.giu = y.datCau = m.olDat = false; } u.nho.cuuLuc = tran.t; break; }
     for (const o of ['tb', 'tb2']) if (['loiNguyen', 'thanhLuy', 'dongHoAnHue', 'tuVaDanLoi'].includes(u[o]?.id) && kc(u, b) < 5 && (keuB >= 2 || phanMau(b) < 0.45) && tran.duocDo(u, o) && !(n.doB > tran.t - 1)) { y[o] = true; n.doB = tran.t; }        // hai người không cùng bấm một lúc
@@ -119,7 +121,7 @@ function viecChung(tran, u, d, m, y, chonHuong, n = null) {
   const h = tran.phoiHop?.[u.phe] !== false && S.hon.find(h => h.phe === u.phe && !h.het); if (h && ran && L !== 'boMang' && !(b && b.dangCuu > 0)) {
     const con = Math.max(0, kc(u, h) - h.r * 0.6), den = con / u.cs.tocChay, ganH = ds.filter(e => kc(e, h) < 4.2 && cung(e) < 0.8), so = ganH.length, voi = ds.some(e => kc(e, u) < (e.gt.danh.xa ? e.cs.tam : 3)), ep = L === 'cuuDay', trong = ds.some(e => kc(e, h) < h.r);
     const kip = den < h.t - 0.1 && (h.t > 3.5 || h.dem > 0.4 || den < h.t * 0.5), yeu = pU < (thu.pYeu || (n ? 0.12 : 0.25)) && voi && !ep && h.dem < 2;
-    if (kip && !yeu) {
+    if (kip && !yeu && (nut(u, 'ban') > TC.cuuTien || !so || ep || den < 1)) {
       const vao = !so || h.dem > 1 || (so === 1 && pU > (n ? thu.pCuu1 || 0.15 : 0.28)) || (so === 2 && pU > (n ? thu.pCuu || 0.25 : 0.6)) || ep;
       if (n && trong && kc(u, h) < 6 && !thu.dayHon) { const e = ds.find(e => kc(e, h) < h.r), q = e && cung(e) < 0.3 && n.chonGo(u, e, h, true); if (q) { n.datRieng(u, e, 0.7); if (u.muc === e) { y.chieu = q; y.giu = !!u.gt.chieu[q].giu; y.ngamDat = goc(u, e); m.lech = 0; } } }         // địch đứng trong vòng thì phải đẩy nó ra trước
       const H = n && !thu.gianh && S.hon.find(x => x.phe !== u.phe && !x.het), E = H && ds[0]; if (E && !y.chieu && kc(E, H) < H.r && H.dem > 0.4 && cung(E) < 0.2) { const q = n.chonGo(u, E, H, true); if (q) { y.chieu = q; y.giu = !!u.gt.chieu[q].giu; y.ngamDat = goc(u, E); m.lech = 0; } }      // hai bên cùng đang cứu bạn: khống chế địch rồi mới đứng vòng
