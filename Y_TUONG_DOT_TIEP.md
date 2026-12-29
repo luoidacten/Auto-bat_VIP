@@ -1,8 +1,8 @@
-# Ý tưởng các đợt tiếp theo (29/12/2026), chờ bạn duyệt
+# Ý tưởng các đợt tiếp theo (29/12/2026), **bạn đã duyệt cả năm đợt ngày 30/12/2026**
 
 **Sửa ngày 30/12/2026 theo lời bạn:** luật mốc 6 và 12 (C1), Ryoma mốc 6 ô 2 và mốc 12 ô 1, cả hàng 12 của Elara (C3), viết lại toàn bộ Bản Ngọc theo chủ đề (Đợt D).
 
-Chưa có dòng nào trong đây được làm. Bạn sửa thẳng vào file hoặc nhắn lại "đợt A được, đợt C đổi chỗ này". Câu tôi cần bạn trả lời nằm ở cuối.
+Làm lần lượt A → B → C → D → E, xong đợt nào bạn chơi thử đợt đó. Các câu đã chốt nằm ở cuối.
 
 | Đợt | Việc | Vì sao xếp ở đây |
 |---|---|---|
@@ -86,6 +86,8 @@ Nhờ vậy có lựa chọn thật: hiệp 2 mua ngay món thường, hay nhị
 Tôi đếm thử theo câu mô tả: khoảng **7 trong 10** lựa chọn hiện nay chỉ đổi một con số ("tầm +20%", "hồi nhanh hơn 1,5 giây"). Vì vậy chúng nhạt.
 
 ### C1. Luật mới
+**Áp dụng cho cả sáu thiếu nữ, làm lại hết:** cây chính, cây phù thủy và cây ⭐.
+
 | Mốc | Việc của mốc |
 |---|---|
 | **3** | **Chọn lối chơi.** Ba lựa chọn là ba kiểu đánh khác nhau, thường là nội tại |
@@ -160,7 +162,7 @@ Tôi đếm thử theo câu mô tả: khoảng **7 trong 10** lựa chọn hiệ
 | 12 | Chiến Thần Bất Tử thành **Lời Thề**: nhận thay mọi đòn, hết giờ dội lại 40% | Cuồng Phong **vừa xoay vừa đi**, hút địch vào | **Bỏ Khiên:** cầm hai tay, mất Khiên Chắn, đánh xa và đau hơn |
 | 15 | Giáp, kháng phép | SMVL | Tăng tốc chiêu |
 
-**Mấy ô khác tôi thấy cũng dễ trùng.** Bạn chưa chê nên tôi chưa đổi, chờ bạn quyết ở câu 3:
+**Mấy ô khác tôi thấy cũng dễ trùng.** Đã chốt là **đổi cả bốn ô**, bản thay viết khi làm Đợt C:
 | Ô | Giống ai |
 |---|---|
 | Ryoma 12 ô 3, Song Kiếm lặp nhát bóng | Đòn bóng vàng của Aurelion |
@@ -175,7 +177,7 @@ Bốn mẫu còn lại tôi đề xuất Mira, Antony, Percy, Số 7, để đ�
 ## Đợt D. Bản Ngọc
 
 ### D1. Cách chọn
-- Chọn ở màn chọn tướng, giữ cả trận: **một chủ đề → 1 Ngọc Chính → 3 Ngọc Phụ**. Ngọc Chính chỉ đi với Ngọc Phụ **cùng chủ đề**.
+- Chọn ở màn chọn tướng, giữ cả trận: **một chủ đề → 1 Ngọc Chính → 2 Ngọc Phụ**. Ngọc Chính chỉ đi với Ngọc Phụ **cùng chủ đề**. Không đổi được giữa trận.
 - **Ngọc được cộng chỉ số.** Ngọc Chính đổi cách đánh; Ngọc Phụ có viên cộng số, có viên cho lợi thế nhỏ theo tình huống.
 - Mỗi tướng có một bộ gợi ý sẵn, người mới bấm là chơi. Máy cũng dùng ngọc.
 - "Sát thương thích ứng" = tự thành SMVL hoặc SMPT, theo thứ tướng đó dùng.
@@ -314,14 +316,16 @@ Bốn mẫu còn lại tôi đề xuất Mira, Antony, Percy, Số 7, để đ�
 
 ---
 
-## Câu hỏi cho bạn
+## Đã chốt (30/12/2026)
 
-1. **Thứ tự** A → B → C → D → E được chưa, hay muốn đợt nào trước?
-2. **Tiến hóa:** làm 8 tướng mẫu cho bạn chơi thử rồi mới làm 73 tướng còn lại, đúng ý không?
-3. **Tiến hóa:** Ryoma và Elara bản mới đã đúng hồn chưa? Bốn ô dễ trùng ở cuối C3 có đổi luôn không? Tiến hóa cũ cái nào hay sẵn (ví dụ Cư Hợp) thì tôi giữ lại.
-4. **Sáu thiếu nữ** có thêm cây phù thủy và cây ⭐. Giữ hai cây đó và chỉ làm lại cây chính, được không?
-5. **Hiệp 1 không có đồ** ngoài giày: áp dụng cho cả Solo lẫn Võ Đài, hay chỉ một chế độ?
-6. **Huyền Thoại** tối đa 1 món mỗi tướng, hay không giới hạn?
-7. **Bản Ngọc:** 1 chính + 3 phụ cùng chủ đề, sáu chủ đề, có đúng ý không? Có cho đổi ngọc giữa trận không? (Tôi đề xuất không.)
-8. **Đọc Vị** và các viên cho thêm thông tin: máy cầm thì cũng được biết thêm đúng thứ đó, bạn chịu không?
-9. **Thời gian chuẩn bị** Võ Đài 75 giây có quá dài khi chơi mạng với bạn bè không?
+Bạn dặn câu nào không trả lời là đồng ý theo đề xuất.
+
+1. **Thứ tự** A → B → C → D → E.
+2. **Tiến hóa:** làm 8 tướng mẫu cho bạn chơi thử trước, bạn ưng rồi mới làm 73 tướng còn lại.
+3. **Ryoma, Elara** theo bản mới ở C3; bốn ô dễ trùng ở cuối C3 đổi hết. Tiến hóa cũ nào hay sẵn (như Cư Hợp) thì giữ.
+4. **Sáu thiếu nữ: làm lại hết**, cả cây chính, cây phù thủy và cây ⭐ (câu bạn trả lời, khác đề xuất cũ của tôi).
+5. **Hiệp 1 chỉ mua được giày**, cả Solo lẫn Võ Đài.
+6. **Huyền Thoại** tối đa 1 món mỗi tướng.
+7. **Bản Ngọc:** 1 chính + **2 phụ** cùng chủ đề (bạn chốt), sáu chủ đề, không đổi giữa trận. Vì bớt một viên phụ nên số của từng viên có thể nhích lên khi làm.
+8. **Đọc Vị** và các viên cho thêm thông tin: máy cầm thì cũng được biết thêm đúng thứ đó.
+9. **Chuẩn bị Võ Đài** 75 giây, bấm Sẵn sàng thì vào sớm.

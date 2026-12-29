@@ -7,8 +7,8 @@ export const TX = 60, TY = 54;                                                  
 // Xếp kiểu Liên Quân, gọn vào góc cho đỡ che sân: vòng trong là bốn chiêu ôm sát nút đánh, vòng ngoài là các nút phụ, mỗi nút nằm ở kẽ giữa hai chiêu và cách chúng 8–9 điểm
 export const CHO = { s1: [188, 90, 50], s2: [151.5, 90, 50], s3: [115, 90, 50], s4: [77, 91, 54], p: [133.2, 137, 44], phep: [96.5, 138, 44], phep2: [115, 161, 44], tb: [169.8, 137, 44], tb2: [151.5, 161, 44] };
 /** Mọi nút kéo được trong màn chỉnh. can tính từ góc trái dưới, còn lại từ góc phải dưới */
-export const MAC_DINH = { danh: { x: TX, y: TY, co: 74 }, can: { x: 94, y: 84, co: 122 }, huy: { x: 217, y: 241, co: 50 }, ...Object.fromEntries(Object.entries(CHO).map(([k, [g, r, co]]) => [k, { x: TX - Math.cos(g * Math.PI / 180) * r, y: TY + Math.sin(g * Math.PI / 180) * r, co }])) };
-export const TEN_NUT = { danh: 'Đánh thường', can: 'Cần chạy', huy: 'Vùng hủy chiêu', s1: 'Chiêu 1', s2: 'Chiêu 2', s3: 'Chiêu 3', s4: 'Chiêu cuối', p: 'Chiêu phụ', phep: 'Phép bổ trợ', phep2: 'Phép thứ hai', tb: 'Trang bị', tb2: 'Trang bị thứ hai' };
+export const MAC_DINH = { danh: { x: TX, y: TY, co: 74 }, can: { x: 94, y: 84, co: 122 }, huy: { x: 217, y: 241, co: 50 }, khoa: { x: 26, y: 208, co: 40 }, ...Object.fromEntries(Object.entries(CHO).map(([k, [g, r, co]]) => [k, { x: TX - Math.cos(g * Math.PI / 180) * r, y: TY + Math.sin(g * Math.PI / 180) * r, co }])) };
+export const TEN_NUT = { danh: 'Đánh thường', can: 'Cần chạy', huy: 'Vùng hủy chiêu', khoa: 'Ảnh địch để khóa', s1: 'Chiêu 1', s2: 'Chiêu 2', s3: 'Chiêu 3', s4: 'Chiêu cuối', p: 'Chiêu phụ', phep: 'Phép bổ trợ', phep2: 'Phép thứ hai', tb: 'Trang bị', tb2: 'Trang bị thứ hai' };
 const NUT = lay('ab_nut', {});                                                       // { ngang: { s1: {x, y, k} … }, doc: {…}, mo, moCan }
 const huong = () => innerWidth >= innerHeight ? 'ngang' : 'doc';
 /** Một điểm trong bảng CHO bằng bao nhiêu điểm ảnh (cùng công thức với --u trong style.css) */
@@ -26,7 +26,7 @@ export const daSuaNut = () => !!NUT[huong()] || NUT.mo !== undefined || NUT.moCa
 
 // ---------- phím ----------
 /** Mỗi việc có một mã gốc; người chơi gán phím nào thì phím ấy được đổi về mã gốc trước khi vào trận */
-export const VIEC = [['KeyW', 'Chạy lên'], ['KeyS', 'Chạy xuống'], ['KeyA', 'Chạy trái'], ['KeyD', 'Chạy phải'], ['Danh', 'Đánh thường (thêm cho chuột trái)'], ['KeyQ', 'Chiêu 1'], ['KeyE', 'Chiêu 2'], ['KeyF', 'Chiêu 3'], ['KeyR', 'Chiêu cuối'], ['ShiftLeft', 'Chiêu phụ (thêm cho chuột phải)'], ['Space', 'Phép bổ trợ'], ['KeyC', 'Phép thứ hai'], ['Digit1', 'Trang bị, mệnh lệnh 1'], ['Digit2', 'Trang bị hai, mệnh lệnh 2'], ['Digit3', 'Mệnh lệnh 3'], ['Digit4', 'Mệnh lệnh 4'], ['Tab', 'Giữ để xem bảng chỉ số'], ['KeyG', 'Đổi tướng đang chỉ đạo'], ['KeyP', 'Tạm dừng']];
+export const VIEC = [['KeyW', 'Chạy lên'], ['KeyS', 'Chạy xuống'], ['KeyA', 'Chạy trái'], ['KeyD', 'Chạy phải'], ['Danh', 'Đánh thường (thêm cho chuột trái)'], ['KeyQ', 'Chiêu 1'], ['KeyE', 'Chiêu 2'], ['KeyF', 'Chiêu 3'], ['KeyR', 'Chiêu cuối'], ['ShiftLeft', 'Chiêu phụ (thêm cho chuột phải)'], ['Space', 'Phép bổ trợ'], ['KeyC', 'Phép thứ hai'], ['Digit1', 'Trang bị, mệnh lệnh 1'], ['Digit2', 'Trang bị hai, mệnh lệnh 2'], ['Digit3', 'Mệnh lệnh 3'], ['Digit4', 'Mệnh lệnh 4'], ['KeyT', 'Khóa mục tiêu (thêm cho chuột giữa)'], ['Tab', 'Giữ để xem bảng chỉ số'], ['KeyG', 'Đổi tướng đang chỉ đạo'], ['KeyP', 'Tạm dừng']];
 const GAN = lay('ab_phim', {});                                                      // mã gốc → phím đang gán
 const dangGan = g => GAN[g] ?? (g === 'Danh' ? '' : g);
 /** Phím vật lý → mã gốc. Phím gốc đã nhường cho việc khác thì không còn tác dụng */

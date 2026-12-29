@@ -2,8 +2,8 @@
 import { MAC_DINH, TEN_NUT, choNut, heNut, datNut, xoaNut, moNut, moCan, datMo, donVi, VIEC, phimCua, tenMa, ganPhim, xoaPhim } from '../tuychinh.js';
 import { HINH_DANH } from './giaodien.js';
 
-const CONG_TAC = [['am', 'Âm thanh', 'Tiếng đánh, tiếng chiêu'], ['rung', 'Rung màn hình', 'Rung khi trúng đòn nặng'], ['chop', 'Chớp sáng', 'Tắt nếu dễ chói mắt'], ['day', 'Đủ hiệu ứng', 'Tắt cho máy yếu'], ['gio', 'Đếm 30 giây chuẩn bị', 'Tắt để mua đồ thong thả'], ['vs', 'Màn VS trước trận', 'Hai tranh đối đầu lúc vào trận']];
-const HINH_NUT = { danh: HINH_DANH.gan, s1: '1', s2: '2', s3: '3', s4: 'R', p: 'P', phep: '✦', phep2: '✦', tb: '⬢', tb2: '⬢', huy: '✕', can: '<i></i>' };
+const CONG_TAC = [['am', 'Âm thanh', 'Tiếng đánh, tiếng chiêu'], ['rung', 'Rung màn hình', 'Rung khi trúng đòn nặng'], ['chop', 'Chớp sáng', 'Tắt nếu dễ chói mắt'], ['day', 'Đủ hiệu ứng', 'Tắt cho máy yếu'], ['gio', 'Đếm 30 giây chuẩn bị', 'Tắt để mua đồ thong thả'], ['vs', 'Màn VS trước trận', 'Hai tranh đối đầu lúc vào trận'], ['ngang', 'Điện thoại luôn nằm ngang', 'Tự toàn màn hình và xoay ngang khi cầm dọc']];
+const HINH_NUT = { danh: HINH_DANH.gan, s1: '1', s2: '2', s3: '3', s4: 'R', p: 'P', phep: '✦', phep2: '✦', tb: '⬢', tb2: '⬢', huy: '✕', khoa: '◎', can: '<i></i>' };
 
 
 export class CaiDat {

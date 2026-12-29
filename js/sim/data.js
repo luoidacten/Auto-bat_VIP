@@ -15,6 +15,7 @@ export const LUAT = {
   // vòng lửa: từ giây 60, thu từ góc sân về bán kính 4 trong 40 giây (BAN_DO_MOI mục 1.2)
   luaTu: 60, luaR0: null, luaR1: 4, luaGiay: 40, luaMau: 0.03, luaNhip: 0.25,
   // cuối hiệp: từ giây 90, mọi sát thương +10% mỗi 3 giây
+  khoaXa: 14, khoaKhuat: 2,                                                           // khóa mục tiêu: tự bỏ khi địch xa quá, khuất lâu quá
   dietTu: 90, dietMoi: 3, dietThem: 0.1, dietHoi: 0.4, tranKhien: 0.5, tranGiamHoi: 0.6, tranCuoi: 0.65, phaKhien: 0.35,      // từ giây 90 hồi máu và khiên mới còn 40%; tổng khiên trên một người tối đa nửa máu
   // đá lở (tài liệu chỉ ghi "có báo trước, choáng 0,5 giây", các số còn lại tự chọn)
   // sàn vực: 5 giây đầu có rào sáng; từ giây 60 rìa vỡ từng mảng, báo trước 1,5 giây

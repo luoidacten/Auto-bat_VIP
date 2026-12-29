@@ -13,9 +13,17 @@ export const TAM = {};                                                          
 export const nenSplash = id => { if (!coAnh(id) && TAM[id]) return `background-image:url(${TAM[id]});background-position:50% 25%`; const B = coAnh(id) && BO_ANH[id]; return B ? `background-image:url(anh/splash/${id}.webp);background-position:${B.mat[0]}% ${B.mat[1]}%` : ''; };
 const CHUNG = new Map(); for (const id in BO_ANH) for (const k in BO_ANH[id].chieu) if (k !== 'nt' && k !== 'ngocCho') CHUNG.set(k, id);      // Luca mượn chiêu của ai thì lấy hình của người đó
 /** Ô chiêu đã vẽ. kieu có thể kèm dạng: 'kiemQuyet:AB' */
-export function oVe(id, kieu) {
+export function choO(id, kieu) {
   let B = BO_ANH[id], i = B?.chieu[kieu]; if (i === undefined) { const g = kieu.split(':')[0]; i = B?.chieu[g]; if (i === undefined) { id = CHUNG.get(kieu) || CHUNG.get(g); B = BO_ANH[id]; i = B?.chieu[kieu] ?? B?.chieu[g]; } }
-  return i === undefined ? null : `<i class="ac" style="background-image:url(anh/chieu/${id}.webp);background-size:${B.so * 100}% 100%;background-position:${B.so > 1 ? i / (B.so - 1) * 100 : 0}% 0"></i>`;
+  return i === undefined ? null : { id, i, so: B.so };
+}
+const KHO_O = new Map();
+/** Ô chiêu để vẽ lên canvas: { a, x, y, w, h }; ảnh chưa tải xong thì trả về null */
+export function oAnh(id, kieu) {
+  const o = choO(id, kieu); if (!o) return null; let a = KHO_O.get(o.id); if (!a) { KHO_O.set(o.id, a = new Image()); a.src = `anh/chieu/${o.id}.webp`; } if (!a.complete || !a.naturalWidth) return null; const w = a.naturalWidth / o.so; return { a, x: w * o.i, y: 0, w, h: a.naturalHeight };
+}
+export function oVe(id0, kieu) {
+  const o = choO(id0, kieu), id = o?.id, i = o?.i, B = o; return !o ? null : `<i class="ac" style="background-image:url(anh/chieu/${id}.webp);background-size:${B.so * 100}% 100%;background-position:${B.so > 1 ? i / (B.so - 1) * 100 : 0}% 0"></i>`;
 }
 /** Mô tả chiêu theo tên, lấy từ tài liệu thiết kế */
 export function moTa(id, ten) { const M = MO_TA[id]; if (!M || !ten) return ''; if (M[ten]) return M[ten]; const t = ten.toLowerCase(), k = Object.keys(M).find(q => q.toLowerCase() === t) || Object.keys(M).find(q => q.toLowerCase().startsWith(t) || t.startsWith(q.toLowerCase())); return k ? M[k] : ''; }

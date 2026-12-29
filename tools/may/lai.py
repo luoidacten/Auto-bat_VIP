@@ -41,7 +41,9 @@ async def main(kb):
                     elif 'cham' in b:      # {"cham":"touchStart","sel":"#cham .s1","id":1,"d":[dx,dy]}
                         r=await goi('Runtime.evaluate',expression=f"(()=>{{const r=document.querySelector({json.dumps(b.get('sel','body'))}).getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}})()",returnByValue=True); x,y=r['result']['value']; dx,dy=b.get('d',[0,0])
                         if b['cham']=='touchEnd': await goi('Input.dispatchTouchEvent',type='touchEnd',touchPoints=[])
-                        else: await goi('Input.dispatchTouchEvent',type=b['cham'],touchPoints=[{"x":x+dx,"y":y+dy,"id":b.get('id',1)}])
+                        else:                    # khung game đang tự xoay ngang thì đổi sang chỗ thật trên màn
+                            q=(await goi('Runtime.evaluate',expression="document.documentElement.classList.contains('xoay')?document.documentElement.clientWidth:0",returnByValue=True))['result']['value']; X,Y=(q-(y+dy),x+dx) if q else (x+dx,y+dy)
+                            await goi('Input.dispatchTouchEvent',type=b['cham'],touchPoints=[{"x":X,"y":Y,"id":b.get('id',1)}])
                     elif 'cdp' in b: await goi(b['cdp'],**b['k'])
                     elif 'cho' in b: await asyncio.sleep(b['cho'])
                     if 'anh' in b:

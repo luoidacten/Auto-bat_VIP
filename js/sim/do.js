@@ -17,14 +17,14 @@ export const MON = {
   giayDinh: { ten: 'Giày Đinh', gia: 1100, loai: 'giay', cs: { tocChay: 0.35, khangDay: 0.15 }, mota: 'Đập tường choáng ngắn hơn 40%' },
   // đấu sĩ, sát thủ
   riuDoTe: { ten: 'Rìu Đồ Tể', gia: 2900, loai: 'vl', nhom: 'phaGiap', cs: { smvl: 35, mau: 300 }, mota: 'Đánh trúng: giảm 4% giáp địch, tối đa 6 lần, 6s', trungDanh(tr, u, d) { d.giamGiap = { n: Math.min(6, (d.giamGiap?.n || 0) + 1), t: 6 }; } },
-  kiemSongSinh: { ten: 'Kiếm Song Sinh', gia: 2900, loai: 'vl', nhom: 'donKe', cs: { smvl: 35, tangToc: 15 }, mota: 'Dùng chiêu xong, đòn đánh kế +60% SMVL', dungChieu(tr, u) { nho(u).songSinh = true; }, danh(tr, u, d, o) { if (nho(u).songSinh) { o.st += 0.6 * u.cs.smvl; nho(u).songSinh = false; } } },
+  kiemSongSinh: { ten: 'Kiếm Song Sinh', gia: 2900, loai: 'vl', nhom: 'donKe', cs: { smvl: 35, tangToc: 15 }, mota: 'Dùng chiêu xong, đòn đánh kế +60% SMVL', dungChieu(tr, u) { nho(u).songSinh = true; }, danh(tr, u, d, o) { if (nho(u).songSinh) { o.st += 0.6 * u.cs.smvl; nho(u).songSinh = false; tr.kich(u, 'kiemSongSinh'); } } },
   huyetKiem: { ten: 'Huyết Kiếm', gia: 3000, loai: 'vl', cs: { smvl: 40, hutMau: 0.15 }, mota: 'Hút máu dư thành khiên, tối đa 200 +4% máu tối đa', hoiDu(tr, u, v) { tr.gopKhien(u, 'huyet', v, 200 + 0.04 * u.mauMax, 999); } },
-  daoGam: { ten: 'Dao Găm Bóng Đêm', gia: 2800, loai: 'vl', cs: { smvl: 45, xuyenGiapSo: 15 }, mota: 'Đứng yên hoặc tàng hình quá 1.5s: đòn kế +70 +8/cấp', buoc(tr, u, dt) { const n = nho(u); n.yen = u.vx || u.vz ? 0 : (n.yen || 0) + dt; if (n.yen > 1.5) n.dao = true; }, danh(tr, u, d, o) { if (nho(u).dao) { o.st += 70 + 8 * u.cap; nho(u).dao = false; nho(u).yen = 0; } } },
-  chuyPhaThanh: { ten: 'Chùy Phá Thành', gia: 2800, loai: 'vl', cs: { smvl: 30, mau: 250 }, mota: 'Chiêu của bạn làm địch đập tường: thêm 6% máu tối đa', dapTuong(tr, u, d) { tr.satThuong(u, d, 0.06 * d.mauMax, 'vl', { chieu: 'mon' }); } },
+  daoGam: { ten: 'Dao Găm Bóng Đêm', gia: 2800, loai: 'vl', cs: { smvl: 45, xuyenGiapSo: 15 }, mota: 'Đứng yên hoặc tàng hình quá 1.5s: đòn kế +70 +8/cấp', buoc(tr, u, dt) { const n = nho(u); n.yen = u.vx || u.vz ? 0 : (n.yen || 0) + dt; if (n.yen > 1.5) n.dao = true; }, danh(tr, u, d, o) { if (nho(u).dao) { o.st += 70 + 8 * u.cap; nho(u).dao = false; tr.kich(u, 'daoGam'); nho(u).yen = 0; } } },
+  chuyPhaThanh: { ten: 'Chùy Phá Thành', gia: 2800, loai: 'vl', cs: { smvl: 30, mau: 250 }, mota: 'Chiêu của bạn làm địch đập tường: thêm 6% máu tối đa', dapTuong(tr, u, d) { tr.kich(u, 'chuyPhaThanh'); tr.satThuong(u, d, 0.06 * d.mauMax, 'vl', { chieu: 'mon' }); } },
   luoiHai: { ten: 'Lưỡi Hái Tàn Cuộc', gia: 3000, loai: 'vl', cs: { smvl: 45, tangToc: 10 }, mota: 'Địch dưới 35% máu: +12% sát thương', nhan(tr, u, d) { return d.mau < d.mauMax * 0.35 ? 1.12 : 1; } },
   // xạ thủ
   voCuc: { ten: 'Vô Cực Cung', gia: 3200, loai: 'xa', cs: { smvl: 50, chiMang: 0.25, satChi: 0.25 }, mota: 'Chí mạng ×2' },
-  noGio: { ten: 'Nỏ Gió', gia: 2700, loai: 'xa', cs: { tocDanhPt: 0.35, chiMang: 0.2 }, mota: 'Cứ 3 đòn: đòn thứ ba thêm 50 +6/cấp phép', trungDanh(tr, u, d) { const n = nho(u); n.gio = (n.gio || 0) + 1; if (n.gio >= 3) { n.gio = 0; tr.satThuong(u, d, 50 + 6 * u.cap, 'phep', { chieu: 'mon' }); } } },
+  noGio: { ten: 'Nỏ Gió', gia: 2700, loai: 'xa', cs: { tocDanhPt: 0.35, chiMang: 0.2 }, mota: 'Cứ 3 đòn: đòn thứ ba thêm 50 +6/cấp phép', trungDanh(tr, u, d) { const n = nho(u); n.gio = (n.gio || 0) + 1; if (n.gio >= 3) { n.gio = 0; tr.kich(u, 'noGio'); tr.satThuong(u, d, 50 + 6 * u.cap, 'phep', { chieu: 'mon' }); } } },
   dietKhongLo: { ten: 'Cung Diệt Khổng Lồ', gia: 2900, loai: 'xa', cs: { smvl: 35, tocDanhPt: 0.2 }, mota: 'Đánh thường thêm 4% máu hiện tại của địch', danh(tr, u, d, o) { o.st += 0.04 * d.mau; } },
   xuyenTam: { ten: 'Tên Xuyên Tâm', gia: 3000, loai: 'xa', cs: { smvl: 35, chiMang: 0.2, xuyenGiap: 0.3 }, mota: '+30% xuyên giáp' },
   // pháp sư
@@ -32,7 +32,7 @@ export const MON = {
   hukhong: { ten: 'Quyền Trượng Hư Không', gia: 2900, loai: 'phep', cs: { smpt: 75, xuyenPhep: 0.35 }, mota: '+35% xuyên phép' },
   matNa: { ten: 'Mặt Nạ Tro Tàn', gia: 2800, loai: 'phep', cs: { smpt: 65, mau: 300 }, mota: 'Chiêu đốt 1.5% máu tối đa mỗi giây, 3s', trungChieu(tr, u, d) { tr.dot(u, d, 'matNa', 0.015 * d.mauMax, 3, 'phep'); } },
   truongBang: { ten: 'Trượng Băng', gia: 2700, loai: 'phep', cs: { smpt: 65, mau: 300 }, mota: 'Chiêu làm chậm 25% trong 1s', trungChieu(tr, u, d) { tr.lamCham(d, 0.25, 1); } },
-  tiengVong: { ten: 'Tiếng Vọng', gia: 2800, loai: 'phep', cs: { smpt: 75, tangToc: 20 }, mota: 'Mỗi 8s: chiêu trúng nổ thêm 70 +25% SMPT', trungChieu(tr, u, d) { if (tr.t < (nho(u).vong || 0)) return; nho(u).vong = tr.t + 8; tr.satThuong(u, d, 70 + 0.25 * u.cs.smpt, 'phep', { chieu: 'mon' }); } },
+  tiengVong: { ten: 'Tiếng Vọng', gia: 2800, loai: 'phep', cs: { smpt: 75, tangToc: 20 }, mota: 'Mỗi 8s: chiêu trúng nổ thêm 70 +25% SMPT', trungChieu(tr, u, d) { if (tr.t < (nho(u).vong || 0)) return; nho(u).vong = tr.t + 8; tr.kich(u, 'tiengVong'); tr.satThuong(u, d, 70 + 0.25 * u.cs.smpt, 'phep', { chieu: 'mon' }); } },
   tramSao: { ten: 'Trâm Sao', gia: 2700, loai: 'phep', cs: { smpt: 70, tangToc: 15 }, mota: 'Hồi 60% mana đã tốn khi chiêu trúng', trungChieu(tr, u, d, k) { const n = nho(u); if (n.tram === u.soChieu) return; n.tram = u.soChieu; u.mana = Math.min(u.manaMax, u.mana + 0.6 * (u.heMana || 1) * (u.gt.chieu[k]?.manaTram ?? u.gt.chieu[k]?.mana ?? 0)); } },
   // đỡ đòn
   giapGai: { ten: 'Giáp Gai', gia: 2600, loai: 'thu', cs: { mau: 300, giap: 60 }, mota: 'Bị đánh thường: phản 15 +12% giáp phép, giảm 40% hồi máu kẻ đánh', biDanh(tr, u, tu) { tr.satThuong(u, tu, 15 + 0.12 * u.cs.giap, 'phep', { chieu: 'mon' }); tr.giamHoiMau(tu, 0.4, 3); } },
@@ -40,7 +40,7 @@ export const MON = {
   traiTimNui: { ten: 'Trái Tim Núi', gia: 3000, loai: 'thu', cs: { mau: 700 }, mota: '5s không bị đánh: hồi 3% máu mỗi giây', buoc(tr, u, dt) { if (tr.t - u.biDanhLuc > 5) tr.hoiMau(u, 0.03 * u.mauMax * dt, true); } },
   aoLua: { ten: 'Áo Choàng Lửa', gia: 2700, loai: 'thu', cs: { mau: 400, giap: 45 }, mota: 'Đốt quanh người 20 +2/cấp phép mỗi giây', buoc(tr, u, dt) { const n = nho(u), ds = tr.dichs(u).filter(d => kc(u, d) - d.r <= 2.2); if (!ds.length) return; n.aoLua = (n.aoLua || 0) + dt; if (n.aoLua >= 0.5) { n.aoLua = 0; for (const d of ds) tr.satThuong(u, d, (20 + 2 * u.cap) / 2, 'phep', { chieu: 'mon' }); } } },
   khienPhuThuy: { ten: 'Khiên Phù Thủy', gia: 2700, loai: 'thu', cs: { mau: 350, khang: 45 }, mota: 'Mỗi 25s chặn 1 chiêu' },
-  banThach: { ten: 'Đai Bàn Thạch', gia: 2700, loai: 'thu', cs: { mau: 350, giap: 30, khang: 30, khangDay: 0.2 }, mota: '+20% Kháng Đẩy; bị đẩy thì nhận khiên 100 +15/cấp +3% máu tối đa', biDay(tr, u) { tr.taoKhien(u, 100 + 15 * u.cap + 0.03 * u.mauMax, 3, true); } },
+  banThach: { ten: 'Đai Bàn Thạch', gia: 2700, loai: 'thu', cs: { mau: 350, giap: 30, khang: 30, khangDay: 0.2 }, mota: '+20% Kháng Đẩy; bị đẩy thì nhận khiên 100 +15/cấp +3% máu tối đa', biDay(tr, u) { tr.kich(u, 'banThach'); tr.taoKhien(u, 100 + 15 * u.cap + 0.03 * u.mauMax, 3, true); } },
   // trang bị kích hoạt
   dongHoCat: { ten: 'Đồng Hồ Cát', gia: 2600, loai: 'tb', hoi: 60, cs: { smpt: 60, giap: 35 }, mota: 'Bấm: hóa vàng 2s, không nhận sát thương, không bị đẩy', dung(tr, u) { tr.ngat(u, 'tb'); u.hoaVang = 2; } },
   guomTanBao: { ten: 'Gươm Tàn Bạo', gia: 2600, loai: 'tb', hoi: 30, cs: { smvl: 35, tocDanhPt: 0.2 }, mota: 'Bấm: chém 12% máu tối đa địch trong 4 đv, cướp 25% tốc chạy 2s', dung(tr, u, d) { if (kc(u, d) - d.r > 4 || d.mau <= 0) return false; tr.satThuong(u, d, 0.12 * d.mauMax, 'vl', { chieu: 'tb', huong: goc(u, d) }); tr.lamCham(d, 0.25, 2); u.nhanh.push({ m: 0.25, t: 2 }); } },
@@ -66,7 +66,7 @@ export const PHEP = {
   thieuDot: { ten: 'Thiêu Đốt', hoi: 50, tam: 6, mota: '80 +20/cấp sát thương chuẩn trong 5s, giảm 40% hồi máu', dung(tr, u, d) { if (kc(u, d) > 6.5 || d.mau <= 0) return false; tr.dot(u, d, 'thieu', (80 + 20 * u.cap) / 5, 5, 'chuan'); tr.giamHoiMau(d, 0.4, 5); } },
   kietSuc: { ten: 'Kiệt Sức', hoi: 50, tam: 6, mota: '2,5s địch chậm 30% và gây ít hơn 35% sát thương', dung(tr, u, d) { if (kc(u, d) > 6.5 || d.mau <= 0) return false; tr.lamCham(d, 0.3, 2.5); d.kiet = 2.5; } },
   thanhTay: { ten: 'Thanh Tẩy', hoi: 50, khiChoang: true, mota: 'Xóa khống chế, 1s kế miễn khống chế', dung(tr, u) { tr.giaiKC(u); u.mienKC = 1; } },
-  xungLuc: { ten: 'Sóng Xung Lực', hoi: 40, mota: 'Đẩy địch trong 3 đv ra 3 đv', dung(tr, u, d) { if (kc(u, d) - d.r <= 3 && d.mau > 0) tr.day(d, goc(u, d), 3, u); } },
+  xungLuc: { ten: 'Sóng Xung Lực', hoi: 40, mota: 'Đẩy địch trong 3 đv ra 3 đv', tam: 3, dung(tr, u) { for (const d of tr.dichs(u)) if (kc(u, d) - d.r <= 3 && d.mau > 0) tr.day(d, goc(u, d), 3, u); } },
 };
 
 // Nhánh tiến hóa: ap(u) sửa số liệu riêng của tướng đó (u.gt đã là bản sao); cờ u.n.<id> được sim.js đọc

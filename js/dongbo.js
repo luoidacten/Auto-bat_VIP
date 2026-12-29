@@ -16,12 +16,12 @@ const so = (v, n) => v === undefined || v === null || !isFinite(v) ? null : Math
 /** Nén ý định của người chơi thành một mảng số nguyên ngắn. lan: số thứ tự lần bấm chiêu; lenh: mệnh lệnh kèm theo */
 export function nen(y, lan = 0, lenh = null) {
   let c = 0; CO.forEach((k, i) => { if (y[k]) c |= 1 << i; }); if (y.keo === true) c |= 1 << 10; else if (y.keo === false) c |= 1 << 11; O.forEach((k, i) => { if (y.dangGiu?.[k]) c |= 1 << 12 + i; });
-  const r = [c, so(y.mx || 0, 100), so(y.mz || 0, 100), so(y.ngam, 1000), so(y.xa, 100), y.chieu ? O.indexOf(y.chieu) + 1 : 0, y.chieu ? lan : 0, so(y.huongDo, 1000), so(y.ngamTia, 1000), lenh?.length ? lenh : null];
+  const r = [c, so(y.mx || 0, 100), so(y.mz || 0, 100), so(y.ngam, 1000), so(y.xa, 100), y.chieu ? O.indexOf(y.chieu) + 1 : 0, y.chieu ? lan : 0, so(y.huongDo, 1000), so(y.ngamTia, 1000), lenh?.length ? lenh : null, so(y.khoaDich, 1)];
   while (r.length > 1 && (r.at(-1) === null || (r.at(-1) === 0 && [1, 2, 5, 6].includes(r.length - 1)))) r.pop(); return r;
 }
 export function giai(a) {
   const c = a[0] | 0, y = { mx: (a[1] || 0) / 100, mz: (a[2] || 0) / 100, dangGiu: {}, lan: a[6] || 0 }; CO.forEach((k, i) => { y[k] = !!(c & 1 << i); }); if (c & 1 << 10) y.keo = true; else if (c & 1 << 11) y.keo = false; O.forEach((k, i) => { if (c & 1 << 12 + i) y.dangGiu[k] = true; });
-  if (a[3] != null) y.ngam = a[3] / 1000; if (a[4] != null) y.xa = a[4] / 100; if (a[5]) y.chieu = O[a[5] - 1]; if (a[7] != null) y.huongDo = a[7] / 1000; if (a[8] != null) y.ngamTia = a[8] / 1000; return y;
+  if (a[3] != null) y.ngam = a[3] / 1000; if (a[4] != null) y.xa = a[4] / 100; if (a[5]) y.chieu = O[a[5] - 1]; if (a[7] != null) y.huongDo = a[7] / 1000; if (a[8] != null) y.ngamTia = a[8] / 1000; if (a[10] != null) y.khoaDich = a[10]; return y;
 }
 
 /** KÊNH: một trận đang đấu, chạy theo phím của những người trong trận đó */
