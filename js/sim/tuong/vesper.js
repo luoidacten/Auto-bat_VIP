@@ -26,7 +26,7 @@ export default {
     },
     danh(tr, u, d, o) { const n = u.nho; if (n.anKich > tr.t) { o.st = o.st * 1.6 + u.gt.chieu.s3.cong; n.dapAn = true; n.anKich = 0; } if (n.hoanHao > tr.t) { o.st *= 1.6; n.hoanHao = 0; } },
     trungDanh(tr, u, d) { if (u.nho.dapAn) { u.nho.dapAn = false; tr.choang(d, 0.6); } trung(tr, u, d); },
-    trungChieu(tr, u, d) { const n = u.nho; if (n.anKich > tr.t) { n.anKich = 0; tr.satThuong(u, d, u.gt.chieu.s3.cong, 'vl', { chieu: 'mon' }); } trung(tr, u, d); },
+    trungChieu(tr, u, d) { const n = u.nho; if (u.hienLuc === tr.t && n.hienCu !== u.hienLuc) { n.hienCu = u.hienLuc; n.anKich = tr.t + 0.9; } if (n.anKich > tr.t) { n.anKich = 0; tr.satThuong(u, d, u.gt.chieu.s3.cong, 'vl', { chieu: 'mon' }); } trung(tr, u, d); },
     chet(tr, u, tu) { if (!u.n.theThanV || u.nho.daThe) return false; u.nho.daThe = true; u.mienST = 0.4; const g = tu ? goc(tu, u) : u.g + Math.PI; tr.bao('veThe', { u: u.ben, x: u.x, z: u.z }); tr.giaiKC(u); u.bay = u.gay = null; tr.luot(u, g, 4); tr.anThan(u, 1.5); return true; },
   },
   kieu: {

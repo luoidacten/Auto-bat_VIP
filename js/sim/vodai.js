@@ -86,6 +86,6 @@ export class VoDai extends Solo {
     const loai = truoc.filter(d => d.hp <= 0).sort((a, b) => a.hp - b.hp); let hang = truoc.length; for (const d of loai) { d.hp = 0; d.hang = hang--; } const con = this.song(); this.lichSu = [...(this.lichSu || []), this.cap2];
     if (con.length === 1) { con[0].hang = 1; this.xong = { thang: con[0].so }; return true; }
     if (this.doi.some(d => d.tay) && !con.some(d => d.tay)) { this.xong = { thang: con.slice().sort((a, b) => b.hp - a.hp)[0].so, som: true }; return true; }
-    for (const d of con) for (const b of d.ben) this.lonThem(b); this.vong++; this.vaoVong(); return false;
+    for (const d of con) for (const b of d.ben) this.lonThem(b); this.vong++; this.san = this.sanHiep(this.vong); this.vaoVong(); return false;
   }
 }

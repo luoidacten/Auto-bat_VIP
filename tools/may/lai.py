@@ -28,7 +28,7 @@ async def main(kb):
                         await goi('Emulation.setDeviceMetricsOverride',width=b['dt'][0],height=b['dt'][1],deviceScaleFactor=2,mobile=True); await goi('Emulation.setTouchEmulationEnabled',enabled=True,maxTouchPoints=5)
                     if 'mo' in b: 
                         await goi('Page.navigate',url=b['mo'])
-                        for _ in range(100):
+                        for _ in range(225):
                             await asyncio.sleep(.2)
                             r=await goi('Runtime.evaluate',expression='!!(window.__g||window.__kq)',returnByValue=True)
                             if r.get('result',{}).get('value') or loi: break

@@ -1,6 +1,14 @@
 # Việc sẽ làm
 
 ## Bạn thử giúp (bấm đúp `CHOI_GAME.bat`)
+**Mới ở DOT_18 và đợt làm lại (29/12/2026):**
+- [ ] **Số 7** (lấy tinh thần sát thủ lưỡi kéo A Thất): Kéo thì ngự kéo từ xa, giả làm chậu cây, tách đôi kẹp lại; Ma Đao thì chém xích, gió tanh, bầy én thép; đầy Giải Phóng thì vạn mảnh đao vây địch. Đã ra chất bạn muốn chưa?
+- [ ] **Lucy, Grimm:** dáng, mặt, chiêu, ảnh vẽ có đúng ý không? Grimm làm địch hoảng sợ bỏ chạy có khó chịu quá không?
+- [ ] **Roxie làm lại:** máy móc kim loại nặng hơn, T-Zero nâng cấp bằng Hộp Kim. Còn chỗ nào nhìn như nhựa?
+- [ ] **Florian:** múa mượt như cũ, chỉ Tứ Ấn hồi lâu gấp đôi; S4 là một đường lao, trúng mới vào Vũ Điệu Hoa Hồng.
+- [ ] **Zafir, Euclid, Khan, Livor, Pactum, Yamada, Antony** đã chỉnh theo lời bạn; **Cassia, Elara, Boran, Valerius, Ryoma** theo `LAM_LAI.md`. Sức mạnh đặt bằng cảm giác, ai lệch thì nhắn tên.
+- [ ] **Tàng hình:** tung chiêu trượt thì vẫn ẩn. **Sân** đổi mỗi hiệp. Có thấy hợp lý không?
+
 **Mới ở DOT_17:**
 - [ ] **Lazarus:** Skill 1 giờ trói ngay từ đầu; đủ 10 Vong thì thành nắm đấm hất tung, bàn tay khổng lồ ở cuối đường lôi về giữa. Skill 4 gọi Tử Ảnh của địch (Solo), Nô Lệ hoặc Tàn Hồn (Võ Đài). Đấu Tập có nút nạp Vong.
 - [ ] **Belphegor:** Hút dừng cách 3,6 đv, choáng lâu hơn, hồi chiêu nhanh hơn, máu và sát thương cao hơn. Còn yếu không?
@@ -71,8 +79,9 @@
 - [ ] **Cân bằng đang tạm ngừng theo lời bạn.** Khi nào muốn làm tiếp thì nhắn, có sẵn danh sách lệch ở mục Nợ nhỏ.
 
 ## Làm tiếp ngay
-- [ ] Sửa theo những gì bạn nhắn sau khi chơi thử DOT_16, DOT_17.
-- [ ] Commit DOT_16, DOT_17 khi bạn bảo. Đợt 14 đã commit ở nhánh `dot-14-menu-choi-mang` nhưng chưa đẩy lên GitHub.
+- [ ] Cập nhật lớn đang làm: sân mới, sương mù, máy khôn hơn, tính cách từng tướng. Tiến độ ở `TIEN_DO.md`.
+- [ ] Dựng sân mới khi bạn có ý tưởng. `BAN_DO.md` là file mô tả tám sân đang có để đưa cho AI, cuối file có đề bài mẫu.
+- [ ] Đợt 14, 16, DOT_17 đã commit ở nhánh `dot-14-menu-choi-mang`, chưa đẩy lên GitHub.
 
 ## Các đợt sau
 | Đợt | Việc | Game thử được gì |
@@ -90,6 +99,7 @@ Các dòng về cân bằng dưới đây để đó, chỉ làm khi bạn bảo
 - [ ] Thử trên Edge, Firefox, máy yếu.
 
 ## Đã xong
+- **DOT_18, `LAM_LAI.md`:** Số 7, Lucy, Grimm (**đủ 81 tướng, đủ ảnh 81/81**), sáu tướng làm lại, tám tướng chỉnh theo lời bạn, sân luân phiên, luật tàng hình mới.
 - **DOT_17:** Lazarus, Arthur, Belphegor (**đủ 78 tướng**), cầu giáo trơn và 12 giáo quay của Antony; **đủ ảnh 78/78 tướng** (splash, avatar, ô chiêu).
 - **Đợt 16:** dựng lại toàn bộ mẫu 3D và cách cầm vũ khí, chín tướng mới (**đủ 75 tướng**), Aurelion tách khỏi Antony, cõi riêng của Euclid, vai trò SP DPS, hai món đồ mới, Hạt Thanh Tẩy có giá trị, mô tả chiêu đủ cho mọi tướng, lời thoại khi gặp nhau.
 - **Đợt 14:** chơi mạng (phòng, mã 4 số, Solo và Võ Đài, rớt mạng thì máy đánh thay rồi vào lại được), Đấu Tập với nút biến hình, cụm nút điện thoại gọn, dò lại cân bằng 66 tướng, màn mở đầu, chọn chế độ bằng thẻ, HUD mới, tự chỉnh nút và phím, icon vẽ cho đồ, phép, Lõi, lệnh; đủ ảnh 66/66 tướng.

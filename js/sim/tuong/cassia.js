@@ -1,4 +1,4 @@
-// CASSIA, Ác Quỷ của Máu và Chiến Tranh. Luật theo DOT_13.md mục 2.
+// CASSIA, Ác Quỷ của Máu và Chiến Tranh. Luật theo LAM_LAI.md mục 2 (bản cũ ở DOT_13.md).
 // Chiêu nào cũng đòi máu: Bể Máu đủ thì bể trả nửa giá và ra bản Huyết, không đủ thì trừ máu thật. Trúng tướng luôn hồi lại hơn phần đã mất.
 import { DT } from '../data.js';
 import { goc, kc, diem, xoayToi } from '../toan.js';
@@ -7,6 +7,8 @@ import { nghiChung, dangRaChieu, huongThoat } from '../maychung.js';
 /** [giá máu thật, giá khi bể gánh, hồi khi trúng], tính theo máu tối đa */
 const GIA = { s1: [0.04, 0.02, 0.05], s2: [0.02, 0.01, 0.025], s2c: [0.02, 0.01, 0.03], s3: [0.04, 0.02, 0.05] };
 const NAP = [0, 0.04, 0.05, 0.08], QUAT = { cho: 1, khoa: 0.3, goc: 100, tam: 3.5, tamH: 4.5, st: bac(65, 185), smpt: 0.5, choang: 0.7 };
+/** Máu Xám: phần mượn thêm theo cấp chiêu cuối, giây đầu cạn bao nhiêu, mỗi giây sau thêm bao nhiêu, trần máu thật kiếm được trong dạng quỷ */
+const XAM = { muon: [0.15, 0.2, 0.25], can: 0.06, canThem: 0.02, tran: 0.6 };
 export const laQuy = u => u.dang === 'quyMau' && !!u.nho.quy;
 const cap = (u, k, ds, he) => ds[Math.max(0, u.capC[k] - 1)] + he * u.cs.smpt, tuongD = d => !!d.cs && !d.loai;
 const suc = u => u.nho.daHS ? (u.n.khongRoi ? 0.3 : 0) : [0.3, 0.5, 1, 1.5][u.capC.s4 || 0];
@@ -21,22 +23,24 @@ function traGia(tr, u, k) {
 function hoiTra(tr, u, ti, mat) { if (u.mau <= 0) return; thuong2(u); const cu = u.mau; tr.hoiMau(u, ti * u.mauMax, 'chieu'); const san = 1.1 * mat, duoc = u.mau - cu; if (duoc < san) u.mau = Math.max(u.mau, Math.min(u.mauMax * (1 - tr.khoaMax(u)), cu + san)); tr.bao('csHoi', { u: u.ben, v: u.mau - cu }); }
 /** Một lần bấm chỉ hồi một lần dù trúng mấy tướng */
 function trungTuong(tr, u, L, d) {
-  if (!tuongD(d) || d.chanLuc === tr.t) return; if (!L.da) { L.da = true; if (L.k) hoiTra(tr, u, GIA[L.k][2] + (L.k === 's2c' ? 0.06 * (1 - u.mau / u.mauMax) : 0) * 1, L.mat); if (L.hoi) hoiTra(tr, u, L.hoi, 0); if (L.k === 's2c' && L.h) hoiTra(tr, u, 0.3 * GIA.s2c[2], 0); if (L.nap) nap(tr, u, L.nap); if (laQuy(u) && u.n.quyDoi) u.nho.no = Math.max(0, u.nho.no - 0.05 * u.mauMax); }
+  if (!tuongD(d) || d.chanLuc === tr.t) return; if (!L.da) { L.da = true; if (L.k) hoiTra(tr, u, GIA[L.k][2] + (L.k === 's2c' ? 0.06 * (1 - u.mau / u.mauMax) : 0) * 1, L.mat); if (L.hoi) hoiTra(tr, u, L.hoi, 0); if (L.k === 's2c' && L.h) hoiTra(tr, u, 0.3 * GIA.s2c[2], 0); if (L.nap) nap(tr, u, L.nap); if (laQuy(u) && u.n.quyDoi && L.k !== null) u.nho.xam += 0.04 * u.mauMax; }
 }
 function hienTrung(tr, u, d) { const H = u.nho.hien; if (!H || H.da || !tuongD(d) || d.chanLuc === tr.t || tr.t > H.het) return; H.da = true; hoiTra(tr, u, 0.14, H.mat); tr.bao('csLay', { u: u.ben, x: d.x, z: d.z }); }
 const HUYET = 1.2;
 
 // ---------- dạng quỷ ----------
+/** Mượn trước, trả sau: máu thật và Bể Máu đổi hết thành Máu Xám, Morvath cho mượn thêm. Máu thật về 0 (giữ 1 cho luật chung), phải đánh trúng để kiếm lại */
 function vaoQuy(tr, u, day) {
-  const n = u.nho, i = Math.max(0, u.capC.s4 - 1); u.dang = 'quyMau'; n.quy = { day, t: 0, yen: day ? (u.n.chanThan ? 7 : 5) : 2, nhip: 0, st: [0.15, 0.22, 0.3][i], chay: [0.2, 0.25, 0.3][i] }; n.no = 0; u.noMau = ca => { n.no += ca; }; u.no = 99; u.khongDay = false; n.co = u.n.chanThan && day ? 1.2 : 1; if (n.co > 1) u.phong = 1.2;
+  const n = u.nho, i = Math.max(0, u.capC.s4 - 1); u.dang = 'quyMau'; n.quy = { day, t: 0, yen: day && u.n.chanThan ? 6.5 : 5, nhip: 0, st: [0.15, 0.22, 0.3][i], chay: [0.2, 0.25, 0.3][i] }; n.xam = n.xam0 = u.mau + u.mana + XAM.muon[i] * u.mauMax; u.mau = 1; u.mana = 0;
+  const tru = ca => { if (!tru.yen()) n.xam -= ca; }; tru.yen = () => !!n.quy?.day && n.quy.t < n.quy.yen; u.noMau = tru; u.no = 99; u.khongDay = false; n.co = u.n.chanThan && day ? 1.2 : 1; if (n.co > 1) u.phong = 1.2;
   tr.bao('csQuy', { u: u.ben, x: u.x, z: u.z, day });
 }
-function raQuy(tr, u, vi) { const n = u.nho; if (!laQuy(u)) return; const chanT = u.n.chanThan && n.quy.day; u.dang = null; n.quy = null; n.no = 0; u.noMau = null; u.khoaMau = 0; u.no = 0; u.phong = 0; u.hoi.s4 = tr.hoiCua(u, 's4'); if (chanT) tr.lamCham(u, 0.25, 3); tr.bao('csHetQuy', { u: u.ben, x: u.x, z: u.z, vi }); }
-/** Mỗi 0,25 giây: cháy theo giờ cộng 25% Nợ Máu, trừ bể trước; kiểu bể chưa đầy thì hết bể trừ máu thật */
-function chayBe(tr, u) {
-  const n = u.nho, Q = n.quy; Q.t += DT; u.khoaMau = Math.max(u.khoaMau, 0.03); if (Q.t < Q.yen) return; if (!Q.lua) { Q.lua = true; tr.bao('csLua', { u: u.ben, x: u.x, z: u.z }); }
-  if ((Q.nhip += DT) < 0.25 - 1e-9) return; Q.nhip -= 0.25; const s = Math.floor(Q.t - Q.yen - 0.001), tra = Math.min(n.no, 0.0625 * n.no + (n.no < 1 ? 1 : 0)); n.no -= tra; let chay = (Q.day ? 0.1 + 0.04 * Math.max(0, s) : 0.08) * 0.25 * u.mauMax + tra; const b = Math.min(u.mana, chay); u.mana -= b; chay -= b;
-  if (Q.day) { if (u.mana <= 0.01) raQuy(tr, u, 'can'); return; } if (chay > 0) { u.mau -= chay; if (u.mau <= 0) { u.mau = 0; u.khoaMau = 0; u.noMau = null; tr.bao('csTuDot', { u: u.ben, x: u.x, z: u.z }); return; } } if (Q.t >= Q.yen + 5 - 1e-6) raQuy(tr, u, 'gio');
+function raQuy(tr, u, vi) { const n = u.nho; if (!laQuy(u)) return; const chanT = u.n.chanThan && n.quy.day; u.dang = null; n.quy = null; n.xam = 0; u.noMau = null; u.khoaMau = 0; u.no = 0; u.phong = 0; u.mienST = Math.max(u.mienST, 0.3); u.hoi.s4 = tr.hoiCua(u, 's4'); if (chanT) tr.lamCham(u, 0.25, 3); tr.bao('csHetQuy', { u: u.ben, x: u.x, z: u.z, vi }); }
+/** Hết 5 giây đầu thì Máu Xám tự cạn, giây sau nhanh hơn giây trước. Cạn mà có máu thật thì thành người lại, không có thì hóa tro */
+function canXam(tr, u) {
+  const n = u.nho, Q = n.quy; Q.t += DT; u.khoaMau = Math.max(u.khoaMau, 0.03); u.mau = Math.min(u.mau, Math.max(1, XAM.tran * u.mauMax));
+  if (Q.t >= Q.yen) { if (!Q.lua) { Q.lua = true; tr.bao('csLua', { u: u.ben, x: u.x, z: u.z }); } if ((Q.nhip += DT) >= 0.25 - 1e-9) { Q.nhip -= 0.25; n.xam -= (XAM.can + XAM.canThem * Math.max(0, Math.floor(Q.t - Q.yen - 0.001))) * 0.25 * u.mauMax; } }
+  if (n.xam > 0) return; if (u.mau > 1.5) return raQuy(tr, u, 'can'); u.mau = 0; n.xam = 0; u.khoaMau = 0; u.noMau = null; tr.bao('csTuDot', { u: u.ben, x: u.x, z: u.z });
 }
 // ---------- thương ----------
 function veTay(tr, u) { const n = u.nho; if (n.thuong) { n.thuong.het = 've'; n.thuong = null; } if (n.tayKhong) { n.tayKhong = false; u.hoi.s3 = tr.hoiCua(u, 's3'); tr.bao('csVeTay', { u: u.ben, x: u.x, z: u.z }); } }
@@ -51,7 +55,7 @@ const S2 = [null,
 
 export default {
   id: 'cassia',
-  tap: [{ ten: 'Quỷ Máu, bể đầy', hinh: '👹', dang: u => laQuy(u) && !!u.nho.quy?.day, lam(tr, u) { if (laQuy(u)) { const cu = !!u.nho.quy?.day; raQuy(tr, u, 'gio'); if (cu) return; } u.mana = u.manaMax; vaoQuy(tr, u, true); } }, { ten: 'Quỷ Máu, bể chưa đầy', hinh: '🩸', dang: u => laQuy(u) && !u.nho.quy?.day, lam(tr, u) { if (laQuy(u)) { const cu = !u.nho.quy?.day; raQuy(tr, u, 'gio'); if (cu) return; } u.mana = 0.4 * u.manaMax; vaoQuy(tr, u, false); } }, { ten: 'Đầy Bể Máu', hinh: '🫙', lam(tr, u) { u.mana = u.manaMax; } }],      // nút ở Đấu Tập
+  tap: [{ ten: 'Quỷ Máu, bể đầy', hinh: '👹', dang: u => laQuy(u) && !!u.nho.quy?.day, lam(tr, u) { if (laQuy(u)) { const cu = !!u.nho.quy?.day; raQuy(tr, u, 'gio'); u.mau = Math.max(u.mau, 0.6 * u.mauMax); if (cu) return; } u.mana = u.manaMax; vaoQuy(tr, u, true); } }, { ten: 'Quỷ Máu, bể chưa đầy', hinh: '🩸', dang: u => laQuy(u) && !u.nho.quy?.day, lam(tr, u) { if (laQuy(u)) { const cu = !u.nho.quy?.day; raQuy(tr, u, 'gio'); u.mau = Math.max(u.mau, 0.6 * u.mauMax); if (cu) return; } u.mana = 0.4 * u.manaMax; vaoQuy(tr, u, false); } }, { ten: 'Đầy Bể Máu', hinh: '🫙', lam(tr, u) { u.mana = u.manaMax; } }],      // nút ở Đấu Tập
   so: {
     ten: 'Cassia', mau: 0xb3122e, mauChu: '#ff8a9a', nl: { ten: 'Bể Máu', mau: '#d01a38' },
     chiso: { mau: [1550, 170], smvl: [54, 2.9], giap: [28, 3.8], khang: [31, 1.8], tocDanh: [0.68, 2.5], tocChay: 3.45, tam: 2.2, mana: [465, 0], hoiNL: 0, nlDau: 0 },
@@ -66,13 +70,13 @@ export default {
   },
   tn(u) { const n = u.nho, r = []; if (n.quy) r.push({ chu: '👹', mau: n.quy.lua ? '#ff3a3a' : '#7a1026' }); else if (n.daHS) r.push({ chu: '💔', mau: '#5a5058' }); else if (u.capC.s4 && u.mana >= 0.99 * u.manaMax) r.push({ chu: '🩸', mau: '#d01a38' }); if (n.hien && !n.hien.da && n.hien.con > 0) r.push({ n: Math.ceil(n.hien.con), max: 4, mau: '#ff6a7a', gon: true }); return r; },
   duoc(tr, u, k) { const n = u.nho; if (n.hs) return false; if (k === 's2') return !n.tayKhong; if (k === 's3') return !n.tayKhong; if (k === 's4') return !n.daHS && !laQuy(u); if (k === 'p') return (!n.daHS || !!u.n.khongRoi) && !laQuy(u) && u.mau > 0.2 * u.mauMax; return true; },
-  dau(u) { Object.assign(u.nho, { daHS: false, hs: null, quy: null, no: 0, hien: null, thuong: null, tayKhong: false, giao: -9, quat: null, s2Dem: 0, tam0: u.cs.tam, chuoi: 0, co: 1 }); u.manaMax = suc(u) * u.mauMax; u.mana = 0; },
+  dau(u) { Object.assign(u.nho, { daHS: false, hs: null, quy: null, xam: 0, hien: null, thuong: null, tayKhong: false, giao: -9, quat: null, s2Dem: 0, tam0: u.cs.tam, chuoi: 0, co: 1 }); u.manaMax = suc(u) * u.mauMax; u.mana = 0; },
   duTN(u) { const n = u.nho; u.manaMax = Math.max(1, 0.3 * u.mauMax); u.mana = u.manaMax; n.daHS = false; },
   noi: {
     buoc(tr, u) {
       const n = u.nho, d = tr.dich(u); if (n.tam0 === undefined) return; if (!u.vai) { u.manaMax = Math.max(1e-3, suc(u) * u.mauMax); u.mana = Math.min(u.mana, u.manaMax); } thuong2(u);
       if (n.hs) { const H = n.hs; H.t += DT; u.choang = Math.max(u.choang, 0.05); u.mienST = Math.max(u.mienST, 0.05); u.khongDay = true; u.gay = null; u.mau = Math.max(u.mau, H.mau); if (H.t >= 1) { n.hs = null; u.khongDay = false; u.choang = 0; tr.bao('csDay2', { u: u.ben, x: u.x, z: u.z }); } return; }
-      if (laQuy(u)) { chayBe(tr, u); if (u.mau <= 0) return; if (laQuy(u)) { u.nhanh.push({ m: n.quy.chay, t: 0.01 }); for (const k of ['s1', 's2', 's3']) if (!u.lai[k]) u.hoi[k] = Math.max(0, u.hoi[k] - 0.3 * DT); u.hoi.s4 = Math.max(u.hoi.s4, 1); } }
+      if (laQuy(u)) { canXam(tr, u); if (u.mau <= 0) return; if (laQuy(u)) { u.nhanh.push({ m: n.quy.chay, t: 0.01 }); for (const k of ['s1', 's2', 's3']) if (!u.lai[k]) u.hoi[k] = Math.max(0, u.hoi[k] - 0.3 * DT); u.hoi.s4 = Math.max(u.hoi.s4, 1); } }
       else if (tr.t - n.giao > 4 && u.mana > 0 && u.mau < u.mauMax) { const v = Math.min(u.mana, 0.05 * u.mauMax * DT, u.mauMax * (1 - tr.khoaMax(u)) - u.mau); if (v > 0) { u.mana -= v; u.mau += v; } }
       if (n.hien) { n.hien.con = n.hien.het - tr.t; if (n.hien.con <= 0) n.hien = null; else u.nhanh.push({ m: 0.2, t: 0.01 }); }
       if (u.n.muiMau && d.mau > 0 && d.mau < 0.4 * d.mauMax && (u.vx * (d.x - u.x) + u.vz * (d.z - u.z)) > 0) u.nhanh.push({ m: 0.15, t: 0.01 });
@@ -140,23 +144,23 @@ export default {
   nhanh: {
     3: [{ id: 'mauDac', ten: 'Máu Đặc', mota: 'Đòn thường nạp 2.5% thay vì 1.5%' }, { id: 'muaMau', ten: 'Mưa Máu', mota: 'Giọt máu S1 làm chậm 45%' }, { id: 'vetCatSau', ten: 'Vết Cắt Sâu', mota: 'P chuyển vào bể gấp 1.3 lần máu mất' }],
     6: [{ id: 'uongCan', ten: 'Uống Cạn', mota: 'Lần ③ của S2 hồi thêm 4% máu tối đa mỗi tướng trúng' }, { id: 'thuongDai', ten: 'Thương Dài', mota: 'S3 ném xa 10 đv, choáng 0.4s khi trúng' }, { id: 'muiMau', ten: 'Mùi Máu', mota: 'Địch dưới 40% máu thì +15% tốc chạy về phía họ' }],
-    9: [{ id: 'yeuThuong', ten: 'Yêu Thương Méo Mó', mota: 'Hồi sinh thì chỉ bị giảm hồi máu 25%' }, { id: 'tuChien', ten: 'Tử Chiến', mota: 'Nhát quét S1 trúng kẻ đang bị khống chế +35% sát thương' }, { id: 'quyDoi', ten: 'Quỷ Đói', mota: 'Trong dạng quỷ, mỗi chiêu trúng tướng trả bớt 5% máu tối đa Nợ Máu' }],
-    12: [{ id: 'khongRoi', ten: 'Không Rời Nhau', mota: 'Hồi sinh thì không khóa P, còn bể sức chứa 30%' }, { id: 'vuDieu', ten: 'Vũ Điệu Bất Tận', mota: 'S2 đủ ba lần trúng thì bấm được lần ④: quét tròn 3.5 đv' }, { id: 'chanThan', ten: 'Chân Thân', mota: 'Bể đầy thì dạng quỷ yên 7s, thân to hơn 20%, S2 ③ rộng gấp rưỡi; hết dạng bị chậm 25% 3s' }],
+    9: [{ id: 'yeuThuong', ten: 'Yêu Thương Méo Mó', mota: 'Hồi sinh thì chỉ bị giảm hồi máu 25%' }, { id: 'tuChien', ten: 'Tử Chiến', mota: 'Nhát quét S1 trúng kẻ đang bị khống chế +35% sát thương' }, { id: 'quyDoi', ten: 'Quỷ Đói', mota: 'Trong dạng quỷ, mỗi chiêu trúng tướng mượn thêm 4% máu tối đa Máu Xám' }],
+    12: [{ id: 'khongRoi', ten: 'Không Rời Nhau', mota: 'Hồi sinh thì không khóa P, còn bể sức chứa 30%' }, { id: 'vuDieu', ten: 'Vũ Điệu Bất Tận', mota: 'S2 đủ ba lần trúng thì bấm được lần ④: quét tròn 3.5 đv' }, { id: 'chanThan', ten: 'Chân Thân', mota: 'Bể đầy thì 6.5s đầu không nhận sát thương, thân to hơn 20%, S2 ③ rộng gấp rưỡi; hết dạng bị chậm 25% 3s' }],
   },
   lenh: { ten: 'Đổ máu đi!', hinh: '🩸', chieu: 'p', mota: 'Hiến Tế ngay' },
   may: { loi: ['laoVao', 'canBang'], phep: ['tocBien', 'thieuDot'], nhanh: { 3: [0, 2], 6: [0, 1], 9: [1, 2], 12: [1, 2] } },
   /** Gặp Cassia: quạt đỏ thì bước ra; hóa quỷ thì chạy, thả diều */
   gap(tran, u, d, m, y, di) {
     if (u.gay && u.gay.ten !== 'danh') return; const n = d.nho, k = kc(u, d), Q = n.quy; if (n.hs) return void Object.assign(y, di(tran, u, d, m, { cuLy: u.gt.danh.xa ? 5 : 2 }));
-    if (Q && (Q.day || d.mau > 0.25 * d.mauMax) && m.loi !== 'laoVao' && (u.gt.danh.xa || u.mau < 0.55 * u.mauMax)) Object.assign(y, di(tran, u, d, m, { cuLy: u.gt.danh.xa ? 6 : 6.5, vong: m.vong }));
+    if (Q && n.xam > 0.12 * d.mauMax && m.loi !== 'laoVao' && (u.gt.danh.xa || u.mau < 0.55 * u.mauMax)) Object.assign(y, di(tran, u, d, m, { cuLy: u.gt.danh.xa ? 6 : 6.5, vong: m.vong }));
     else if (n.quat && !u.gt.danh.xa && k < n.quat.r + 0.6 && n.quat.t > 0.35 && !n.tayKhong) { const h = goc(d, u) + (m.vong || 1) * 1.2; Object.assign(y, { mx: Math.sin(h), mz: Math.cos(h) }); }
   },
   nghi: nghiChung({
-    neKhien: 3.2, cuLy(o) { const { u } = o, n = u.nho; if (n.tayKhong) return o.sat ? 3 : 1.4; if (n.daHS && o.mauU < 0.25 && !u.gt.danh.xa) return 3; return n.quat ? 1.8 : 1.6; },
+    neKhien: 3.2, cuLy(o) { const { u } = o, n = u.nho; if (n.tayKhong) return o.sat ? 3 : 1.4; if (n.daHS && o.mauU < 0.25 && !u.gt.danh.xa) return 3; if (laQuy(u) && u.mau > 0.45 * u.mauMax && n.quy.lua) /* đã gom đủ máu thật: lùi, chờ hết dạng */ return 4.4; return n.quat ? 1.8 : 1.6; },
     tha(o) { const g = o.u.gay; return o.u.nho.nemM ? g.t >= 0.34 && (o.nhin || g.t > 1) : true; },
     chon(o) {
       const { u, d, k, mep, co, tran, mauU, mauD } = o, n = u.nho, be = u.mana / Math.max(1, u.mauMax), day = u.mana >= 0.99 * u.manaMax, quy = laQuy(u), re = quy || be > 0.05, E = tran.san.vuc && !u.vq ? Math.min(tran.bien.w - Math.abs(u.x), tran.bien.h - Math.abs(u.z)) : 9;
-      if (co('s4') && k < 5.5 && !(E < 3 && ['s1', 's2', 's3', 'p', 's4'].some(t => d.gt.chieu[t]?.day && o.hoiD(t) <= 0.3))) { if (day && (mauU < 0.6 || (d.no > 0 && mauU < 0.85) || (dangRaChieu(o) && o.thay.ten === 's4'))) return 's4'; if (!day && mauU + be > 0.55 && mauD < 0.35 && mauU < 0.6 && k < 4) return 's4'; }
+      if (co('s4') && k < 5.5 && !(E < 3 && ['s1', 's2', 's3', 'p', 's4'].some(t => d.gt.chieu[t]?.day && o.hoiD(t) <= 0.3))) { if (day && (mauU < 0.6 || (d.no > 0 && mauU < 0.85) || (dangRaChieu(o) && o.thay.ten === 's4'))) return 's4'; if (!day && mauU + be > 0.3 && mauU < 0.45 && k < 3.8 && (o.ketD || o.chamD || ['s1', 's2', 's3'].filter(t => co(t)).length > 1)) return 's4'; }
       if (o.lai('s3') && n.thuong) { const kt = kc(n.thuong, d), q = n.quat; if ((kt < 3 || (o.so < 0.05 && mauU > 0.4 && !o.sat)) && (!q || q.t > 0.12) && !(tran.san.vuc && E < 1 && kt > 4)) return 's3'; }
       if (n.tayKhong) return co('s1') && mep < 3.4 && u.lai.s3?.t > 0.8 && !n.quat ? 's1' : null;
       if (o.lai('s2') && !o.batTu) { const l = u.lai.s2.c.lan; if (l === 2 && mep < 2.2) return 's2'; if (l === 3 && mep < 3.4 && (o.ketD || o.chamD || mep < 2 || u.lai.s2.t < 0.8)) return 's2'; if (l === 4 && mep < 3.2) return 's2'; }

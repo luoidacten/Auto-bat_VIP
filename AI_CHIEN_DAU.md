@@ -5,6 +5,10 @@
 > - **🤖 Tự chơi:** AI cầm tướng này đánh thế nào.
 > - **👁 Gặp tướng này:** AI ở phía đối diện phải làm gì.
 
+> **Sương mù:** đọc `AI_SUONG_MU.md` trước. File đó lo việc tìm, đuổi, rình, rút, chọn việc; sáu tầng dưới đây chỉ dùng lúc **đang giáp mặt**. Mọi "địch dưới X% máu" ở đây là số đang thấy; địch khuất thì dùng số máy nhớ từ lần thấy cuối.
+
+> **Tính cách, phản ứng riêng từng tướng:** `PHAN_UNG_TUONG.md`.
+
 ## 1. AI nghĩ theo thứ tự nào
 Mỗi 0.1s AI đi từ trên xuống, gặp tầng nào đúng thì làm và **bỏ qua các tầng dưới**.
 
@@ -43,7 +47,7 @@ Người chơi ra mệnh lệnh thì lệnh nằm giữa tầng 1 và 2. Riêng 
 ### 3.1. Đừng đánh, hãy tránh
 | Địch đang… | AI làm | Ngoại lệ |
 |---|---|---|
-| **Bất tử** (máu không xuống dưới 1: Valerius S4, Boran nhánh 12) | **Chạy ngay**, đi vòng quanh cột, giữ chiêu mạnh. Dùng làm chậm và trói để kéo dài khoảng cách. Quay lại đánh **đúng 0.2s cuối** | Sàn vực và địch đứng gần mép: **đẩy xuống**. Bất tử không cứu được rớt đài |
+| **Bất tử** (không nhận sát thương: Valerius S4, Số 7 S4; máu không xuống dưới 1: Boran nhánh 12) | **Chạy ngay**, đi vòng quanh cột, giữ chiêu mạnh. Dùng làm chậm và trói để kéo dài khoảng cách. Quay lại đánh **ngay khi hết**. Đánh Valerius lúc này chỉ làm Phản Phán mạnh hơn. Số 7: chỉ cần ra khỏi vòng | Sàn vực và địch đứng gần mép: **đẩy xuống**. Bất tử không cứu được rớt đài |
 | **Không nhận sát thương** (Đồng Hồ Cát, trứng, sương mù) | Ngừng mọi chiêu. Đứng vào vị trí đẹp, tụ sẵn chiêu lớn để nổ đúng lúc hết | Đặt bẫy, đặt trụ, nhặt đồ, hồi máu trong lúc chờ |
 | **Thế phản đòn** (Florian S3, Kazuki chiêu phụ, Luca S2) | **Ngừng đánh trong thời gian thế**, lùi 1 bước. Chỉ dùng thứ không kích hoạt phản: vùng trên sàn, vật triệu hồi, độc đang có sẵn | Cố ý ném một đòn yếu nhất từ xa nếu phản đòn chỉ choáng kẻ đứng gần |
 | **Giơ khiên phía trước** (Valerius S3, Caelus S2) | Vòng ra sau, hoặc chờ hết | Chiêu đánh từ trên xuống hoặc nổ sau lưng vẫn dùng |
@@ -80,8 +84,31 @@ Người chơi ra mệnh lệnh thì lệnh nằm giữa tầng 1 và 2. Riêng 
 | **Địch sửa địa hình** | Mira ⭐, Seren ⭐ | Tính lại đường đi mỗi khi vườn, cầu, bệ đất hoặc mảnh sân thay đổi. Mira: kéo giao tranh ra xa vườn. Seren: đừng tung chiêu đường thẳng khi Xoay Trang còn; bị nghiêng sân thì chạy ngược dốc |
 | **Càng thấp máu càng hồi nhiều** | Galo dạng thú | Đừng đổi đòn khi nó dưới 40% máu. Thả diều cho hết dạng, hoặc dồn chết trong một lượt khống chế |
 | **Vòng luyện kim đang thắp góc** | Aurum S4 | Đẩy Aurum ra khỏi vòng, hoặc ra ngoài 7 đv trước khi thắp góc thứ ba |
-| **Bị nhốt vào đấu trường riêng** | Vương Quốc của Antony | Không chạy ra được: dồn sát thương vào Antony (chết ở 5% máu). Mình dưới 20% máu thì giữ mọi chiêu thủ, khiên, hồi để không chạm 10% |
-| **Địch không thể chết** | Cassia hóa quỷ | Thả diều hoặc đẩy xuống vực. Không phí chiêu cuối, chiêu kết liễu; để dành cho lúc hết dạng |
+| **Bị nhốt vào đấu trường riêng** | Vương Quốc của Aurelion | Không chạy ra được: dồn sát thương vào Aurelion (chết ở 5% máu). Mình dưới 20% máu thì giữ mọi chiêu thủ, khiên, hồi để không chạm 10% |
+| **Chuỗi đạn tăng gấp đôi** | Antony S1 | Mỗi lượt ném chỉ cần trúng dưới một nửa là chuỗi đứt: bước ngang, giữ lướt cho lúc giáo quay mũi. Chuỗi vừa đứt thì lao vào, S1 phải hồi 5–7s |
+| **Vàng lỏng dưới chân** | Antony S2, P | Ra ngay trong 1s cảnh báo, vì có thể bị trói tại chỗ |
+| **Đạn cắm trên sàn sẽ bay ngược về** | Antony S2 | Không đứng giữa Antony và đám giáo dưới đất. Antony vừa bấm S2 thì bước ngang khỏi đường đó trong 1s |
+| **Có lớp chặn chiêu** | Augustus, Khiên Phù Thủy, Áo Choàng Đêm | Dùng chiêu nhỏ phá lớp chặn trước, rồi mới dùng chiêu lớn |
+| **Tụ lực miễn khống chế** | Antony S4 | Đừng phí khống chế. Chạy ngang đường bay, lướt ra trong 0.4s cuối khi hướng đã khóa. Ném xong có 0.8s để đánh trả |
+| **Vùng miễn khống chế** | Augustus S4 | Ra ngoài chờ 7–9s, hoặc đẩy khỏi vùng, đẩy xuống vực. Không dùng choáng, trói vào người trong vùng |
+| **Địch tự chảy máu, sống nhờ gây sát thương** | Livor | Thả diều, đừng đổi đòn. Chưa bật giáp ảo khi S2 của nó còn. Đủ 6 tầng Ăn Mòn thì rời ra 4s. Hóa rắn khổng lồ thì chạy và đẩy |
+| **Địch tra kiếm đứng yên giữa một vòng đỏ** | Yamada S3, S4 | Đứng ngoài 7 đv. Lỡ ở trong: chỉ đi bộ và đánh thường, không lướt, không dùng chiêu. Có khống chế tầm xa thì phá từ ngoài vùng |
+| **Bị cho vay** | Pactum S2 | Đang sát Pactum: đánh đủ 5 đòn hoặc 3 chiêu để trả nợ. Không tới được: lùi quá 9 đv trước khi hết 5s |
+| **Đồng đội của địch được chia vận may** (sợi chỉ vàng) | Pactum | Tách hai người quá 8 đv hoặc giết Pactum trước. Người có dấu vàng trên vai: lùi hoặc khống chế đủ 5s |
+| **Đòn kế sẽ kẹt** (xúc xắc nứt trên đầu) | Pactum S3 | Xả bằng một đòn thường, hoặc chờ hết 3s. Không dùng chiêu lướt, chiêu quan trọng để thử |
+| **Đĩa ấn trăng và mặt trời trên đầu mình** | Cresia | Đủ 4–5 cánh một bên: lùi quá 9 đv hoặc khống chế trước khi Cresia đổi dạng. Vừa đổi dạng xong: S3 đang hồi, dồn ngay. Mang từ 2 ấn: S2 của Cresia dùng lại được, né cả lần hai. Bị Vô Hạn: nấp cột 2s |
+| **Địch bắn sát thương chuẩn** (mắt sáng hổ phách) | Kestrel Dune | Nấp cột hoặc ra khỏi tầm 5s, bật giáp ảo thay vì trông vào giáp. Mắt tắt thì vào ngay |
+| **Địch rời giao tranh để tàng hình và hồi máu** | Zafir | Áp lưng vào tường, dùng chiêu vùng, để cháy hoặc độc bám trên người nó. Giữ máu trên 45%. Bị dấu Con Mồi: giữ lướt hoặc choáng cho lúc sắp bị cắn |
+| **Xác tướng sẽ bị gọi dậy** | Lazarus S4 | Sắp chết thì chạy xa quá 8 đv. Hạ đồng đội của Lazarus xong thì dồn Lazarus ngay. Dọn linh trước khi kết liễu hắn, hoặc đẩy xuống vực |
+| **Địch sắp rút thần kiếm** (viền giáp sáng tới vai) | Arthur | Lùi ra, đừng đánh lắt nhắt nuôi thanh. Đã rút Excalibur: thả diều 8s, rồi dồn một lượt ngay khi tra kiếm. Mua giảm hồi máu |
+| **Địch càng đứng yên càng mạnh** | Belphegor | Ép hắn di chuyển bằng vùng cháy, độc hoặc đứng ngoài 8.5 đv. Hết hai lượt dịch chuyển thì lao vào |
+| **Hố hút, hố đẩy** | Belphegor S4 | Đen: ra trong 1s báo, đã ở giữa thì lướt. Trắng: lùi 1s đầu rồi vào, ra khỏi 4.5 đv trước khi nổ, không để lưng về phía vực |
+| **Sàn bị chia ô** | Euclid | Ra khỏi vùng. Phải ở trong: tránh ô đỏ, giẫm vỡ khối vũ khí, ô viền sáng thì bước sang ô khác trong 0.35s. Bị vách giam: đứng ô góc chờ Sụp Đổ |
+| **Địch sống bằng máu mượn** (Máu Xám) | Cassia hóa quỷ | Thả diều hoặc đẩy xuống vực, đừng để trúng chiêu: không kiếm được máu thật thì Cassia tự chết. Hóa quỷ lúc bình đầy: 5s đầu không đánh. Không phí chiêu kết liễu |
+| **Địch tự né một đòn mỗi 10s** | Elara, Lucy | Đánh một đòn nhỏ trước để lấy mất lượt né, rồi mới ra chiêu lớn. Hoặc dùng chiêu có choáng, thứ đó không né được |
+| **Mảnh đao nằm khắp sàn** | Số 7 | Đứng cùng phía với mảnh, đừng để mảnh nằm sau lưng mình khi hắn ở trước mặt. Khiên và giáp vô dụng với Ma Đao |
+| **Địch vô hình khi ở xa, hiện ra khi lại gần** | Grimm | Tựa lưng vào tường. Hắn hiện ra ở 4.5 đv: khống chế ngay trước khi hắn lao. Giữ máu trên 70%. Dưới 40% máu thì giữ lướt ngang cho chiêu cuối bay thẳng. AI **không** được biết vị trí thật khi hắn tàng hình |
+| **Địch mạnh lên theo mốc cả trận** | Roxie *(Hợp Kim)*, Lazarus, Pactum | Ép ngay từ hiệp 1–2, giẫm bánh răng, phá ụ. Hiệp 4–5 thì đánh nhanh, không kéo dài |
 | **Địch bị xích một chỗ** | Khan Viêm Hình | Ra ngoài 6 đv quanh đại kiếm, để máu nó tự cháy. Quá 10s thì không ở trong 4 đv. Khan vừa về dạng thường thì phản công ngay: Suy Yếu 5s, sau Ràng Buộc còn choáng 1s tại đại kiếm |
 | **Địch hết đạn dược riêng** | Lan hết bùa, Minh hết lượt lướt | Vào ngay; nhìn số lá và số lượt hiện trên người |
 | **Bẫy vô hình** | Minh S2 | Đi lại trên đường đã an toàn, tránh cột và lối hẹp. Thấy nháy đỏ thì lướt ra trong 0.5s |
@@ -204,30 +231,10 @@ Phản xạ 0.2–0.35s theo độ khó. Mức Dễ bỏ lỡ khoảng 50% đòn
 ## 9. Sổ tay 6 tướng đợt 1
 
 ### VALERIUS
-**🤖 Tự chơi**
-- **Cự ly:** 1.5–2.5 đv, luôn quay mặt về địch.
-- **Chuỗi chính:** chiêu phụ áp sát → S1 làm chậm → đánh thường → S2.
-- **S3 là chiêu *Thủ*:** bật khi địch vung chiêu lớn; cú húc cuối phải hướng về tường hoặc vực. Đi vòng cho đúng góc trước.
-- **S4:** bật khi dưới 25% máu và địch còn trong 5 đv, hoặc khi nhận đòn đủ chết. Bật xong **chỉ đuổi, không lùi**.
-- **Cấm:** giơ khiên khi địch không đánh; đứng cách mép dưới 3 đv lúc bất tử.
-
-**👁 Gặp Valerius**
-- Khiên đang giơ: vòng ra sau hoặc ngừng 1s. Không ném chiêu lớn vào khiên.
-- S4 sáng vàng: chạy theo vòng quanh cột 3–4s, giữ chiêu mạnh tới lúc hết. Có chiêu đẩy và gần vực thì đẩy.
+Xem `LAM_LAI.md`.
 
 ### RYOMA
-**🤖 Tự chơi**
-- **Cự ly:** ra vào quanh 2–4 đv.
-- **Chọn cặp combo theo tình huống:** địch xa thì S3+S2; địch sát thì S1+S1; cần khống chế thì S2+S2; cần thoát thì S3+S3.
-- Luôn giữ **1 lượt S3** để thoát. Không để 2 lượt S1 cùng đầy quá 2s.
-- **Chiêu phụ:** dùng ngay khi thấy đạn bay tới, hoặc khi đủ 3 Kiếm Khí.
-- **S4:** khi địch dưới 45% máu, hoặc để né một chiêu lớn vì không thể bị chọn 1.2s.
-- **Cấm:** đánh lẻ một chiêu rồi để quá 2s; dùng S4 vào địch đang có khiên dày.
-
-**👁 Gặp Ryoma**
-- Đếm lượt: Ryoma vừa dùng cả hai S3 thì không còn đường lui, hãy vào.
-- Khăn sáng đủ 3 dải thì đừng ném đạn, sẽ bị chém.
-- Khống chế giữa hai chiêu để cắt combo.
+Xem `LAM_LAI.md`.
 
 ### VESPER
 **🤖 Tự chơi**
@@ -258,30 +265,7 @@ Phản xạ 0.2–0.35s theo độ khó. Mức Dễ bỏ lỡ khoảng 50% đòn
 - Ignatius vừa dùng cả chiêu phụ và S3: đây là lúc lao vào.
 
 ### ELARA
-**🤖 Tự chơi**
-- **Cự ly:** 5.5–6.2 đv, bắn một phát lùi một bước, lùi theo **vòng tròn** quanh sân.
-- **Chuỗi chính:** đòn Tập Trung → S1 → đánh thường. S2 khi địch bị chậm, bị choáng hoặc cách trên 5 đv.
-- **Chiêu phụ trước, S3 sau** khi bị áp sát. S3 không nhảy ra mép.
-- **S4:** xa trên 8 đv thì choáng lâu hơn; dùng để kết liễu hoặc ngắt chiêu tụ.
-- **Cấm:** tụ S2 khi địch trong 3 đv; đứng yên bắn khi địch đang lao tới.
-
-**👁 Gặp Elara**
-- Cận chiến: đi zích zắc, giữ chiêu lao cho tới khi S3 và chiêu phụ đã dùng.
-- Thấy quỳ gối kéo cung: bước ngang hoặc nấp cột.
-- Ép vào góc, đừng đuổi thẳng.
+Xem `LAM_LAI.md`.
 
 ### ROXIE & T-ZERO
-**🤖 Tự chơi**
-- **10s đầu:** nhặt bánh răng, dựng ụ ở giữa mình và địch, chưa giao tranh.
-- Đứng **sau ụ** 2–3 đv. Có 3 bánh răng thừa thì ghép Mảnh.
-- **S2 nổ ụ** khi địch trong 2.5 đv quanh ụ, hoặc khi ụ còn dưới 20% máu.
-- **S3 là *Thoát*,** dùng cả khi đang bị choáng.
-- **Buồng Lái:** gọi robot khi dưới 60% máu hoặc địch vừa mở chuỗi. Khi lái thì lao tới, không giữ cự ly. Robot còn dưới 15% máu và địch trong 3 đv thì Tự Hủy.
-- **Tự Hành:** gọi ngay khi đủ 3 Mảnh; Roxie đứng phía đối diện để địch bị kẹp.
-- **Cyborg:** chuyển hẳn sang cự ly 1.5–2 đv.
-- **Cấm:** đi nhặt bánh răng nằm sát mép vực hoặc sát chân địch.
-
-**👁 Gặp Roxie**
-- Ép ngay 10s đầu, giẫm bánh răng khi tiện đường.
-- Phá ụ nếu dưới 3 đòn; không đứng cạnh ụ đang nháy đỏ.
-- Buồng Lái: giữ chiêu cuối cho **sau khi Roxie bật ra**. Tự Hành: bỏ qua robot, đánh Roxie.
+Xem `LAM_LAI.md`.

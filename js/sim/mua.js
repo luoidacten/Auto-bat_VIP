@@ -39,6 +39,9 @@ const RIENG = {
   arthur: b => ({ giay: (b.cap || 0) % 2 ? 'giayThep' : 'giayThuyNgan', mon: ['kiemSongSinh', 'giapCuongChien', 'huyetKiem', 'luoiHai'], tb: 'riuLoc' }),
   belphegor: () => ({ giay: 'giayPhapSu', mon: ['cauTichTu', 'muDaiPhap', 'nhanBungNo', 'hukhong'], tb: 'dongHoCat' }),
   zafir: () => ({ giay: 'giayThuyNgan', mon: ['daoGam', 'luoiHai', 'vuotTrang', 'kiemSongSinh'], tb: 'guomTanBao' }),
+  lucy: () => ({ giay: 'giayCuongNo', mon: ['voCuc', 'sungBao', 'vuotTrang', 'khienSinhTu'], tb: 'phongThan' }),                                                 // chí mạng và tốc chạy đều thành Né
+  grimm: () => ({ giay: 'giayPhapSu', mon: ['kiemPhuPhep', 'daoNguyetThuc', 'muDaiPhap', 'hukhong'], tb: 'daiTenLua' }),
+  so7: () => ({ giay: 'giayThuyNgan', mon: ['luoiHai', 'kiemSongSinh', 'vuotTrang', 'huyetKiem'], tb: 'guomTanBao' }),                                            // Ma Đao bỏ qua giáp sẵn rồi, không mua xuyên giáp
   kestrel: () => ({ giay: 'giayCuongNo', mon: ['voCuc', 'sungBao', 'dietKhongLo', 'khienSinhTu'], tb: 'phongThan' }),
   euclid: () => ({ mon: ['kiemPhuPhep', 'muDaiPhap', 'hukhong', 'daoNguyetThuc'] }),
   pactum: (b, o) => { const chac = (b.nhoTran?.pcVat || 0) * 0.003 > 0.4; return o.vd ? { giay: 'giayTinhTam', mon: ['voCuc', 'dayDongTam', chac ? 'dietKhongLo' : 'sungBao', 'khienSinhTu'], tb: 'tuVaDanLoi' } : { mon: ['voCuc', chac ? 'dietKhongLo' : 'sungBao', 'xuyenTam', 'khienSinhTu'] }; },

@@ -1,7 +1,7 @@
 // BỘ NÃO ĐỘI (Võ Đài): bảng chung của hai máy cùng đội. Theo AI_VO_DAI.md. Chỉ quyết định, không tự đánh: `maydoi.js` đọc bảng này rồi sửa ý định của từng tướng.
 // muc: mục tiêu chung · the: thế (cho, vao, giu, rut, cuu) · ct: chiến thuật · viec[ben]: { mo, st, bk } · keu[ben]: mức kêu cứu 0–3 · hoiD: chiêu địch đã lộ
 import { DT } from './data.js';
-import { kc, goc, lechGoc, xaDoan, diem } from './toan.js';
+import { kc, goc, lechGoc, xaDoan, diem, tiMau } from './toan.js';
 import { VAI, vaiCua } from './vaitro.js';
 import { uoc, xaTuong } from './ai.js';
 import { MA } from './tuong/index.js';
@@ -25,14 +25,14 @@ export const LENH_DOI = {
 };
 export const LUOT_DOI = 5, CACH_DOI = 5;
 const K4 = ['s1', 's2', 's3', 's4', 'p'], soCap = (v, u, k) => Array.isArray(v) ? v[Math.max(0, (u.capC[k] || 1) - 1)] ?? v.at(-1) : v || 0;
-export const phanMau = u => u.mau / u.mauMax, conDanh = d => d.mau > 0 && !(d.khoaMau > 0.35) && !(d.vang > 0) && !(d.hoaVang > 0) && !d.trongBung;
+export const phanMau = tiMau, conDanh = d => d.mau > 0 && !(d.khoaMau > 0.35) && !(d.vang > 0) && !(d.hoaVang > 0) && !d.trongBung;
 export const cung = d => Math.max(d.choang, d.troi, d.bay ? 0.2 : 0);
 /** Tầm với thật của chiêu k, tính từ mép người bị đánh */
 export const voiThat = (u, k) => { const c = u.gt.chieu[k]; return c.tam ? c.tam : c.dai ? c.dai : c.xa ? c.xa + (c.vungXa || 0) * 0.5 : c.vungR || c.vungBan || c.tamXa || 2.4; };
 export const laKC = c => 'choang' in c || 'troi' in c || 'hat' in c, laDay = c => c.day > 0 || Array.isArray(c.day);
 // chiêu khống chế ngầm (đập tường, theo điều kiện), đo bằng `tools/may/kc_an.py`. Hạng 2: từ 40% số lần tung; hạng 1: 25–40%
-const AN2 = { wukong: ['p', 's3'], theron: ['p'], boran: ['s3'], batter: ['s2'], aria: ['s4'], death: ['s1'], ratok: ['s4'], tesla: ['s2', 's4'], lyra: ['s4'], gorm: ['s4'], alice: ['s4'], vesper: ['s3'], mochi: ['s2'], khan: ['s2'], lazarus: ['s4'], belphegor: ['s2', 's4'] };
-const AN1 = { roxie: ['s3'], victoria: ['s2', 's3'], joker: ['s4'], jack: ['s1'], phong: ['s1', 's4'], kurena: ['s1', 's4'], vesper: ['s2'], galo: ['p'], july: ['s1'], aurelia: ['s1', 's3'], tsukiyo: ['s2'], aria: ['s2'], seren: ['s3'], koda: ['p'], kazuki: ['s3'], borg: ['s3'], kip: ['s1'], lyra: ['s2'], lan: ['p'], minh: ['s4'] };
+const AN2 = { so7: ['s4'], lucy: ['s1'], grimm: ['s2'], wukong: ['p', 's3'], theron: ['p'], boran: ['s3'], batter: ['s2'], aria: ['s4'], death: ['s1'], ratok: ['s4'], tesla: ['s2', 's4'], lyra: ['s4'], gorm: ['s4'], alice: ['s4'], vesper: ['s3'], mochi: ['s2'], khan: ['s2'], lazarus: ['s4'], belphegor: ['s2', 's4'] };
+const AN1 = { so7: ['s1'], roxie: ['s2', 's3'], victoria: ['s2', 's3'], joker: ['s4'], jack: ['s1'], phong: ['s1', 's4'], kurena: ['s1', 's4'], vesper: ['s2'], galo: ['p'], july: ['s1'], aurelia: ['s1', 's3'], tsukiyo: ['s2'], aria: ['s2'], seren: ['s3'], koda: ['p'], kazuki: ['s3'], borg: ['s3'], kip: ['s1'], lyra: ['s2'], lan: ['p'], minh: ['s4'] };
 /** Chiêu k của u có khống chế không. hang 1: tính cả chiêu chỉ thỉnh thoảng choáng */
 export const gayKC = (u, k, hang = 2) => { const c = u.gt.chieu[k]; return !!c && (laKC(c) || !!AN2[u.id]?.includes(k) || (hang < 2 && !!AN1[u.id]?.includes(k))); };
 export const coGo = (u, k) => { const c = u.gt.chieu[k]; return !!c && u.capC[k] > 0 && (laKC(c) || laDay(c)); };

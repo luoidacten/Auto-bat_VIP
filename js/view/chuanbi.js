@@ -17,6 +17,9 @@ import { tachPhai, O_PHAI, THU_TU, thuongPhai } from '../sim/tuong/tsukiyo.js';
 const so = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 export const lenhCua = (id, k) => k === 'rieng' ? { ...LENH.rieng, ...LENH_RIENG[id] } : LENH[k] || LENH_DOI[k];
 
+const motSan = o => `${o.vuc ? '🕳' : '🧱'} ${o.ten}`;
+/** Sân của hiệp i, và sân của hiệp kế để mua đồ, chọn phép cho kịp */
+const tenSan = (s, i, het = 99) => { const k = s.sanHiep(i + 1); return `${motSan(s.san)}${k && k !== s.san && i + 1 < het ? `<small class="ke"> · kế tiếp ${motSan(k)}</small>` : ''}`; };
 export class ChuanBi {
   /** xong(): bắt đầu hiệp; keu(tên): phát tiếng */
   constructor(goc, { xong, keu }) {
@@ -54,7 +57,7 @@ export class ChuanBi {
     const THE = [['nhanh', 'Nhánh', cho ? `<mark>${cho}</mark>` : ''], ['do', 'Mua đồ', ''], ['phep', 'Phép bổ trợ', ''], ...(this.hlv ? [['loi', 'Lối đánh, lệnh', '']] : [])];
     const o = (k, i) => { const co = b.tui.filter(x => { const l = MON[x].loai; return k === 'thuong' ? l !== 'giay' && l !== 'tb' : l === k; })[i]; return co ? `<button class="oo" data-l="ban" data-v="${co}" title="Bán ${MON[co].ten}">${iconDo(co)}<small>bán ${so(s.gia(b, co))}</small></button>` : `<span class="oo trong">${{ giay: 'giày', tb: 'kích hoạt' }[k] || ''}</span>`; };
     this.e.innerHTML = `<div class="hop cb${this.daGui ? ' xong' : ''}">
-      <header><h2>Hiệp ${s.hiep + 1}</h2><span class="mo">${s.san ? `${s.san.vuc ? '🕳' : '🧱'} ${s.san.ten}` : ''}</span><span class="tiso2"><span class="ban">${pips(this.tb)}</span><span class="dich">${pips(1 - this.tb)}</span></span><b class="vang">${so(b.vang)} vàng</b>${this.demGio ? `<b class="gio">${Math.ceil(this.gio)}s</b>` : ''}${this.nutXong('Vào hiệp')}</header>
+      <header><h2>Hiệp ${s.hiep + 1}</h2><span class="mo">${s.san ? tenSan(s, s.hiep, 5) : ''}</span><span class="tiso2"><span class="ban">${pips(this.tb)}</span><span class="dich">${pips(1 - this.tb)}</span></span><b class="vang">${so(b.vang)} vàng</b>${this.demGio ? `<b class="gio">${Math.ceil(this.gio)}s</b>` : ''}${this.nutXong('Vào hiệp')}</header>
       <aside><div class="thetuong" style="${nenSplash(b.id)}"><span><b>${TUONG[b.id].ten}</b><i>${VAI_RO[vaiCua(b.id, b.phai)]} · cấp ${s.cap}</i></span></div><div class="tuihang">${o('giay', 0)}${[0, 1, 2, 3].map(i => o('thuong', i)).join('')}${o('tb', 0)}</div><button data-l="goiy">Mua theo gợi ý</button>
         <p class="mo doithu">${TUONG[d.id].ten} đối thủ: ${d.daThay?.length ? d.daThay.map(x => `<span title="${MON[x].ten}">${iconDo(x)}</span>`).join(' ') : 'chưa có đồ'}</p></aside>
       <nav>${THE.map(([k, t, m]) => `<button data-l="the" data-v="${k}" aria-pressed="${this.the === k}">${t}${m}</button>`).join('')}</nav>
@@ -79,7 +82,7 @@ export class ChuanBi {
     const THE = [...(b.moiLoi ? [['loiNC', 'Lõi', '<mark>!</mark>']] : []), ['nhanh', 'Nhánh', cho ? `<mark>${cho}</mark>` : ''], ['do', 'Mua đồ', ''], ['phep', 'Phép', ''], ...(this.hlv ? [['loi', 'Lối đánh', '']] : []), ['doi', 'Chiến thuật đội', '']];
     const o = (k, i) => { const co = b.tui.filter(x => { const l = MON[x].loai; return k === 'thuong' ? l !== 'giay' && l !== 'tb' : l === k; })[i]; return co ? `<button class="oo" data-l="ban" data-v="${co}" title="Bán ${MON[co].ten}">${iconDo(co)}<small>bán ${so(s.gia(b, co))}</small></button>` : `<span class="oo trong">${{ giay: 'giày', tb: 'kích hoạt' }[k] || ''}</span>`; };
     this.e.innerHTML = `<div class="hop cb vdai${this.daGui ? ' xong' : ''}">
-      <header><h2>Vòng ${s.vong + 1}</h2><span class="mo">cấp ${s.cap} · ${s.san.vuc ? '🕳' : '🧱'} ${s.san.ten}</span><span class="gapd">gặp <b style="color:${D.mau}">${c.ma ? '👻 Bóng Ma ' : ''}${D.ten}</b></span><b class="vang">${so(b.vang)} vàng</b>${this.demGio ? `<b class="gio">${Math.ceil(this.gio)}s</b>` : ''}${this.nutXong('Vào vòng')}</header>
+      <header><h2>Vòng ${s.vong + 1}</h2><span class="mo">cấp ${s.cap} · ${tenSan(s, s.vong)}</span><span class="gapd">gặp <b style="color:${D.mau}">${c.ma ? '👻 Bóng Ma ' : ''}${D.ten}</b></span><b class="vang">${so(b.vang)} vàng</b>${this.demGio ? `<b class="gio">${Math.ceil(this.gio)}s</b>` : ''}${this.nutXong('Vào vòng')}</header>
       <aside><div class="hait">${[this.dt * 2, this.dt * 2 + 1].map(i => [s.ben[i], i, this.cua.includes(i)]).map(([x, i, cua]) => `<button data-l="tuong" data-v="${i}" aria-pressed="${i === this.i}" ${cua ? '' : 'disabled'}><canvas data-cd="${x.id}"></canvas><span><b>${TUONG[x.id].ten}</b><i>${cua ? `${so(x.vang)} vàng` : this.mang.ten(i)}</i></span>${cua && this.viec(x) ? `<mark>${this.viec(x)}</mark>` : ''}</button>`).join('')}</div>
         <div class="tuihang">${o('giay', 0)}${[0, 1, 2, 3].map(i => o('thuong', i)).join('')}${o('tb', 0)}${so2 > 1 ? o('tb', 1) : ''}</div><button data-l="goiy">Mua theo gợi ý</button>
         ${b.loiNC.length ? `<p class="loico">${b.loiNC.map(k => `<span class="bac${LOI_NC[k].bac}" title="${LOI_NC[k].mota}">${icon(k, LOI_NC[k].hinh)} ${LOI_NC[k].ten}</span>`).join('')}</p>` : ''}

@@ -78,4 +78,7 @@ import arthur from './arthur.js';
 import belphegor from './belphegor.js';
 import aurelion from './aurelion.js';
 import cassia from './cassia.js';
-export const VE = { valerius: { dung: dungValerius, bong: ['kySi', 0xffcf5a] }, elara: { dung: dungElara, bong: ['canh', 0x9cf0b4] }, ryoma, vesper, ignatius, roxie, theron, florian, gideon, koda, borg, death, boran, wukong, ariston, ratok, kazuki, tsukiyo, zero, percy, raven, vector, jack, clint, alice, mirage, luca, dahlia, joker, kip, lyra, phong, bachdiep, caelus, justus, olivia, aria, victoria, chrono, galo, harika, hakari, mira, seren, rinne, aurelia, kurena, mochi, dracula, batter, tesla, loiminh, rannata, july, sniper, aurum, classic, helsa, gorm, regina, khan, lan, yuki, minh , antony, augustus, livor, yamada, pactum, euclid, cresia, kestrel, zafir, lazarus, arthur, belphegor, aurelion, cassia};
+import so7 from './so7.js';
+import lucy from './lucy.js';
+import grimm from './grimm.js';
+export const VE = { valerius: { dung: dungValerius, bong: ['kySi', 0xffcf5a] }, elara: { dung: dungElara, bong: ['canh', 0x9cf0b4] }, ryoma, vesper, ignatius, roxie, theron, florian, gideon, koda, borg, death, boran, wukong, ariston, ratok, kazuki, tsukiyo, zero, percy, raven, vector, jack, clint, alice, mirage, luca, dahlia, joker, kip, lyra, phong, bachdiep, caelus, justus, olivia, aria, victoria, chrono, galo, harika, hakari, mira, seren, rinne, aurelia, kurena, mochi, dracula, batter, tesla, loiminh, rannata, july, sniper, aurum, classic, helsa, gorm, regina, khan, lan, yuki, minh , antony, augustus, livor, yamada, pactum, euclid, cresia, kestrel, zafir, lazarus, arthur, belphegor, aurelion, cassia, so7, lucy, grimm };

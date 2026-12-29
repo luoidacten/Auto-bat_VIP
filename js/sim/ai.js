@@ -1,7 +1,7 @@
 // MÁY ĐÁNH. Theo AI_CHIEN_DAU.md: chỉ biết thứ nhìn thấy được, có phản xạ trễ, có tỉ lệ bỏ lỡ.
 import { vongTuong, dungDia } from './diahinh.js';
 import { DT, LUAT } from './data.js';
-import { kc, goc, lechGoc, xaDoan, hyp } from './toan.js';
+import { kc, goc, lechGoc, xaDoan, hyp, tiMau } from './toan.js';
 import { LENH_RIENG } from './do.js';
 import { yeuNhat } from './domoi.js';
 import { doiNgu } from './maydoi.js';
@@ -25,7 +25,7 @@ export function taoMay(kho = 'vua') {
     const rnd = tran.rnd, that = tran.dich(u), mat = !tran.thay(u, that) || that.vang > 0; let d = that;
     m ??= { nghi: rnd() * 0.3, h: null, giuHuong: 0, y: {}, gayDich: null, px: 0, bo: false, vong: rnd() < 0.5 ? 1 : -1, cho: rnd() * 2, lech: 0, hoi: {}, batTu: 0 };
     if (m.cua !== that) { if (m.cua) { m.bong = null; m.gayDich = null; m.batTu = 0; } m.cua = that; m.hoi = (m.hoiD ??= new Map()).get(that) || {}; m.hoiD.set(that, m.hoi); }      // Võ Đài: đổi người nhắm thì nhớ riêng từng người
-    if (mat) { const gia = tran.vat.find(v => v.moi && (v.u - u.ben) % 2); if (gia) m.bong = { x: gia.x, z: gia.z }; const K = tran.cois.length && tran.coiTai(that); if (K && !tran.cungCoi(u, that)) m.bong = { x: K.ngoai.x, z: K.ngoai.z }; m.bong ??= { x: that.x0, z: that.z0 }; if (tran.san.bui && !(that.vang > 0) && !(that.tang > 0)) { m.matT = (m.matT || 0) + DT; const b = m.matT > 0.8 && tran.trongBui(that); if (b) m.bong = { x: b.x, z: b.z }; } d = Object.assign(Object.create(that), m.bong, { vx: 0, vz: 0, gay: null, an: true }); } else { m.bong = null; m.matT = 0; }      // địch tàng hình: chỉ nhớ chỗ thấy lần cuối
+    if (mat) { const gia = tran.vat.find(v => v.moi && (v.u - u.ben) % 2); if (gia) m.bong = { x: gia.x, z: gia.z }; const K = tran.cois.length && tran.coiTai(that); if (K && !tran.cungCoi(u, that)) m.bong = { x: K.ngoai.x, z: K.ngoai.z }; m.bong ??= { x: that.x0, z: that.z0 }; const VM = MA[u.id]?.vet?.(tran, u, that); if (VM) m.bong = VM; if (tran.san.bui && !(that.vang > 0) && !(that.tang > 0)) { m.matT = (m.matT || 0) + DT; const b = m.matT > 0.8 && tran.trongBui(that); if (b) m.bong = { x: b.x, z: b.z }; } d = Object.assign(Object.create(that), m.bong, { vx: 0, vz: 0, gay: null, an: true }); } else { m.bong = null; m.matT = 0; }      // địch tàng hình: chỉ nhớ chỗ thấy lần cuối
     const gia = mat ? null : biLua(tran, u, that, m, K); if (gia) d = Object.assign(Object.create(that), { x: gia.x, z: gia.z, vx: gia.vx, vz: gia.vz, gay: null });
     // nhìn địch: chỉ nhận ra chiêu sau thời gian phản xạ
     if (d.gay !== m.gayDich && !mat) {
@@ -157,7 +157,7 @@ export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, t
 export const duongBan = (g, m) => g && !m.bo && ((g.pha === 'tich' && g.t > 0.7) || (g.c?.ne && g.pha === 'tung') || (g.c?.kieu === 'thantien' && g.pha === 'tung')) ? g : null;
 
 function nghiValerius(tran, u, d, thay, m) {
-  const k = kc(u, d), h = goc(u, d), C = u.gt.chieu, y = {}, mep = k - d.r, mauU = u.mau / u.mauMax, mauD = d.mau / d.mauMax;
+  const k = kc(u, d), h = goc(u, d), C = u.gt.chieu, y = {}, mep = k - d.r, mauU = u.mau / u.mauMax, mauD = tiMau(d);
   const co = t => tran.daRa(u) && tran.dungDuoc(u, t), ban = duongBan(thay, m), dan = tran.dan.find(p => (p.u - u.ben) % 2 && p.loai === 's4');
   const khien = thay && !m.bo && (thay.pha === 'gio' || thay.pha === 'huc'), truocKhien = khien && Math.abs(lechGoc(h + Math.PI, d.g)) < 1.3;
   if (neBatTu(d, m) && u.khoaMau <= 0) {                                          // địch bất tử: chạy, giữ chiêu mạnh
@@ -167,7 +167,7 @@ function nghiValerius(tran, u, d, thay, m) {
   const batTu = u.khoaMau > 0.15, lao = m.loi === 'laoVao', rinh = m.loi === 'rinhRap' && !ho(tran, m), laoS1 = C.s1.kieu === 'hucLao', laoS3 = C.s3.kieu === 'hucLao', nen = C.p.kieu === 'diaChan';
   if (rinh && k > 2.6 && !u.gay) { if (ban && co('s3') && !laoS3 && ban.t > 0.6) return { chieu: 's3', ...chonHuong(tran, u, d, m, { cuLy: 5 }) }; return chonHuong(tran, u, d, m, { cuLy: 6.8, vong: m.vong, tranhDuong: !!ban }); }
   if (m.loi === 'rinhRap' && !m.vaoLuc) m.vaoLuc = tran.t; if (m.vaoLuc && tran.t - m.vaoLuc > 5) m.vaoLuc = 0;
-  if (co('s4') && ((mauU < 0.3 && k < 5.5) || (mauU < 0.36 && k < 2.8) || mauU < 0.16 || (dan && !m.bo && u.mau < u.mauMax * 0.45 && kc(dan, u) < 9))) y.chieu = 's4';
+  if (co('s4') && ((mauU < 0.3 && k < 5.5) || (mauU < 0.36 && k < 2.8) || mauU < 0.16 || (dan && !m.bo && u.mau < u.mauMax * 0.7 && kc(dan, u) < 9) || (thay?.ten === 's4' && !m.bo && thay.pha === 'tung' && thay.t > 0.12 && k < 6 && mauU < 0.75))) y.chieu = 's4';      // bật ngay trước chiêu cuối của địch: chặn được nhiều thì Phản Phán càng đau
   else if (co('s3') && laoS3) { if (mep < 3.6 && !tran.biChan(u, d) && !truocKhien) y.chieu = 's3'; }
   else if (co('s3') && !batTu && !truocKhien) {
     const tuong = xaTuong(tran, d, h, 3);
@@ -198,7 +198,7 @@ export function thoatChe(tran, u, d, h) {
 }
 
 function nghiElara(tran, u, d, thay, m) {
-  const rnd = tran.rnd, k = kc(u, d), h = goc(u, d), C = u.gt.chieu, y = {}, mauU = u.mau / u.mauMax, mauD = d.mau / d.mauMax;
+  const rnd = tran.rnd, k = kc(u, d), h = goc(u, d), C = u.gt.chieu, y = {}, mauU = u.mau / u.mauMax, mauD = tiMau(d);
   const khien = thay && (thay.pha === 'gio' || thay.pha === 'huc') && !m.bo;
   const truocKhien = khien && Math.abs(lechGoc(h + Math.PI, d.g)) < 1.3;
   const co = t => tran.daRa(u) && tran.dungDuoc(u, t), lui = xaTuong(tran, u, h + Math.PI, 4), ban = duongBan(thay, m);
@@ -224,6 +224,6 @@ function nghiElara(tran, u, d, thay, m) {
     else if (co('s1') && nhin && k < 6.8 && k > 2 && (u.hoi.danh > 0.25 || k > 6.4)) y.chieu = 's1';
     else if (!sat && co('s3') && nhin && k < 4.4 && lui > 2.5) y.chieu = 's3';
   }
-  y.danh = !y.chieu && !truocKhien;
+  y.danh = !y.chieu && !truocKhien; if (tran.dangNham(u, d) && sat && !u.gay?.pha?.startsWith('tich')) return Object.assign(y, chonHuong(tran, u, d, m, { cuLy: 8.4, vong: m.vong, tranhDuong: !!ban, tranhNon: khien ? 4 : 0 }));      // đang nhắm: vừa lùi vừa bắn, xa mấy cũng tới
   return Object.assign(y, chonHuong(tran, u, d, m, { cuLy: (!sat && (u.hoi.s3 <= 0 || u.hoi.p <= 0) ? 3.5 : { laoVao: 4.8, thaDieu: 6.2, rinhRap: ho(tran, m) ? 5.4 : 6.8 }[m.loi] || 5.8) + (u.n.ungNhan ? 0.4 : 0) - Math.min(2, Math.max(0, tran.t - tran.trungCuoi - 4)), vong: m.vong, tranhDuong: !!ban, tranhNon: khien ? 4 : 0 }));
 }

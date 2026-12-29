@@ -61,7 +61,7 @@ O_CHIEU = {
  'ratok': {'icons': 'nt mocSat keoXich bocPhaHuc tuXich tanPha'},
  'raven': {'icons': 'banTia quaSoi khoiAnR manDem doiSungR xaDanR quaChien phongLuuR bayQuaR'},
  'rinne': {'icons': 'nt kiemLuot tuongKiemS gatNuoc kiemVuC hoanViR', 'icons_phuthuy': 'banhXe daiKiemR caoTrao manCuoi vungDua'},
- 'roxie': {'icons': 'nt khaiHoa khaiTam batNgo goiTZ giaCong tzDam tzLua tzHuc -'},
+ 'roxie': {'icons': 'nt datU boomKhoa batNgo goiTZ namCham tzDam tzLua tzHuc tuHuy'},
  'ryoma': {'icons': 'nt kiemKhi cuHop giatVe nhatDao dotThich thuanBo voAnh'},
  'seren': {'icons': 'nt bomGioS baNong tuaLaiS muaDanTG vietLai xoayTrang gapSan demKhongSang buongTay', 'icons_phuthuy': 'kimQuet dieuHanh gioChet demHanhHinh diemDanh'},
  'sniper': {'icons': 'nt phatXuyen dauCongS giatSung dinhMenh buiLum'},
@@ -92,6 +92,8 @@ CHUNG = {
  'i4': 'kestrel:nt kestrel:ngamBanK kestrel:buongTheK kestrel:muiCat kestrel:catLuu kestrel:thienNhan kestrel:boNhaoK koda:canGiu ariston:tatNguyen phong:locKepP phong:xuongLoc phong:vomNo dahlia:truyVetD aurelia:kenRuy yuki:tuyetRoi',
  'i5': 'lazarus:nt lazarus:tayMoLZ lazarus:goiDanLZ lazarus:nghiaDiaLZ lazarus:quanDoanLZ lazarus:noLinhLZ lazarus:doiXacLZ lazarus:voHinhLZ lazarus:troiDayLZ arthur:nt arthur:kiemHiepSiA arthur:kiemQuangA arthur:banTronA arthur:muoiHaiGheA arthur:buocToiA',
  'i6': 'arthur:vuongDaoA arthur:dapLoiA arthur:phanQuyetKA arthur:rutKiemA belphegor:nt belphegor:epB belphegor:hatB belphegor:nemDaB belphegor:hutB belphegor:dayB belphegor:doiChoB belphegor:hoDenB belphegor:hoTrangB belphegor:daoTrongLucB belphegor:daoTrongLucB:trang',
+ 'i8': 'so7:nt so7:phiKeo7 so7:chiTay7 so7:giaDang7 so7:tachKeo7 so7:doiVK7 so7:xichDao7 so7:maDaoBo7 so7:bienAnh7 so7:vanDao7 so7:vanNhan7 so7:nhatCuoi7 lucy:nt lucy:tinhLinhTien lucy:anNapL',
+ 'i9': 'lucy:kyThuatL lucy:buocLaL lucy:camQuanL lucy:ketTichL grimm:nt grimm:huyetAnhKich grimm:huyetAnhSat grimm:huyetAnhBo grimm:aoBongToi grimm:doatMenhG roxie:tzTenLua roxie:scRaiTham roxie:scBaoTL roxie:scTangLuc roxie:scVeTinh',
  'i7': 'lazarus:doiXacLZ lazarus:voHinhLZ arthur:kiemQuangA arthur:buocToiA arthur:vuongDaoA arthur:dapLoiA arthur:phanQuyetKA arthur:rutKiemA belphegor:nt belphegor:doiChoB kestrel:ngamBanK kestrel:buongTheK kestrel:muiCat pactum:hetVan arthur:nt',
 }
 # Chiêu chưa có hình riêng thì mượn hình gần nghĩa nhất của chính tướng đó
@@ -104,7 +106,7 @@ TAY = {'antony/icons': (0.1475, [(x, 0.301) for x in (0.2415, 0.4131, 0.5858, 0.
 
 
 # Khuôn mặt nằm ở đâu trong splash (phần trăm ngang, dọc), để cắt ảnh kiểu nào cũng còn thấy mặt
-MAT = dict(antony=(58,18), augustus=(43,24), pactum=(54,24), zafir=(59,23), euclid=(50,24), kestrel=(58,28), cresia=(57,20), lazarus=(46,24), arthur=(42,21), belphegor=(27,27), livor=(38,22), yamada=(47,20), alice=(42,18), aria=(34,35), ariston=(54,22), aurelia=(57,18), aurum=(55,22), bachdiep=(55,22), batter=(31,18), boran=(48,22), borg=(35,22), caelus=(48,25), cassia=(42,45), chrono=(40,18), classic=(60,28), clint=(39,20), dahlia=(58,15), death=(48,20), dracula=(42,20), elara=(55,22), florian=(41,20), galo=(47,27), gideon=(53,17), gorm=(52,25), hakari=(50,25), harika=(48,22), helsa=(53,22), ignatius=(53,20), jack=(43,20), joker=(54,27), july=(51,20), justus=(50,22), kazuki=(56,27), kip=(52,22), koda=(61,28), kurena=(52,27), loiminh=(55,30), luca=(47,15), lyra=(53,22), mira=(50,22), mirage=(55,15), mochi=(55,22), olivia=(44,18), percy=(57,20), phong=(54,20), rannata=(47,22), ratok=(47,24), raven=(38,23), rinne=(59,30), roxie=(42,35), ryoma=(55,22), seren=(64,27), sniper=(42,25), tesla=(61,28), theron=(47,25), tsukiyo=(53,22), valerius=(46,18), vector=(41,25), vesper=(41,22), victoria=(50,20), wukong=(50,27), zero=(64,20), aurelion=(54,18), khan=(54,18), lan=(57,20), minh=(51,19), regina=(55,33), yuki=(70,30))
+MAT = dict(so7=(41,25), lucy=(48,27), grimm=(46,17), antony=(58,18), augustus=(43,24), pactum=(54,24), zafir=(59,23), euclid=(50,24), kestrel=(58,28), cresia=(57,20), lazarus=(46,24), arthur=(42,21), belphegor=(27,27), livor=(38,22), yamada=(47,20), alice=(42,18), aria=(34,35), ariston=(54,22), aurelia=(57,18), aurum=(55,22), bachdiep=(55,22), batter=(31,18), boran=(48,22), borg=(35,22), caelus=(48,25), cassia=(42,45), chrono=(40,18), classic=(60,28), clint=(39,20), dahlia=(58,15), death=(48,20), dracula=(42,20), elara=(55,22), florian=(41,20), galo=(47,27), gideon=(53,17), gorm=(52,25), hakari=(50,25), harika=(48,22), helsa=(53,22), ignatius=(53,20), jack=(43,20), joker=(54,27), july=(51,20), justus=(50,22), kazuki=(56,27), kip=(52,22), koda=(61,28), kurena=(52,27), loiminh=(55,30), luca=(47,15), lyra=(53,22), mira=(50,22), mirage=(55,15), mochi=(55,22), olivia=(44,18), percy=(57,20), phong=(54,20), rannata=(47,22), ratok=(47,24), raven=(38,23), rinne=(59,30), roxie=(42,35), ryoma=(55,22), seren=(64,27), sniper=(42,25), tesla=(61,28), theron=(47,25), tsukiyo=(53,22), valerius=(46,18), vector=(41,25), vesper=(41,22), victoria=(50,20), wukong=(50,27), zero=(64,20), aurelion=(54,18), khan=(54,18), lan=(57,20), minh=(51,19), regina=(55,33), yuki=(70,30))
 
 
 def ghi(p, chu):

@@ -3,7 +3,7 @@ import { THREE, luoi, doSang, hop, cau, tru, nang, tam, tien, non } from '../too
 import { ganMat } from '../mat.js';
 import { dungDai, theCam } from '../rig.js';
 import { kho, CHAN, latKhoa, tienNhieu } from '../bo.js';
-import { moNguoi, dauTran, tayChan, ganHet, chatVat, dayXich, gaiTroi, mangSan, kh } from '../danchung.js';
+import { moNguoi, dauTran, tayChan, ganHet, chatVat, dayXich, gaiTroi, mangSan, kh, sang } from '../danchung.js';
 import { CO_TUONG } from '../tuonghinh.js';
 const DA = 0xdcae8c, DD = 0xb0846a, LONG = 0xddd2c0, LD = 0xa39480, DAY = 0x5a4032, DAD = 0x3a2e28, BANG = 0x8ad8ff, BD = 0x3b93cc, SANG = 0xd9f5ff, SAT = 0x5d6678, TOC = 0xe2c888, TD = 0xb8965a, V = 0xd9a850, MUC = 0x14121f;
 doSang({ [BANG]: 1, [SANG]: 0.8, [SAT]: 0.8, [V]: 1, [TOC]: 1.8 });
@@ -33,9 +33,10 @@ function dungBoran() {
   const choang = [-0.13, 0.13, 0].map((x, j) => dungDai(k.nguc, [x, 0.3, -0.22 - (j === 2 ? 0.02 : 0)], Array.from({ length: 5 }, (_, i) => ({ dai: 0.17, luoi: luoi([[hop(0.2 - i * 0.012, 0.2, 0.05, 0.25), (i + j) % 2 ? 0x7c6c5c : LD, { p: [0, -0.08, 0] }], ...(i > 2 ? [-0.06, 0.06].map(q => [non(0.06, 0.16, 5), LONG, { p: [q, -0.19, 0], r: [Math.PI, 0, 0] }]) : [])], chat) })), chat, { cung: 85, can: 10, gio: 0.1, nghi: 0.2 }));
   // dạng Băng Ma: sừng, gai lưng, gai vai
   const sung = luoi([1, -1].flatMap(s => [[non(0.085, 0.24, 7), BD, { p: [0.21 * s, 0.42, 0], r: [0, 0, -1.05 * s] }], [non(0.066, 0.3, 7), BANG, { p: [0.32 * s, 0.56, 0.02], r: [0.15, 0, -0.28 * s] }], [non(0.045, 0.22, 6), SANG, { p: [0.345 * s, 0.75, 0.05], r: [0.25, 0, 0.14 * s] }]]), chat), gai = luoi([...[0, 1, 2].flatMap(i => [[non(0.1 - i * 0.015, 0.44 - i * 0.07, 5), i % 2 ? SANG : BANG, { p: [0, 0.4 - i * 0.17, -0.27], r: [-1.05 - i * 0.2, 0, 0] }]]), ...[1, -1].flatMap(s => [[non(0.1, 0.4, 5), BANG, { p: [0.34 * s, 0.56, -0.05], r: [-0.25, 0, -0.5 * s] }], [non(0.075, 0.28, 5), SANG, { p: [0.44 * s, 0.46, 0.0], r: [0, 0, -1.05 * s] }], [non(0.08, 0.34, 5), BD, { p: [0.17 * s, 0.38, -0.25], r: [-1, 0, -0.5 * s] }]])], chat); k.dau.add(sung); k.nguc.add(gai); sung.visible = gai.visible = false;
-  let q = 0, xoay = 0, an = 0; const mat = new THREE.Color();
+  let q = 0, xoay = 0, an = 0, vongL = 0; const mat = new THREE.Color();
   return { ...K, mat: ganMat(k.dau, MAT), dai: choang, bo: BO, cao: 2.05, luonNhin: true, khoiVuKhi: rp,
-    nhip(u, dt, h) {
+    nhip(u, dt, h, C) {
+      if (q > 0.3 && C?.he && dt) { vongL += dt; if (vongL > 0.55) { vongL = 0; C.he.vong(u.x, u.z, 3.7, SANG, { song: 0.7 }); } if (Math.random() < dt * 22) { const a = kh(0, 6.283), r = kh(0.6, 3.6); C.he.vun(u.x + Math.sin(a) * r, 0.08, u.z + Math.cos(a) * r, 1, [0xffffff, SANG, BANG], { toa: 0.3, len: 1.1, co: 0.07, song: 0.8, dep: 0 }); } }
       const ma = u.nho?.hoa && !u.guc ? 1 : 0, g = u.gay; q += (ma - q) * (1 - Math.exp(-7 * dt)); sung.visible = gai.visible = q > 0.04; sung.scale.setScalar(Math.max(0.01, q)); gai.scale.setScalar(Math.max(0.01, q)); if (!u.rot) h.goc.scale.setScalar(CO_TUONG * (1 + 0.24 * q));
       if (g?.c?.kieu === 'cuongPhongB' && g.pha === 'dam') xoay += dt * 15; else xoay = 0; if (xoay) h.goc.rotation.y += xoay; if (g?.c?.kieu === 'riuPhao' && g.n) an = g.n === 2 ? 0.42 : 0.5; an = Math.max(0, an - dt); rp.visible = !(an > 0); rt.visible = !(an > 0 && an < 0.43);
     },
@@ -83,6 +84,8 @@ export default {
     boXoay(e, u, d, C) { C.keu(e.n % 2 ? 'xoay' : 'gio'); const s = e.n * 1.3; for (const q of [0, Math.PI]) { C.he.chem(u.x, u.z, s + q, e.r + 0.35, -1.5, 1.4, e.n % 2 ? BANG : SANG, { day: 0.6, song: 0.3, y: 0.95 + (e.n % 3) * 0.12 }); } C.he.chem(u.x, u.z, s + 1, e.r - 0.3, -1.4, 1.4, 0xffffff, { day: 0.2, song: 0.24, y: 1.3 }); C.he.bui(u.x, u.z, 2, { co: 0.6, toa: e.r, mau: 0xe6f6ff }); if (e.trung) { C.khung(0.02); bangVo(C, d.x, d.z, 5); C.keu('chemTrung'); } },
     boLo(e, u, d, C) { C.keu('dapDat'); C.keu('noTo'); C.rung(9, 0.28); C.rungMay(55); C.khung(0.05); gaiTroi(C, e.x, e.z, e.r, { n: 18, cao: 1.25 }); C.he.nutSan(e.x, e.z, e.r * 1.7); C.he.vong(e.x, e.z, e.r + 0.4, BANG, { song: 0.4 }); C.he.bui(e.x, e.z, 12, { co: 0.8, toa: e.r, mau: 0xe6f6ff }); bangVo(C, e.x, e.z, 18, 0.5); },
     boMa(e, u, d, C) { C.keu('gam'); C.keu('set'); C.khung(0.1); C.rung(9, 0.35); C.rungMay(70); C.toi(0.4); gaiTroi(C, u.x, u.z, 1.9, { n: 14, cao: 1.5, song: 0.9 }); C.he.no(u.x, 1.2, u.z, SANG, 2.6); C.he.vong(u.x, u.z, 3.2, BANG, { song: 0.5 }); C.he.vong(u.x, u.z, 2, 0xffffff, { song: 0.4 }); bangVo(C, u.x, u.z, 22); C.to(u, 'BĂNG MA!', '#a6ecff', 1.2); C.san.hoReo(1.6); },
+    /** Đòn trúng kéo sợi băng đỏ về miệng */
+    boHut(e, u, d, C) { const b = C.tran.tuong[e.d], T = C.tran; for (let i = 0; i < 4; i++) { const m = sang(i % 2 ? 0xff5a6a : SANG), s = new THREE.Mesh(new THREE.SphereGeometry(0.07, 7, 5), m), l = kh(-0.5, 0.5); s.geometry.userData.rieng = true; C.he.them(s, 0.34, p => { s.visible = C.tran === T; s.position.set(b.x + (u.x - b.x) * p + l * Math.sin(p * 3.14), 1 + 0.6 * p, b.z + (u.z - b.z) * p + l * 0.6 * Math.sin(p * 3.14)); s.scale.setScalar(1.3 - p * 0.7); }, i * 0.03); } },
     boHet(e, u, d, C) { C.keu('vo'); bangVo(C, u.x, u.z, 16, 1.2); C.he.vong(u.x, u.z, 1.6, BANG, { song: 0.35 }); },
     boBatTu(e, u, d, C) { C.keu('batTu'); C.khung(0.12); C.rung(7, 0.3); C.cham(0.5); C.he.no(u.x, 1.2, u.z, 0xffffff, 2.8); gaiTroi(C, u.x, u.z, 1.5, { n: 12, cao: 1.7, song: 1.4 }); C.to(u, 'CỔ MA!', '#a6ecff', 1.2); },
   },

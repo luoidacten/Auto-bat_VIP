@@ -9,11 +9,11 @@ export const chep = o => o === undefined ? undefined : JSON.parse(JSON.stringify
 /** nhoTran có một bảng khóa bằng chính nhoTran của người khác (Hồ Sơ của Minh): đổi thành số thứ tự */
 const goiNho = (S, n) => { const { mhHoSo, ...con } = n || {}; if (mhHoSo) con.mhHoSo = [...mhHoSo].map(([k, v]) => [S.ben.findIndex(b => b.nhoTran === k), v]).filter(([i]) => i >= 0); return con; };
 export function goi(S) {
-  const r = { hiep: S.hiep, thang: S.thang, xong: S.xong, san: S.san.id, ben: S.ben.map(b => ({ ...b, nhoTran: goiNho(S, b.nhoTran) })) };
+  const r = { hiep: S.hiep, thang: S.thang, xong: S.xong, sans: S.sans.map(s => s.id), ben: S.ben.map(b => ({ ...b, nhoTran: goiNho(S, b.nhoTran) })) };
   if (S.voDai) Object.assign(r, { vong: S.vong, kho: S.kho, cap2: S.cap2.map(({ a, b, ma }) => ({ a, b, ma })), doi: S.doi.map(({ ben, ...d }) => d) }); return chep(r);
 }
 export function moGoi(r) {
-  r = chep(r); const { doi, san, ...con } = r, S = Object.assign(Object.create(doi ? VoDai.prototype : Solo.prototype), con, { san: doi ? sanVoDai(SAN[san]) : SAN[san], rnd: () => { throw Error('chưa gieo hạt'); } });
+  r = chep(r); const { doi, sans: ds, ...con } = r, sans = ds.map(k => doi ? sanVoDai(SAN[k]) : SAN[k]), S = Object.assign(Object.create(doi ? VoDai.prototype : Solo.prototype), con, { sans, san: sans[(doi ? r.vong : r.hiep) % sans.length], rnd: () => { throw Error('chưa gieo hạt'); } });
   for (const b of S.ben) { const H = b.nhoTran.mhHoSo; if (H) b.nhoTran.mhHoSo = new Map(H.map(([i, v]) => [S.ben[i].nhoTran, v])); } if (doi) { S.voDai = true; S.doi = doi.map((d, i) => ({ ...d, ben: S.ben.slice(i * 2, i * 2 + 2) })); } return S;
 }
 /** Phần của một tướng gửi đi khi bấm "Vào hiệp" */

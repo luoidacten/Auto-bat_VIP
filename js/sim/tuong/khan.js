@@ -16,7 +16,7 @@ const chot = (u, g) => { if (g.hoa === undefined) { g.hoa = u.mana >= 50; u.nho.
 const THUONG = {
   s1: { kieu: 'phongTram', ten: 'Phong Trảm', phim: 'Q', hoi: bac(7, 5), mana: 0, tung: 0.2, tam: 3, goc: 120, khiDai: 7, khiRong: 1, tocDan: 15, st: bac(70, 200), smvl: 0.7, stKhi: bac(50, 150), smvlKhi: 0.5, hoaDai: 8.5, stHoa: bac(65, 185), smvlHoa: 0.6, thu: 0.2, di: 0.45 },
   s2: { kieu: 'phaPhong', ten: 'Phá Phong', phim: 'E', luotDi: true, hoi: bac(14, 11), mana: 0, tung: 0.26, vungR: 2, xa: 5, vungXa: 2, bay: 0.8, st1: bac(40, 110), smvl1: 0.35, st: bac(60, 170), smvl: 0.5, st2: bac(50, 140), smvl2: 0.4, thu: 0.18 },
-  s3: { kieu: 'phongBo', ten: 'Phong Bộ', phim: 'F', luotDi: true, hoi: bac(13, 10), mana: 0, tung: 0.06, dai: 4, toc: 19, rong: 0.5, hut: 3, khien: bac(60, 180), choang: 0.6, st: bac(0, 0), thu: 0.1 },
+  s3: { kieu: 'phongBo', ten: 'Phong Bộ', phim: 'F', luotDi: true, hoi: bac(13, 10), mana: 0, tung: 0.06, dai: 4, toc: 19, rong: 0.5, hut: 3, khien: bac(75, 215), choang: 0.6, st: bac(0, 0), thu: 0.1 },
   s4: { kieu: 'thamPhan', ten: 'Thẩm Phán', phim: 'R', hoi: [120, 105, 90], mana: 0, tung: 0.5, vungR: 3, tuThan: true, st: [220, 330, 440], smvl: 0.85, thu: 0.2 },
 };
 const VIEM_HINH = {

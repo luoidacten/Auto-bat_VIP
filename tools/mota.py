@@ -9,7 +9,7 @@ bo = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*_`]', '', s)).strip(' .')
 def sach(s):
     s = re.sub(r'\s+', ' ', s.replace('\\|', '|')).strip(); s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s); s = re.sub(r'\*(.+?)\*', r'\1', s); return s.replace('Bảng bên dưới', '').strip()
 ra = {}
-for f in ['6_TUONG_MAU.md'] + sorted(glob.glob(os.path.join(GOC, 'DOT_*.md')), key=lambda p: int(re.search(r'(\d+)\.md', p).group(1))):
+for f in ['LAM_LAI.md', '6_TUONG_MAU.md'] + sorted(glob.glob(os.path.join(GOC, 'DOT_*.md')), key=lambda p: int(re.search(r'(\d+)\.md', p).group(1))):
     if 'DOT_8' in f: continue                                    # đã thay bằng DOT_14
     id_ = None
     for d in open(os.path.join(GOC, f), encoding='utf8').read().split('\n'):

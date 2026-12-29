@@ -98,6 +98,12 @@ export const SAN_ME = {
   xuatPhat: [[-8.5, 0], [8.5, 0]],
 };
 export const SAN = Object.fromEntries([SAN_DA, SAN_RUNG, SAN_ME, SAN_DAO, SAN_DEN, SAN_LUA, SAN_CANG, SAN_NGAI].map(s => [s.id, rai(s)]));
+/** Thứ tự sân của một trận: `dau` là sân mở màn (người chơi chọn, không có thì bốc), mỗi hiệp sau sang một sân khác, hết danh sách thì quay vòng. Còn chọn được thì sân có vực và sân có tường xen kẽ nhau */
+export function xepSan(rnd, { dau = null, cam = [], voDai = false } = {}) {
+  const con = Object.keys(SAN).filter(k => (voDai || !SAN[k].voDai) && k !== dau && !cam.includes(k)), r = dau ? [dau] : [];
+  while (con.length) { const hop = r.length ? con.filter(k => !!SAN[k].vuc !== !!SAN[r.at(-1)].vuc) : con, D = hop.length ? hop : con, k = D[Math.floor(rnd() * D.length)]; con.splice(con.indexOf(k), 1); r.push(k); }
+  return r.map(k => voDai ? sanVoDai(SAN[k]) : SAN[k]);
+}
 /** Sân Solo phóng to cho Võ Đài (khoảng 30 × 22). Cột, bụi, bệ bật, mốc vỡ giãn ra theo */
 export function sanVoDai(s) {
   if (s.voDai) return s; const k = 30 / 22, Q = ds => ds?.map(([x, z]) => [x * k, z * k]), P = o => ({ ...o, x: o.x * k, z: o.z * k, r: o.r * 1.15 }), [[x0, z0], [x1, z1]] = s.xuatPhat.map(p => p.map(v => v * k));
@@ -127,9 +133,9 @@ export const TUONG = {
   },
   elara: {
     ten: 'Elara', mau: 0x7ad67a,
-    chiso: { mau: [1400, 160], smvl: [52, 3.1], giap: [26, 3.8], khang: [30, 1.4], tocDanh: [0.68, 3], tocChay: 3.3, tam: 6.2, mana: [320, 40] },
+    chiso: { mau: [1400, 160], smvl: [54, 3], giap: [26, 3.8], khang: [30, 1.4], tocDanh: [0.68, 3], tocChay: 3.3, tam: 6.2, mana: [320, 40] },
     danh: { tung: 0.24, thu: 0.22, xa: true, tocDan: 19 },
-    noiTai: { ten: 'Linh Hoạt', nhanhLui: 0.12, cho: 5, them: 0.25, tam: 0.8 },
+    noiTai: { ten: 'Phong Thái Tinh Linh', nhanh: 0.08, nhanhLui: 0.2, giamCham: 0.4, neHoi: 10, nham: { giay: 4, hoi: 5, them: [0.08, 0.1, 0.12, 0.14, 0.16] } },
     uuTien: ['s2', 's1', 's3'],
     chieu: {
       s1: { kieu: 'lien', ten: 'Liên Xạ', phim: 'Q', hoi: [7, 6.5, 6, 5.5, 5], mana: 40, tung: 0.1, so: 3, nhip: 0.12, lui: 0.12, dai: 7.5, rong: 0.18, tocDan: 21, st: [15, 22, 30, 37, 45], smvl: 0.4, thu: 0.22 },

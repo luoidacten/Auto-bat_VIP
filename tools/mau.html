@@ -4,6 +4,7 @@
 <script type="importmap">{"imports":{"three":"../lib/three/three.module.js","three/addons/":"../lib/three/"}}</script>
 <script type="module">
 // Trang soi mẫu 3D: __mau(['ryoma'], [['dung'], ['danh', 0, 1]], { goc, cao, xa }) vẽ mỗi tướng một hàng, mỗi tư thế một ô. Dùng qua tools/may/mau.py
+import '../js/sim/sim.js';      // tải luật trước, không thì các file tướng gọi vòng nhau
 import * as THREE from 'three';
 import { VE } from '../js/view/tuong/index.js';
 import { HoatHinh, layTuThe, lacDai } from '../js/view/rig.js';

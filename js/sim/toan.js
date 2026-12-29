@@ -10,6 +10,8 @@ export const xoayToi = (a, b, buoc) => { const d = lechGoc(b, a); return Math.ab
 export const diem = (p, g, dai) => ({ x: p.x + Math.sin(g) * dai, z: p.z + Math.cos(g) * dai });
 /** Khoảng cách từ p tới đoạn thẳng (ax, az)–(bx, bz) */
 export const xaDoan = (p, ax, az, bx, bz) => { const dx = bx - ax, dz = bz - az, s = kep(((p.x - ax) * dx + (p.z - az) * dz) / (dx * dx + dz * dz || 1), 0, 1); return hyp(p.x - ax - dx * s, p.z - az - dz * s); };
+/** Phần máu còn lại để máy cân nhắc: Cassia hóa quỷ thì tính cả Máu Xám */
+export const tiMau = u => (u.mau + (u.nho?.xam || 0)) / u.mauMax;
 /** d đang ở phía sau lưng của ai đó nhìn hướng g: đòn bay theo hướng `huong` trúng từ cung `cung` độ phía sau */
 export const tuSauLung = (huong, gMat, cung = 120) => Math.abs(lechGoc(huong, gMat)) < cung * Math.PI / 360;
 /** H: {x, z, g, dai, rong} đường thẳng | {x, z, g, tam, goc} quạt | {x, z, r} tròn. t có chạm vùng này không */

@@ -2,7 +2,7 @@
 // Cách làm: mọi máy cùng tính một trận từ cùng một hạt ngẫu nhiên. Máy chủ chỉ chuyển PHÍM BẤM, đánh số theo đúng một thứ tự, gửi cho tất cả kể cả người bấm.
 // Trận chạy theo khung (1 khung = 2 bước luật = 1/30 giây). Khung n chỉ chạy khi đã có phím của mọi người ở khung n. Phím bấm bây giờ dùng cho khung sau đó vài nhịp (this.tre), vừa đủ để kịp đi một vòng qua mạng.
 // Ai rớt mạng thì máy đánh thay, vào lại thì nhận nhật ký từ đầu hiệp, tính bù thật nhanh rồi xin cầm lại tướng.
-import { DT, SAN, TUONG, sanVoDai } from './sim/data.js';
+import { DT, SAN, TUONG, xepSan } from './sim/data.js';
 import { TranDau, ngauNhien } from './sim/sim.js';
 import { taoMay } from './sim/ai.js';
 import { Solo, raLenh } from './sim/solo.js';
@@ -69,12 +69,12 @@ export class Kenh {
 
 /** Dựng trận mới từ tin "bắt đầu" của máy chủ. Mọi máy ra cùng một đội hình */
 export function dungTran({ hat, cfg, nguoi }) {
-  const rnd = ngauNhien(hat), vd = cfg.che === 'vodai', n = vd ? 8 : 2, co = i => nguoi.find(x => x.ghe === i), sans = Object.keys(SAN).filter(k => vd || !SAN[k].voDai), san = SAN[cfg.san] && (vd || !SAN[cfg.san].voDai) ? cfg.san : sans[Math.floor(rnd() * sans.length)];
+  const rnd = ngauNhien(hat), vd = cfg.che === 'vodai', n = vd ? 8 : 2, co = i => nguoi.find(x => x.ghe === i), sans = xepSan(rnd, { dau: SAN[cfg.san] && (vd || !SAN[cfg.san].voDai) ? cfg.san : null, voDai: vd });
   const ids = Array.from({ length: n }, (_, i) => TUONG[co(i)?.tuong] ? co(i).tuong : null); if (vd) for (let i = 1; i < 8; i += 2) if (ids[i] && ids[i] === ids[i - 1]) ids[i] = null;                            // hai người chung đội không trùng tướng
   for (let i = 0; i < n; i++) if (!ids[i]) { const con = Object.keys(TUONG).filter(k => !ids.includes(k)); ids[i] = vd ? bocGhe(i, con, rnd) : con[Math.floor(rnd() * con.length)]; }
   const lo = i => !!(co(i) || (vd && co(i ^ 1)));                                       // ngồi một mình thì lo luôn việc mua sắm cho đồng đội máy
-  if (vd) { const V = new VoDai([0, 1, 2, 3].map(d => ids.slice(d * 2, d * 2 + 2)), rnd, sanVoDai(SAN[san]), { kho: cfg.kho, nguoi: ids.map((_, i) => lo(i)) }); V.doi[0].ten = TEN_XANH; return V; }      // "Đội của bạn" chỉ đúng với người chơi một mình
-  return new Solo(ids.map((id, i) => ({ id, may: !lo(i) })), rnd, SAN[san]);
+  if (vd) { const V = new VoDai([0, 1, 2, 3].map(d => ids.slice(d * 2, d * 2 + 2)), rnd, sans, { kho: cfg.kho, nguoi: ids.map((_, i) => lo(i)) }); V.doi[0].ten = TEN_XANH; return V; }      // "Đội của bạn" chỉ đúng với người chơi một mình
+  return new Solo(ids.map((id, i) => ({ id, may: !lo(i) })), rnd, sans);
 }
 
 /** VÁN CHƠI QUA MẠNG, nhìn từ ghế `toi`. gui(tin) gửi lên máy chủ, trả về false nếu đang mất mạng. bao(tên, dữ liệu) báo cho giao diện */

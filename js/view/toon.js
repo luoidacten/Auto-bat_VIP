@@ -8,6 +8,9 @@ const muotB = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a)
 const tong = new THREE.DataTexture(new Uint8Array(Array.from({ length: 256 }, (_, i) => { const x = i / 255, v = Math.round(255 * (0.58 * muotB(0.46, 0.54, x) + 0.42 * muotB(0.62, 0.86, x))); return [v, v, v, 255]; }).flat()), 256, 1);
 tong.minFilter = tong.magFilter = THREE.LinearFilter; tong.needsUpdate = true;
 
+const NHIEU = `float bam(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float nhieu(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(bam(i), bam(i + vec3(1,0,0)), f.x), mix(bam(i + vec3(0,1,0)), bam(i + vec3(1,1,0)), f.x), f.y), mix(mix(bam(i + vec3(0,0,1)), bam(i + vec3(1,0,1)), f.x), mix(bam(i + vec3(0,1,1)), bam(i + vec3(1,1,1)), f.x), f.y), f.z); }
+`;
 export function toon({ mau = 0xffffff, theoDinh = false, map = null, vien = null, doVien = 0.55, trong = false } = {}) {
   const m = new THREE.MeshToonMaterial({ color: mau, vertexColors: theoDinh, map, gradientMap: tong, transparent: trong });
   if (vien !== null) {
@@ -16,7 +19,7 @@ export function toon({ mau = 0xffffff, theoDinh = false, map = null, vien = null
     m.onBeforeCompile = s => {
       s.uniforms.mauVien = m.userData.vien; s.uniforms.xam = m.userData.xam;
       s.vertexShader = s.vertexShader.replace('void main() {', 'attribute float sang; varying float vSang; varying vec3 vP;\nvoid main() { vSang = sang; vP = position;');
-      s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 mauVien; uniform float xam; varying float vSang; varying vec3 vP;\nvoid main() {')
+      s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 mauVien; uniform float xam; varying float vSang; varying vec3 vP;\n' + NHIEU + 'void main() {')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         #if NUM_DIR_LIGHTS > 0
         if (vSang > 2.5) normal = normalize(mix(normal, directionalLights[0].direction, 0.36));      // da: bóng đổ nhẹ, mặt không bị cắt đôi
@@ -30,6 +33,13 @@ export function toon({ mau = 0xffffff, theoDinh = false, map = null, vien = null
         } else if (vSang > 1.5) {                                                                     // tóc: sợi dọc và vành sáng răng cưa
           float a = atan(vP.x, vP.z + 0.03), s1 = 0.5 + 0.5 * sin(a * 31.0 + 2.2 * sin(a * 11.0) + vP.y * 3.0), s2 = 0.5 + 0.5 * sin(a * 77.0 - vP.y * 5.0), v = nh + (s1 - 0.5) * 0.07;
           outgoingLight *= 0.84 + 0.20 * s1 + 0.07 * s2; outgoingLight += (mauG * 0.6 + 0.07) * smoothstep(0.82, 0.87, v) * (1.0 - smoothstep(0.92, 0.965, v)) * smoothstep(0.0, 0.25, nl);
+        } else if (vSang > 1.04) {                                                                    // kim loại nặng (thep.js): sơn sờn cạnh lòi thép, xước, dầu bám, phản chiếu gắt
+          float canh = clamp((vSang - 1.1) / 0.3, 0.0, 1.0), n1 = nhieu(vP * 7.0), n2 = nhieu(vP * 26.0), xu = nhieu(vec3(vP.x * 9.0 + vP.y * 58.0, vP.y * 9.0 - vP.z * 52.0, vP.z * 7.0 + vP.x * 44.0));
+          float mon = smoothstep(0.44, 0.64, canh * 0.60 + n1 * 0.26 + n2 * 0.16 - 0.10), xuoc = smoothstep(0.80, 0.86, xu) * smoothstep(0.50, 0.68, n1) * 0.8, dau = smoothstep(0.38, 0.78, n1 * 0.7 + n2 * 0.3) * (1.0 - canh);
+          float lum = dot(mauG, vec3(0.3, 0.59, 0.11)), do_ = dot(outgoingLight, vec3(0.3334)) / max(0.02, dot(mauG, vec3(0.3334)));
+          vec3 tran = mix(mauG * 1.5, vec3(0.17 + lum * 1.05) * vec3(0.96, 1.0, 1.08), 0.55) * 1.15, son = mauG * (0.80 + 0.34 * n2); son = mix(son, mauG * vec3(0.40, 0.33, 0.30), dau * 0.62); son = mix(son, tran, clamp(mon + xuoc * 0.55, 0.0, 1.0));
+          float ry = reflect(-nhinV, normal).y, pc = 0.50 + 0.52 * smoothstep(-0.35, 0.02, ry) - 0.46 * smoothstep(0.06, 0.20, ry) + 0.80 * smoothstep(0.38, 0.82, ry);
+          outgoingLight = son * do_ * mix(1.0, pc, 0.92); outgoingLight += mix(mauG, vec3(1.0), 0.45) * (0.45 + 0.55 * mon) * (0.55 + 0.7 * n2) * smoothstep(0.0, 0.2, nl) * (0.30 * smoothstep(0.78, 0.92, nh) + 0.85 * smoothstep(0.955, 0.98, nh));
         } else if (vSang > 0.0) {                                                                     // thép, da thuộc: phản chiếu trời đất, đốm sáng
           float ry = reflect(-nhinV, normal).y, kl = smoothstep(0.35, 1.0, vSang), pc = 0.62 + 0.55 * smoothstep(-0.25, 0.05, ry) - 0.34 * smoothstep(0.10, 0.22, ry) + 0.62 * smoothstep(0.42, 0.80, ry);
           outgoingLight *= mix(1.0, pc, kl * 0.75); outgoingLight += vSang * smoothstep(0.0, 0.2, nl) * (0.16 * smoothstep(0.84, 0.95, nh) + 0.62 * smoothstep(0.962, 0.985, nh));
@@ -38,7 +48,7 @@ export function toon({ mau = 0xffffff, theoDinh = false, map = null, vien = null
         outgoingLight = mix(outgoingLight, vec3(dot(outgoingLight, vec3(0.3, 0.59, 0.11))) * vec3(0.84, 0.92, 1.12), xam);
         #include <opaque_fragment>`);
     };
-    m.customProgramCacheKey = () => 'vien2' + doVien;
+    m.customProgramCacheKey = () => 'vien3' + doVien;
   }
   return m;
 }
@@ -61,7 +71,7 @@ const SANG = new Map(); export const doSang = o => { for (const k in o) SANG.set
 /** Gộp nhiều khối [hình, màu, {p,r,s}] thành một lưới có màu theo đỉnh. */
 export function gop(ds) {
   return mergeGeometries(ds.map(([g0, mau, o = {}]) => {
-    let g = o.phang && g0.index ? g0.toNonIndexed() : g0.clone();
+    let g = o.phang && g0.index ? g0.toNonIndexed() : g0.clone(); const vat = g.attributes.canh?.array;                 // mặt vát của khối thép
     for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
     g.morphAttributes = {}; g.clearGroups(); if (!g.index) g.setIndex(Array.from({ length: g.attributes.position.count }, (_, i) => i));
     const m = new THREE.Matrix4().compose(new THREE.Vector3(...(o.p || [0, 0, 0])), new THREE.Quaternion().setFromEuler(new THREE.Euler(...(o.r || [0, 0, 0]))), new THREE.Vector3(...(typeof o.s === 'number' ? [o.s, o.s, o.s] : o.s || [1, 1, 1])));
@@ -71,7 +81,7 @@ export function gop(ds) {
     const n = g.attributes.position.count, c = new THREE.Color(mau), mc = new Float32Array(n * 3);
     g.computeBoundingBox(); const y0 = g.boundingBox.min.y, yc = Math.max(1e-4, g.boundingBox.max.y - y0), P = g.attributes.position;
     for (let i = 0; i < n; i++) { const k = o.deu ? 1 : 0.8 + 0.2 * muotB(0, 0.75, (P.getY(i) - y0) / yc); mc[i * 3] = c.r * k; mc[i * 3 + 1] = c.g * k; mc[i * 3 + 2] = c.b * k; }   // chân mỗi mảng tối hơn chút cho có khối
-    g.setAttribute('sang', new THREE.BufferAttribute(new Float32Array(n).fill(o.sang ?? (mau.isColor ? mau.sang ?? 0 : SANG.get(mau) ?? 0)), 1));
+    g.setAttribute('sang', new THREE.BufferAttribute(new Float32Array(n).fill(o.sang ?? (mau.isColor ? mau.sang ?? 0 : SANG.get(mau) ?? 0)), 1)); if (vat) { const s = g.attributes.sang.array; for (let i = 0; i < n; i++) if (s[i] > 1.04 && s[i] < 1.5) s[i] += 0.3 * vat[i]; }
     g.setAttribute('color', new THREE.BufferAttribute(mc, 3)); g.setAttribute('muot', lamMuot(g));
     return g;
   }));

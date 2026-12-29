@@ -11,7 +11,7 @@ export const DOI = {
 export class SanDoi {
   constructor(tr) {
     this.tr = tr; this.hon = []; this.so = 0; const S = tr.san;
-    this.hoa = (S.hoa || [[0, -S.h * 0.32], [0, S.h * 0.32]]).map(([x, z], i) => ({ x: x + (S.cot.some(c => kc(c, { x, z }) < c.r + 1) ? 2.4 : 0), z, i, co: false, luc: DOI.hoaTu }));          // hoa không mọc trong cột
+    this.hoa = (S.hoa || [[0, -S.h * 0.32], [0, S.h * 0.32]]).map(([x, z], i) => ({ x: x + (S.cot.some(c => kc(c, { x, z }) < c.r + 1) ? (i ? -2.4 : 2.4) : 0), z, i, co: false, luc: DOI.hoaTu }));          // hoa không mọc trong cột; hai bông lệch về hai phía ngược nhau cho cân hai bên
     this.an = S.an ? { ...S.an, giu: 0, phe: null, mo: DOI.anDau } : null;
   }
   /** Một người vừa gục mà đồng đội còn sống */

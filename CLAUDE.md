@@ -5,7 +5,7 @@
 ## Quy tắc làm việc
 - Claude viết code. Chia 14 đợt, **đợt nào cũng phải có game chạy được để người dùng thử**.
 - Trả lời bằng tiếng Việt. Commit và push chỉ khi người dùng bảo. Repo công khai: github.com/luoidacten/Auto-bat_VIP, nên commit bằng email noreply của GitHub (`git -c user.email=…`), không đưa thư mục ảnh gốc `Ảnh chung` (1,2 GB) lên trừ khi người dùng bảo.
-- Không tự sửa các file thiết kế của người dùng (`THIET_KE_TONG`, `AI_CHIEN_DAU`, `AI_VO_DAI`, `6_TUONG_MAU`, `DOT_2`…`DOT_16`, `LOGIC_DOT_12`, `TAO_HINH_DOT_12`, `BAN_GIAO`, `VAI_TRO_VA_TRANG_BI`, `DO_HOA`, `TAO_HINH_VALERIUS_ELARA`, `AVATAR`, `THAY_DOI_1`, `THAY_DOI_2`, `THE_GIOI`). `DOT_*.md` là tài liệu tướng, số đợt trong đó **không phải** 14 đợt làm game.
+- Không tự sửa các file thiết kế của người dùng (`THIET_KE_TONG`, `AI_CHIEN_DAU`, `AI_VO_DAI`, `6_TUONG_MAU`, `DOT_2`…`DOT_18`, `LAM_LAI`, `AI_SUONG_MU`, `BAN_DO_MOI`, `PHAN_UNG_TUONG`, `LOGIC_DOT_12`, `TAO_HINH_DOT_12`, `BAN_GIAO`, `VAI_TRO_VA_TRANG_BI`, `DO_HOA`, `TAO_HINH_VALERIUS_ELARA`, `AVATAR`, `THAY_DOI_1`, `THAY_DOI_2`, `THE_GIOI`). `DOT_*.md` là tài liệu tướng, số đợt trong đó **không phải** 14 đợt làm game.
 - **Tạo hình 3D đã được duyệt** ("đẹp mướt, giữ phong độ này"), được làm tướng mới liên tục, không cần hỏi. Tướng mới làm trước, avatar làm sau.
 - **`DOT_14.md` thay hoàn toàn `DOT_8.md`** (sáu thiếu nữ phép thuật, cảm hứng từ Madoka Magica, người dùng cho Claude tự chỉnh chiêu nào nhạt). Tên, trang phục, tạo hình phải là của riêng game, không chép dáng nữ thần hay ác quỷ của phim nào. Chỗ nào làm khác thì ghi ở đây.
 - **`THAY_DOI_1.md` (26/12/2026) là bản mới nhất** của hồi máu, khiên, Lôi Minh, Chrono, Alice, Luca, Khan, Harika, Hakari, Yuki, Sniper, Olivia và 12 món đồ; các file `DOT` đã được người dùng sửa số theo nó. **Riêng Skill 1 của Olivia giữ bản đang có trong game** (chuỗi hạt, Thánh Cầu, Liên Kết), người dùng dặn bỏ qua phần S1 trong tài liệu.
@@ -21,7 +21,7 @@
 - Chơi: bấm đúp `CHOI_GAME.bat` (cần Python), hoặc `python server.py` rồi mở http://localhost:8771.
 - **Chơi mạng:** `CHOI_VOI_BAN.bat` (`server.py 8772 --mang --mo`), mọi người mở địa chỉ hiện trong phòng rồi gõ mã 4 số. Chỉ trong cùng mạng Wi-Fi; muốn chơi qua internet thì cần đưa `server.py` lên một máy chủ có địa chỉ công khai, chưa làm. Máy chủ mở từ trước khi có `mang.py` thì không có `/phong`, phải mở lại.
 - Điện thoại: `CHOI_DIEN_THOAI.bat` (cổng 8772, mở ra mạng Wi-Fi nhà). `server.py` chỉ đưa ra thư mục trong `CHO_PHEP`, thêm thư mục mới thì phải khai vào đó.
-- Kiểm tra luật: http://localhost:8771/tools/kiem_tra.html. Phải xanh hết (518 bài), bên dưới có thống kê máy đấu máy. Trang nặng, muốn nhanh thì mở nhiều trang song song với `?phan=luat1|luat2|luat3|moi|solo|dao|cap1|cap2` (`luat` là cả ba phần luật; `luatI.N` là phần I trong N phần, ví dụ `luat2.6`; `moi` là địa hình, tướng làm lại, Võ Đài, Lõi); hai bài "chiêu nào cũng được dùng" và "gục chưa dùng chiêu cuối" cần gộp số `thieu`, `uCuoi` của cap1 và cap2.
+- Kiểm tra luật: http://localhost:8771/tools/kiem_tra.html. Phải xanh hết (585 bài), bên dưới có thống kê máy đấu máy. Trang nặng, muốn nhanh thì mở nhiều trang song song với `?phan=luat1|luat2|luat3|moi|solo|dao|cap1|cap2` (`luat` là cả ba phần luật; `luatI.N` là phần I trong N phần, ví dụ `luat2.6`; `moi` là địa hình, tướng làm lại, Võ Đài, Lõi); hai bài "chiêu nào cũng được dùng" và "gục chưa dùng chiêu cuối" cần gộp số `thieu`, `uCuoi` của cap1 và cap2.
 - Máy không có Node nên code là JS module thuần, không có bước dựng. Three.js 0.188.0 nằm sẵn trong `lib/three` (MIT).
 - Trình duyệt trong app Claude tắt WebGL, chỉ chạy được trang kiểm tra luật. Muốn chụp hình game: mở Chrome `--headless=new --use-angle=d3d11 --remote-debugging-port` với hồ sơ tạm.
 - `window.__thu`: `tay = true` để dừng vòng lặp, `toi(giây, (tran, tuong) => điều_kiện)` để tua tới một khoảnh khắc. `window.__g` là trận hiện tại.
@@ -39,6 +39,7 @@
 | `js/sim/solo.js` | Trận Solo 5 hiệp: vàng, mua bán, cấp, `raLenh` |
 | `js/view/chuanbi.js` | Màn chuẩn bị giữa hai hiệp |
 | `js/sim/diahinh.js`, `js/view/diahinh.js` | **Địa hình**: tường dài, tường thấp, tường nứt, cổng đá xoay, thùng nổ, cổng dịch chuyển, ngọc phù. Đặt ở đâu thì khai trong `tuong`, `thung`, `cong`, `phu` của sân (`data.js`) |
+| `BAN_DO.md` | Mô tả tám sân để người dùng đưa cho AI khác lên ý tưởng (29/12/2026): luật, món địa hình, sơ đồ chữ, tọa độ, việc dễ hay khó, đề bài mẫu. **Sửa sân trong `data.js` thì sửa luôn file này** |
 | `js/sim/combo.js` | Chuỗi chiêu máy thuộc lòng của từng tướng (`COMBO`), chạy bằng `muaCombo` trong `maychung.js` |
 | `js/sim/naodoi.js` | **Bộ não đội của Võ Đài** theo `AI_VO_DAI.md`: `NaoDoi` (một cái cho mỗi phe, ở `tran.nao[phe]`) giữ mục tiêu chung, thế, chiến thuật, mức kêu cứu, chiêu địch đã lộ; `raLenhDoi` là lệnh đội của người chơi. Chỉ quyết định; `maydoi.js` đọc rồi sửa ý định từng tướng |
 | `js/sim/vodai.js`, `loinc.js`, `sandoi.js`, `maydoi.js` | Võ Đài: 4 đội, máu đội, ghép cặp, Bóng Ma; 18 Lõi; vòng hồn, hoa, Ấn trong trận 2 đấu 2; máy đánh theo cặp |
@@ -65,7 +66,10 @@
 | `js/sim/ngoc.js`, `js/view/ketgioi.js` | **Khung chung của 6 thiếu nữ (DOT_14)**: `thieuNu(T)` nhận file tướng rồi gắn ngọc, Ô Uế, hóa phù thủy, dạng ⭐, hai cây tiến hóa; và cảnh kết giới (`khaiNgoc`, `theHoa`, `theSao`, `bungNo(giây, cỡ)`, `vienNgoc`) |
 | `js/view/gapgo.js` | Lời thoại và hình khi hai thiếu nữ gặp nhau; bảng `CHAO` là câu chào của các cặp có duyên nợ (Pactum và Helsa, Kestrel và Zafir, các Đại Tội). `C.noi(u, chữ, giây)` hiện bong bóng thoại trên đầu. Không đụng luật |
 | `js/sim/bong.js`, `js/view/bong.js` | **Người mượn từ cõi chết** (S4 của Lazarus): thêm hẳn một tướng thật vào giữa trận. Đọc phần đầu file trước khi đụng |
-| `tools/kiem_tra_17.js` | Bài kiểm tra của Lazarus, Arthur, Belphegor (`kiem_tra.js` gọi) |
+| `tools/kiem_tra_17.js`, `tools/kiem_tra_18.js` | Bài kiểm tra của Lazarus, Arthur, Belphegor; của Số 7, Lucy, Grimm và các tướng `LAM_LAI` (`luat.py d18` chỉ chạy phần này) |
+| `js/view/thep.js` | Đồ nghề dựng máy móc kim loại (T-Zero, trụ súng, bom của Roxie) |
+| `tools/may/mo.py` | Mở game một lần, báo ngay nếu có file hỏng (4 giây). **Chạy sau mỗi lần sửa** |
+| `tools/may/chupsanh.py a,b c,d` | Chụp sảnh, màn VS, màn chuẩn bị ở máy tính và 844×390 |
 | `js/sim/coi.js` | **Cõi riêng**: đấu trường khác hẳn nằm ở x từ 200 (S4 của Euclid). `vaoCoi`, `raCoi`, `coiTai`; phần hình đổi camera theo người trong cõi (`doiCoi`, `coiNhin` trong `main.js`) |
 | `js/view/than.js` | **Thân người mới**: `moNguoi`, `dauTran`, bàn tay có ngón (`banTay`, `tayMo`, `tayCo`), cầm súng (`camSung`), chân tay giày (`tayChan`) |
 | `js/view/ranmem.js` | Thân mềm nối theo sau (rắn, xúc tu) |
@@ -279,6 +283,17 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
   - Belphegor: Hố Trắng, mọi lần đẩy cộng lại không quá 4,5 đv; Khỏi Cần Đảo cho mặt kia đi kèm 35% sát thương, không khống chế, không đẩy.
   - Máy cầm Belphegor tung theo thứ tự Hút, Ép, rồi mới Ném Đá: Ép rơi trúng ngay sau Hút 29 lần trong 16 trận thử (thứ tự cũ là 9).
 - **Móc luật thêm ở DOT_17:** `tr.goiBong(chủ, o)` thêm tướng giữa trận; `u.khach` (`that(u)` là tướng thật), `u.trong` là chỗ giữ số bên, `tr.soGoc` là số tướng lúc đầu, `tr.nhieu` bật thì mỗi người tự chọn mục tiêu kể cả Solo. **Phần hình duyệt `tran.tuong` thì phải cắt tới `soGoc` hoặc xử được khách.** `u.tanHon` là bạn chết đứng dậy, máu tự cháy. `u.gucLuc`, `d.biTu[bên]` là lúc gục, lần cuối trúng đòn của ai. Vật cản có `khongDap` thì không tính đập tường. `y.keo` chỉ đúng ở khung vừa bấm. Nét mặt `buonNgu`, `ngap`, `ngu`. Ô chiêu đổi hình theo dạng: khai `icon` là `kieu:dạng`. Nút Đấu Tập của chiêu tức thì phải dùng `lam`, không dùng `chieu` (ép chiêu sẽ bấm lại liên tục).
+- **LAM_LAI, DOT_18 và các lời nhắn 29/12/2026, chỗ tự chọn hoặc làm khác:**
+  - **Sân luân phiên** (`xepSan` trong `data.js`): Solo và Võ Đài mỗi hiệp một sân, đi hết lượt mới lặp; chọn sân ở sảnh chỉ là sân mở màn.
+  - **Tàng hình:** tung chiêu lúc đang ẩn mà không trúng tướng địch nào thì vẫn ẩn (`u.anC` nhớ chiêu nào ra trong lúc ẩn, `trungAn(u, k)` lộ mình khi trúng). Đánh thường thì lộ như cũ. Chiêu có `giuTang` không đổi.
+  - **Florian:** giữ nguyên nhịp múa (phá ấn xong lao lại ngay, bớt 0,5 giây S1–S4). Tứ Ấn hồi gấp đôi; phá đủ bốn ấn ngoài Vũ Điệu thì chỉ trả 50% hồi chiêu, trong Vũ Điệu thì trả hết. S4 rút đa tu thành một đường lao, trúng mới vào Vũ Điệu. **Đừng làm mất nhịp múa.**
+  - Zafir đứng yên 1,6 giây là ẩn. Euclid hút máu 8/16/28%, trong S4 mạnh hơn. Pactum S4 là kho báu Mammon và hóa quỷ. Yamada S4 là lồng kiếm chặn đường ra.
+  - Elara: Phong Thái Tinh Linh né trọn một đòn (không né chiêu có khống chế; tắt khi `khongCan: true`); Nhắm Chuẩn đánh thường tới người đang nhắm ở mọi khoảng cách. Valerius bất tử thì không mất máu, số hiện màu xám. Cassia S4 có Máu Xám. Boran đủ Nộ thì bớt khống chế (`u.giamKC`).
+  - **Roxie:** Hộp Kim nâng cấp T-Zero; Tự Hủy chỉ bấm bằng chiêu phụ; tia vệ tinh báo trước 1,2 giây rồi quét 0,75 giây. Mọi máy móc phải ra **kim loại nặng**, không được bóng như nhựa.
+  - **Số 7 lấy tinh thần "sát thủ lưỡi kéo" theo lời người dùng**, khác tài liệu: Kéo có Ngự Kéo, Không Thấy Ta, Tách Đôi; Ma Đao có Xích Đao, Gió Tanh, Bầy Én Thép; chiêu cuối Vạn Nhận Quy Tông rồi Nhất Cuối. Tóc, áo, kéo là của riêng game, không chép nhân vật truyện.
+  - Hoảng Sợ (Grimm) là khống chế cứng: chạy xa kẻ gây sợ, dừng ở mép vực.
+- **Móc luật thêm ở đợt này:** `tr.hoangSo(u, d, giây)` (`d.hoangS`); `tr.heKC(u)` là phần thời gian khống chế còn lại; `neDanh(tr,u,tu)` trả `true` là né đòn thường, `ne(tr,u,tu)` gọi khi vừa né; `boKhien` đánh xuyên khiên; `u.moMat` đánh trượt nửa số đòn; `vet(tr,u,d)` là đường chạy riêng của máy; `u.anHinh` giấu mẫu 3D; `g.coNgam`, `g.coKeo` cho biết người chơi có kéo ngắm không; `u.noMau.yen()`, `tiMau(u)` (tỉ lệ máu kể cả Máu Xám). `tan` của vật chỉ chạy khi hết `song`, không chạy khi `buoc` đặt `v.het`. Tăng tốc đẩy mỗi bước thì để `t: 0.01`, để 0,05 là cộng dồn ba lần (Cresia, Kestrel, Zafir đang như vậy, giữ nguyên).
+- **Móc hình thêm:** `thep.js` là bộ đồ nghề kim loại (tấm thép, đinh, ống, khớp); `doSang` với `sang` từ 1,04 tới dưới 1,5 là chất kim loại; `somDang` dựng sẵn mẫu của dạng khác để không giật; `B.quay`, `tien` cho động tác xoay, động tác theo tiến độ; bóng vẽ riêng thì khai khóa trong `ANH` rồi mới ghi vào `bong`; `ap()` trong `rig.js` tự gỡ vòng xoay đủ 360°.
 - **DOT_12:**
   - Khan: Nộ khi trúng đòn cộng tối đa 10 lần mỗi giây; hết Viêm Hình là hủy luôn chiêu lửa đang tung dở và mất các nhát xoay còn lại.
   - Yuki: lộn vòng ở S3 giữ kéo dài 1,6 giây; Suy Yếu do Băng Long không làm yếu chính mũi tên vừa bắn; đường băng trên sàn chỉ để ngắm.
@@ -289,7 +304,7 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - **Yêu cầu sau khi chơi thử (25/12/2026):** Diệp Thanh Phong là **con gái**. Florian có nội tại **Kiếm Vũ** (kiểu Fiora): mỗi 5 giây đòn thường lao tới địch, đáp đúng phía có ấn; phá ấn thì lao lại ngay, bớt 0,5 giây hồi mọi chiêu; vài giây tự lộ một ấn lẻ. Aria có **Nốt Âm**: 2 nốt, +1 mỗi điểm chiêu cuối, mỗi nốt hồi riêng 20 giây, dùng chiêu cơ bản thì làm mới ngay chiêu đó. Kazuki tích S1 và S2 ba lần.
 - **Nối chiêu:** chiêu vừa ra xong thì 0,05 giây sau bấm tiếp được (`daRa`, `LUAT.noiSau`), đánh gần thì vừa vung vừa bước tới. `liLuc: true` trong chiêu = đang gồng không bị ngắt (Chiến Thần Bất Tử của Valerius, Tiếng Thét).
 - **Địa hình** (người dùng xin thêm, số tự chọn ở `DH` trong `diahinh.js`): tường nứt chịu 3 chiêu, đập người vào thì sập ngay và đau gấp rưỡi. Tường thấp chắn chân, không chắn đạn, lướt thì nhảy qua. Thùng nổ cháy ngòi 0,45 giây rồi nổ bán kính 2,2, trúng cả người bắn, 14 giây mọc lại; máy chỉ bắn thùng khi địch đứng cạnh. Cổng dịch chuyển hồi 3,5 giây mỗi người, đạn cũng chui được. Ngọc phù từ giây 8, xoay vòng Cuồng Nộ +15% sát thương, Thần Tốc +25% tốc chạy, Hộ Thể. **Mê Cung Nguyệt Thạch** là sân tự thêm.
-- **Võ Đài:** hòa thì mỗi đội mất một nửa; Ấn giữ 2 giây, mở lại sau 12 giây; hoa mọc lại sau 15 giây; sân phóng to 30/22 lần. Bụi rậm: đứng trong bụi thì địch chỉ thấy khi vào cùng bụi, tới gần 2,2 đv, hoặc trong 1 giây sau khi bạn ra đòn hay trúng đòn.
+- **Võ Đài:** hòa thì mỗi đội mất một nửa; Ấn giữ 2 giây, mở lại sau 12 giây; hoa mọc lại sau 15 giây, vướng cột thì hai bông dời 2,4 đv về hai phía ngược nhau (trước 29/12/2026 cả hai cùng dời sang phải, phe bên phải được lợi ở Đền Sấm Sét và Miệng Hỏa Sơn); sân phóng to 30/22 lần. Bụi rậm: đứng trong bụi thì địch chỉ thấy khi vào cùng bụi, tới gần 2,2 đv, hoặc trong 1 giây sau khi bạn ra đòn hay trúng đòn.
 - **AI đội Võ Đài** (theo `AI_VO_DAI.md`), chỗ tự chọn hoặc làm khác:
   - Bạn ngã thì **chạy thẳng tới vòng và đứng ở mép phía địch**, không "kéo địch ra xa rồi mới cứu" như tài liệu: đo thấy kéo ra thì gần như không bao giờ cứu được (4/287).
   - Địch đứng trong vòng thì tiến độ cứu dừng, vòng hồn vẫn tàn dần với nửa tốc độ. Người cứu bị choáng thì tạm dừng, bị đẩy ra khỏi vòng thì tiến độ tụt 1,5 giây mỗi giây.
@@ -469,3 +484,10 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - Bẫy: tải hai ảnh liền nhau từ Gemini thì thứ tự tệp trong Downloads có thể đảo (avatar Pactum và Kestrel từng nằm nhầm chỗ nhau). Chép vào `Ảnh chung` xong phải mở ra nhìn.
 - Lỗi đã sửa: `chandung.py` chụp đè ảnh 3D lên lưới chọn tướng của mọi tướng đã có avatar vẽ; Arthur trùng tên chiêu `phanQuyetA` với Ariston (giờ là `phanQuyetKA`); nút "Đảo đen / trắng" trong Đấu Tập lật đi lật lại.
 - Chưa kiểm: điện thoại thật, Wi-Fi thật, Edge, Firefox, nghe tiếng bằng tai, sức mạnh ba tướng mới (`kc_an.py` chạy quá giờ nên bảng khống chế của họ đặt bằng cách đọc mã).
+
+### LAM_LAI, DOT_18 và sửa theo lời chê (29/12/2026): **81 tướng**
+- Xong: sân luân phiên mỗi hiệp; luật tàng hình mới; Florian, Zafir, Euclid, Khan, Livor, Pactum, Yamada, Antony sửa theo lời người dùng; sáu tướng của `LAM_LAI.md` (Roxie, Cassia, Elara, Boran, Valerius, Ryoma); ba tướng mới Số 7, Lucy, Grimm đủ luật, 12 nhánh, máy đánh, combo, mẫu 3D, hiệu ứng, mô tả, lời thoại, nút Đấu Tập, ảnh vẽ (81/81 tướng đủ ảnh).
+- Người dùng chê giữa chừng: Florian mất độ mượt lúc múa (đã trả lại, chỉ giữ phần tăng hồi Tứ Ấn); máy móc của Roxie "nhìn nhựa" (đã làm lại bằng `thep.js`); Số 7 chưa ra chất A Thất (đã thiết kế lại cả bộ chiêu).
+- Đã kiểm: 585 bài luật (`kt.py`), `tap.py`, `cham.py`, `ben.py`, `luat.py mang`, `mo.py`, `trung.py`, `tieng.py`, `tentrong.py`, `tuthe.py`, `thieumota.py`; chụp sảnh, màn VS, màn chuẩn bị ở máy tính và 844×390.
+- Lỗi tìm thấy lúc soát, đã sửa: Lazarus đấu Galo có thể hỏng trận khi bị hất vào tường mà không rõ ai hất (`dapTuong`); chiêu cuối Florian ép ở cấp 3 trong Đấu Tập ra số hỏng.
+- Hệ số cân bằng của các tướng vừa sửa đặt bằng cảm giác, chưa đo. Chưa kiểm: điện thoại thật, Wi-Fi thật, Edge, Firefox, nghe tiếng bằng tai.

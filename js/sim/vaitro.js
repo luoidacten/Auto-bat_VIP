@@ -12,7 +12,7 @@ export const VAI = {
 const XEP = {
   xaVL: 'kestrel elara zero percy raven jack chrono sniper minh', xaPT: 'mira vector seren aurelia helsa yuki',
   dauVL: 'yamada ryoma theron florian borg boran wukong kazuki clint harika hakari kurena batter classic khan', dauPT: 'luca death dracula galo gorm cassia livor', dauHH: 'aurelion arthur',
-  satVL: 'vesper koda tsukiyo kip rinne loiminh zafir', satPT: 'euclid cresia alice mirage dahlia phong', buff: 'olivia aria justus lyra victoria lan mochi', tank: 'valerius gideon ariston ratok regina augustus',
+  satVL: 'vesper koda tsukiyo kip rinne loiminh zafir so7 lucy', satPT: 'grimm euclid cresia alice mirage dahlia phong', buff: 'olivia aria justus lyra victoria lan mochi', tank: 'valerius gideon ariston ratok regina augustus',
   dps: 'pactum', don: 'antony bachdiep caelus joker rannata belphegor', ria: 'ignatius roxie tesla july aurum lazarus',
 };
 export const VAI_TUONG = Object.fromEntries(Object.entries(XEP).flatMap(([v, ds]) => ds.split(' ').map(id => [id, v])));

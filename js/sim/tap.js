@@ -57,7 +57,7 @@ export function bienHinh(tr, u, B) {
 /** Điều kiện riêng để chiêu của vài tướng bấm được: ép chiêu thì nạp sẵn */
 export const DIEU_KIEN = {
   ariston: (u, k) => { if (k === 's4') u.nho.duc = 100; }, luca: (u, k) => { if (k === 's4' && !u.vai) u.nho.nao = 100; }, aria: (u, k) => { if (k === 's4') u.nho.bai = 99; },
-  roxie: (u, k, tr) => { if (k !== 's4' || u.dang) return; u.nho.manh = 3; for (const v of tr.vat) if (v.loai === 'tzero' && v.u === u.ben && !v.het) v.het = 'tat'; }, kazuki: (u, k, tr) => { if (k === 's3') u.nho.nhip = ['A', 'A'].map(x => ({ k: x, het: tr.t + 3 })); },
+  roxie: (u, k) => { u.mana = Math.max(u.mana, 3); if (k === 's4' && u.dang === 'sieuCo') u.nho.veTinh = 1; }, kazuki: (u, k, tr) => { if (k === 's3') u.nho.nhip = ['A', 'A'].map(x => ({ k: x, het: tr.t + 3 })); },
 };
 /** Bắt u tung chiêu k ngay, nhắm vào địch: bỏ qua hồi chiêu, tài nguyên, cấp chiêu. Xa quá thì tự chạy lại gần rồi mới tung */
 export function epChieu(tr, u, k) { if (u.mau <= 0 || !u.gt.chieu[k]) return false; DIEU_KIEN[u.id]?.(u, k, tr); u.capC[k] = Math.max(1, u.capC[k] || 0); u.epC = { k, t: 0 }; return true; }

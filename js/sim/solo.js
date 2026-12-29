@@ -6,11 +6,13 @@ export const HIEP = [{ cap: 3, moi: 3 }, { cap: 6, moi: 6 }, { cap: 9, moi: 9 },
 export const VANG_HIEP = 3000, VANG_THUA = 400, LUOT_LENH = 4, CACH_LENH = 6, GIAY_CHUAN_BI = 30;
 
 export class Solo {
-  /** ben: [{id, phep, may}, …]; may: true nếu máy tự mua đồ */
-  constructor(ben, rnd = Math.random, san = null, vao = true) { this.rnd = rnd; this.san = san; this.hiep = 0; this.thang = [0, 0]; this.xong = null; this.ben = ben.map(b => ({ vang: 0, tui: [], moiMua: [], nhanh: {}, loi: 'canBang', lenh: ['tatTay', 'rutLui', 'rieng'], hoiPhep: 0, ...b })); if (vao) this.vaoChuanBi(null); }
+  /** ben: [{id, phep, may}, …]; may: true nếu máy tự mua đồ. san: một sân (đánh cả trận ở đó) hoặc danh sách sân (xepSan), mỗi hiệp sang sân kế tiếp */
+  constructor(ben, rnd = Math.random, san = null, vao = true) { this.rnd = rnd; this.sans = Array.isArray(san) ? san : san ? [san] : []; this.san = this.sans[0] || null; this.hiep = 0; this.thang = [0, 0]; this.xong = null; this.ben = ben.map(b => ({ vang: 0, tui: [], moiMua: [], nhanh: {}, loi: 'canBang', lenh: ['tatTay', 'rutLui', 'rieng'], hoiPhep: 0, ...b })); if (vao) this.vaoChuanBi(null); }
   get cap() { return HIEP[this.hiep].cap; }
   /** Vàng thêm từ nhánh (Joker) và từ trong trận (Aurum) */
   vangThem(b) { const v = Object.entries(b.nhanh).reduce((q, [c, k]) => q + (NHANH[b.id][c][k]?.vang || 0), 0) + (b.nhoTran?.vangThem || 0); if (b.nhoTran) b.nhoTran.vangThem = 0; return v; }
+  /** Sân của hiệp (hoặc vòng) thứ i, đếm từ 0 */
+  sanHiep(i) { return this.sans.length ? this.sans[i % this.sans.length] : null; }
   vaoChuanBi(thua) { this.ben.forEach((b, i) => { b.vang += VANG_HIEP + (i === thua ? VANG_THUA : 0) + this.vangThem(b); b.moiMua = []; if (b.may) this.mayChuanBi(b); }); }
   gia(b, id) { const g = this.giaMua(b, id); return b.moiMua.includes(id) ? g : Math.round(g * 0.7); }                                   // giá bán lại
   giaMua(b, id) { return Math.round(MON[id].gia * (b.loiNC?.includes('nhaGiaKim') ? 0.8 : 1)); }                                     // Lõi Nhà Giả Kim: rẻ hơn 20%
@@ -37,7 +39,7 @@ export class Solo {
     const w = tran.xong.thang; tran.tuong.slice(0, 2).forEach((u, i) => { this.ben[i].hoiPhep = Math.max(0, u.hoi.phep - 30); });
     if (w === null) { this.ben.forEach(b => { b.moiMua = []; }); return false; }                                             // hòa: đánh lại, không cộng vàng
     this.ben.forEach(b => this.lonThem(b)); this.thang[w]++; if (this.thang[w] >= 3) { this.xong = { thang: w }; return true; }
-    this.hiep = Math.min(HIEP.length - 1, this.hiep + 1); this.vaoChuanBi(1 - w); return false;
+    this.hiep = Math.min(HIEP.length - 1, this.hiep + 1); this.san = this.sanHiep(this.hiep); this.vaoChuanBi(1 - w); return false;
   }
 }
 /** Ra một mệnh lệnh cho tướng u trong trận. Trả về false nếu hết lượt hoặc chưa đủ 6 giây. */

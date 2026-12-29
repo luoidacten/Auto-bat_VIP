@@ -77,6 +77,8 @@ export default {
     },
     ryVoAnh(e, u, d, C) { C.toi(1.4); C.keu('gio'); C.he.bui(u.x, u.z, 8, { co: 0.7, mau: MUC, y: 0.6 }); hoaBay(C, u.x, 1, u.z, 14, HOA, { toa: 3 }); },
     ryNhat(e, u, d, C) { const g = e.n * 1.26 + 0.4; C.keu('chemManh'); net(C.he, d.x - Math.sin(g) * 2.6, d.z - Math.cos(g) * 2.6, g, 5.2, 0.55, 0.7 + e.n * 0.14); C.khung(0.03); },
+    /** Kiếm Khí trúng: dải mực đỏ bay ngược về người Ryoma */
+    ryHut(e, u, d, C) { const b = C.tran.tuong[e.d], T = C.tran, x0 = b.x, z0 = b.z; C.keu('hoi'); for (let i = 0; i < 7; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.1, 7, 5), sang(i % 3 ? H : MUC)), l = kh(-0.7, 0.7); m.geometry.userData.rieng = true; C.he.them(m, 0.4, p => { m.visible = C.tran === T; m.position.set(x0 + (u.x - x0) * p + l * Math.sin(p * 3.14), 1.05 + 0.35 * Math.sin(p * 3.14), z0 + (u.z - z0) * p - l * Math.sin(p * 3.14)); m.scale.set(1.2 - p * 0.8, 1.2 - p * 0.8, 1.2 - p * 0.8); }, i * 0.025); } },
     ryKet(e, u, d, C) { C.toi(0.3); C.khung(0.16); C.cham(0.4); C.rung(10, 0.35); C.rungMay(45); C.keu('traKiem'); C.keu('trungThan'); C.he.no(d.x, 1, d.z, H, 2.6); for (let i = 0; i < 5; i++) { const g = i * 1.26 + 0.4; C.he.vet(d.x - Math.sin(g) * 3, d.z - Math.cos(g) * 3, g, 6, 0.8, H, { y: 0.8 + i * 0.12, song: 0.4 }); } C.he.vong(d.x, d.z, 3, H, { song: 0.45 }); hoaBay(C, d.x, 1.2, d.z, 26, HOA, { toa: 4, len: 5, song: 1.4 }); chuSan(C.he, 'VÔ ẢNH', d.x, d.z + 1.1, 3.6, '#ff5a7a', 1); },
   },
   thang(he, { a, b, x, z, qua }) { if (qua(1.15)) he.vong(x, z, 1.4, H, { song: 0.5 }); if (b > 0.8 && b < 6 && Math.floor(a / 0.14) !== Math.floor(b / 0.14)) he.vun(x + kh(-1.6, 1.6), 2.6, z + kh(-1, 1), 1, HOA, { toa: 0.8, len: 0.4, co: 0.09, song: 1.6, dep: 0.25 }); },

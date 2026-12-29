@@ -1,4 +1,5 @@
 // LIVOR (Leviathan), Đại Tội Đố Kỵ. Luật theo DOT_16.md mục 3.
+// 29/12/2026: người dùng thấy quá mạnh nên máu chảy nhanh hơn một chút (1,5 → 2%, rắn 2,5 → 3,2%), sát thương hạ ở canbang.js.
 // Người dùng chê quá yếu (28/12/2026): Khế Ước chảy chậm còn một nửa, acid, Của Ta, Trườn và Ăn Mòn mạnh hơn.
 // Máu luôn chảy, chỉ gây sát thương mới sống. Ăn Mòn làm tan giáp, S2 cướp đúng thứ địch hơn mình, S4 hiện nguyên hình rắn quái.
 import { DT } from '../data.js';
@@ -6,7 +7,7 @@ import { goc, kc, lechGoc, xoayToi } from '../toan.js';
 import { hetDa, bac, canPha, truot } from '../chieuchung.js';
 import { nghiChung, huongThoat, dangRaChieu } from '../maychung.js';
 /** Khế Ước Ác Quỷ: phần máu tối đa mất mỗi giây, lúc là người và lúc là Leviathan */
-export const CHAY = [0.015, 0.025];
+export const CHAY = [0.02, 0.032];
 export const RAN = 'leviathan', laRan = u => u.dang === RAN;
 const tangMax = u => laRan(u) ? 10 : 6, tangGiay = u => u.n.anToiXuong ? 6 : 4;
 export const tangMon = (tr, d) => d.nho.lvMon?.het > tr.t ? d.nho.lvMon.n : 0;

@@ -1,9 +1,9 @@
-// BORAN, chiến binh băng cổ. Luật theo DOT_3.md mục 1.
+// BORAN, chiến binh băng cổ. Luật theo LAM_LAI.md mục 4 (bản cũ ở DOT_3.md).
 import { DT } from '../data.js';
 import { goc, kc, xoayToi } from '../toan.js';
 import { hetDa, vung, bac, quat, noTron, nhieuNhat, bayToi, baoVung, vungCham, phongToi, diemNgam } from '../chieuchung.js';
 import { nghiChung } from '../maychung.js';
-const no = (u, v) => { u.mana = Math.min(u.manaMax, u.mana + v); u.nho.chemLuc = -1; };
+const no = (u, v) => { if (u.nho.hoa) return; u.mana = Math.min(u.manaMax, u.mana + v); u.nho.chemLuc = -1; };
 const NO = u => u.n.dangTrao ? 14 : 8, thu = (u, tr) => u.nho.thu > tr.t;
 export default {
   id: 'boran',
@@ -15,7 +15,7 @@ export default {
       s1: { kieu: 'riuPhao', ten: 'Song Rìu Phi Phao', phim: 'Q', ne: true, hoi: bac(12, 9), mana: 0, tung: 0.2, nhip: 0.24, dai: 8, rong: 0.3, tocDan: 17, st: bac(45, 125), smvl: 0.4, cham: 0.35, choang: 0.7, lai: 2.5, thu: 0.16 },
       s2: { kieu: 'cuongPhongB', ten: 'Cuồng Phong', phim: 'E', hoi: bac(11, 8), mana: 0, tung: 0.12, so: 6, nhip: 0.32, vungR: 2.5, di: 0.85, st: bac(20, 48), smvl: 0.18, thu: 0.16 },
       s3: { kieu: 'tuyetLo', ten: 'Tuyết Lở', phim: 'F', luotDi: true, hoi: bac(14, 10), mana: 0, tung: 0.5, xa: 6, vungXa: 2.5, st: bac(80, 220), smvl: 0.6, tungLen: 0.6, cham: 0.3, thu: 0.25 },
-      s4: { kieu: 'bangMa', ten: 'Băng Ma', phim: 'R', hoi: [90, 75, 60], mana: 50, tung: 0.5, giay: 9, vungXa: 3.5, st: [200, 300, 400], smvl: 0.8, xuyen: [0.25, 0.35, 0.45], mauThem: [300, 550, 800], phanMau: 0.03, thu: 0.12, tuThan: true, liLuc: true },
+      s4: { kieu: 'bangMa', ten: 'Băng Ma', phim: 'R', hoi: [90, 75, 60], mana: 50, tung: 0.5, giay: 12, vungXa: 3.5, mien: [0.3, 0.4, 0.5], nhanh: [0.2, 0.25, 0.3], lanh: 0.3, st: [200, 300, 400], smvl: 0.8, xuyen: [0.25, 0.35, 0.45], mauThem: [300, 550, 800], phanMau: 0.03, thu: 0.12, tuThan: true, liLuc: true },
     },
   },
   dau(u) { Object.assign(u.nho, { td0: u.cs.tocDanh, chemLuc: 0, thu: 0, nong: false }); },
@@ -23,6 +23,7 @@ export default {
     buoc(tr, u) {
       const n = u.nho, d = tr.dich(u); if (n.chemLuc < 0) n.chemLuc = tr.t; if (tr.t - n.chemLuc > 5) u.mana = Math.max(0, u.mana - 14 * DT);
       const b = Math.floor(u.mana / 10); u.cs.tocDanh = Math.min(2.5, n.td0 * (1 + 0.025 * b)); if (b) u.nhanh.push({ m: 0.01 * b, t: 0.01 });
+      u.giamKC = u.mana >= 100 && !n.hoa ? 0.7 : 0; if (thu(u, tr)) { const c = u.gt.chieu.s4; u.cham.length = 0; u.nhanh.push({ m: c.nhanh[u.capC.s4 - 1], t: 0.01 }); u.hoi.s4 = tr.hoiCua(u, 's4'); for (const e of tr.dichs(u)) if (e.mau > 0 && kc(u, e) < c.vungXa + e.r && !tr.mien(e)) e.cham.push({ m: c.lanh, t: 0.06 }); }
       if (u.n.sanMoi && d.mau < 0.5 * d.mauMax && (u.vx || u.vz) && u.vx * (d.x - u.x) + u.vz * (d.z - u.z) > 0) u.nhanh.push({ m: 0.15, t: 0.01 });
       if (n.hoa && !thu(u, tr)) { hetHoa(tr, u); tr.bao('boHet', { u: u.ben }); }
     },
@@ -34,7 +35,10 @@ export default {
       }
       if (u.nho.nong) { tr.satThuong(u, d, ca * 0.1, 'chuan', { chieu: 'mon' }); tr.hoiMau(u, ca * (u.n.khatMau ? 0.2 : 0.1), true); } no(u, NO(u)); },
     trungChieu(tr, u, d, k) { no(u, k === 's2' ? 3 : NO(u)); },
-    biTrung(tr, u, tu, ca, chieu) { if (tu && !['dot', 'mon', 'lua'].includes(chieu)) u.mana = Math.min(u.manaMax, u.mana + 4); },
+    giam: (tr, u) => thu(u, tr) ? 1 - u.gt.chieu.s4.mien[u.capC.s4 - 1] : 1,
+    /** Băng Ma hút trọn sát thương gây ra; quét trúng nhiều người thì từ người thứ hai còn 30% */
+    daGay(tr, u, d, ca, chieu) { if (!thu(u, tr) || ca <= 0 || chieu === 'dot') return; const n = u.nho, H = n.hutB?.t === tr.t ? n.hutB : n.hutB = { t: tr.t, dau: d.ben }; tr.hoiMau(u, ca * (H.dau === d.ben ? 1 : 0.3), true); if (tr.t > (n.hutBao || 0)) { n.hutBao = tr.t + 0.25; tr.bao('boHut', { u: u.ben, d: d.ben }); } },
+    biTrung(tr, u, tu, ca, chieu) { if (tu && !u.nho.hoa && !['dot', 'mon', 'lua'].includes(chieu)) u.mana = Math.min(u.manaMax, u.mana + 4); },
     chet(tr, u) { const n = u.nho; if (!u.n.coMa || !thu(u, tr) || n.daMa) return false; n.daMa = true; u.khoaMau = 2.5; tr.bao('boBatTu', { u: u.ben }); return true; },
   },
   kieu: {
@@ -67,16 +71,18 @@ export default {
   },
   lenh: { ten: 'Hóa thú!', hinh: '❄️', chieu: 's4', mota: 'Hóa Băng Ma khi đủ 50 Nộ' },
   may: { loi: ['laoVao', 'canBang'], phep: ['thieuDot', 'laChan'], nhanh: { 3: [1, 0], 6: [2, 0], 9: [1, 0], 12: [0, 1] } },
+  /** Đối thủ gặp Băng Ma: ai đánh xa hoặc yếu máu thì chạy cho hết 12 giây, đừng đứng đổi đòn */
+  gap(tran, u, d, m, y, di) { if (!thu(d, tran) || (u.gay && u.gay.ten !== 'danh') || m.loi === 'laoVao') return; if (u.gt.danh.xa || u.mau < 0.7 * u.mauMax) Object.assign(y, di(tran, u, d, m, { cuLy: u.gt.danh.xa ? 6.4 : 5, vong: m.vong })); },
   nghi: nghiChung({
     cuLy: o => o.u.mana < 100 || o.mauU > 0.25 ? 1.3 : 1.6, neKhien: 3.4,
     chon(o) {
       const { u, d, mep, k, co, tran } = o;
       if (o.lai('s1') && k > 1.9 && (o.mauU > 0.2 || o.mauD < 0.25)) return 's1';
-      if (co('s4') && k < 4.5 && !o.rinh && (o.mauD > 0.3 || o.mauU < 0.4) && (mep < 2.4 || o.mauU < 0.5)) return 's4';
+      if (co('s4') && k < 4.5 && !o.rinh && (o.mauD > 0.3 || o.mauU < 0.4) && (mep < 2.6 || o.mauU < 0.5 || (d.gay && d.gay.ten !== 'danh' && k < 4))) return 's4';
       if (co('s2') && mep < u.gt.chieu.s2.vungR - 0.5 && !(u.hoi.danh < 0.1 && u.mana < 30)) return 's2';
       if (co('s1') && o.nhin && k < 7.4 && !o.truocKhien && (mep > 1.4 || o.ketD || u.hoi.danh > 0.35)) return 's1';
       if (co('s3') && k < 6.6 && (o.ketD || o.chamD || (mep > 1.8 && !o.sat) || (mep < 1.6 && u.hoi.danh > 0.4) || o.chet('s3'))) { o.y.xa = k + (o.ketD ? 0 : 0.35); return 's3'; } return null;
     },
   }),
 };
-function hetHoa(tr, u) { const n = u.nho; n.hoa = false; u.cs.xuyenGiap -= n.xg; u.mauMax -= n.mt; u.mau = Math.min(u.mau, u.mauMax); u.cs.tam -= 0.5; }
+function hetHoa(tr, u) { const n = u.nho; n.hoa = false; u.mana = 0; u.hoi.s4 = tr.hoiCua(u, 's4'); u.cs.xuyenGiap -= n.xg; u.mauMax -= n.mt; u.mau = Math.max(1, Math.min(u.mau, u.mauMax)); u.cs.tam -= 0.5; }

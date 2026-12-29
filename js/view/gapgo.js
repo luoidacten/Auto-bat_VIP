@@ -14,6 +14,8 @@ const CHAO = [
   ['arthur', 'aurelion', 'Vua thì cúi xuống được, ngươi thì không.', 'Cúi xuống? Để ta giúp ngươi quen với việc đó.'], ['arthur', 'cresia', 'Điệu múa đó... ta xem trộm từ bé.', 'Vậy hôm nay xem cho hết đi, bệ hạ.'],
   ['belphegor', 'livor', 'Ngươi ghen với ta? ...Vì cái ghế à?', 'Ngủ được như ngươi... ta thèm.'], ['belphegor', 'pactum', 'Bán ta năm phút yên tĩnh.', 'Năm phút? Giá đó ngươi trả không nổi đâu.'], ['belphegor', 'gorm', 'Đừng ăn cái ghế.', 'Nhưng... nó thơm.'],
   ['cresia', 'euclid', 'Ngôi đền của ngươi có chỗ để múa không?'],
+  ['so7', 'vesper', 'Mình quen nhau à?', 'Số 7. Ngươi quên thật, hay giả vờ?'], ['grimm', 'so7', 'Số 7. Ngươi từng khá hơn thế này.', 'Tiệm ta không tiếp ngươi.'], ['grimm', 'vesper', 'Kẻ bỏ hội. Ta tìm ngươi lâu rồi.', 'Vậy thì ngươi tìm thấy rồi đấy.'], ['grimm', 'dracula', 'Áo đẹp. Của ta sống đấy.', 'Áo của ta thì không cần cho ăn.'],
+  ['lucy', 'elara', 'Mẹ đừng nương tay nhé.', 'Mẹ chưa từng định thế, Lucy.'], ['lucy', 'percy', 'Nỏ tốt lắm. Để con cho cha xem nó bắn thế nào.', 'Nhớ khóa chốt sau khi lên dây đấy.'], ['lucy', 'aria', 'Oktava, trông em ta cẩn thận.'], ['lucy', 'sniper', 'Ngươi nấp dở lắm.'],
 ];
 export class GapGo {
   constructor() { this.dung(null); }

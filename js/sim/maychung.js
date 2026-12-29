@@ -1,6 +1,6 @@
 // MÁY ĐÁNH DÙNG CHUNG: lo phần né, chạy, giữ khoảng cách; mỗi tướng chỉ khai cách chọn chiêu.
 // K = { cuLy(o), chon(o) → tên chiêu, vong: có thả diều không, tha(o): thả chiêu đang tích, giu(o, k): chiêu có hai kiểu thì lần này có giữ không, toi(o): điểm muốn đứng, khongDanh(o), giuXa(o): chiêu dùng khi địch bất tử }
-import { goc, kc, lechGoc, diem } from './toan.js';
+import { goc, kc, lechGoc, diem, tiMau } from './toan.js';
 import { COMBO } from './combo.js';
 import { coDonKe } from './vaitro.js';
 import { chonHuong, neBatTu, duongBan, ho, uoc, xaTuong, thoatChe, kcBai } from './ai.js';
@@ -9,7 +9,7 @@ export { xaTuong, thoatChe, uoc, ho, kcBai };
 export function boiCanh(tran, u, d, thay, m) {
   const k = kc(u, d), h = goc(u, d), ban = duongBan(thay, m), khien = thay && !m.bo && (['gio', 'huc'].includes(thay.pha) || thay.c?.theThu);
   const ra = tran.daRa(u);                                                          // đòn đã ra rồi thì chiêu kế nối liền tay
-  return { tran, u, d, thay, m, k, h, mep: k - d.r, mauU: u.mau / u.mauMax, mauD: d.mau / d.mauMax, ban, khien, truocKhien: khien && Math.abs(lechGoc(h + Math.PI, d.g)) < 1.3,
+  return { tran, u, d, thay, m, k, h, mep: k - d.r, mauU: tiMau(u), mauD: tiMau(d), ban, khien, truocKhien: khien && Math.abs(lechGoc(h + Math.PI, d.g)) < 1.3,
     co: t => ra && !(u.vai && t === 'p') && tran.dungDuoc(u, t), lai: t => ra && !!u.lai[t] && !u.cam, nhin: !tran.biChan(u, d, 0.25), sat: !d.gt.danh.xa, ketD: d.choang > 0.25 || d.troi > 0.25 || !!d.bay, chamD: d.cham.length > 0,
     batTu: d.khoaMau > 0.2, lao: m.loi === 'laoVao', get lui() { return xaTuong(tran, u, h + Math.PI, 4); }, get tuongD() { return xaTuong(tran, d, h, 3.5); }, get so() { return tran.rnd(); },
     chet: (t, he = 1) => uoc(tran, u, d, t) * he > d.mau - (tran.nao?.[u.phe]?.gop(u, d) || 0), hoiD: t => (m.hoi[t] || 0) - tran.t };

@@ -36,6 +36,7 @@ export const locVaiTro = (ds, chon, nut) => Object.entries(TEN_NHOM).map(([k, t]
 /** Bỏ dấu để gõ "loi minh" cũng ra Lôi Minh */
 export const boDau = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 
+/** Chọn một sân là chọn sân mở màn; các hiệp sau tự sang sân khác (xepSan) */
 const loaiSan = s => s.id === 'ngai_vo_than' ? 'Nửa tường nửa vực' : s.vuc ? 'Có vực, dễ rớt' : 'Có tường chắn';
-export const theSan = chon => `<button value="ngau" data-ten="Ngẫu nhiên" aria-pressed="${chon === 'ngau'}" class="ngaus"><i></i><b>Ngẫu nhiên</b><small>Mỗi trận một sân</small></button>` + Object.values(SAN).map(s => `<button value="${s.id}" data-ten="${s.ten}" aria-pressed="${chon === s.id}" class="${s.voDai ? 'chivd' : ''}" ${s.voDai ? 'hidden' : ''}><i style="background-image:url(anh/san/${s.id}.webp)"></i><b>${s.ten}</b><small>${loaiSan(s)}</small></button>`).join('');
+export const theSan = chon => `<button value="ngau" data-ten="Ngẫu nhiên" aria-pressed="${chon === 'ngau'}" class="ngaus"><i></i><b>Ngẫu nhiên</b><small>Mỗi hiệp một sân</small></button>` + Object.values(SAN).map(s => `<button value="${s.id}" data-ten="${s.ten}" aria-pressed="${chon === s.id}" class="${s.voDai ? 'chivd' : ''}" ${s.voDai ? 'hidden' : ''}><i style="background-image:url(anh/san/${s.id}.webp)"></i><b>${s.ten}</b><small>${loaiSan(s)}</small></button>`).join('');
 export const theCam = chon => `<button value="" data-ten="Không" aria-pressed="${!chon}">Không cấm</button>` + Object.values(SAN).map(s => `<button value="${s.id}" data-ten="${s.ten}" aria-pressed="${chon === s.id}" class="${s.voDai ? 'chivd' : ''}" ${s.voDai ? 'hidden' : ''}>${s.ten}</button>`).join('');

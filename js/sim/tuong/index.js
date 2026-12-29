@@ -80,6 +80,9 @@ import arthur from './arthur.js';
 import belphegor from './belphegor.js';
 import aurelion from './aurelion.js';
 import cassia from './cassia.js';
+import so7 from './so7.js';
+import lucy from './lucy.js';
+import grimm from './grimm.js';
 export const MA = {};
 export function khai(...ds) { for (const t of ds) { TUONG[t.id] = t.so; NHANH[t.id] = t.nhanh; LENH_RIENG[t.id] = t.lenh; DO_MAY[t.id] = t.may; MA[t.id] = t; } }
 khai(ryoma, vesper, ignatius, roxie);
@@ -97,4 +100,5 @@ khai(aurelion, cassia);                                                         
 khai(antony, augustus, livor, yamada, pactum, euclid, cresia, kestrel, zafir);                                                                            // DOT_16
 khai(khan, lan, yuki, minh);                                                                // DOT_12
 khai(lazarus, arthur, belphegor);                                                      // DOT_17
+khai(so7, lucy, grimm);                                                                             // DOT_18
 for (const id in TUONG) { TUONG[id].can = CAN[id] || null; TUONG[id].vai = VAI[VAI_TUONG[id]].ten; }

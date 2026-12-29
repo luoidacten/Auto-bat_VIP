@@ -1,4 +1,4 @@
-// RYOMA, kiếm khách liên hoàn. Luật theo 6_TUONG_MAU.md mục 2.
+// RYOMA, kiếm khách liên hoàn. Luật theo LAM_LAI.md mục 6 (bản cũ ở 6_TUONG_MAU.md).
 import { goc, kc, lechGoc } from '../toan.js';
 import { hetDa, vung, quat, luotQua, hien } from '../chieuchung.js';
 import { nghiChung } from '../maychung.js';
@@ -39,6 +39,8 @@ const RYOMA = {
       if (n.truoc && tr.t - n.truocLuc < 2) { n.cho = { cap: [n.truoc, k].sort().join(''), k }; n.truoc = null; } else { n.truoc = k; n.truocLuc = tr.t; }
     },
     buoc(tr, u) { const c = u.nho.cho; if (!c || (u.gay && u.gay.pha !== 'thu')) return; u.nho.cho = null; if (!u.choang && !u.bay) noCombo(tr, u, c.cap, c.k); },
+    /** Hút máu sẵn có 8% +0,4% mỗi cấp; riêng Kiếm Khí hồi trọn sát thương, không cộng thêm */
+    daGay(tr, u, d, ca, chieu) { if (ca <= 0 || chieu === 'dot') return; const kk = chieu === 'p'; tr.hoiMau(u, ca * (kk ? 1 : 0.08 + 0.004 * u.cap), !kk); if (kk) tr.bao('ryHut', { u: u.ben, d: d.ben }); },
     danh(tr, u, d, o) { if (u.nho.ke) { o.st *= u.nho.ke; u.nho.ke = 0; } },
   },
   kieu: {
@@ -79,7 +81,7 @@ const RYOMA = {
       const { u, mep, k, co, tran, m } = o, n = u.nho, L = u.luot, noi = n.truoc && tran.t - n.truocLuc < 1.85, du = L.s1.n + L.s2.n + L.s3.n;
       if (o.lai('s3') && ((o.mauU < 0.35 && k < 2.5) || (mep < 1.6 && !co('s1') && !co('s2')))) return 's3';
       if (co('s4') && k < 4.8 && !o.rinh && (o.mauD < 0.5 || o.ketD || (o.mauU < 0.4 && k < 3) || o.chet('s4', 1.4))) return 's4';
-      if (co('p') && o.nhin && k < 6.6 && (tran.dan.some(p => (p.u - u.ben) % 2 && p.loai !== 'thuong' && kc(p, u) < 5) || k > 2.6 || n.kk === 3 || u.hoi.danh > 0.3)) return 'p';
+      if (co('p') && o.nhin && k < 6.6 && (tran.dan.some(p => (p.u - u.ben) % 2 && p.loai !== 'thuong' && kc(p, u) < 5) || n.kk === 3 || (o.mauU < 0.6 && (o.mauU > 0.35 || n.kk > 1 || k < 3.5)) || (o.mauU > 0.35 && (k > 2.6 || u.hoi.danh > 0.3)))) return 'p';
       if (!o.nhin) return null; const mo = noi || du >= 3 || o.mauD < 0.4 || o.lao;                // mở đầu khi đủ chiêu nối thành cặp
       if (co('s2') && mep < u.gt.chieu.s2.dai - 0.35 && (noi || mo) && (mep > 1.4 || o.tuongD < 1.4 || !co('s1'))) return 's2';
       if (co('s1') && mep < u.gt.chieu.s1.tam - 0.25 && (mo || u.hoi.danh > 0.35)) return 's1';

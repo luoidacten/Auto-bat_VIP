@@ -50,5 +50,8 @@ export const COMBO = {
   dracula: [{ ds: ['s1', 'danh', 's2', 'danh'], khi: o => o.mep < 3.4 && o.mauU > 0.15 }],
   loiminh: [{ ds: ['s3', 's2', 'danh', ['s1', o => { o.m.loNem = true; return o.h; }], 'p'], khi: o => o.u.nho.than >= 3 && o.k < 6 && o.k > 1.2 && !o.rinh }],
   batter: [{ ds: ['s2', 's2', 'danh'], khi: o => o.mep > 1.8 && o.mep < 6 }],
+  so7: [{ ds: ['s1', 'danh', 's3', 'danh', 'p'], khi: o => o.u.nho.the === 'dao' && o.k < 4.6 && o.k > 1.4 }, { ds: ['s2', 'danh', 'danh', 'p', 'danh'], khi: o => o.u.nho.the === 'dao' && o.mep < 3.4 && o.mauU > 0.35 }],
+  grimm: [{ ds: ['s2', 'danh', 's4', 'danh'], khi: o => o.mep < 2 && o.mauD < 0.45 }, { ds: ['s1', 's2', 'danh'], khi: o => o.mep < 2.2 && !(o.u.tang > 0) }],
+  lucy: [{ ds: ['p', 'danh', 's1', 'danh'], khi: o => o.u.tang > 0 && o.mep < 2.2 && o.mauU > 0.35 }],
   classic: [{ ds: ['s2', 'danh', 's1', 'danh'], khi: o => o.mep > 1.2 && o.mep < 4 }, { ds: ['s1', 'danh', 'danh'], khi: o => o.mep < 2 }],
 };

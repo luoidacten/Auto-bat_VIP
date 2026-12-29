@@ -141,7 +141,8 @@ export function theCam(dung, { p, kiem, khuyu = -0.5, t, kiem2, khuyu2 = 0.5 }, 
 function gocLech(k) { qC.copy(k.than.quaternion); for (const j of ['hong', 'nguc', 'vp', 'kp', 'tp']) qC.multiply(k[j].quaternion); vZ.set(0, 0, 1).applyQuaternion(qC); return Math.acos(Math.max(-1, Math.min(1, vZ.z))); }
 export class HoatHinh {
   constructor(khung, bo) { this.k = khung.k; this.bo = bo; this.nay = {}; this.pha = 0; this.di = 0; this.giat = 0; this.kick = 0; this.dauX = 0; this.dauY = 0; this.nay.ik = [0, 0, 0]; this.nay.kiem = [0, 0, 0]; this.nay.kiem2 = [0, 0, 0]; for (const j of KHOP) { this.nay[j] = [0, 0, 0]; this.nay[j + '.p'] = [0, 0, 0]; } this.ap(bo.dung, 1); }
-  ap(tt, a) { for (const k in this.nay) { const n = this.nay[k], K = k === 'kiem' || k === 'kiem2', d = K ? (tt[k]?.[2] ? tt[k] : [n[0], n[1], 0]) : tt[k] || [0, 0, 0]; if (K && n[2] < 0.05) { n[0] = d[0]; n[1] = d[1]; } for (let i = 0; i < 3; i++) n[i] += (d[i] - n[i]) * a; } }
+  ap(tt, a) { const q = this.nay.than, e = (tt.than?.[0] || 0) - q[0]; if (Math.abs(e) > 300) q[0] += Math.sign(e) * 360;      // vừa lộn trọn một vòng thì khỏi lộn ngược lại
+    for (const k in this.nay) { const n = this.nay[k], K = k === 'kiem' || k === 'kiem2', d = K ? (tt[k]?.[2] ? tt[k] : [n[0], n[1], 0]) : tt[k] || [0, 0, 0]; if (K && n[2] < 0.05) { n[0] = d[0]; n[1] = d[1]; } for (let i = 0; i < 3; i++) n[i] += (d[i] - n[i]) * a; } }
   /** dich: tư thế đích; nhanh: tốc độ bám; di: {vt, vn} vận tốc theo hướng mặt; giuChan: tư thế tự lo phần chân */
   capNhat(dt, dich, { nhanh = 16, vt = 0, vn = 0, giuChan = false, t = 0, ngoi = 0, ngam = 0 } = {}) {
     const v = Math.hypot(vt, vn); this.di += ((v > 0.3 ? 1 : 0) - this.di) * (1 - Math.exp(-12 * dt));

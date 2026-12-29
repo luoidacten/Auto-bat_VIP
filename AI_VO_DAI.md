@@ -1,6 +1,7 @@
 # AI VÕ ĐÀI — HAI NGƯỜI ĐÁNH NHƯ MỘT ĐỘI
 
 > Tài liệu ý tưởng, **không có code**. Đọc sau `AI_CHIEN_DAU.md`: mọi luật cá nhân ở đó vẫn đúng, file này thêm phần **phối hợp**.
+> Phối hợp trong sương mù *(chung mắt, bắt lẻ, mồi và rình, chặn đầu)*: `AI_SUONG_MU.md` mục 8. Địch khuất thì dùng số máu nhớ từ lần thấy cuối.
 > Dùng cho Võ Đài 2v2 (`THIET_KE_TONG.md` mục 9). Mọi con số là khởi điểm, chưa đấu thử.
 > **Nguồn ý tưởng:** nguyên tắc giao tranh quen thuộc của game MOBA (bảo kê, mở giao tranh, dồn mục tiêu, nối khống chế, dụ hồi sinh), điều chỉnh cho sân có tường, vực và chỉ có 2 người mỗi bên.
 
@@ -33,11 +34,11 @@ Chèn thêm hai tầng vào bảng ở mục 1 của `AI_CHIEN_DAU.md`:
 
 | Tầng | |
 |---|---|
-| 1. Sống còn | Như cũ |
-| *Mệnh lệnh của người chơi* | Như cũ |
-| 2. Luật cấm | Như cũ |
+| 1. Sống còn | Giống Solo |
+| *Mệnh lệnh của người chơi* | Giống Solo |
+| 2. Luật cấm | Giống Solo |
 | **2b. Cứu đồng đội** | Có kêu cứu mức 2–3 và tôi cứu được không? |
-| 3. Kết liễu | Như cũ, nhưng xem đã có ai đặt chỗ chưa |
+| 3. Kết liễu | Giống Solo, nhưng xem đã có ai đặt chỗ chưa |
 | **3b. Việc của đội** | Thế và chiến thuật đang chọn bảo tôi làm gì? |
 | 4–6 | Cơ hội, chuỗi chiêu, cự ly |
 
@@ -121,7 +122,8 @@ Mỗi 0.5s chấm điểm từng địch, ai cao hơn là mục tiêu.
 | Mỗi 10% máu đã mất | +3 |
 | Đang có khiên lớn hoặc giảm sát thương | −20 |
 | Đang bất tử, hóa vàng, hóa kén, trong bụng Gorm | **loại** |
-| Muốn tới phải đi xuyên qua người kia | −15 |
+| Là kẻ gần nhất mà đánh được an toàn | +20 |
+| Muốn tới phải đi xuyên qua người kia | −25 |
 
 - Mục tiêu mới phải **hơn 15 điểm** mới đổi, để hai người không đổi qua đổi lại.
 - Xạ thủ không cố với tới người phía sau: **bắn kẻ gần nhất an toàn** vẫn tốt hơn là đi vào giữa địch.
@@ -143,7 +145,7 @@ Mỗi 0.5s chấm điểm từng địch, ai cao hơn là mục tiêu.
 2. **Che đường đạn:** tướng có khiên trước mặt hoặc tường đứng vào giữa.
 3. **Khiên, giảm sát thương:** bấm **trước** khi đòn lớn chạm.
 4. **Hồi máu:** chỉ khi địch chưa đủ sát thương giết xuyên qua lượng hồi.
-5. **Kéo bạn đi:** Olivia S1, hoặc làm chậm kẻ đuổi.
+5. **Kéo bạn đi:** Olivia S1, Tù Và Dẫn Lối, hoặc làm chậm kẻ đuổi.
 6. **Phản công:** đánh người gây sát thương của địch để nó phải quay về.
 
 **Phép và trang bị dành cho bạn:** Kiệt Sức lên kẻ đang xả vào bạn · Lời Nguyện, Thành Lũy khi cả hai trong 5 đv · Sóng Xung Lực đẩy kẻ bám · Găng Từ Trường kéo kẻ đang đuổi bạn về phía mình.
@@ -206,6 +208,7 @@ Mỗi 0.5s chấm điểm từng địch, ai cao hơn là mục tiêu.
 | **Giữ rồi nổ** | Olivia S1 trói, Theron S2 ghim tường | Raven Bắn Tỉa, Dr. Caelus, Bạch Diệp |
 | **Kéo rồi chém** | Percy S2 móc rồi **đạp về phía bạn**, Gorm S3 phun về phía bạn | Harika S1, Clint, Kurena |
 | **Gom rồi đẩy** | Regina S3 khiêu khích trong 3 đv | July S4, Rannata S4, Batter S4 |
+| **Tăng lực rồi xả** | Lan T T S lên bạn, hoặc S S T cạnh bạn | Bạn tung chuỗi chính trong 4s có Trợ Lực |
 | **Giảm giáp rồi bắn** | Raven Oca Chiến Đấu, Helsa S2, Gorm S1 | Mọi Xạ Thủ và Sát Thủ |
 | **Chắn rồi rỉa** | Sniper S2 dựng tường, Kurena S3 rào xích | Ignatius, Tesla, Aurum |
 | **Khóa miệng rồi vào** | Dahlia đủ 5 tầng độc | Vesper, Koda, Rinne |
