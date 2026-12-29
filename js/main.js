@@ -160,7 +160,7 @@ addEventListener('pointerdown', e => { moAm(); if (e.pointerType === 'touch') ba
 addEventListener('pointerup', e => { moAm(); if (e.button === 0) chuot.trai = false; if (e.button === 2 && giuPhim === 'chuot2') giuPhim = null; });
 addEventListener('contextmenu', e => { if (tran && document.body.classList.contains('dau')) e.preventDefault(); });
 const cham = new ChamTay(el('cham')); let dungCham = false, xemTruoc = null;
-function batCham() { if (dungCham) return; dungCham = true; document.body.classList.add('cham'); veHD(); }
+function batCham() { if (dungCham) return; dungCham = true; document.body.classList.add('cham'); gd.cham = true; veHD(); }
 function nguoiChoi(tr, u) {
   if (dungCham) return cham.doc(tr, u);
   const c = k => phim.has(k) ? 1 : 0, y = { mx: c('KeyD') + c('ArrowRight') - c('KeyA') - c('ArrowLeft'), mz: c('KeyS') + c('ArrowDown') - c('KeyW') - c('ArrowUp') };

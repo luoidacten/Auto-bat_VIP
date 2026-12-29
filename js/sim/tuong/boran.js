@@ -37,7 +37,7 @@ export default {
     trungChieu(tr, u, d, k) { no(u, k === 's2' ? 3 : NO(u)); },
     giam: (tr, u) => thu(u, tr) ? 1 - u.gt.chieu.s4.mien[u.capC.s4 - 1] : 1,
     /** Băng Ma hút trọn sát thương gây ra; quét trúng nhiều người thì từ người thứ hai còn 30% */
-    daGay(tr, u, d, ca, chieu) { if (!thu(u, tr) || ca <= 0 || chieu === 'dot') return; const n = u.nho, H = n.hutB?.t === tr.t ? n.hutB : n.hutB = { t: tr.t, dau: d.ben }; tr.hoiMau(u, ca * (H.dau === d.ben ? 1 : 0.3), true); if (tr.t > (n.hutBao || 0)) { n.hutBao = tr.t + 0.25; tr.bao('boHut', { u: u.ben, d: d.ben }); } },
+    daGay(tr, u, d, ca, chieu) { if (!thu(u, tr) || ca <= 0 || chieu === 'dot') return; const n = u.nho, H = n.hutB?.t === tr.t ? n.hutB : n.hutB = { t: tr.t, dau: d.ben }; tr.hoiMau(u, ca * (H.dau === d.ben ? 1 : 0.3), true); if (tr.t > (n.hutBao || 0)) { n.hutBao = tr.t + 0.25; tr.bao('brHut', { u: u.ben, d: d.ben }); } },
     biTrung(tr, u, tu, ca, chieu) { if (tu && !u.nho.hoa && !['dot', 'mon', 'lua'].includes(chieu)) u.mana = Math.min(u.manaMax, u.mana + 4); },
     chet(tr, u) { const n = u.nho; if (!u.n.coMa || !thu(u, tr) || n.daMa) return false; n.daMa = true; u.khoaMau = 2.5; tr.bao('boBatTu', { u: u.ben }); return true; },
   },

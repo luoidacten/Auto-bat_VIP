@@ -4,7 +4,7 @@ Bắt đầu 29/12/2026. Hết phiên giữa chừng thì đọc mục "Đang �
 Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_DAI.md`, `PHAN_UNG_TUONG.md`, `DO_HOA.md` mục 8.1.
 
 ## Đang ở đâu
-Bước 3 (thanh máu mới).
+Bước 4 (bốn vật thể mới).
 
 ## Kế hoạch
 | Bước | Việc | Xong khi | Trạng thái |
@@ -12,7 +12,7 @@ Bước 3 (thanh máu mới).
 | 0 | DOT_18, `LAM_LAI`, 81 tướng (việc trước đó) | 585 bài luật đạt | ✅ commit `44eda58` |
 | 1 | Cỡ sân mới, nhịp hiệp mới, camera, bản đồ nhỏ, Hành Quân, xếp lại 8 sân cũ | Mọi sân chạy được, máy không kẹt | ✅ |
 | 2 | Sương mù; màn hình xem máy nghĩ gì; máy nhớ, truy vết, sáu trạng thái, soi bụi | Bài thử 1–4 của `BAN_DO_MOI`, 1–6 của `AI_SUONG_MU` | ✅ |
-| 3 | Thanh máu địch chỉ hiện khi thấy, ảnh đại diện chỗ cuối, thanh trên đầu kiểu mới | Bài thử 5 | |
+| 3 | Thanh máu địch chỉ hiện khi thấy, ảnh đại diện chỗ cuối, thanh trên đầu kiểu mới | Bài thử 5 | ✅ |
 | 4 | Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh; máy chọn việc lớn, cách đổi đòn | Bài thử 6, 7, 8, 14 | |
 | 5 | Nguy hiểm mới của 8 sân cũ, từng sân một | Bài thử 9 và bài riêng từng sân | |
 | 6 | Bảy sân mới: Đồi Gió, Đảo Rune, Đồng Cỏ Gvant, Con Tàu Lucas, Xưởng Cơ Khí, Học Viện, Đảo Latter | Bài thử 10–13, 15–17 | |
@@ -28,5 +28,8 @@ Bước 3 (thanh máu mới).
 **Bước 2 (29/12/2026).** Sương mù: luật ở `js/sim/suong.js`, hình ở `js/view/suongve.js` (sân tối và bạc màu ngoài tầm nhìn, giấu người, đạn, vật, tiếng, hiệu ứng của địch). Màn hình xem máy nghĩ gì ở `js/view/xemtri.js`, bật trong màn Tạm dừng. Máy: `js/sim/tri.js` (nhớ, bản đồ nghi ngờ, tìm đường), `js/sim/maysuong.js` (trạng thái, chọn việc, đuổi, rút, soi bụi), số liệu ở `js/sim/triso.js`. Trong lúc máy nghĩ, `tran.dan`, `tran.vat`, `tran.dichs` chỉ còn thứ phe đó đang thấy (`Tri.quaMat`).
 Bài kiểm tra: 610 đạt, 0 hỏng. Máy đấu máy 8 sân (`tools/may/suong.py`): chạm mặt lần đầu 1,6–3,2 giây, Mê Cung 11,8 giây; không thấy nhau 9–28% hiệp (đích: dưới 12 giây, dưới 35%). Đã chụp ở máy tính và 844×390. Chưa đo tốc độ trên điện thoại thật.
 
+**Bước 3 (29/12/2026).** Thanh trên đầu kiểu mới ở `js/view/thanhmau.js`: tên, ô cấp bát giác, máu xanh lá (phe mình) hoặc đỏ (địch), vạch mỗi 250 và 1000, khiên xám trắng nối sau máu, mana, hàng nội tại sáu kiểu (bảng `HANG`), biểu tượng trạng thái; hai thanh gần nhau tự đẩy lên xuống. Địch khuất: thanh trên đầu biến mất, bảng ở góc chỉ còn ảnh xám và dòng "chưa thấy" hoặc "khuất 3s", ảnh chỗ thấy cuối trên sàn và bản đồ nhỏ. Hồi chiêu của địch không còn hiện khi mình đang chơi (ngồi xem và Đấu Tập vẫn hiện). Đã chụp ở máy tính và 844×390, đấu thử có hình 14 tướng. Sửa luôn lỗi cũ: Borg và Boran trùng tên sự kiện `boHut` nên trận có Borg báo lỗi hình.
+
 ## Cần hỏi
 - Người ngồi xem mặc định thấy theo mắt phe xanh, bấm nút con mắt để xem cả sân. Có muốn mặc định là cả sân không?
+- `DO_HOA.md` ghi Arthur có thanh Vương Nộ thay mana, nhưng Arthur trong game (theo `DOT_17.md`) dùng mana và Xứng Đáng. Tôi giữ mana, đưa Xứng Đáng xuống hàng nội tại. Có cần đổi không?
