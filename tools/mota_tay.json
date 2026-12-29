@@ -20,7 +20,7 @@
   "raven": {
     "Hai Khẩu Súng": "Hai súng, đổi bằng chiêu phụ.<br><b>🔫 Súng Trường</b> (tầm 5.5, băng 30 viên): mỗi đòn là loạt 3 viên, tổng 108% SMVL, vừa đi vừa bắn; trúng 4 loạt liền thì địch chậm 20%.<br><b>🎯 Súng Ngắm</b> (tầm 8.5, ổ 5 viên): mỗi viên 160% SMVL, thêm tới 25% khi địch ở xa trên 7 đv; phải đứng yên mới bắn",
     "Đổi Súng": "Đổi trong 0.35s, không tốn mana.<br><b>Sang Súng Trường:</b> +20% tốc chạy 1.5s, loạt đầu bắn 5 viên. <b>Sang Súng Ngắm:</b> trong 3s phát đầu +25% sát thương; nếu là Bắn Tỉa thì chỉ cần ngắm 0.5s",
-    "Oca Trinh Sát": "Chọn hướng, quạ mắt đỏ bay thẳng dọc theo đó 18 đv, qua đầu mọi bức tường. <b>Thấy ai trong 4 đv thì báo ngay cho Raven</b>: kẻ đó lộ vị trí 3s (cả trong sương, bụi, tàng hình), dính <b>Dấu Quạ</b> 4s, chậm 15% khi quạ ở ngay trên đầu. Hết đường thì quạ ở lại canh, tổng 7s."
+    "Oca Trinh Sát": "Chọn hướng, quạ mắt đỏ bay thẳng dọc theo đó 18 đv, qua đầu mọi bức tường. <b>Thấy ai trong 4 đv thì báo ngay cho Raven rồi bám theo người đó</b>: lộ vị trí (cả trong sương, bụi, tàng hình), dính <b>Dấu Quạ</b>, chậm 15%. Raven nhận <b>một phát bắn cường hóa</b> trong 6s: tầm xa thêm <b>6 đv</b>, <b>+60% sát thương</b>, chỉ bắn được lên kẻ bị đánh dấu. Không thấy ai thì quạ ở lại canh cuối đường, tổng 7s."
   },
   "alice": {
     "Rực Rỡ, Vui Nào!": "Ba tiết mục, mỗi lần diễn một. Nút hiện sẵn tiết mục sắp diễn; chọn trước ở tab Nhánh.<br>🎪 <b>Thoát Hiểm:</b> 6/8/10 Alice chạy tán loạn, Alice thật tàng hình 3s, +50% tốc chạy, hồi 12/16/20% máu. 🎁 <b>Hộp Mạo Hiểm:</b> chui vào hộp, ai đánh trúng hộp thì bị nhốt thay. 🃏 <b>Vạn Biến:</b> mọi chiêu hồi ngay, 6/8/10s ảo ảnh làm theo S1, S2 với 30% sát thương",

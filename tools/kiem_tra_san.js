@@ -202,6 +202,7 @@ thu('Kestrel: mũi nặng', () => {
 thu('Raven: quạ trinh sát', () => {
   const t = cap9('raven', 'zafir'), [u, d] = t.tuong; dat(u, -15, 0); dat(d, -1, 2.5); d.tang = 9; d.tangGan = 0.01; const s = tung1(t, 's2', Math.PI / 2, 5, 1.2), v = u.nho.qua, x1 = v?.x, z1 = v?.z; const s2 = chay(t, 0.9), bao = s2.find(e => e.k === 'rvThay') || s.find(e => e.k === 'rvThay'), lo = d.loRo > t.t && t.thay(u, d); chay(t, 1.4);
   bai('Raven: quạ bay thẳng theo hướng chọn, thấy kẻ tàng hình cạnh đường bay thì báo và làm lộ', !!v && Math.abs(z1) < 0.1 && x1 > -9 && !!bao && bao.d === d.ben && lo && dem([...s, ...s2], 'rvThay') === 1, JSON.stringify({ x1, z1, bao, lo }));
+  dat(d, 5, -4); const s5 = chay(t, 1.2), bam = kc(v, d) < 1.6, tam = u.cs.tam, xa = kc(u, d); d.tang = 0; dat(d, -2.5, 0); chay(t, 0.4); const m0 = d.mau, tamX = u.cs.tam; t.dieuKhien[0] = () => ({ danh: true, ngam: goc(u, d) }); const s6 = chay(t, 1.1), mat1 = m0 - d.mau; bai('Raven: quạ bám theo kẻ đã thấy; Raven được đúng một phát xa hơn 6 đv lên kẻ đó', bam && tamX === 14.5 && mat1 > 0 && dem(s6, 'rvManhBan') === 1 && u.cs.tam === 8.5, JSON.stringify({ bam, tam, xa: +xa.toFixed(1), tamX, mat1, sau: u.cs.tam }));
   const q = cap9('raven', 'zafir'), [a, b] = q.tuong; dat(a, -15, 0); dat(b, 0, 12); const s3 = tung1(q, 's2', Math.PI / 2, 5, 3.2); bai('Raven: quạ bay hướng khác thì không báo gì, bay hết đường thì ở lại canh', !co1(s3, 'rvThay') && !!a.nho.qua && !a.nho.qua.het && a.nho.qua.x > 1.5, `x ${a.nho.qua?.x.toFixed(1)}`);
 });
 thu('Vector: Radar và xuyên tường', () => {
