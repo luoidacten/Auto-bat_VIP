@@ -5,7 +5,7 @@ import { tiMau, kep, kc, goc } from './toan.js';
 
 /** Bộ tính cách của u, dựng một lần mỗi hiệp. dau: thứ mang từ hiệp trước sang (tran.tinhDau[u.ben]) */
 export function tinhCua(tran, u) {
-  if (u.tc) return u.tc; const G = TINH[u.idGoc || u.id] || TINH_TB, X = u.tc = { goc: G, n: {}, lech: {}, tam: null, nen: null, mat: [], guc: new Set(), thu: new Set() }, D = tran.tinhDau?.[u.ben];
+  if (u.tc) return u.tc; const tr = !!tran.tinhDau?.[u.ben]?.trung, G = !tr && TINH[u.idGoc || u.id] || TINH_TB, X = u.tc = { trung: tr, goc: G, n: {}, lech: {}, tam: null, nen: null, mat: [], guc: new Set(), thu: new Set() }, D = tran.tinhDau?.[u.ben];
   for (const k in D?.chinh || {}) X.lech[k] = kep(D.chinh[k], -TC.chinh, TC.chinh); if (D?.thu) X.thu = new Set(D.thu); NUT.forEach((k, i) => { X.n[k] = kep(G[i] + (X.lech[k] || 0), 1, 10); }); if (D?.tam) datTam(tran, u, D.tam, true); return X;
 }
 export function datTam(tran, u, k, nen = false) { const X = u.tc, T = TAM[k]; if (!T || X.tam?.k === k) { if (X.tam && T?.giay) X.tam.het = tran.t + T.giay; return; } if (nen) X.nen = k; if (T.giay && X.tam && !TAM[X.tam.k].giay) X.sau = X.tam.k; X.tam = { k, luc: tran.t, het: T.giay ? tran.t + T.giay : 1e9 }; tran.bao('tamTrang', { u: u.ben, tam: k }); }
@@ -20,8 +20,9 @@ export function capTinh(tran, T, u, h) {
   const M = X.mat, m = u.matMau || 0; M.push([t, m]); while (M[0][0] < t - C.trong) M.shift(); if (m - M[0][1] > C.mat * u.mauMax) { M.length = 0; datTam(tran, u, G[6] >= C.lieu ? 'hang' : 'chun'); }
   // hơn hẳn máu: chỉ tính theo máu mà máy tin là địch còn
   if (h?.gap && !h.chet) { const hon = tiMau(u) - T.mauTin(h) / h.o.mauMax; if (hon >= TAM.chac.hon && X.tam?.k !== 'cung' && !TAM[X.tam?.k]?.giay) datTam(tran, u, 'chac'); else if (X.tam?.k === 'chac' && hon < TAM.chac.thoi) { X.tam = null; if (X.nen) datTam(tran, u, X.nen); } }
+  X.nhin = t - Math.max(u.biDanhLuc ?? 0, u.trungLuc ?? 0) > TC.nhin.giay;                                  // 15 giây chưa ai chạm ai: Tham +4 cho tới khi đánh nhau, để hai tướng cùng rình không đứng nhìn nhau mãi
   const Q = X.tam && TAM[X.tam.k], lanh = Q?.lanh && G[1] >= Q.tuKien, N = Q && (lanh ? Q.lanh : Q.nut), R = X.rieng;
-  NUT.forEach((k, i) => { X.n[k] = kep(G[i] + (X.lech[k] || 0) + (N?.[k] || 0) + (Q?.thu && !lanh && h && X.thu.has(h.ben) ? Q.thu[k] || 0 : 0) + (R?.[k] || 0), 1, 10); }); return X;
+  NUT.forEach((k, i) => { X.n[k] = kep(G[i] + (X.lech[k] || 0) + (N?.[k] || 0) + (Q?.thu && !lanh && h && X.thu.has(h.ben) ? Q.thu[k] || 0 : 0) + (R?.[k] || 0) + (X.nhin && k === 'tham' ? TC.nhin.tham : 0), 1, 10); }); return X;
 }
 const n = (u, k) => u.tc ? u.tc.n[k] : 5;
 /** Điểm cộng vào việc theo nút k */

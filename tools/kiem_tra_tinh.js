@@ -5,6 +5,8 @@ import { taoMay } from '../js/sim/ai.js';
 import { kc, goc } from '../js/sim/toan.js';
 import { TINH, NUT, TAM } from '../js/sim/tinhcach.js';
 import { tinhCua, mocRut, chiuThua, giuViec, datTam } from '../js/sim/maytinh.js';
+import { RIENG, CHUNG } from '../js/sim/phanung.js';
+import { doc, THAI_DO } from '../js/sim/mayphan.js';
 const DS_TUONG = Object.keys(TUONG), im = () => ({}), gan = (a, b, s = 0.02) => Math.abs(a - b) <= s;
 const trong = (s, o = {}) => ({ ...s, cot: [], tuong: [], bui: undefined, thung: [], cong: [], phu: [], may: [], hai: null, song: null, chong: false, coThu: false, vong: null, thuLoi: false, dungNham: null, daiTrieu: false, chan: null, xuong: false, gio: false, laser: false, ho: undefined, mon: {}, ...o });
 const BAI = trong(SAN.dau_truong_da), NEP = { ...BAI, cot: [{ x: -4, z: 5, r: 1.2 }, { x: 4, z: -5, r: 1.2 }, { x: -4, z: -5, r: 1.2 }, { x: 4, z: 5, r: 1.2 }], tuong: [{ x: -8, z: 0, nua: 2.5, day: 0.4, dx: 0, dz: 1 }, { x: 8, z: 0, nua: 2.5, day: 0.4, dx: 0, dz: 1 }] };
@@ -29,6 +31,36 @@ thu('Tâm trạng', () => {
   const q = dung('borg', { san: BAI }), [v, w] = q.tuong; dat(v, -3, 0); dat(w, 3, 0); chay(q, 0.3); v.matMau = (v.matMau || 0) + 0.55 * v.mauMax; chay(q, 0.3); bai('Tướng Liều từ 8 không chùn, đổi thành Hăng', v.tc.tam?.k === 'hang' && v.tc.n.gan === 10, JSON.stringify(v.tc.n));
   const a = dung('aurelion', { san: BAI }), [x, y] = a.tuong; dat(x, -4, 0); dat(y, 4, 0); chay(a, 0.3); y.mau = 0.5 * y.mauMax; const e = chay(a, 1); bai('Hơn địch 40% máu: Chắc thắng; Aurelion làm dáng một lần khi địch ở xa', x.tc.tam?.k === 'chac' && e.filter(z => z.k === 'lamDang').length === 1, `${x.tc.tam?.k} ${e.filter(z => z.k === 'lamDang').length}`);
   const c = dung('yamada', { them: { tinhDau: [{ tam: 'cay', thu: [1] }, null] } }), f = dung('jack', { them: { tinhDau: [{ tam: 'cay', thu: [1] }, null] } }); chay(c, 0.3); chay(f, 0.3); bai('Cay cú: Jack (Kiên 3) Đuổi +3, Kiên −2; Yamada (Kiên 9) thì Kiên +1, Rình +2', f.tuong[0].tc.n.duoi === 9 && f.tuong[0].tc.n.kien === 1 && c.tuong[0].tc.n.kien === 10 && c.tuong[0].tc.n.rinh === 8, `${JSON.stringify(f.tuong[0].tc.n)} ${JSON.stringify(c.tuong[0].tc.n)}`);
+});
+thu('Bảng phản ứng', () => {
+  const sai = [], K = ['M', 'T', 'L', 'Y', 'C', 'B'], xet = (id, k, cau) => { if (cau === null || cau === undefined) return; if (typeof cau !== 'string') return sai.push(`${id}.${k} không phải câu`); for (const x of cau.split(' ')) { const c = /^(s[1-4]|p)([><bcx?]?)(\+?)$/.exec(x); if (c ? id !== '*' && !TUONG[id].chieu[c[1]] : !/^[a-z]+(:[0-9.]+)?$/.test(x) || !THAI_DO.has(x.split(':')[0])) sai.push(`${id}.${k}: ${x}`); } doc(cau); };
+  for (const id of DS_TUONG) { const R = RIENG[id]; if (!R) { sai.push('thiếu ' + id); continue; } for (const k of K) if (!(k in R)) sai.push(`${id} thiếu ${k}`); for (const k in R) if (typeof R[k] !== 'function') xet(id, k, R[k]); }
+  for (const id of DS_TUONG.filter(id => Object.values(RIENG[id] || {}).some(f => typeof f === 'function'))) { const t = dung(null, { bon: [id, 'aria', 'borg', 'dracula'] }); chay(t, 0.2); const T = t.tri[0], u = t.tuong[0]; for (const e of [1, 3]) for (const q of [0.1, 0.5, 1]) { u.mau = q * u.mauMax; t.tuong[1].mau = 0.3 * t.tuong[1].mauMax; const c = { tran: t, T, u, q: { the: 1 }, h: T.hs.get(e), m: {}, P: null }; for (const k of K) if (typeof RIENG[id][k] === 'function') xet(id, k, RIENG[id][k](c)); for (const k in CHUNG) for (const f of CHUNG[k]) xet('*', k, typeof f === 'function' ? f(c) : f); } }
+  bai('Phản ứng riêng: đủ 81 tướng, đủ sáu tình huống, chỉ gọi chiêu tướng có và thái độ máy hiểu', Object.keys(RIENG).length === 81 && !sai.length, sai.slice(0, 8).join(' | '));
+});
+/** Đang thấy nhau rồi địch khuất sau một bức tường */
+const CHE = { ...BAI, tuong: [{ x: 4, z: 2, nua: 3, day: 0.4, dx: 0, dz: 1 }], mon: { hoa: [[0, -4]] } };
+const mat = (id, o = {}) => { const t = dung(id, { b: 'borg', san: CHE, ...o }), [u, d] = t.tuong; t.t = 9; dat(u, -2, 1); dat(d, 3, 1); for (const k in u.hoi) u.hoi[k] = 0; chay(t, 0.4); dat(d, 5.5, 2); return [t, u, d]; };
+thu('Mất dấu địch', () => {
+  const r = {}, dem = (id, f, o) => { let n = 0; for (let i = 0; i < 10; i++) if (f(...mat(id, { hat: 50 + i, ...o }))) n++; r[id] = n; };
+  dem('lazarus', t => chay(t, 3).some(e => e.k === 'phanUng' && e.th === 'T') && t.vat.some(v => v.u === 0 && /LZ/.test(v.loai))); dem('belphegor', (t, u) => { chay(t, 0.6); const x = u.x, z = u.z; chay(t, 2.5); return kc(u, { x, z }) < 0.8; });
+  dem('arthur', (t, u) => { const H = t.monSan.hoa; let toi = false; chay(t, 4.5, () => toi ||= kc(u, H) < 2.6); return toi; }); dem('grimm', (t, u, d) => { const k0 = kc(u, d); chay(t, 2.5); return kc(u, d) < k0 - 1.5; });
+  bai('Mất dấu địch: Lazarus cho linh đi, Belphegor nằm yên, Arthur về giữ hoa, Grimm lần theo (10 lần mỗi tướng, cần 7; mỗi lần có 85% làm theo phản ứng riêng)', Object.values(r).every(n => n >= 7), JSON.stringify(r));
+});
+thu('Mochi và bạn', () => {
+  let n = 0; for (let i = 0; i < 10; i++) { const t = dung(null, { bon: ['mochi', 'valerius', 'borg', 'elara'], san: BAI, hat: 70 + i, them: { dk2: im } }), [u, , b] = [t.tuong[0], t.tuong[1], t.tuong.find(x => x.phe === 0 && x.ben)]; const d = t.dichs(u)[0]; t.t = 20; for (const e of t.dichs(u)) dat(e, 8, -5); dat(u, -2, 0); dat(d, 2, 0); dat(b, -7, 0); chay(t, 0.3); u.mau = 0.25 * u.mauMax; const k0 = kc(u, b); chay(t, 2.5); if (kc(u, b) < Math.max(2.6, k0 - 1.5)) n++; } bai('Mochi còn 25% máu thì chạy về phía bạn (10 lần, cần 8)', n >= 8, n);
+});
+thu('Cứu bạn', () => {
+  const r = {}; for (const id of ['khan', 'olivia', 'regina', 'death', 'livor']) { let n = 0; for (let i = 0; i < 6; i++) { const t = dung(null, { bon: [id, 'borg', 'valerius', 'ryoma'], san: BAI, hat: 90 + i, them: { dk2: im } }), u = t.tuong[0], b = t.bans(u)[0], [d, e] = t.dichs(u); t.t = 20; dat(u, -3, -2); dat(b, 2, 4); dat(d, 0, -3); dat(e, 3.5, 4); chay(t, 0.4); b.mau = 0.25 * b.mauMax; b.biDanhLuc = t.t; b.biTu = { [e.ben]: t.t }; const s = chay(t, 1); if (s.some(x => x.k === 'phanUng' && x.u === 0 && x.th === 'B') || u.tc.pu?.k === 'B') n++; } r[id] = n; }
+  bai('Võ Đài, bạn còn 25% máu: Khan, Olivia, Regina bỏ việc tới cứu trong 1 giây; Death, Livor thì không', ['khan', 'olivia', 'regina'].every(k => r[k] >= 4) && !r.death && !r.livor, JSON.stringify(r));
+});
+thu('Không tự rớt vực', () => {
+  const X = Object.values(SAN).find(s => s.vuc === true || s.vuc === 'ca') || Object.values(SAN).find(s => s.vuc), rot = []; for (const [i, id] of ['florian', 'kip', 'hakari', 'zafir', 'cassia', 'kurena', 'wukong', 'grimm', 'tsukiyo', 'so7'].entries()) { const t = dung(id, { b: 'justus', san: X, hat: 5 + i }), [u, d] = t.tuong; t.t = 6; let pha = 0; chay(t, 16, () => { if (t.t > 10 && !pha) { pha = 1; u.mau = 0.28 * u.mauMax; } if (t.t > 15 && pha === 1) { pha = 2; d.mau = 0.2 * d.mauMax; u.mau = 0.7 * u.mauMax; } return u.rot || u.mau <= 0; }); if (u.rot || u.mau <= 0) rot.push(id); }
+  bai('Đấu với địch đứng yên trên sân vực: không tướng nào tự rớt vì phản ứng của mình', !rot.length, `${X?.ten}: ${rot.join(' ')}`);
+});
+thu('Không nhìn nhau mãi', () => {
+  const r = []; for (let i = 0; i < 4; i++) { const t = dung('belphegor', { b: 'sniper', san: SAN.dau_truong_da, hat: 40 + i, dk1: taoMay('vua') }); let lau = 0, cuoi = 0; chay(t, 60, () => { const c = Math.max(...t.tuong.map(u => Math.max(u.biDanhLuc ?? 0, u.trungLuc ?? 0))); if (c > cuoi) { lau = Math.max(lau, c - cuoi); cuoi = c; } }); r.push(+Math.max(lau, t.xong ? 0 : t.t - cuoi).toFixed(1)); }
+  bai('Belphegor gặp Sniper: không quá 25 giây liền mà chưa ai chạm ai (sau 15 giây cả hai Tham +4)', r.every(x => x <= 25), r.join(' '));
 });
 //<<THÊM TÍNH>>
 }

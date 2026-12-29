@@ -4,7 +4,7 @@
 export const NUT = ['gan', 'kien', 'duoi', 'tham', 'rinh', 'ban', 'lieu'];
 export const TEN_NUT = { gan: 'Gan', kien: 'Kiên', duoi: 'Đuổi', tham: 'Tham', rinh: 'Rình', ban: 'Bạn', lieu: 'Liều' };
 /** Mục 1: mỗi bậc lệch khỏi 5 đổi bao nhiêu. giu: [giây, thêm mỗi bậc]; chiu: chịu thua thế; rut: mốc máu bắt đầu rút; nhi: hai việc sát điểm thì đôi khi chọn việc thứ hai; rieng: tỉ lệ làm phản ứng riêng */
-export const TC = { bac: 4, giu: [1, 0.2], rinh: 1, duoi: 0.4, chiu: [0.2, 0.03, 0.08], rut: [0.25, 0.03, 0.08, 0.4], nhi: { kem: 8, tile: 0.2 }, rieng: { de: 0.6, vua: 0.85, kho: 0.85 }, nap: 8, khongRinh: 2, cuuHet: 9, cuuTien: 2, tien: 3.5, thieuChuoi: 4, chinh: 2 };
+export const TC = { bac: 4, giu: [1, 0.2], rinh: 1, duoi: 0.4, chiu: [0.2, 0.03, 0.08], rut: [0.25, 0.03, 0.08, 0.4], nhi: { kem: 8, tile: 0.2 }, rieng: { de: 0.6, vua: 0.85, kho: 0.85 }, nap: 8, khongRinh: 2, nhin: { giay: 15, tham: 4 }, cuuHet: 9, cuuTien: 2, tien: 3.5, thieuChuoi: 4, chinh: 2 };
 /** [gan, kien, duoi, tham, rinh, ban, lieu, tính nết] */
 export const TINH = {
   // Xạ Thủ

@@ -56,7 +56,7 @@ thu('Sương: chung mắt', () => {
 // ---------- máy trong sương (AI_SUONG_MU.md mục 11) ----------
 const V0 = trong(SAN.dau_truong_da), tg = (x, z, nua, dx, dz) => ({ x, z, nua, day: 0.4, dx, dz }), kieuV = 'valerius';
 /** Máy ở phe 0, phe 1 do mình lái. dk1(t) trả về ý định */
-const may1 = (san, o = {}, dk1 = im, kho = 'vua') => dung(san, { a: kieuV, b: 'borg', ...o, dk: [taoMay(kho), t => dk1(t)] });
+const may1 = (san, o = {}, dk1 = im, kho = 'vua') => dung(san, { a: kieuV, b: 'borg', ...o, them: { tinhDau: [{ trung: true }], ...o.them }, dk: [taoMay(kho), t => dk1(t)] });                 // trung: bảy nút đều 5, không phản ứng riêng, để đo đúng phần luật chung
 thu('Máy: không gian lận', () => {
   // địch thấy ở bên phải, khuất rồi bị dời sang góc khác mà không để lại dấu vết: máy phải đi về phía cũ
   let dung0 = 0; const n = 8; for (let i = 0; i < n; i++) { const t = may1(V0, { hat: 20 + i }), [u, d] = t.tuong; dat(u, -6, 0); dat(d, 2.4, 3); chay(t, 0.6); const x0 = d.x, z0 = d.z; dat(d, -12, -9); t.suong.o = {}; dat(u, -6, 3); chay(t, 1); const h = t.tri[0].hs.get(1); if (!h.thay && u.x > -5.6 && kc(t.tri[0].diem(h), { x: x0, z: z0 }) < 6) dung0++; }
