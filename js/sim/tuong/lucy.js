@@ -6,7 +6,7 @@ import { hetDa, bac, phongToi, luotQua, hien, diemNgam, nguyDoan, satTuong, ganT
 import { nghiChung, huongThoat, dangRaChieu, anToan } from '../maychung.js';
 import { DT } from '../data.js';
 
-const CH = { tam: 4, hoi: 3, giu: 5, day: 1, lui: 3 }, GAN = 1.8, HOI = 3.5, CUNG = 6.5, laTuong = d => !!d?.nho && !!d.cs && d.ben !== undefined, hang = (u, k) => Math.max(0, u.capC[k] - 1);
+const CH = { tam: 6, hoi: 3, giu: 5, day: 1, lui: 3 }, GAN = 1.8, HOI = 3.5, CUNG = 7.6, laTuong = d => !!d?.nho && !!d.cs && d.ben !== undefined, hang = (u, k) => Math.max(0, u.capC[k] - 1);
 /** Tỉ lệ né đòn thường: 5% + 0,2% mỗi 1% chí mạng + 1% mỗi 0,1 tốc chạy trên 3,65 (tính cả tăng tốc tạm thời) */
 export const tiLeNe = (tr, u) => Math.min(u.n.muaTen ? 0.5 : 0.35, 0.05 + 0.2 * u.cs.chiMang + 0.1 * Math.max(0, tr.tocChay(u, 0, 0) - 3.65));
 export const trongCung = u => !!u.nho.lcS4;
@@ -23,7 +23,7 @@ function themDau(tr, u, d, so) {
 }
 const biCham = u => Math.max(0, ...u.cham.map(o => o.m));
 function nhun(tr, u) {
-  const n = u.nho, y = n.lcY; if (!y || Math.hypot(y.mx || 0, y.mz || 0) < 0.3 || u.troi > 0 || biCham(u) >= 0.6) return; const h = Math.atan2(y.mx, y.mz), dai = Math.min(1.8, 1.2 * Math.max(1, tr.tocChay(u, y.mx, y.mz) / 3.65)) * (u.n.daGio ? 1.25 : 1); n.lcNhun = { h, con: dai }; tr.bao('lcNhun', { u: u.ben, huong: h, dai });
+  const n = u.nho, y = n.lcY; if (!y || Math.hypot(y.mx || 0, y.mz || 0) < 0.3 || u.troi > 0 || biCham(u) >= 0.6) return; const h = Math.atan2(y.mx, y.mz), dai = Math.min(2.4, 1.7 * Math.max(1, tr.tocChay(u, y.mx, y.mz) / 3.65)) * (u.n.daGio ? 1.25 : 1); n.lcNhun = { h, con: dai }; tr.bao('lcNhun', { u: u.ben, huong: h, dai });
 }
 /** Vừa né xong: đòn kế bắn bằng cung dài */
 function vuaNe(tr, u, tu) {
@@ -39,14 +39,14 @@ export default {
   tap: [{ ten: 'Ẩn Nấp', hinh: '🍃', lam(tr, u) { u.nho.lcDen = tr.t + 4; an(tr, u, 4); }, dang: u => u.tang > 0 }, { ten: 'Vừa né xong', hinh: '🎐', lam: (tr, u) => vuaNe(tr, u, tr.dich(u)), dang: u => u.nho.lcPhan > 0 && !!u.nho.lcPhanDang }],
   so: {
     ten: 'Lucy', mau: 0xc7e85a, mauChu: '#d8f27a',
-    chiso: { mau: [1430, 160], smvl: [60, 3.3], giap: [26, 3.6], khang: [30, 1.6], tocDanh: [0.74, 3], tocChay: 3.65, tam: 2.8, mana: [310, 38] },
+    chiso: { mau: [1430, 160], smvl: [60, 3.3], giap: [26, 3.6], khang: [30, 1.6], tocDanh: [0.74, 3], tocChay: 3.65, tam: 5.5, mana: [310, 38] },
     danh: { tung: 0.16, thu: 0.2, xa: true, tocDan: 21 }, noiTai: { ten: 'Bóng Hình Tinh Linh', neHoi: 10 }, uuTien: ['s1', 's2', 's3'],
     chieu: {
-      s1: { kieu: 'tinhLinhTien', ten: 'Tinh Linh Tiễn', phim: 'Q', loai: 'vl', hoi: bac(10, 7), mana: 40, tung: 0.2, dai: 8, toc: 20, rong: 0.2, st: bac(60, 180), smvl: 0.65, cham: 0.35, chamGiay: 1.5, cam: 1, thu: 0.1, di: 0.5 },
+      s1: { kieu: 'tinhLinhTien', ten: 'Tinh Linh Tiễn', phim: 'Q', loai: 'vl', hoi: bac(10, 7), mana: 40, tung: 0.2, dai: 9, toc: 22, rong: 0.2, st: bac(60, 180), smvl: 0.65, cham: 0.35, chamGiay: 1.5, cam: 1, thu: 0.1, di: 0.5 },
       s2: { kieu: 'anNapL', ten: 'Ẩn Nấp', phim: 'E', loai: 'vl', giuTang: true, hoi: bac(14, 10), mana: 45, tung: 0.1, giay: 1.5, tuThan: true, thu: 0.05, di: 1 },
-      s3: { kieu: 'kyThuatL', ten: 'Kỹ Thuật', phim: 'F', loai: 'vl', luotDi: true, giuTang: true, hoi: bac(15, 11), mana: 50, tung: 0.12, xa: 5, an: 1, gan: 3, thu: 0.05 },
-      p: { kieu: 'buocLaL', ten: 'Bước Lá', phim: 'Shift', loai: 'vl', luotDi: true, hoi: [8], mana: 20, tung: 0.08, dai: 2.5, toc: 22, rong: 0.55, st0: 35, stCap: 7, smvl: 0.5, nhanh: 0.25, thu: 0.06 },
-      s4: { kieu: 'camQuanL', ten: 'Cảm Quan Tinh Linh', phim: 'R', loai: 'vl', hoi: [100, 85, 70], mana: 100, tung: 0.24, dai: 6, toc: 30, rong: 0.6, st: [100, 150, 200], smvl: 0.6, giay: [6, 8, 10], nhanh: [0.25, 0.35, 0.45], thu: 0.08 },
+      s3: { kieu: 'kyThuatL', ten: 'Kỹ Thuật', phim: 'F', loai: 'vl', luotDi: true, giuTang: true, hoi: bac(15, 11), mana: 50, tung: 0.12, xa: 6.5, an: 1, gan: 3, thu: 0.05 },
+      p: { kieu: 'buocLaL', ten: 'Bước Lá', phim: 'Shift', loai: 'vl', luotDi: true, hoi: [8], mana: 20, tung: 0.08, dai: 4, toc: 26, rong: 0.55, st0: 35, stCap: 7, smvl: 0.5, nhanh: 0.25, thu: 0.06 },
+      s4: { kieu: 'camQuanL', ten: 'Cảm Quan Tinh Linh', phim: 'R', loai: 'vl', hoi: [100, 85, 70], mana: 100, tung: 0.24, dai: 7.5, toc: 34, rong: 0.6, st: [100, 150, 200], smvl: 0.6, giay: [6, 8, 10], nhanh: [0.25, 0.35, 0.45], thu: 0.08 },
     },
   },
   tn(u) { return u.nho.lcTL === undefined ? [] : [{ chu: String(Math.round(u.nho.lcTL * 100)), mau: u.nho.lcPhanDang ? '#5fe8ff' : '#7f9a52' }]; },
@@ -135,7 +135,7 @@ export default {
     },
   },
   nhanh: {
-    3: [{ id: 'noCang', ten: 'Nỏ Căng', mota: 'Tầm nỏ 2.8→3.2' }, { id: 'nheChan', ten: 'Nhẹ Chân', mota: 'Tàng hình thì +15% tốc chạy' }, { id: 'daGio', ten: 'Đà Gió', mota: 'Nhún xa hơn 25%' }],
+    3: [{ id: 'noCang', ten: 'Nỏ Căng', mota: 'Tầm nỏ 5.5→5.9' }, { id: 'nheChan', ten: 'Nhẹ Chân', mota: 'Tàng hình thì +15% tốc chạy' }, { id: 'daGio', ten: 'Đà Gió', mota: 'Nhún xa hơn 25%' }],
     6: [{ id: 'tenBac', ten: 'Mũi Tên Bạc', mota: 'S1 trúng tính luôn 2 Dấu Tên' }, { id: 'hoiThoLa', ten: 'Hơi Thở Lá', mota: 'Địch phải vào 1.2 đv mới thấy hẳn' }, { id: 'tienTriL', ten: 'Tiên Tri', mota: 'Né xong hồi 4% máu tối đa' }],
     9: [{ id: 'dongMauCT', ten: 'Dòng Máu Cung Thủ', mota: 'Dấu Tên cần 4 thay vì 5' }, { id: 'daoLanhL', ten: 'Dao Lạnh', mota: 'Đòn Cường Hóa hồi 3→2s' }, { id: 'khoBat', ten: 'Khó Bắt', mota: 'Lượt né 10→7s' }],
     12: [{ id: 'haiTheHe', ten: 'Hai Thế Hệ', mota: 'Kết Tích bắn thêm mũi thứ hai của bóng Elara, 40% sát thương' }, { id: 'khongCoAi', ten: 'Không Có Ai Ở Đây', mota: 'Hạ gục hoặc trúng S1 choáng thì hồi lại S3' }, { id: 'muaTen', ten: 'Múa Trong Mưa Đạn', mota: 'Trần Né 35→50%, mỗi lần né giảm 1s hồi mọi chiêu' }],
@@ -145,23 +145,23 @@ export default {
   /** Gặp Lucy đang bấm Kết Tích: bước ngang khỏi đường tên */
   gap(tran, u, d, m, y) { if (u.gay || d.gay?.c?.kieu !== 'ketTichL' || d.gay.pha !== 'tung') return; const h = goc(d, u), b = Math.sign(lechGoc(h, d.gay.h ?? h)) || 1; y.mx = Math.sin(h + b * 1.57); y.mz = Math.cos(h + b * 1.57); for (const k of ['p', 's2', 's3']) if (u.gt.chieu[k]?.luotDi && tran.dungDuoc(u, k)) { y.chieu = k; y.ngamDat = y.ngam = h + b * 1.57; return; } },
   nghi: nghiChung({
-    vong: true, cuLy: o => o.u.nho.lcS4 ? (o.sat ? 5.4 : 5) : o.u.tang > 0 && conCH(o.tran, o.u) ? 3 : o.mauU < 0.4 && o.sat ? 4 : 3,
+    vong: true, cuLy: o => o.u.nho.lcS4 ? (o.sat ? 6.8 : 6.2) : o.u.tang > 0 && conCH(o.tran, o.u) ? 4.8 : o.sat ? (o.mauU < 0.4 ? 5.7 : 5.1) : 4.7,
     toi(o) {
       const { u, d, k, h, m, tran } = o, n = u.nho; if (u.gay) return null;
       if (n.lcThat > tran.t) { const b = m.lcBen ??= m.vong || 1; return trongSan(tran, diem(d, h + Math.PI + b * 1.9, 3.6), 1); } if (m.lcBen) { m.lcBen = null; m.vong = -(m.vong || 1); }
-      if (o.mauU < 0.3 && k < 4 && !o.ketD && u.hoi.danh > 0.2) return diem(u, huongThoat(tran, u, d, 4), 3);
-      if (!n.lcS4 && tran.t < 7 && k > 6.6 && tran.t - n.lcDanh > 3 && anToan(tran, u)) { const w = ganTuong(tran, u); if (w && w.k < 5) return w.k < 0.8 ? { x: u.x, z: u.z } : { x: w.x + w.nx * 0.2, z: w.z + w.nz * 0.2 }; }
+      if (o.mauU < 0.3 && k < 4 && !o.ketD && u.hoi.danh > 0.2) return diem(u, huongThoat(tran, u, d, 5), 3);
+      if (!n.lcS4 && tran.t < 7 && k > 8 && tran.t - n.lcDanh > 3 && anToan(tran, u)) { const w = ganTuong(tran, u); if (w && w.k < 5) return w.k < 0.8 ? { x: u.x, z: u.z } : { x: w.x + w.nx * 0.2, z: w.z + w.nz * 0.2 }; }
       return null;
     },
     khongDanh: o => { const { u, tran, k } = o, n = u.nho; if (!(u.tang > 0.12) || o.ketD || n.lcS4) return false; return !conCH(tran, u) && n.lcCH - tran.t < 1.4 && k > GAN; },
     chon(o) {
       const { u, d, k, h, mep, co, lai, tran, mauU, mauD, y } = o, n = u.nho, an2 = u.tang > 0, khuat = tran.t - n.lcThay >= 0.85, S = n.lcS4;
       if (lai('s4') && S && o.nhin | 1) { const st = (tran.stChieu(u, 's4') * 1.2 + ghiKT(u, d)) * 100 / (100 + Math.max(0, d.cs.giap)); if (S.d === d.ben && (st > d.mau * 0.95 || S.het - tran.t < 1 || (mep < 1.6 && o.sat && S.ghi > 0.12 * d.mauMax))) { y.ngamDat = h; return 's4'; } }
-      if (co('s1') && o.nhin && mep < 7 && mep > 0.6 && !o.batTu && (khuat || dangRaChieu(o) || (!an2 && !S && u.hoi.s2 > 2.5) || (S && (d.nho?.lcDau?.n || 0) >= 2))) return 's1';
-      if (co('s4') && !S && mep < 5.2 && o.nhin && !o.batTu && (o.ketD || mauD < 0.75 || mauU < 0.5) && !(an2 && conCH(tran, u) && mep < 4)) return 's4';
-      if (co('p') && !S) { if (an2 && mep < 1.9 && !conCH(tran, u)) { y.ngamDat = h; return 'p'; } if (mauD < 0.25 && mep < 2) { y.ngamDat = h; return 'p'; } if (o.sat && k < 2 && !an2 && u.hoi.s3 > 0.5 && !o.ketD && (mauU < 0.6 || o.so < 0.3)) { y.ngamDat = huongThoat(tran, u, d, 2.5); return 'p'; } }
-      if (co('s3') && !S) { if (mauU < 0.32 && k < 3.4 && o.sat) { y.ngamDat = huongThoat(tran, u, d, 5); y.xaDat = 5; return 's3'; } if ((mauD < 0.5 || o.ketD) && tran.t < n.lcCH - 0.6 && k < 6.5 && mauU > 0.35) { y.ngamDat = h; y.xaDat = Math.max(0.6, Math.min(5, k - 1.9)); return 's3'; } }
-      if (co('s2') && !S && !an2 && n.lcRoi < tran.t && ((tran.t > n.lcCH - 1 && k < 5.5) || (mauU < 0.45 && k < 4))) return 's2';
+      if (co('s1') && o.nhin && mep < 8 && mep > 0.6 && !o.batTu && (khuat || dangRaChieu(o) || (!an2 && !S && u.hoi.s2 > 2.5) || (S && (d.nho?.lcDau?.n || 0) >= 2))) return 's1';
+      if (co('s4') && !S && mep < 6.6 && o.nhin && !o.batTu && (o.ketD || mauD < 0.75 || mauU < 0.5) && !(an2 && conCH(tran, u) && mep < 4)) return 's4';
+      if (co('p') && !S) { if (an2 && mep < 3.2 && !conCH(tran, u)) { y.ngamDat = h; return 'p'; } if (mauD < 0.25 && mep < 3.4) { y.ngamDat = h; return 'p'; } if (o.sat && k < 2 && !an2 && u.hoi.s3 > 0.5 && !o.ketD && (mauU < 0.6 || o.so < 0.3)) { y.ngamDat = huongThoat(tran, u, d, 4); return 'p'; } }
+      if (co('s3') && !S) { if (mauU < 0.32 && k < 3.4 && o.sat) { y.ngamDat = huongThoat(tran, u, d, 6); y.xaDat = 6.5; return 's3'; } if ((mauD < 0.5 || o.ketD) && tran.t < n.lcCH - 0.6 && k < 8 && mauU > 0.35) { y.ngamDat = h; y.xaDat = Math.max(0.6, Math.min(6.5, k - 2.4)); return 's3'; } }
+      if (co('s2') && !S && !an2 && n.lcRoi < tran.t && ((tran.t > n.lcCH - 1 && k < 7) || (mauU < 0.45 && k < 4))) return 's2';
       return null;
     },
   }),

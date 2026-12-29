@@ -19,7 +19,8 @@
   },
   "raven": {
     "Hai Khẩu Súng": "Hai súng, đổi bằng chiêu phụ.<br><b>🔫 Súng Trường</b> (tầm 5.5, băng 30 viên): mỗi đòn là loạt 3 viên, tổng 108% SMVL, vừa đi vừa bắn; trúng 4 loạt liền thì địch chậm 20%.<br><b>🎯 Súng Ngắm</b> (tầm 8.5, ổ 5 viên): mỗi viên 160% SMVL, thêm tới 25% khi địch ở xa trên 7 đv; phải đứng yên mới bắn",
-    "Đổi Súng": "Đổi trong 0.35s, không tốn mana.<br><b>Sang Súng Trường:</b> +20% tốc chạy 1.5s, loạt đầu bắn 5 viên. <b>Sang Súng Ngắm:</b> trong 3s phát đầu +25% sát thương; nếu là Bắn Tỉa thì chỉ cần ngắm 0.5s"
+    "Đổi Súng": "Đổi trong 0.35s, không tốn mana.<br><b>Sang Súng Trường:</b> +20% tốc chạy 1.5s, loạt đầu bắn 5 viên. <b>Sang Súng Ngắm:</b> trong 3s phát đầu +25% sát thương; nếu là Bắn Tỉa thì chỉ cần ngắm 0.5s",
+    "Oca Trinh Sát": "Chọn hướng, quạ mắt đỏ bay thẳng dọc theo đó 18 đv, qua đầu mọi bức tường. <b>Thấy ai trong 4 đv thì báo ngay cho Raven</b>: kẻ đó lộ vị trí 3s (cả trong sương, bụi, tàng hình), dính <b>Dấu Quạ</b> 4s, chậm 15% khi quạ ở ngay trên đầu. Hết đường thì quạ ở lại canh, tổng 7s."
   },
   "alice": {
     "Rực Rỡ, Vui Nào!": "Ba tiết mục, mỗi lần diễn một. Nút hiện sẵn tiết mục sắp diễn; chọn trước ở tab Nhánh.<br>🎪 <b>Thoát Hiểm:</b> 6/8/10 Alice chạy tán loạn, Alice thật tàng hình 3s, +50% tốc chạy, hồi 12/16/20% máu. 🎁 <b>Hộp Mạo Hiểm:</b> chui vào hộp, ai đánh trúng hộp thì bị nhốt thay. 🃏 <b>Vạn Biến:</b> mọi chiêu hồi ngay, 6/8/10s ảo ảnh làm theo S1, S2 với 30% sát thương",
@@ -173,12 +174,13 @@
   },
   "kestrel": {
     "Tinh Tường": "<b>Mắt Diều Hâu:</b> kẻ tàng hình trong 5 đv bị lộ 2s, hồi 5s.<br><b>Tập Trung:</b> mỗi lần bắn trúng +3% sát thương đánh thường, tối đa 5 tầng.<br><b>Mắt Săn:</b> đủ 5 tầng thì 5s đánh thường thành <b>sát thương chuẩn</b>, mỗi lần trúng +6% tốc đánh.",
-    "Ngắm Bắn": "<b>Bị động:</b> kiểu bắn thường mỗi lần bắn <b>3 mũi liên tiếp</b>, mỗi mũi 36→40% SMVL.<br><b>Bật:</b> nhảy lùi 2.5 đv vào thế ngắm: tầm 8→9 đv, mỗi lần 1 mũi <b>150→190% SMVL</b>, phải đứng yên 0.5s để ngắm. Tốc đánh cộng thêm đổi thành sát thương.<br><b>Bấm lại:</b> về kiểu bắn thường.",
+    "Ngắm Bắn": "<b>Bị động:</b> kiểu bắn thường mỗi lần bắn <b>3 mũi liên tiếp</b>, mỗi mũi 36→40% SMVL.<br><b>Bật:</b> nhảy lùi 2.5 đv vào thế ngắm: tầm 8→9 đv, mỗi lần 1 mũi <b>324→360% SMVL</b>, gấp <b>3 lần</b> tổng ba mũi thường, phải đứng yên 0.5s để ngắm. Tốc đánh cộng thêm đổi thành sát thương.<br><b>Bấm lại:</b> về kiểu bắn thường.",
     "Bão Cát Diều Hâu": "Huýt sáo gọi <b>diều hâu cát khổng lồ</b> lượn 8s: mọi địch bị lộ, <b>Mắt Săn mở suốt 8s</b>, mỗi lần bắn trúng diều hâu mổ thêm 25/40/55 +15% SMVL.<br><b>Bấm lại, hoặc hết giờ · Bổ Nhào:</b> diều hâu lao dọc 12 đv theo hướng ngắm, báo 0.8s: 250/375/500 +90% SMVL, <b>đẩy 2.5 đv</b>."
   },
   "zafir": {
-    "Tan Vào Cát": "<b>1.6s</b> không đánh và không trúng đòn thì <b>tàng hình</b> (cháy, độc không tính; chiêu trượt không làm lộ), +20% tốc chạy và hồi máu, tối đa 8s mỗi lần. Địch trong 1.5 đv thấy bóng mờ, mỗi 3s để lại một vết chân.<br><b>Vồ Mồi:</b> đòn thường đầu tiên từ tàng hình thêm 40 +8/cấp +35% SMVL, chậm 30%; từ sau lưng đau thêm 25%.<br><b>Nanh Chiến Lợi:</b> mỗi Nanh <b>+1 SMVL tới hết trận</b>, không có trần. Vồ Mồi trúng +1, hạ gục +3, kết liễu bằng Cắn Cổ thêm +3.",
-    "Cuộc Săn Đêm": "Đánh dấu một tướng trong 9 đv làm <b>Con Mồi</b>. Zafir <b>tàng hình 3.5s</b>, +40% tốc chạy về phía nó, luôn thấy nó.<br><b>Bấm lại trong 3.5 đv · Cắn Cổ:</b> báo 0.4s rồi vồ cắn 300/450/600 +130% SMVL, máu nó càng thấp càng đau, tối đa +50%. Còn dưới <b>12/15/18% máu</b> thì bị <b>kết liễu</b>: hồi 20% máu, hoàn 40% hồi chiêu, tàng hình lại 2s."
+    "Tan Vào Cát": "<b>1.6s</b> không đánh và không trúng đòn thì <b>Ngụy Trang</b> (cháy, độc không tính; chiêu trượt không làm lộ), +20% tốc chạy và hồi máu, tối đa 8s mỗi lần. Địch vào 1.5 đv thì thấy, mỗi 3s để lại một vết chân.<br><b>Vồ Mồi:</b> đòn thường đầu tiên từ tàng hình thêm 40 +8/cấp +35% SMVL, chậm 30%; từ sau lưng đau thêm 25%.<br><b>Nanh Chiến Lợi:</b> mỗi Nanh <b>+1 SMVL tới hết trận</b>, không có trần. Vồ Mồi trúng +1, hạ gục +3, kết liễu bằng Cắn Cổ thêm +3.",
+    "Cuộc Săn Đêm": "Đánh dấu một tướng trong 9 đv làm <b>Con Mồi</b>. Zafir <b>tàng hình 3.5s</b>, +40% tốc chạy về phía nó, luôn thấy nó.<br><b>Bấm lại trong 3.5 đv · Cắn Cổ:</b> báo 0.4s rồi vồ cắn 300/450/600 +130% SMVL, máu nó càng thấp càng đau, tối đa +50%. Còn dưới <b>12/15/18% máu</b> thì bị <b>kết liễu</b>: hồi 20% máu, hoàn 40% hồi chiêu, tàng hình lại 2s.",
+    "Màn Đêm Lạnh": "Ném túi bóng đêm vào vùng bán kính 2.5 đv trong 6 đv, bay 0.3s: 60→180 +55% SMVL, chậm 35→45% trong 1.5s. <b>Vùng tối nằm lại 4s</b>: Zafir bước vào thì <b>tàng hình ngay</b> (mỗi vùng một lần, tối đa 1.5s sau khi rời vùng). Địch đứng trong vùng bị <b>mù</b>: đánh thường trượt, chỉ nhìn được 2.5 đv"
   },
   "gorm": {
     "Đại Tội: Phàm Ăn": "Mỗi chiêu trúng tướng: +15 +2/cấp máu tối đa tới hết hiệp, tối đa 15 lần, hồi luôn phần vừa tăng. Mỗi mạng hạ gục: +40 máu tối đa tới hết trận, tối đa 200. Càng ăn càng to, tối đa ×1.25 (dễ trúng đòn hơn). <b>Đòn Phép:</b> mỗi đòn thường thêm 8 +1.5/cấp +10% SMPT +0.8% máu tối đa của Gorm"
@@ -223,7 +225,7 @@
     "Song Nhận": "Hai vũ khí, mỗi thứ một bộ ba chiêu.<br>✂️ <b>Kéo</b> bay theo hai ngón tay chỉ. Trúng tướng: +1 <b>Vết Cắt</b> và găm 1 mảnh Ma Đao. Đủ <b>3 Vết Cắt</b> thì <b>Cắt Đứt</b>: 40 +7/cấp +25% SMVL <b>sát thương chuẩn</b>, xóa sạch giáp ảo, chậm 35%, khóa kỹ năng 1.5s.<br>🗡 <b>Ma Đao</b> xuyên hết giáp và giáp ảo, mỗi đòn để lại 1 <b>mảnh</b> trên sàn (tối đa 30, giữ 6s).<br><b>Giải Phóng</b> thay cho mana: Kéo trúng +4%, thu mảnh trúng +9%, hạ gục +25%. Đủ 100% mới dùng được chiêu cuối.",
     "Đổi Vũ Khí": "Đổi giữa Kéo và Ma Đao, tung <b>Xẻ Gió</b>: 18 +3/cấp +20% SMVL trong 2.2 đv, chậm 25% 1s.<br><b>Cất Ma Đao thì mọi mảnh bay về tay</b>, mỗi mảnh gây 8 +1/cấp +4% SMVL lên kẻ trên đường, đòn đánh kế ×1.5.",
     "Ngự Kéo": "Chỉ tay cho kéo bay tới một điểm trong 7 đv: 35→95 +20% SMVL, rồi <b>xoay tại chỗ 1s</b>, mỗi 0.25s 12→32, <b>cắt đứt mọi viên đạn</b> chạm vào, cuối cùng bay về.<br><b>Bấm lại · Chỉ Tay:</b> đổi hướng kéo tới chỗ khác, tối đa <b>2 lần</b>, mỗi lần 70% sát thương. Bấm đánh thường để gọi kéo về sớm. Mỗi lần chạm +1 Vết Cắt.",
-    "Không Thấy Ta": "Tung khói, bật lùi 2.5 đv rồi <b>giả làm một đồ vật</b> ngớ ngẩn (chậu cây, thùng gỗ, bánh bao, hộp rác, quả dưa) trong 3s. Vẫn nhích đi chậm được, địch phải vào sát 1.5 đv mới nhận ra.<br>Đánh thường từ chỗ nấp là <b>phóng kéo</b> từ xa.",
+    "Không Thấy Ta": "Tung khói, bật lùi 2.5 đv rồi <b>giả làm một đồ vật</b> ngớ ngẩn (chậu cây, thùng gỗ, bánh bao, hộp rác, quả dưa) trong 3s (<b>Ngụy Trang</b>). Vẫn nhích đi chậm được, địch phải vào sát 1.5 đv mới nhận ra.<br>Đánh thường từ chỗ nấp là <b>phóng kéo</b> từ xa.",
     "Tách Đôi": "Giữ tối đa 1.6s, hai lưỡi kéo khổng lồ hiện ra hai bên điểm ngắm rồi <b>kẹp lại</b>: 50→130 +50% SMVL, giữ đủ thì 110→290 +110% SMVL.<br>Bị <b>cả hai lưỡi</b> kẹp trúng: choáng 0.5→0.9s. Giữ đủ thì thêm Vết Cắt.",
     "Xích Đao": "Ma Đao rã thành dây xích lưỡi dao quất tới 5.5 đv: 60→170 +70% SMVL.<br>Gần trong 2 đv: <b>trói 1.2s</b>. Xa hơn: <b>choáng 0.5s và kéo lại gần</b>. Mảnh trên sàn gần đó bị hút vào làm nhát quất mạnh thêm.",
     "Gió Tanh": "Lướt chém 4 đv: 50→140 +50% SMVL. Quanh người nổi <b>lốc mảnh vỡ 2.2s</b> rộng 2 đv, cuốn địch lại gần, băm liên tục và <b>phản lại đạn</b>.<br><b>Bấm lại · Lướt Biến Ảnh:</b> lướt thêm 4 đv, để lại một phân thân lừa địch.",
@@ -231,17 +233,17 @@
     "Vạn Nhận Quy Tông": "Cần <b>100% Giải Phóng</b>.<br><b>① Trận Địa 4s:</b> ngàn mảnh dựng vòng 4.3 đv. Số 7 đứng trong vòng thì <b>không nhận sát thương</b>; địch bước vào bị choáng 0.8s, mù, chậm 30%, mỗi 0.5s 20/30/40 +8% SMVL.<br><b>② Bao Vây:</b> 28 mảnh vây quanh rồi <b>đâm vào từ mọi hướng</b>, tối đa 180/270/360 +60% SMVL. Bấm đánh thường để vây sớm.<br><b>③ Nhát Cuối:</b> trong 3s, đánh một lần để lướt 6 đv đâm xuyên 120/180/240 +60% SMVL, choáng 0.6s."
   },
   "lucy": {
-    "Bóng Hình Tinh Linh": "Mỗi <b>10s tự né hoàn toàn 1 đòn</b>, kể cả chiêu cuối, trừ chiêu có choáng. Ngoài ra có <b>Né</b> riêng cho đòn đánh thường: 5% + 0.2% mỗi 1% chí mạng + 1% mỗi 0.1 tốc chạy trên 3.65, tối đa 35%.<br><b>Phản Ảnh:</b> né xong, đòn kế bắn bằng <b>cung dài</b>: +1.5 đv tầm, thêm 25 +5/cấp +35% SMVL phép.<br><b>Bộ Hành:</b> bắn xong đang đi thì nhún thêm 1.2 đv. Mọi nguồn tăng tốc chạy mạnh hơn 25%.<br><b>Đòn Cường Hóa:</b> lao tới trong 4 đv, đâm dao rồi đạp địch văng ra và tự tàng hình.",
-    "Tinh Linh Tiễn": "Mũi tên 8 đv, trúng tướng đầu tiên: 60→180 +65% SMVL, chậm 35% 1.5s, <b>câm lặng 1s</b>. Bắn lúc địch <b>chưa thấy Lucy</b>: choáng 1.2s thay cho câm lặng.<br><b>Nội tại · Dấu Tên:</b> đòn thường trúng tướng +1 dấu, giữ 5s. Đủ <b>5 dấu</b>: nổ 5→9% máu tối đa của địch.",
-    "Ẩn Nấp": "Tàng hình <b>1.5s</b>. Còn đứng sát tường, cột hoặc trong bụi thì <b>kéo dài mãi</b>.<br><b>Nội tại · Rời Bóng:</b> đứng yên 1.5s, vào bụi hoặc 4s không giao tranh thì tự ẩn. Bước ra khỏi bóng: đòn kế <b>chắc chắn chí mạng</b>, là Đòn Cường Hóa, +30→50% tốc đánh 3s.",
-    "Kỹ Thuật": "Tan thành lá rồi hiện ở một chỗ trong 5 đv, tàng hình 1s. Có tướng địch trong 3 đv quanh chỗ đó thì đòn kế là <b>Đòn Cường Hóa</b>, không cần chờ hồi.",
-    "Bước Lá": "<b>Lướt đâm dao</b> 2.5 đv xuyên qua địch: 35 +7/cấp +50% SMVL, +25% tốc chạy 2s. Đâm từ trong tàng hình thì <b>chắc chắn chí mạng</b>.",
-    "Cảm Quan Tinh Linh": "Trong <b>6/8/10s</b> thấy cả sân kể cả kẻ tàng hình, +25/35/45% tốc chạy, đổi sang <b>cung dài tầm 6.5</b>. Lao dao 6 đv: 100/150/200 +60% SMVL, tướng đầu tiên trúng bị <b>Đánh Dấu</b>, mọi sát thương lên nó được ghi lại.<br><b>Bấm lại · Kết Tích:</b> lộn ngược ra sau 3 đv, bắn mũi tên xuyên hết sân: 150/225/300 +70% SMVL, kẻ bị Đánh Dấu chịu thêm <b>35/45/55% sát thương đã ghi</b>."
+    "Bóng Hình Tinh Linh": "Mỗi <b>10s tự né hoàn toàn 1 đòn</b>, kể cả chiêu cuối, trừ chiêu có choáng. Ngoài ra có <b>Né</b> riêng cho đòn đánh thường: 5% + 0.2% mỗi 1% chí mạng + 1% mỗi 0.1 tốc chạy trên 3.65, tối đa 35%.<br><b>Phản Ảnh:</b> né xong, đòn kế bắn bằng <b>cung dài</b>: +1.5 đv tầm, thêm 25 +5/cấp +35% SMVL phép.<br><b>Bộ Hành:</b> bắn xong đang đi thì nhún thêm 1.7 đv. Mọi nguồn tăng tốc chạy mạnh hơn 25%.<br><b>Đòn Cường Hóa:</b> lao tới trong 6 đv, đâm dao rồi đạp địch văng ra và tự tàng hình.",
+    "Tinh Linh Tiễn": "Mũi tên 9 đv, trúng tướng đầu tiên: 60→180 +65% SMVL, chậm 35% 1.5s, <b>câm lặng 1s</b>. Bắn lúc địch <b>chưa thấy Lucy</b>: choáng 1.2s thay cho câm lặng.<br><b>Nội tại · Dấu Tên:</b> đòn thường trúng tướng +1 dấu, giữ 5s. Đủ <b>5 dấu</b>: nổ 5→9% máu tối đa của địch.",
+    "Ẩn Nấp": "<b>Ngụy Trang</b> <b>1.5s</b> (địch vào 1.8 đv mới thấy). Còn đứng sát tường, cột hoặc trong bụi thì <b>kéo dài mãi</b>.<br><b>Nội tại · Rời Bóng:</b> đứng yên 1.5s, vào bụi hoặc 4s không giao tranh thì tự ẩn. Bước ra khỏi bóng: đòn kế <b>chắc chắn chí mạng</b>, là Đòn Cường Hóa, +30→50% tốc đánh 3s.",
+    "Kỹ Thuật": "Tan thành lá rồi hiện ở một chỗ trong 6.5 đv, tàng hình 1s. Có tướng địch trong 3 đv quanh chỗ đó thì đòn kế là <b>Đòn Cường Hóa</b>, không cần chờ hồi.",
+    "Bước Lá": "<b>Lướt đâm dao</b> 4 đv xuyên qua địch: 35 +7/cấp +50% SMVL, +25% tốc chạy 2s. Đâm từ trong tàng hình thì <b>chắc chắn chí mạng</b>.",
+    "Cảm Quan Tinh Linh": "Trong <b>6/8/10s</b> thấy cả sân kể cả kẻ tàng hình, +25/35/45% tốc chạy, đổi sang <b>cung dài tầm 7.6</b>. Lao dao 7.5 đv: 100/150/200 +60% SMVL, tướng đầu tiên trúng bị <b>Đánh Dấu</b>, mọi sát thương lên nó được ghi lại.<br><b>Bấm lại · Kết Tích:</b> lộn ngược ra sau 3 đv, bắn mũi tên xuyên hết sân: 150/225/300 +70% SMVL, kẻ bị Đánh Dấu chịu thêm <b>35/45/55% sát thương đã ghi</b>."
   },
   "grimm": {
-    "Tử Thần Máu": "<b>Dấu Chân Máu:</b> tướng địch dưới 70% máu để lại vết chân chỉ Grimm thấy.<br><b>Khát Máu:</b> theo máu đã mất của địch yếu nhất, tới +25% sát thương và +20% tốc chạy.<br><b>Ngoài Tầm Mắt:</b> không có địch trong 4.5 đv thì sau 1s <b>tự tàng hình</b>, địch lại gần thì thấy.<br><b>Đột Kích:</b> đòn đầu tiên từ bóng tối lao tới trong 5 đv, thêm 35 +7/cấp +50% SMPT, địch <b>hoảng sợ 0.8s</b>, bỏ chạy.<br><b>Lưỡi Huyết:</b> mọi đòn thường là sát thương phép, +25% SMPT.",
+    "Tử Thần Máu": "<b>Dấu Chân Máu:</b> tướng địch dưới 70% máu để lại vết chân chỉ Grimm thấy.<br><b>Khát Máu:</b> theo máu đã mất của địch yếu nhất, tới +25% sát thương và +20% tốc chạy.<br><b>Ngoài Tầm Mắt:</b> không có địch trong 4.5 đv thì sau 1s <b>tự Ngụy Trang</b>, địch vào 4.5 đv thì thấy.<br><b>Đột Kích:</b> đòn đầu tiên từ bóng tối lao tới trong 5 đv, thêm 35 +7/cấp +50% SMPT, địch <b>hoảng sợ 0.8s</b>, bỏ chạy.<br><b>Lưỡi Huyết:</b> mọi đòn thường là sát thương phép, +25% SMPT.",
     "Áo Choàng Bóng Tối": "Quấn áo choàng kín người: <b>tàng hình 1.5s</b>, +20% tốc chạy.",
-    "Huyết Ảnh Kích": "Áo choàng cuộn thành <b>khối máu</b> phóng thẳng 7 đv, dừng ở tướng đầu tiên rồi nổ 1.5 đv: 85→245 +75% SMPT.<br><b>Nội tại:</b> hút máu phép <b>15%</b>.",
+    "Huyết Ảnh Kích": "Áo choàng cuộn thành <b>khối máu</b> phóng thẳng 7 đv, dừng ở tướng đầu tiên rồi nổ 1.5 đv: 85→245 +75% SMPT. Phóng lúc <b>không địch nào thấy Grimm</b>: kẻ trúng bị <b>mù 2s</b>, đánh thường trượt.<br><b>Nội tại:</b> hút máu phép <b>15%</b>.",
     "Huyết Ảnh Sát": "Xoay người chém tròn 2.6 đv: 65→185 +55% SMPT, <b>choáng 0.8s</b>. Grimm +30→45% tốc chạy 2s.",
     "Huyết Ảnh Bộ": "Tan thành vũng máu, hiện ra trong 5 đv và <b>tàng hình 1.2s</b>. Tích 2 lượt, <b>hạ tướng thì hồi cả 2 lượt</b>.<br><b>Nội tại · Mổ Vết Thương:</b> +10→18% sát thương lên địch đang dính hiệu ứng xấu.",
     "Đoạt Mệnh": "Hóa thành luồng máu bay cực nhanh 7 đv, <b>không thể bị chọn</b>. Mọi tướng trên đường chịu <b>sát thương chuẩn</b> 150/225/300 +45% SMPT <b>+20/27/34% máu đã mất</b>."
@@ -261,5 +263,16 @@
   },
   "khan": {
     "Phong Bộ": "Lướt 4 đv, giáp ảo 75→215 +30% SMVL +5% máu tối đa, trong 2s."
+  },
+  "elara": {
+    "Liên Xạ": "3 mũi liên tiếp, mỗi mũi 15/22/30/37/45 +40% SMVL. <b>Nội tại — Nhắm Chuẩn</b> (hồi 5s): tướng bị Elara đánh trúng dính Nhắm Chuẩn 4s: <b>lộ diện suốt 4s</b> dù nấp sau sương, trong bụi hay tàng hình, chịu thêm 8/10/12/14/16% sát thương từ Elara, và Elara <b>đánh thường tới nó ở bất kỳ khoảng cách nào</b>"
+  },
+  "vector": {
+    "Laser Gun": "Đòn thường là tia tức thời, <b>xuyên tường</b>, xuyên thẳng hàng (kẻ sau 60%). +15% chí mạng gốc. Ổ 8 viên, nạp 1.8s. <b>Đòn Phép:</b> mỗi đòn thường thêm 12 +2/cấp +30% SMPT. Đòn Phép <b>chí mạng được</b>, ×1.5",
+    "Radar": "Khiên 80→220 +30% SMPT +5% máu tối đa, 3s, +25% tốc chạy 2s, tầm +1.5 đv. Trong <b>4s</b>: <b>xua sương mù</b> 12 đv quanh người, <b>mọi địch trong 10 đv bị lộ</b> dù nấp sau tường, trong bụi hay tàng hình. Ảo ảnh địch đứng hình 2s.",
+    "Pháo Hư Không": "Đứng yên tụ 0.7s, tia dài 14 đv rộng 1.5 đv, <b>xuyên tường</b>: 500/725/950 +145% SMPT, bỏ qua 30% kháng phép. <b>Giữ tụ thêm</b> tối đa 0.8s: tới +35% sát thương"
+  },
+  "sniper": {
+    "Hòa Vào Tường": "Ở cách tường, cột, Dấu Cộng hoặc bụi cây dưới 1 đv trong 0.4s thì <b>Ngụy Trang</b>, đi dọc theo tường vẫn giữ. Bắn, dùng chiêu, trúng đòn hoặc rời tường quá 1s thì hiện ra, bắt đầu hồi 6s. Địch vào 2.5 đv thì thấy; tia ngắm vẫn thấy được"
   }
 }

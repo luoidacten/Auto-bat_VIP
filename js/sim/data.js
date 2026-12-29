@@ -68,12 +68,12 @@ export const TUONG = {
   },
   elara: {
     ten: 'Elara', mau: 0x7ad67a,
-    chiso: { mau: [1400, 160], smvl: [54, 3], giap: [26, 3.8], khang: [30, 1.4], tocDanh: [0.68, 3], tocChay: 3.3, tam: 6.2, mana: [320, 40] },
+    chiso: { mau: [1400, 160], smvl: [54, 3], giap: [26, 3.8], khang: [30, 1.4], tocDanh: [0.68, 3], tocChay: 3.3, tam: 7.8, mana: [320, 40] },
     danh: { tung: 0.24, thu: 0.22, xa: true, tocDan: 19 },
     noiTai: { ten: 'Phong Thái Tinh Linh', nhanh: 0.08, nhanhLui: 0.2, giamCham: 0.4, neHoi: 10, nham: { giay: 4, hoi: 5, them: [0.08, 0.1, 0.12, 0.14, 0.16] } },
     uuTien: ['s2', 's1', 's3'],
     chieu: {
-      s1: { kieu: 'lien', ten: 'Liên Xạ', phim: 'Q', hoi: [7, 6.5, 6, 5.5, 5], mana: 40, tung: 0.1, so: 3, nhip: 0.12, lui: 0.12, dai: 7.5, rong: 0.18, tocDan: 21, st: [15, 22, 30, 37, 45], smvl: 0.4, thu: 0.22 },
+      s1: { kieu: 'lien', ten: 'Liên Xạ', phim: 'Q', hoi: [7, 6.5, 6, 5.5, 5], mana: 40, tung: 0.1, so: 3, nhip: 0.12, lui: 0.12, dai: 8.8, rong: 0.18, tocDan: 21, st: [15, 22, 30, 37, 45], smvl: 0.4, thu: 0.22 },
       s2: {
         kieu: 'keo', ten: 'Kéo Căng Dây', phim: 'E', giu: true, hoi: [12, 11, 10, 9, 8], mana: 60,
         tich: 1.5, cham: 0.4, dai: 12, rong: 0.3, tocDan: 34, st: [70, 110, 150, 190, 230], smvl: 1, day: 2, thu: 0.3,

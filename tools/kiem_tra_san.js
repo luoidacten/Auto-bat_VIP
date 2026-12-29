@@ -5,6 +5,7 @@ import { SAN_GOC, SAN_THEM, PHONG } from '../js/sim/bando.js'; import { moRong }
 import { taoMay } from '../js/sim/ai.js';
 import { MA } from '../js/sim/tuong/index.js';
 import { kc, goc } from '../js/sim/toan.js';
+import { vongLo, coMat, biThay } from '../js/sim/nguytrang.js';
 const im = () => ({}), gan = (a, b, s = 0.02) => Math.abs(a - b) <= s, co1 = (s, k) => s.some(e => e.k === k), dem = (s, k) => s.filter(e => e.k === k).length;
 const TAT = [...SAN_GOC, ...SAN_THEM].map(moRong), trong = (s, o = {}) => ({ ...s, cot: [], tuong: [], bui: undefined, thung: [], cong: [], phu: [], may: [], hai: null, song: null, gai: null, lay: null, tron: null, dong: null, cuaSap: false, daNam: false, coThu: false, trangTron: false, thuLoi: false, songNham: false, daiTrieu: false, mon: {}, ...o });
 /** Dựng trận trên sân mới. ben: danh sách tướng; dk: điều khiển */
@@ -172,6 +173,43 @@ thu('Máy dùng bẫy', () => {
   let k = 0; for (let i = 0; i < 5; i++) { const t = may1(R1({ daiTrieu: true, cot: [{ x: -4, z: 0, r: 0.9 }, { x: 4, z: 0, r: 0.9 }] }), { a: 'valerius', b: 'elara', hat: 620 + i }), [u, d] = t.tuong; t.t = 27.4; dat(u, -6, 1); dat(d, 12, 12); const s = chay(t, 4.6); if (!mat(s, 0, 'daiTrieu')) k++; } bai('Máy: Đại Triều tới thì chạy ra nấp sau cột', k >= 4, `${k}/5`);
   let r = 0; for (let i = 0; i < 5; i++) { const t = may1(R1({ songNham: true }, { hoa: [[0, 4], [0, -4]] }), { a: 'valerius', b: 'elara', hat: 640 + i }), [u, d] = t.tuong; t.t = 18.5; t.monSan.hoa.tt = 'het'; dat(u, -5, 2); dat(d, 5, 2); d.mau = d.mauMax = 1e5; const s = chay(t, 6); if (mat(s, 0, 'songNham') <= 1) r++; } bai('Máy: không đứng chịu trong sông dung nham', r >= 4, `${r}/5`);
   let l = 0; for (let i = 0; i < 5; i++) { const t = may1(R1({}, { loi: [[-3, 0], [9, 9]] }), { a: 'valerius', b: 'elara', hat: 660 + i }), [u, d] = t.tuong; t.t = 15.1; dat(u, -6, 0); dat(d, 2, 0); d.mau = d.mauMax = 1e5; const s = chay(t, 6); if (s.some(e => e.k === 'rgLoNem' && e.u === 0) && mat(s, 1, 'loiLua')) l++; } bai('Máy: nhặt Lõi Lửa rồi ném trúng địch', l >= 3, `${l}/5`);
+});
+// ---------- Ngụy Trang và bảy tướng sửa theo lời người dùng 29/12/2026 ----------
+const cap9 = (a, b, o = {}) => { const t = dung(V0, { a, b, cap: 9, ...o }); t.t = 1; for (const u of t.tuong) { u.mana = u.manaMax = 9999; for (const k of ['s1', 's2', 's3', 's4']) u.capC[k] = Math.max(1, u.capC[k]); } return t; };
+const tung1 = (t, k, ngam, xa, giay = 1) => { t.tuong[0].hoi[k] = 0; let l = 0; t.dieuKhien[0] = () => l++ < 2 ? { chieu: k, ngam, ngamDat: ngam, xa, keo: true } : {}; const s = chay(t, giay); t.dieuKhien[0] = im; return s; };
+thu('Ngụy Trang', () => {
+  const t = cap9('zafir', 'valerius'), [u, d] = t.tuong; dat(u, 0, 0); const do1 = x => { u.tang = 5; u.tangGan = 1.5; dat(d, x, 0); return [coMat(t, d) > 0, biThay(t, u), coMat(t, u) > 0]; }, xa = do1(7), gan1 = do1(4), sat = do1(1.2); u.tangGan = 0.01; dat(d, 3, 0); const that = [vongLo(u), coMat(t, d)]; u.tangGan = 0; const mac = vongLo(u); u.tang = 0;
+  bai('Ngụy Trang: ở xa thì không có dấu, lại gần thì con mắt hiện trên đầu địch, vào trong viền thì bị thấy', !xa[0] && !xa[1] && gan1[0] && !gan1[1] && !gan1[2] && sat[0] && sat[1], JSON.stringify([xa, gan1, sat]));
+  bai('Ngụy Trang: tàng hình thật không có viền, không hiện con mắt; tướng không khai thì viền 2 đv', that[0] === 0 && that[1] === 0 && mac === 2 && vongLo(u) === 0, `${that} ${mac}`);
+  const G = cap9('grimm', 'valerius'), L = cap9('lucy', 'valerius'), vien = q => { dat(q.tuong[0], -12, 0); dat(q.tuong[1], 12, 0); chay(q, 3.5); return vongLo(q.tuong[0]); }, a = vien(G), b = vien(L); bai('Ngụy Trang: mỗi tướng một cỡ viền', gan(a, 4.5) && gan(b, 1.8), `Grimm ${a}, Lucy ${b}`);
+});
+thu('Elara: Nhắm Chuẩn làm lộ', () => {
+  const t = cap9('elara', 'zafir'), [u, d] = t.tuong; dat(u, -3, 0); dat(d, 3, 0); t.satThuong(u, d, 50, 'vl', { chieu: 'danh' }); const lo = d.loRo - t.t; dat(d, 14, 0); t.anThan(d, 3); const an = d.tang > 0, thay = t.thay(u, d), tam = u.cs.tam; chay(t, 4.2); t.anThan(d, 3); const het = d.tang > 0 && !t.thay(u, d);
+  bai('Elara: kẻ bị Nhắm Chuẩn lộ diện suốt 4 giây, xa mấy cũng thấy và không tàng hình được; tầm đánh 7,8', gan(lo, 4, 0.05) && !an && thay && het && gan(tam, 7.8, 0.01), JSON.stringify({ lo, an, thay, het, tam }));
+});
+thu('Lucy: tầm và lướt', () => {
+  const t = cap9('lucy', 'valerius'), [u, d] = t.tuong, C = u.gt.chieu; dat(u, -8, 3); dat(d, 10, 10); const x = u.x; tung1(t, 'p', Math.PI / 2, 1, 0.8); bai('Lucy: tầm nỏ 5,5 (xạ thủ 6–6,5), Bước Lá lướt 4 đv, Kỹ Thuật 6,5 đv', gan(u.nho.lcGoc, 5.5, 0.01) && gan(u.x - x, 4, 0.25) && C.s3.xa === 6.5, `${u.nho.lcGoc} ${(u.x - x).toFixed(2)}`);
+});
+thu('Grimm, Zafir: mù', () => {
+  const lam = khuat => { const t = cap9('grimm', 'valerius'), [u, d] = t.tuong; dat(u, -2, 0); dat(d, 2.5, 0); u.g = Math.PI / 2; if (khuat) { u.tang = 2; u.tangGan = 0.01; u.nho.grThat = t.t + 2; } else { d.loRo = 0; } const s = tung1(t, 's1', Math.PI / 2, 5, 0.75), m = s.find(e => e.k === 'mu'); return m ? m.giay : 0; }, a = lam(true), b = lam(false);
+  bai('Grimm: Huyết Ảnh Kích phóng lúc địch không thấy thì làm mù 2 giây, phóng trước mặt thì không', a === 2 && b === 0, `${a} / ${b}`);
+  const t = cap9('zafir', 'elara'), [u, d] = t.tuong; dat(u, -3, 0); dat(d, 2, 0); tung1(t, 's2', Math.PI / 2, 5, 0.9); const mu = d.mu > 0, m0 = u.mau; dat(u, 0.6, 0); u.mau = m0; t.dieuKhien[1] = () => ({ danh: true, ngam: goc(d, u) }); const p0 = u.mau; chay(t, 1); const trong1 = d.mu > 0, mat = p0 - u.mau; dat(d, 9, 6); chay(t, 0.6); bai('Zafir: đứng trong Màn Đêm Lạnh thì mù (đánh thường trượt), ra ngoài thì hết', mu && trong1 && mat <= 0 && !(d.mu > 0), JSON.stringify({ mu, trong1, mat, sau: d.mu }));
+});
+thu('Kestrel: mũi nặng', () => {
+  const f = ngam => { const t = cap9('kestrel', 'valerius'), [u, d] = t.tuong; u.cs.chiMang = 0; d.cs.giap = 0; d.mauMax = d.mau = 99999; dat(u, -3, 0); dat(d, 2, 0); if (ngam) MA.kestrel.tap[1].lam(t, u); u.nho.kdTT = 0; u.cs.tocDanhPt = 1; const m = d.mau; let n = 0; t.dieuKhien[0] = () => n ? {} : { danh: true, ngam: goc(u, d) }; for (let i = 0; i < 150; i++) { t.suKien = []; t.buoc(); if (t.suKien.some(e => e.k === (ngam ? 'kdBuong' : 'kdTach'))) n = 1; } return m - d.mau; }, a = f(false), b = f(true);
+  bai('Kestrel: một mũi Ngắm Bắn đau gấp ba tổng ba mũi thường', a > 0 && b / a > 2.7 && b / a < 3.5, `${a.toFixed(0)} → ${b.toFixed(0)} (${(b / a).toFixed(2)} lần)`);
+});
+thu('Raven: quạ trinh sát', () => {
+  const t = cap9('raven', 'zafir'), [u, d] = t.tuong; dat(u, -15, 0); dat(d, -1, 2.5); d.tang = 9; d.tangGan = 0.01; const s = tung1(t, 's2', Math.PI / 2, 5, 1.2), v = u.nho.qua, x1 = v?.x, z1 = v?.z; const s2 = chay(t, 0.9), bao = s2.find(e => e.k === 'rvThay') || s.find(e => e.k === 'rvThay'), lo = d.loRo > t.t && t.thay(u, d); chay(t, 1.4);
+  bai('Raven: quạ bay thẳng theo hướng chọn, thấy kẻ tàng hình cạnh đường bay thì báo và làm lộ', !!v && Math.abs(z1) < 0.1 && x1 > -9 && !!bao && bao.d === d.ben && lo && dem([...s, ...s2], 'rvThay') === 1, JSON.stringify({ x1, z1, bao, lo }));
+  const q = cap9('raven', 'zafir'), [a, b] = q.tuong; dat(a, -15, 0); dat(b, 0, 12); const s3 = tung1(q, 's2', Math.PI / 2, 5, 3.2); bai('Raven: quạ bay hướng khác thì không báo gì, bay hết đường thì ở lại canh', !co1(s3, 'rvThay') && !!a.nho.qua && !a.nho.qua.het && a.nho.qua.x > 1.5, `x ${a.nho.qua?.x.toFixed(1)}`);
+});
+thu('Vector: Radar và xuyên tường', () => {
+  const tuong = { ...V0, tuong: [tg(0, 0, 3, 0, 1)] }, t = dung(tuong, { a: 'vector', b: 'zafir' }), [u, d] = t.tuong; t.t = 1; u.mana = u.manaMax = 9999; u.capC.s2 = u.capC.s4 = 1; dat(u, -3, 0); dat(d, 3, 0); chay(t, 0.1); const truoc = t.thay(u, d); tung1(t, 's2', Math.PI / 2, 1, 0.5); const lo = t.thay(u, d), sang = t.suong.thayDiem(0, { x: 8, z: 0 }), ra = t.suong.thayDiem(0, { x: 12, z: 0 }), m = d.mau; t.dieuKhien[0] = () => ({ danh: true, ngam: goc(u, d) }); chay(t, 1); const mat = m - d.mau;
+  bai('Vector: Radar xua sương quanh người và làm lộ kẻ nấp sau tường, rồi bắn xuyên tường', !truoc && lo && sang && !ra && mat > 0, JSON.stringify({ truoc, lo, sang, ra, mat })); t.dieuKhien[0] = im; d.mau = d.mauMax; dat(d, 4, 0); const m4 = d.mau; tung1(t, 's4', Math.PI / 2, 9, 2.2); bai('Vector: Pháo Hư Không xuyên tường', d.mau < m4 - 100, (m4 - d.mau).toFixed(0));
+});
+thu('Máy với Ngụy Trang', () => {
+  const t = dung(V0, { a: 'valerius', b: 'zafir', dk: [taoMay('kho'), im] }), [u, d] = t.tuong; t.t = 1; dat(u, 0, 0); dat(d, 12, 0); chay(t, 0.4); d.tang = 99; d.tangGan = 1.5; d.nho.zfKieu = 'vung'; dat(d, 0, 4); let T = null; const thay0 = coMat(t, u); chay(t, 0.6, () => { d.tang = 99; dat(d, u.x, u.z + 4); }); T = t.tri?.[0] || t.dieuKhien[0].tri; const h = T && [...T.hs.values()][0], q = h ? T.trong(h, u.x, u.z, 6) : -1; bai('Máy: thấy con mắt thì nghi địch quanh mình, nhưng không biết phía nào', thay0 > 0 && !h?.thay && q > 0.5, `${q.toFixed(2)}`);
 });
 //<<THÊM>>
 }

@@ -8,6 +8,7 @@ import { MA } from '../sim/tuong/index.js';
 import { BAN, DICH, anhSao, ANH, thaHinh } from './hieuung.js';
 import { lechGoc, goc, kc } from '../sim/sim.js';
 import { LUAT } from '../sim/data.js';
+import { vongLo, biThay } from '../sim/nguytrang.js';
 
 /** Hình vùng trúng của một chiêu, dùng cho cả lúc gồng lẫn lúc giữ nút xem trước */
 export const hinhVung = (C, r) => C.khiDai ? { kieu: 0, dai: C.khiDai, rong: C.khiRong * 2 } : C.xa ? { kieu: 2, dai: C.vungXa || 1.2, lech: C.xa } : C.huc ? { kieu: 0, dai: C.huc + r + 0.15, rong: C.rong * 2 } : C.goc ? { kieu: 1, dai: C.tam + r, goc: C.goc } : C.dai ? { kieu: 0, dai: C.dai, rong: Math.max(0.5, C.rong * 2) } : { kieu: 2, dai: C.tam ? C.tam + r : 0.9 };
@@ -23,6 +24,13 @@ const vM = new THREE.Matrix4(), mB = new THREE.Matrix4(), hopB = new THREE.Box3(
 const MA_XANH = new THREE.Color(0x6fe89c);
 /** Đang nằm: gục hẳn, hoặc chờ Hồi Sinh của Hoa Sinh Mệnh */
 const nam = u => u.guc || u.hsCho > 0;
+/** Viền Ngụy Trang: vòng nét đứt bán kính r, địch bước vào trong là thấy; bên trong phủ một lớp rất mờ */
+const vienNT = r => {
+  const N = Math.max(10, Math.round(r * 9)), P = [], I = []; for (let i = 0; i < N; i++) for (let j = 0; j <= 4; j++) { const a = (i + j / 4 * 0.62) / N * 6.2832; for (const q of [r - 0.075, r]) P.push(Math.cos(a) * q, 0, Math.sin(a) * q); if (j < 4) { const b = (i * 5 + j) * 2; I.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); } }
+  const v = new THREE.BufferGeometry(); v.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); v.setIndex(I); const m = (g, o) => { const x = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xb48cff, transparent: true, opacity: o, depthWrite: false, side: 2 })); x.renderOrder = 1; return x; }, nen = m(new THREE.CircleGeometry(r, 48), 0.09); nen.rotation.x = -Math.PI / 2;
+  const g = new THREE.Group(); g.add(m(v, 0.95), nen); g.userData.r = r; return g;
+};
+const TIM = new THREE.Color(0xb48cff), DO_NT = new THREE.Color(0xff5a6a);
 export class TuongHinh {
   constructor(scene, he, u) {
     this.s = scene; this.he = he; this.V = VE[u.id]; this.m = this.m0 = this.V.dung(); this.CO = CO_TUONG * (u.co || 1); this.m0.cao *= this.CO; this.dangCu = null; this.goc = new THREE.Group(); this.goc.add(this.m.goc); this.goc.scale.setScalar(this.CO); scene.add(this.goc);
@@ -48,7 +56,7 @@ export class TuongHinh {
   }
   /** Tàng hình: 1 là thấy rõ. Mờ thì bỏ viền mực cho ra dáng bóng ma */
   mo(v) { if (Math.abs(v - (this.moCu ?? 1)) < 0.01) return; this.moCu = v; this.m.goc.traverse(o => { if (o.userData.laVien) o.visible = v > 0.95; else if (o.material && !o.userData.giuMo) { for (const m of Array.isArray(o.material) ? o.material : [o.material]) { m.userData.trong0 ??= m.transparent; m.transparent = v < 0.99 || m.userData.trong0; m.opacity = v; } o.castShadow &&= v > 0.5; if (v > 0.99 && o.userData.bong0) o.castShadow = true; else if (o.castShadow) o.userData.bong0 = true; } }); }
-  bo() { for (const o of [this.goc, this.vo, this.vong, this.bong, ...this.sao, this.troL]) if (o) { this.s.remove(o); thaHinh(o); } this.vb?.tat(); }
+  bo() { for (const o of [this.goc, this.vo, this.vong, this.bong, ...this.sao, this.troL, this.ntV]) if (o) { this.s.remove(o); thaHinh(o); } this.vb?.tat(); }
   /** Hiệu ứng đi kèm dáng thắng: Valerius cắm kiếm nứt sàn, Elara có sao rơi quanh mình */
   hinhThang(u, a, b, x, z) {
     const qua = t => a < t && b >= t; if (this.V.thang) return this.V.thang(this.he, { u, a, b, x, z, qua, h: this });
@@ -152,6 +160,7 @@ export class TuongHinh {
     const kh = nam(u) ? 0 : u.khien.reduce((q, k) => q + k.v, 0); this.voMo = (this.voMo || 0) + ((kh > 1 ? 1 : 0) - (this.voMo || 0)) * (1 - Math.exp(-14 * dt)); this.vo.visible = this.voMo > 0.03; this.vo.material.uniforms.mo.value = this.voMo; this.vo.position.set(x, 0.9, z);
     this.vong.position.set(x, 0.025, z); this.vong.rotation.z = this.g; this.vong.visible = !nam(u) && (!(u.vang > 0) || u.hienV); const nh = this.nhinPhe ?? null, tranTa = nh !== null && u.phe !== nh, thay = tranTa && tran.doi2 ? tran.dichs(u).some(q => tran.thayMo(q, u)) : tran.thayMo(d, u), bui = !!tran.san.bui && !thay && (tranTa || nh === null) && !!tran.trongBui(u), sg = this.sg = !!this.sw && !this.sw.thayU(u), an = sg || u.tang > 0 || bui || (d.toiMat?.t > 0 && !thay); this.sgMo = tran.t < 0.1 ? +!sg : Math.max(0, Math.min(1, (this.sgMo ?? 1) + (sg ? -7 : 9) * (dt0 || dt)));       // sương che: mờ hẳn trong 0,15 giây
     const che = an && !(u.tang > 0) && !bui; this.mo(sg || (this.sgMo < 1 && !an) ? this.sgMo : !an || (che && u.phe === nh) ? 1 : che && nh === null ? 0.62 : u.phe === nh ? 0.4 : thay ? 0.3 : bui && (nh === null || this.xemMay) ? 0.45 : nh === null || this.xemMay ? 0.13 : 0); this.goc.visible = !(u.vang > 0 && !u.hienV && !this.m.hienKhiVang) && !u.hopKin && !u.anHinh && !(u.khach && nam(u)) && (this.goc.visible || !u.rot) && !(an && this.moCu === 0 && (sg || !this.m.loTia)); if (sg || (an && this.moCu === 0)) this.vong.visible = false;
+    { const r = nam(u) || this.thang || (nh !== null && u.phe !== nh) ? 0 : vongLo(u); if (r && this.ntV?.userData.r !== r) { if (this.ntV) { this.s.remove(this.ntV); thaHinh(this.ntV); } this.s.add(this.ntV = vienNT(r)); this.ntM = 0; } if (this.ntV) { const k = this.ntM = Math.max(0, Math.min(1, this.ntM + (r ? 5 : -6) * dt)), V = this.ntV; V.visible = k > 0.02; if (V.visible) { V.position.set(x, 0.045, z); V.rotation.y += dt * 0.35; V.scale.setScalar(0.8 + 0.2 * k); const lo = r && biThay(tran, u), [vi, nen] = V.children; vi.material.color.lerp(lo ? DO_NT : TIM, Math.min(1, dt * 12)); nen.material.color.copy(vi.material.color); vi.material.opacity = k * (lo ? 0.8 + 0.2 * Math.sin(this.t * 14) : 0.9); nen.material.opacity = k * (lo ? 0.16 : 0.09); } } }          // viền Ngụy Trang, chỉ phe mình thấy; đang bị thấy thì đỏ
     const ch = u.choang > 0 && !u.bay && !nam(u) && !dong && !tuongV;
     { const m = u.troLucs && !nam(u) && !this.thang && this.goc.visible && (this.moCu ?? 1) > 0.5 ? tran.troLucCua(u) : 0; if (m > 0 || this.troL?.visible) { const S = this.troL ??= (o => { o.renderOrder = 8; this.s.add(o); return o; })(new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false }))), n = m >= 0.12 ? 2 : 1; S.visible = m > 0; if (m > 0) { const v = this.m.khoiVuKhi || this.m.k.tp; S.material.map = anhVe('troLuc' + n, veTroLuc(n), 128); v.getWorldPosition(vTL); S.position.set(vTL.x, vTL.y + 0.12, vTL.z + 0.1); const c = 0.72 + 0.07 * Math.sin(this.t * 7); S.scale.set(c, c, 1); } } }
     this.sao.forEach((o, i) => { o.visible = ch; if (ch) { const w = this.t * 4.5 + i * 2.094; o.position.set(x + Math.cos(w) * 0.42 + Math.sin(this.g) * 0.25, this.m.cao + 0.12 + Math.sin(w * 2) * 0.05, z + Math.sin(w) * 0.42 + Math.cos(this.g) * 0.25); const k = 0.27 + 0.06 * Math.sin(w); o.scale.set(k, k, 1); } });

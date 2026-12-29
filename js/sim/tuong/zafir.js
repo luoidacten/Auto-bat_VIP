@@ -83,7 +83,7 @@ export default {
         t.themVat({ loai: 'demZF', u: u.ben, x: p.x, z: p.z, r: c.vungXa, song: dai, dat: false, nguy: c.vungXa, nguyNang: 0.35, con: u.n.demDai ? 4 : 2, dang: false, buoc(t2, v) {
           const n = u.nho, trong = u.mau > 0 && kc(u, v) < v.r; if (v.dang && !(u.tang > 0)) v.dang = false;
           if (trong && !v.dang && v.con > 0 && (!u.gay || u.gay.pha === 'thu') && t2.t - (u.hienLuc || -9) > 0.35 && an(t2, u, 1.5, 'vung')) { v.dang = true; v.con--; } if (trong && v.dang && n.zfKieu !== 'tan') u.tang = Math.max(u.tang, 1.5);
-          for (const d of t2.dichs(u)) if (d.mau > 0 && kc(d, v) < v.r) t2.cheMat(d, 2.5, 0.1);
+          for (const d of t2.dichs(u)) if (d.mau > 0 && kc(d, v) < v.r) { t2.cheMat(d, 2.5, 0.1); if (!(d.mu > 0)) t2.lamMu(d, 0.4); else if (!t2.mien(d)) d.mu = Math.max(d.mu, 0.2); }         // trong vùng tối: mù, đánh thường trượt
         } });
       }); tr.thuChieu(u, g);
     },

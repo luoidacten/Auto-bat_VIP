@@ -2,6 +2,7 @@
 // Chỉ ghi thứ phe mình NHÌN THẤY. Địch khuất thì giữ số cũ và đoán bằng bản đồ nghi ngờ (ô 1 đv, cộng lại bằng 1). Không file máy nào được đọc thẳng địch đang khuất: hỏi `bong(ben)`.
 import { kc, hyp, kep, xaDoan } from './toan.js';
 import { TRI_KHO, LAN, VUNG, DO_TIM } from './triso.js';
+import { coMat } from './nguytrang.js';
 const BUOC = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], CHEO = Math.SQRT1_2;
 
 export class Tri {
@@ -40,7 +41,7 @@ export class Tri {
       else if (h.sach) { h.G.fill(0); h.G[this.cua(h.x, h.z)] = 1; h.sach = false; }
       if (lan) this.lan(h);
     }
-    this.docDan(); this.locLai();
+    this.docDan(); if (lan && this.K.vet > 0) this.docMat(ta); this.locLai();
   }
   /** Đạn và vật của địch mà phe mình đang thấy: máy chỉ được đọc hai danh sách này */
   locLai() { const tr = this.tr, p = this.phe, S = this.S; this.soD = tr.dan.length; this.soV = tr.vat.length; this.danL = tr.dan.filter(q => q.u % 2 === p || S.thayDiem(p, q)); this.vatL = tr.vat.filter(v => v.dia || !(v.u >= 0) || v.u % 1 || v.u % 2 === p || S.thayDiem(p, v) || (v.doan && (S.thayDiem(p, { x: v.doan[0], z: v.doan[1] }) || S.thayDiem(p, { x: v.doan[2], z: v.doan[3] })))); }
@@ -74,11 +75,13 @@ export class Tri {
       const h = this.hs.get(p.u); if (!h || h.thay || h.chet) continue; if (p.huong === undefined || p.di > 14) continue; this.vetDuong(h, p.x, p.z, -Math.sin(p.huong), -Math.cos(p.huong), 12);
     } this.danCu = con;
   }
+  /** Con mắt trên đầu: có kẻ ngụy trang quanh đây, không biết phía nào. Người chơi cũng thấy đúng dấu ấy */
+  docMat(ta) { const an = [...this.hs.values()].filter(h => !h.chet && !h.thay); if (an.length !== 1) return; for (const u of ta) { const R = coMat(this.tr, u); if (R && this.trong(an[0], u.x, u.z, R) < 0.8) { an[0].an = Math.max(an[0].an, this.tr.t + 1.5); this.don(an[0], p => { const k = hyp(p.x - u.x, p.z - u.z); return k < R && k > 1.2 ? 1 : 0; }, true); an[0].vetT = this.tr.t; return; } } }
   vetDuong(h, x, z, dx, dz, dai) { this.don(h, p => { const s = (p.x - x) * dx + (p.z - z) * dz; return s > -0.5 && s < dai && Math.abs((p.x - x) * dz - (p.z - z) * dx) < 0.9 ? 1 : 0; }); h.vetT = this.tr.t; }
   /** Dấu vết ở một chỗ: cây trụi, thùng nổ… (muc: độ khó nào mới đọc được) */
   vet(x, z, r, muc = 1, ai = null) { if (this.K.vet < muc || !this.S.thayDiem(this.phe, { x, z })) return; const ds = [...this.hs.values()].filter(h => !h.chet && !h.thay && (!ai || h.ben === ai)); if (ds.length !== 1) return; this.don(ds[0], p => { const k = hyp(p.x - x, p.z - z); return k < r + 0.5 ? 1 : 0; }); ds[0].vetT = this.tr.t; }
   /** Dồn khả năng vào các ô hợp dấu vết f, vẫn giữ lại một phần bản đồ cũ */
-  don(h, f) { const G = h.G, W = []; let s = 0; for (let c = 0; c < this.n; c++) { if (!this.di[c] || this.nhinO(c)) continue; const w = f(this.o(c)) * (G[c] + 0.004); if (w > 0) { W.push([c, w]); s += w; } } if (!s) return; const m = LAN.vet; for (let c = 0; c < this.n; c++) G[c] *= 1 - m; for (const [c, w] of W) G[c] += m * w / s; h.t = Math.max(h.t, this.tr.t - 1.5); h.vx = h.vz = 0; h.rongT = -1; }
+  don(h, f, caO = false) { const G = h.G, W = []; let s = 0; for (let c = 0; c < this.n; c++) { if (!this.di[c] || (!caO && this.nhinO(c))) continue; const w = f(this.o(c)) * (G[c] + 0.004); if (w > 0) { W.push([c, w]); s += w; } } if (!s) return; const m = LAN.vet; for (let c = 0; c < this.n; c++) G[c] *= 1 - m; for (const [c, w] of W) G[c] += m * w / s; h.t = Math.max(h.t, this.tr.t - 1.5); h.vx = h.vz = 0; h.rongT = -1; }
   /** Máu mình tin là nó đang có */
   mauTin(h) { const l = Math.max(0, this.tr.t - h.t); return h.thay || !this.K.mau ? h.mau : Math.min(h.o.mauMax, h.mau + h.o.mauMax * (0.01 * l + (this.K.mau > 1 ? h.quaCay || 0 : 0))); }
   /** Vùng nghi rộng cỡ nào (đường kính, đv) */

@@ -225,9 +225,9 @@ function nghiElara(tran, u, d, thay, m) {
     else if (tran.san.vuc && sat && co('s3') && k < 2.6 && thoatChe(tran, u, d, h) !== null) { y.chieu = 's3'; m.ngamNhay = { g: thoatChe(tran, u, d, h) + Math.PI, het: tran.t + 0.3 }; }   // hết đường lùi: nhảy chéo vào trong
     else if (s4 && k > 2.4 && (giet || d.choang > 0.45 || (thay?.pha === 'tich' && thay.t < 0.9) || (mauU < 0.35 && k > 3) || mauU < 0.15 || (k > 8 && mauD < 0.8) || (d.cham.length && k > 4 && mauD < 0.6) || (m.loi === 'laoVao' && k > 3))) y.chieu = 's4';
     else if (co('s2') && nhin && k < 11 && (k > 5 || cung || (d.cham.length && k > 3.2) || (!sat && k > 3))) { y.chieu = 's2'; y.giu = true; }
-    else if (co('s1') && nhin && k < 6.8 && k > 2 && (u.hoi.danh > 0.25 || k > 6.4)) y.chieu = 's1';
+    else if (co('s1') && nhin && k < C.s1.dai - 0.7 && k > 2 && (u.hoi.danh > 0.25 || k > u.cs.tam)) y.chieu = 's1';
     else if (!sat && co('s3') && nhin && k < 4.4 && lui > 2.5) y.chieu = 's3';
   }
-  y.danh = !y.chieu && !truocKhien; if (tran.dangNham(u, d) && sat && !u.gay?.pha?.startsWith('tich')) return Object.assign(y, chonHuong(tran, u, d, m, { cuLy: 8.4, vong: m.vong, tranhDuong: !!ban, tranhNon: khien ? 4 : 0 }));      // đang nhắm: vừa lùi vừa bắn, xa mấy cũng tới
-  return Object.assign(y, chonHuong(tran, u, d, m, { cuLy: (!sat && (u.hoi.s3 <= 0 || u.hoi.p <= 0) ? 3.5 : { laoVao: 4.8, thaDieu: 6.2, rinhRap: ho(tran, m) ? 5.4 : 6.8 }[m.loi] || 5.8) + (u.n.ungNhan ? 0.4 : 0) - Math.min(2, Math.max(0, tran.t - tran.trungCuoi - 4)), vong: m.vong, tranhDuong: !!ban, tranhNon: khien ? 4 : 0 }));
+  y.danh = !y.chieu && !truocKhien; if (tran.dangNham(u, d) && sat && !u.gay?.pha?.startsWith('tich')) return Object.assign(y, chonHuong(tran, u, d, m, { cuLy: 9, vong: m.vong, tranhDuong: !!ban, tranhNon: khien ? 4 : 0 }));      // đang nhắm: vừa lùi vừa bắn, xa mấy cũng tới
+  return Object.assign(y, chonHuong(tran, u, d, m, { cuLy: (!sat && (u.hoi.s3 <= 0 || u.hoi.p <= 0) ? 3.5 : { laoVao: 4.8, thaDieu: 6.2, rinhRap: ho(tran, m) ? 5.4 : 6.8 }[m.loi] || 5.8) + Math.max(0, u.gt.chiso.tam - 6.2) + (u.n.ungNhan ? 0.4 : 0) - Math.min(2, Math.max(0, tran.t - tran.trungCuoi - 4)), vong: m.vong, tranhDuong: !!ban, tranhNon: khien ? 4 : 0 }));
 }

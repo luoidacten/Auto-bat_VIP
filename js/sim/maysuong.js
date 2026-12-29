@@ -7,6 +7,7 @@ import { VIEC, DUOI, SOI, MO, VUNG, DO_TIM } from './triso.js';
 import { stTrong, voiThat } from './naodoi.js';
 import { uoc, xaTuong } from './ai.js';
 import { doiDon, giuCuoi } from './doidon.js';
+import { MA } from './tuong/index.js';
 const K3 = ['s1', 's2', 's3'], K4 = ['s1', 's2', 's3', 's4'], K5 = [...K4, 'p'];
 export const TEN_TT = { do: '🔍 Dò', truy: '👣 Truy', danh: '⚔ Đánh', rinh: '🌫 Rình', rut: '🏃 Rút', loi: '🌳 Lấy lợi' };
 const mauO = u => u.mau + u.khien.reduce((q, k) => q + k.v, 0), hoiGoc = (u, k) => { const h = u.gt.chieu[k]?.hoi; return h ? h[Math.min(h.length, u.capC[k] || 1) - 1] : 99; };
@@ -109,6 +110,7 @@ export function nghiSuong(tran, T, u, m, d, that, y0, chonHuong) {
   // không thấy ai: né đạn, bắn mò, soi bụi, đi tìm
   y.danh = y.danhKhong = false; const ne = neDan(tran, u, m); if (ne !== null) return { ...y, mx: Math.sin(ne), mz: Math.cos(ne) };
   const khuat = t - h.t; if (h.gap && khuat < 1.1 && khuat > m.px && q.moT !== h.t && T.rong(h) < MO.rong + khuat * 2) { q.moT = h.t; const p0 = T.diem(h), p = { x: p0.x + h.vx * 0.25, z: p0.z + h.vz * 0.25 }, xa = kc(u, p), yeu = T.mauTin(h); let c = chieuMo(tran, u, MO.hoi, xa); const s4 = u.gt.chieu.s4; if (s4 && p0.p >= MO.cuoiXs && chieuMo(tran, u, 999, xa, ['s4']) && (uoc(tran, u, d, 's4') || 0) > yeu) c = 's4'; if (c && !tran.biChan(u, p, 0.1)) return { ...y, mx: 0, mz: 0, chieu: c, ngamDat: goc(u, p), xaDat: xa }; }
+  { const r = MA[u.id]?.suongTim?.(tran, u, T, h, khuat); if (r) return { ...y, mx: 0, mz: 0, ...r }; }                 // tướng có chiêu dò: Radar của Vector, quạ của Raven
   if (q.soi) { const r = soiBui(tran, T, u, mD, q, d, chonHuong); if (r) return { ...y, ...r }; }
   const p = dichTim(tran, T, u, q, h); q.toi = p; if (q.soiLuc && t - q.soiLuc > SOI.nghi) q.soiDem = 0; const i = canSoi(tran, T, u, q, h, p); if (i >= 0 && !q.soi) { q.soi = { i, het: t + SOI.toiDa + Math.max(0, kc(u, tran.san.bui[i]) - 3) / u.cs.tocChay }; q.duongP = null; const r = soiBui(tran, T, u, mD, q, d, chonHuong); if (r) return { ...y, ...r }; }
   return { ...y, ...diToi(tran, T, u, mD, q, d, p, chonHuong) };

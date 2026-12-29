@@ -4,7 +4,7 @@ import { goc, kc, diem, tuSauLung, lechGoc } from '../toan.js';
 import { hetDa, bac, phongToi, hien, diemNgam, nguyDoan, noTron, trongSan, khuat } from '../chieuchung.js';
 import { nghiChung, huongThoat, dangRaChieu } from '../maychung.js';
 
-const GAN = 4.5, CHO = 1.5, DOT = { tam: 5, so: 0.8, nghi: 6 }, laTuong = d => !!d?.nho && !!d.cs && d.ben !== undefined, hang = (u, k) => Math.max(0, u.capC[k] - 1), tamThay = u => u.n.apSatG ? 3.5 : GAN;
+const MU = 2, GAN = 4.5, CHO = 1.5, DOT = { tam: 5, so: 0.8, nghi: 6 }, laTuong = d => !!d?.nho && !!d.cs && d.ben !== undefined, hang = (u, k) => Math.max(0, u.capC[k] - 1), tamThay = u => u.n.apSatG ? 3.5 : GAN;
 /** Địch đang dính hiệu ứng xấu nào không */
 export const coXau = d => d.choang > 0 || !!d.hoangS || d.troi > 0 || d.tung > 0 || d.cam > 0 || d.mu > 0 || d.cham?.length > 0 || Object.keys(d.dots || {}).length > 0 || !!d.giamGiap || !!d.giamHoi || !!d.suy || Object.values(d.thuGiam || {}).some(o => o.giap > 0 || o.khang > 0);
 /** Tướng địch thấp máu nhất còn sống đã mất bao nhiêu phần máu */
@@ -72,9 +72,10 @@ export default {
       const so = tr.t >= (d.nho.grSoNghi || 0); tr.trungDanh(u, d, u.cs.smvl + 35 + 7 * u.cap + 0.5 * u.cs.smpt, h); if (d.mau > 0) { if (so && tr.hoangSo(u, d, u.n.bongDe ? 1.1 : DOT.so)) d.nho.grSoNghi = tr.t + (u.n.bongDe ? 4 : DOT.nghi); else if (!tr.mien(d)) tr.lamCham(d, 0.3, 1); } tr.bao('grVo', { u: u.ben, d: d.ben, x: d.x, z: d.z, huong: h, so }); tr.thuChieu(u, g);
     },
     huyetAnhKich(tr, u, g) {
-      if (!hetDa(g)) return; const c = g.c, he = g.lai ? 0.6 : 1, st = tr.stChieu(u, 's1') * he, r = u.n.khoiLon ? 2 : c.no, n = u.nho; n.grAo = tr.t + 1; nguyDoan(tr, u, [u.x, u.z, u.x + Math.sin(u.g) * c.dai, u.z + Math.cos(u.g) * c.dai], 0.6, 0.45, 1.3);
+      g.grKhuat ??= !tr.dichs(u).some(d => d.mau > 0 && laTuong(d) && tr.thay(d, u));              // phóng từ chỗ không ai thấy: trúng thì mù
+      if (!hetDa(g)) return; const c = g.c, he = g.lai ? 0.6 : 1, st = tr.stChieu(u, 's1') * he, r = u.n.khoiLon ? 2 : c.no, n = u.nho, khuat = g.grKhuat; n.grAo = tr.t + 1; nguyDoan(tr, u, [u.x, u.z, u.x + Math.sin(u.g) * c.dai, u.z + Math.cos(u.g) * c.dai], 0.6, 0.45, 1.3);
       tr.banTen(u, { loai: 's1', chieu: 's1', hinh: 'khoiMau', huong: u.g, toc: c.toc, dai: c.dai, rong: c.rong, st: 0, khiHet: (t, a, d0, p) => {
-        t.bao('grNo', { u: a.ben, x: p.x, z: p.z, r }); let bao = false; const co = t.quetTrung(a, { x: p.x, z: p.z, r }, st, { quaCot: true }) || []; for (const d of co) { const kc2 = u.n.huyetBao && (d.choang > 0 || d.hoangS || d.troi > 0 || d.tung > 0), ca = t.satThuong(a, d, st * (kc2 ? 1.25 : 1), 'phep', { chieu: 's1', huong: goc(a, d) }); if (ca && kc2 && laTuong(d)) bao = true; } if (bao) t.bot(a, 's1', 1.5);
+        t.bao('grNo', { u: a.ben, x: p.x, z: p.z, r }); let bao = false; const co = t.quetTrung(a, { x: p.x, z: p.z, r }, st, { quaCot: true }) || []; for (const d of co) { const kc2 = u.n.huyetBao && (d.choang > 0 || d.hoangS || d.troi > 0 || d.tung > 0), ca = t.satThuong(a, d, st * (kc2 ? 1.25 : 1), 'phep', { chieu: 's1', huong: goc(a, d) }); if (ca && kc2 && laTuong(d)) bao = true; if (ca && khuat && laTuong(d) && d.mau > 0) t.lamMu(d, MU); } if (bao) t.bot(a, 's1', 1.5);
       } });
       tr.bao('grPhong', { u: u.ben, huong: u.g }); if (u.n.haiKhoi && !g.lai) tr.moLai(u, 's1', 3, { ...c, kieu: 'huyetAnhKich', ten: 'Khối Thứ Hai', tung: 0.14 }); tr.thuChieu(u, g);
     },
@@ -120,7 +121,7 @@ export default {
       if ((co('s4') || lai('s4')) && mep < 6 && !o.batTu && mauD < 0.62 && (Math.min(st4, 0.65 * d.mauMax) >= d.mau * 0.97 || (mauD < 0.4 && (o.ketD || hoang)))) return 's4';
       if (co('s4') && dangRaChieu(o) && o.thay.ten === 's4' && k < 3 && mauD < 0.7) return 's4';
       if (sanK && mep < DOT.tam && !(u.hoi.danh > 0.3)) return null;                                                        // sắp Đột Kích thì đừng phí chiêu
-      if ((co('s1') || lai('s1')) && o.nhin && mep < 6 && !o.batTu && !(an2 && mep > 5) && (hoang || o.ketD || mep < 3.5 || mauD < 0.35)) return 's1';
+      if ((co('s1') || lai('s1')) && o.nhin && mep < 6 && !o.batTu && !(an2 && mep > 5) && (hoang || o.ketD || mep < 3.5 || mauD < 0.35 || (mep > 3.6 && !tran.thay(d, u)))) return 's1';
       if (co('s2') && mep < 2.1 && !hoang && !(d.choang > 0.15) && !o.batTu) return 's2';
       if (co('p') && !an2 && !n.grSan && ((mauU < 0.3 && k < 4) || (mauU >= 0.3 && k < 5 && u.hoi.s1 > 0.8 && !m.grRut))) return 'p';
       if (co('s3') && !an2 && !sanK) { const luot = u.luot.s3?.n || 0; if (mauU < 0.32 && k < 4 && !o.ketD) { y.ngamDat = huongThoat(tran, u, d, 5); y.xaDat = 5; return 's3'; } if ((luot > 1 || mauD < 0.35) && k > 3 && k < 8 && mauU > 0.35 && o.so < 0.35) { y.ngamDat = h; y.xaDat = Math.max(0.8, Math.min(5, k - 1.4)); return 's3'; } if (m.grRut > tran.t && k < 3 && luot > 0 && mauD > 0.5) { y.ngamDat = huongThoat(tran, u, d, 5); y.xaDat = 5; return 's3'; } }

@@ -3,7 +3,8 @@
 import { goc, kc, diem } from '../toan.js';
 import { hetDa, bac, truot, hen, nguyDoan, huongLuot, diemNgam, baoVung } from '../chieuchung.js';
 import { nghiChung, huongThoat, dangRaChieu, xaTuong } from '../maychung.js';
-const GIU = 5, S1 = { mui: bac(0.36, 0.4), mui4: bac(0.3, 0.33), nang: bac(1.5, 1.9), tam: bac(2, 3) }, MO = [25, 40, 55], hang = (u, k) => Math.max(0, u.capC[k] - 1);
+// Mũi nặng = gấp ba tổng ba mũi thường (3 × 3 × mui), lời người dùng 29/12/2026
+const GIU = 5, S1 = { mui: bac(0.36, 0.4), mui4: bac(0.3, 0.33), nang: bac(3.24, 3.6), tam: bac(2, 3) }, MO = [25, 40, 55], hang = (u, k) => Math.max(0, u.capC[k] - 1);
 const laTuong = d => !!d.nho && !!d.cs && d.ben !== undefined;
 export const dangSan = (tr, u) => u.nho.kdSan > tr.t;
 export const kdNgam = u => !!u.nho.kdNgam;

@@ -10,7 +10,7 @@ export function boiCanh(tran, u, d, thay, m) {
   const k = kc(u, d), h = goc(u, d), ban = duongBan(thay, m), khien = thay && !m.bo && (['gio', 'huc'].includes(thay.pha) || thay.c?.theThu);
   const ra = tran.daRa(u);                                                          // đòn đã ra rồi thì chiêu kế nối liền tay
   return { tran, u, d, thay, m, k, h, mep: k - d.r, mauU: tiMau(u), mauD: tiMau(d), ban, khien, truocKhien: khien && Math.abs(lechGoc(h + Math.PI, d.g)) < 1.3,
-    co: t => ra && !(u.vai && t === 'p') && tran.dungDuoc(u, t), lai: t => ra && !!u.lai[t] && !u.cam, nhin: !tran.biChan(u, d, 0.25), sat: !d.gt.danh.xa, ketD: d.choang > 0.25 || d.troi > 0.25 || !!d.bay, chamD: d.cham.length > 0,
+    co: t => ra && !(u.vai && t === 'p') && tran.dungDuoc(u, t), lai: t => ra && !!u.lai[t] && !u.cam, nhin: !!u.gt.danh.xuyenCot || !tran.biChan(u, d, 0.25), sat: !d.gt.danh.xa, ketD: d.choang > 0.25 || d.troi > 0.25 || !!d.bay, chamD: d.cham.length > 0,
     batTu: d.khoaMau > 0.2, lao: m.loi === 'laoVao', get lui() { return xaTuong(tran, u, h + Math.PI, 4); }, get tuongD() { return xaTuong(tran, d, h, 3.5); }, get so() { return tran.rnd(); },
     chet: (t, he = 1) => uoc(tran, u, d, t) * he > d.mau - (tran.nao?.[u.phe]?.gop(u, d) || 0), hoiD: t => (m.hoi[t] || 0) - tran.t };
 }

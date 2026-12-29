@@ -15,7 +15,7 @@ Bước 5 xong. Đang làm các việc người dùng nhắn thêm (mục dướ
 | 3 | Thanh máu địch chỉ hiện khi thấy, ảnh đại diện chỗ cuối, thanh trên đầu kiểu mới | Bài thử 5 | ✅ |
 | 4 | Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh; máy chọn việc lớn, cách đổi đòn | Bài thử 6, 7, 8, 14 | ✅ |
 | 5 | Nguy hiểm mới của 8 sân cũ, từng sân một | Bài thử 9 và bài riêng từng sân | ✅ |
-| 5b | Người dùng nhắn thêm: sân rộng hơn, địa hình khó, một loại cây ✅; Ngụy Trang; sửa Elara, Lucy, Grimm, Zafir, Kestrel, Raven, Vector | Bài riêng cho từng món | |
+| 5b | Người dùng nhắn thêm: sân rộng hơn, địa hình khó, một loại cây ✅; Ngụy Trang; sửa Elara, Lucy, Grimm, Zafir, Kestrel, Raven, Vector | Bài riêng cho từng món | ✅ |
 | 6 | Bảy sân mới: Đồi Gió, Đảo Rune, Đồng Cỏ Gvant, Con Tàu Lucas, Xưởng Cơ Khí, Học Viện, Đảo Latter | Bài thử 10–13, 15–17 | |
 | 7 | Tính cách và phản ứng 81 tướng | Bài thử của `PHAN_UNG_TUONG` | |
 
@@ -41,7 +41,12 @@ Lỗi đã sửa: ai chọn Sniper ở Miệng Hỏa Sơn thì hỏng trận (ha
 
 **Bước 5b, phần sân (29/12/2026).** Sân nới 1,25 lần (32 × 24 thành 40 × 30; Võ Đài 46 × 34,5), Hành Quân tăng từ 20% lên 30% cho đỡ lâu. `js/sim/bandokho.js` nới sân và thêm địa hình, `bando.js` giữ nguyên số tài liệu nên quay lại được. Bỏ Cây Sự Sống, chỉ còn Cây Sức Mạnh. Địa hình mới: cửa sập (mở 7 giây, đóng 5 giây, đứng giữa thì bị kẹp), hàng gai, vũng lầy, sàn trơn, băng tải, thêm khoảng 70 bức tường. Máy đấu máy 8 sân: chạm mặt lần đầu 2,7–6,9 giây, không thấy nhau 12–20% hiệp, không kẹt.
 
+**Bước 5b, phần Ngụy Trang và bảy tướng (29/12/2026).** Luật ở `js/sim/nguytrang.js`: viền tím dưới chân là khoảng bị lộ, đỏ khi đã lộ; con mắt hiện trên đầu người đang bị kẻ ngụy trang lại gần; chấm than trên đầu kẻ ngụy trang khi bị thấy. Máy thấy con mắt thì đoán chỗ nấp quanh mình. Bài thử: `luat1-3`, `d18`, `san1-4`, `mang1-8` đạt; `cham.py` bảy tướng không lỗi; `ben.py` tám tướng có hình không lỗi.
+
 ## Cần hỏi
+- Con mắt đặt trên đầu người đang bị lại gần, cả hai bên đều thấy. Tàng hình thật (không lộ khi lại gần) thì không có viền, không có mắt. Đúng ý không?
+- Vector bắn xuyên tường ở mọi lúc, không chỉ khi bật Radar.
+- Kestrel: một mũi Ngắm Bắn = 3 lần tổng ba mũi thường (324→360% SMVL).
 - Cần cẩu ở Bến Cảng thả vào địch đang thấy trong 9 đv; không thấy ai thì thả theo chỗ người chơi đang ngắm. Có đúng ý không?
 - Tượng Võ Thần ở Ngai chém dài 20 đv (tài liệu 14), vì 14 đv không với tới chỗ đặt Ấn.
 - Người ngồi xem mặc định thấy theo mắt phe xanh, bấm nút con mắt để xem cả sân. Có muốn mặc định là cả sân không?
