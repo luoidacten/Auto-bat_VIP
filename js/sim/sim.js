@@ -154,6 +154,7 @@ export class TranDau {
   /** Bật bổng về phía giữa sân, không bị đẩy trong lúc bay */
   bat(u, quang, may = null) { this.ngat(u, 'bat'); u.bay = null; const l = hyp(u.x, u.z) || 1, q = Math.min(l, quang); u.bat = { dx: -u.x / l, dz: -u.z / l, q, t: 0 }; this.bao('bat', { u: u.ben, may: !!may, giay: LUAT.mayGiay }); }
   rotDai(u) {
+    if (this.rieng?.m.ho?.cuuRot(u)) return;                                                               // Giếng gió của Đảo Latter đang thổi
     if (MA[u.id]?.rot?.(this, u)) return;                                                                 // Xích Níu của Khan
     if (u.vo?.rot) { const v = u.vo; u.bay = null; u.vo = null; v.no(this, u, true); return this.bat(u, 4); }      // robot rớt thay, người lái bật ngược lên
     if (u.batTu || u.tap?.khongChet) { const x = u.x, z = u.z; u.bay = null; u.x = u.x0 = 0; u.z = u.z0 = 0; if (u.tap) this.bao('veMep', { u: u.ben, x, z, x1: 0, z1: 0 }); return; }
@@ -185,7 +186,7 @@ export class TranDau {
     if (y.chieu && !u.trongBung && (y.chieu === u.gt.thoat || u.gt.chieu[y.chieu]?.khiKC) && (u.choang > 0 || u.bay) && this.dungDuoc(u, y.chieu)) { u.choang = 0; u.bay = null; this.batDauChieu(u, y.chieu, u.gt.chieu[y.chieu], y); }      // chiêu thoát thân dùng được cả khi bị khống chế
     if (y.lk) this.dungLienKet(u); if (y.phep) this.dungDo(u, 'phep', y); if (y.tb) this.dungDo(u, 'tb', y); if (y.phep2) this.dungDo(u, 'phep2', y); if (y.tb2) this.dungDo(u, 'tb2', y);
     if (u.hoaVang > 0) { u.vx = u.vz = 0; return; }
-    if (u.bat) { const b = u.bat; b.t += DT; const s = b.q * DT / LUAT.mayGiay; this.nhich(u, b.dx * s, b.dz * s); u.vx = u.vz = 0; if (b.t >= LUAT.mayGiay) { u.bat = null; this.bao('dungBay', { u: u.ben }); } return; }
+    if (u.bat) { const b = u.bat; b.t += DT; const G = b.giay || LUAT.mayGiay, s = b.q * DT / G; this.nhich(u, b.dx * s, b.dz * s); u.vx = u.vz = 0; if (b.t >= G) { u.bat = null; this.bao('dungBay', { u: u.ben }); } return; }
     if (u.bay) return this.capNhatBay(u);
     if (u.choang > 0) { u.vx = u.vz = 0; return; }
     if (u.gay) this.chayDong(u, y);

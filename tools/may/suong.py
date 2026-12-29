@@ -9,6 +9,6 @@ for p in range(min(P,len(sans))):
 for p in ps:
     for x in p.communicate()[0].decode('utf8','replace').splitlines():
         if x.startswith('[{'):
-            r=json.loads(x)[0]; print(f"{r['san'][:16]:16} chạm {r['cham']:5}s (lâu nhất {r['chamMax']:.0f}) khuất {r['khuat']*100:3.0f}% dài {r['giay']:5.1f}s thắng {r['thang']} hòa {r['hoa']} quá giờ {r['qua']} soi {r['soi']} {r['tt']} {r['ms']}ms/trận\n   {r['mon']} giây 30 ở gần hoa {r['g30'][0]}/{r['g30'][1]}",'\n   LỖI '+r['loi'] if r['loi'] else '')
+            r=json.loads(x)[0]; print(f"{r['san'][:16]:16} chạm {r['cham'] or 0:5}s (lâu nhất {r['chamMax'] or 0:.0f}) khuất {(r['khuat'] or 0)*100:3.0f}% dài {r['giay'] or 0:5.1f}s thắng {r['thang']} hòa {r['hoa']} quá giờ {r['qua']} soi {r['soi']} {r['tt']} {r['ms']}ms/trận\n   {r['mon']} giây 30 ở gần hoa {r['g30'][0]}/{r['g30'][1]}",'\n   LỖI '+r['loi'] if r['loi'] else '')
         elif 'LỖI' in x and 'không có' not in x: print(x[:600])
 for p in range(len(ps)): os.remove(f'suong_{os.getpid()}_{p}.json')

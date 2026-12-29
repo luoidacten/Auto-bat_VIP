@@ -16,6 +16,8 @@ export const doi = (...ds) => ds.flatMap(w => [w, { ...w, x: -w.x, z: -w.z }]); 
 const soi = (...ds) => ds.flatMap(w => [w, { ...w, x: -w.x, dz: -w.dz }]);                              // thêm bản soi gương trái phải
 const hai = (...ds) => ds.flatMap(([x, z, ...q]) => [[x, z, ...q], [-x, -z, ...q]]);
 const cot = (r, ds, o = {}) => ds.map(([x, z]) => ({ x, z, r, ...o }));
+/** Bốn góc đối xứng cả trái phải lẫn trên dưới */
+const bon = (...ds) => ds.flatMap(w => [w, { ...w, x: -w.x, dz: -w.dz }, { ...w, z: -w.z, dz: -w.dz }, { ...w, x: -w.x, z: -w.z }]);
 const NGANG = 0, DOC = 90, goc4 = (x, z) => [[-x, -z], [-x, z], [x, z], [x, -z]];
 
 /** Món: sang = Đá Tỏa Sáng, suc = Cây Sức Mạnh, hoa = Hoa Sinh Mệnh. `chan`: các biến thể, mỗi hiệp bốc "không chặn gì" hoặc đúng một nhóm */
@@ -65,7 +67,44 @@ export const SAN_GOC = [
     mon: { tuongVo: [[-5.3, -14.5], [5.3, -14.5]], hoa: [[0, 13]], suc: [[-12.4, 2.4], [12.4, 2.4]] }, xuatPhat: [[-18.5, -2], [18.5, -2], [-18.5, 2], [18.5, 2]] },
 ];
 /** Bảy sân mới. Sân nào dựng xong luật và hình thì ghi tên vào DA_XONG ở data.js */
-export const SAN_THEM = [];
+export const SAN_THEM = [
+  // Hai băng chuyền chạy ngược chiều trên dung nham, dải thép giữa đứng yên. Đứng lì trên băng là bị chở tới đầu băng rồi rơi. Muốn đổi băng phải qua khe giữa hai bức tường.
+  { id: 'xuong_co_khi', ten: 'Xưởng Cơ Khí', y: 'Hai băng chuyền chạy ngược nhau trên dung nham, lúc tăng tốc lúc dừng hẳn; thùng rơi xuống trôi theo', w: 40, h: 22, vuc: true, xuong: true, voCo: [[17, 11], [14, 11], [11, 11], [8.5, 11]],
+    cot: [], tuong: doi(tg(-7, 0, NGANG, 2.6)),
+    chan: [{ ten: 'Lối cuối băng bị chặn', ds: doi(tg(-14.4, 0, NGANG, 1.5)) }, { ten: 'Lối giữa hẹp lại', ds: doi(tg(-3.2, 0, NGANG, 1.2)) }],
+    mon: { hoa: [[0, 0]], suc: hai([-11.3, 0]) }, xuatPhat: hai([-17.6, 0]) },
+  // Gió đổi hướng đều đặn, thổi cả người lẫn đạn. Tường gãy góc: hướng gió nào cũng có một mặt tường khuất gió để nép.
+  { id: 'doi_gio', ten: 'Đồi Gió', y: 'Gió đổi hướng theo vòng, thổi người, bẻ đường đạn; nép sau tường thì khuất gió', w: 40, h: 26, vuc: 'doc', gio: true, voCo: [[20, 11], [20, 9.2], [20, 7.6], [20, 6.2]],
+    cot: [], tuong: doi(tg(-7, -3, DOC, 2.5), tg(-4.2, -5.5, NGANG, 2.8), tg(-13, 5.4, NGANG, 2.4)),
+    chan: [{ ten: 'Lối giữa bị chặn', ds: doi(tg(-7, 2.2, DOC, 1.9)) }, { ten: 'Lối trên bị chặn', ds: doi(tg(-9.6, -5.5, NGANG, 1.9)) }],
+    mon: { hoa: [[0, 0]], suc: hai([0, -9]) }, xuatPhat: hai([-16.5, 0]) },
+  // Boong tàu nghiêng hết mạn này tới mạn kia: ai cũng trượt, thùng rượu lăn qua. Lan can giữ người lại, chỗ lan can gãy thì rơi xuống biển.
+  { id: 'tau_lucas', ten: 'Con Tàu Lucas', y: 'Tàu nghiêng là trượt, thùng rượu lăn qua; coi chừng chỗ lan can gãy', w: 44, h: 20, vuc: 'doc', voCo: [[18.4, 10], [15, 10], [11.8, 10], [9, 10]],
+    cot: cot(0.8, hai([-10.4, 0])), tuong: [...doi(tg(-3, 4.2, NGANG, 2.4), tg(-13.4, -3.4, NGANG, 2.3)), ...doi(tg(0, 9.4, NGANG, 8, { thap: true }), tg(-18, 9.4, NGANG, 3.6, { thap: true }), tg(18, 9.4, NGANG, 3.6, { thap: true }))],
+    chan: [{ ten: 'Lan can đã vá', ds: doi(tg(-11.2, 9.4, NGANG, 2.9, { thap: true })) }, { ten: 'Lan can đã vá', ds: doi(tg(11.2, 9.4, NGANG, 2.9, { thap: true })) }],
+    mon: { nghieng: [[-17, 0], [-6.8, 0], [6.8, 0], [17, 0]], hoa: [[0, 0]], suc: hai([-11, 6.2]) }, xuatPhat: hai([-19.6, 0]) },
+  // Hai bệ rune trên dưới cách đều hai bên, thay phiên sáng. Mỗi bệ có tường quây ba phía, bốn cửa: vào cửa nào là lộ cửa đó.
+  { id: 'dao_rune', ten: 'Đảo Rune', y: 'Hai bệ rune thay phiên sáng, phe nào đứng một mình 2,5 giây thì được phép', w: 40, h: 30, vongLua: true, cot: [],
+    tuong: [...doi(tg(0, -5.4, NGANG, 3.2)), ...bon(tg(7, 9.4, DOC, 2.2))],
+    chan: [{ ten: 'Cửa trong bị chặn', ds: bon(tg(5.1, 6.4, 26.6, 1.8)) }, { ten: 'Cửa ngoài bị chặn', ds: bon(tg(7, 13.3, DOC, 1.35)) }],
+    mon: { rune: [[0, -9.4], [0, 9.4]], hoa: [[0, 0]], suc: hai([-11.5, 0]) }, xuatPhat: hai([-16.5, 0]) },
+  // Hai cánh đồng cỏ cao nằm chéo, mỗi cánh một chum lửa. Cỏ giấu người, nhưng đánh đổ chum là cả cánh đồng cháy lan.
+  { id: 'dong_co_gvant', ten: 'Đồng Cỏ Gvant', y: 'Cỏ cao giấu người, đánh đổ chum lửa thì cỏ cháy lan', w: 40, h: 30, vongLua: true, cot: cot(0.9, hai([-13.6, -10.6])),
+    bui: cot(2.2, hai([-12.2, -6.2], [-9.4, -8.6], [-9.2, -5], [-6.2, -7.4], [-6, -3.8], [-3, -5.8], [0.2, -7.4])),
+    tuong: doi(tg(-9.4, 4.4, -20, 2.6), tg(-2.6, 8.6, NGANG, 2.4)),
+    chan: [{ ten: 'Lối giữa cánh đồng bị rào', ds: doi(tg(-4.9, 5.9, 48, 1.6)) }, { ten: 'Lối ngoài bị rào', ds: doi(tg(-7.6, 11.8, DOC, 2.4)) }],
+    mon: { chum: hai([-3.4, -10.4]), sang: hai([-14.6, 0.6]), hoa: [[0, 0]], suc: hai([-13, 9.6]) }, xuatPhat: hai([-17, -2.4]) },
+  // Quả cầu pha lê giữa sân quét hai tia đối nhau như kim đồng hồ. Tường quanh sân cản tia: đi theo bóng tường hoặc chạy vòng cùng chiều kim.
+  { id: 'hoc_vien', ten: 'Học Viện Pháp Thuật', y: 'Hai tia từ cầu pha lê quét vòng như kim đồng hồ, tường cản được tia', w: 40, h: 30, vongLua: true, laser: true,
+    cot: cot(1.2, [[0, 0]], { phaLe: true }), tuong: [...doi(tg(7, 5.5, -52, 2.3), tg(0, 9.5, NGANG, 2.6), tg(13.5, 0, DOC, 2.2)), ...doi(tg(-7, 5.5, 52, 2.3))],
+    chan: [{ ten: 'Lối chéo trong bị chặn', ds: bon(tg(4.1, 8.4, -36.3, 1.45)) }, { ten: 'Lối chéo ngoài bị chặn', ds: bon(tg(11, 2.95, -16.3, 2.2)) }],
+    mon: { hoa: [[0, 12.4]], suc: [[-9, -11.4], [9, -11.4]] }, xuatPhat: hai([-16.8, 0]) },
+  // Đảo hình khuyên, giữa là giếng gió. Gió thổi thì nhảy vào là bay vèo sang bờ kia, gió lặng thì cái giếng chỉ là vực.
+  { id: 'dao_latter', ten: 'Đảo Nổi Latter', y: 'Giếng gió giữa đảo: gió thổi thì nhảy vào bay sang bờ kia, gió lặng thì là vực', w: 40, h: 30, vuc: true, voCo: [[17, 12.6], [14, 11], [11.6, 9.6], [10, 8.6]], ho: { r: 5 },
+    cot: [], tuong: [...bon(tg(9.6, 6.4, 40, 2.3)), ...doi(tg(13.6, 0, DOC, 2))],
+    chan: [{ ten: 'Lối vòng quanh giếng bị chặn', ds: doi(tg(0, 8.2, DOC, 1.9)) }, { ten: 'Lối ngoài bị chặn', ds: bon(tg(12.4, 11.6, DOC, 3)) }],
+    mon: { hoa: [[0, 11.8]], suc: [[-6.5, -11.4], [6.5, -11.4]] }, xuatPhat: hai([-16.6, 0]) },
+];
 /** Phóng sân Solo cho Võ Đài: vị trí nhân PHONG, tường dài ra; cột, bụi, vật thể, vùng nguy hiểm giữ nguyên cỡ */
 export const PHONG = 1.15;
 /** Mọi chỗ đặt `ds` trong sân nhân k lần. Trường mới có tọa độ thì thêm vào đây */

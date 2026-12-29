@@ -24,6 +24,8 @@ export const VIEC = {
   da: { goc: 20, bui: 25, hoa: 15, dv: -3 },
   rinh: { goc: 20, toi: 25, du: 15, biThay: -30 },
   bay: { goc: 20, trung: 50 },
+  rune: { goc: 106, minh: 20, dich: 25, dv: -2, yeu: -30 },
+  nhay: { goc: 78 },
   rut: { goc: 20, mau: 40, het: 20, chung: -20 },
 };
 /** Mục 4: đuổi, rút, rình */

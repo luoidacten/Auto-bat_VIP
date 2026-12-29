@@ -1,11 +1,14 @@
 // Hình của địa hình: tường dài, tường thấp, tường nứt, cổng đá xoay, thùng nổ, cổng dịch chuyển, ngọc phù. Luật ở sim/diahinh.js.
-import { THREE, toon, luoi, hop, tru, tam, tien, cau, non } from './toon.js';
+import { THREE, toon, luoi, hop, tru, tam, tien, cau, non, ongCong } from './toon.js';
+import { socCanhBao } from './thep.js';
 import { thaHinh } from './hieuung.js';
 import { noLon, sang, nhan, kh } from './danchung.js';
 // than: thân tường, mat: mặt trên, vet: màu trang trí, kieu: da | thung (kiện hàng) | go (thân cây) | trang (đá trăng)
 const SAC = {
   dau_truong_da: { than: 0x5b6472, mat: 0x8d97a8, vet: 0x6e3040, kieu: 'da' }, den_sam_set: { than: 0x5a5690, mat: 0x9a94d8, vet: 0x7fd4ff, kieu: 'da' }, dao_thien_khong: { than: 0xb8b2dc, mat: 0xf2eeff, vet: 0xe0a94a, kieu: 'da' },
   mieng_hoa_son: { than: 0x3a2f3c, mat: 0x5c4a54, vet: 0xff7a2a, kieu: 'da' }, ben_cang_bao_to: { than: 0x9a6a44, mat: 0xc08a58, vet: 0x3f6f8f, kieu: 'thung' }, rung_co_thu: { than: 0x6b4c36, mat: 0xd8b07a, vet: 0x6f9a5c, kieu: 'go' },
+  xuong_co_khi: { than: 0x3f434f, mat: 0x7c8797, vet: 0xcd8f2b, kieu: 'thep' }, doi_gio: { than: 0x7d7a68, mat: 0xb4b49c, vet: 0x6f9a4e, kieu: 'da' }, tau_lucas: { than: 0x8a5f3c, mat: 0xc79a5a, vet: 0x4a6f86, kieu: 'thung' },
+  dao_rune: { than: 0x4f6470, mat: 0x9fb8bc, vet: 0x7ff0d8, kieu: 'da' }, hoc_vien: { than: 0x6a4638, mat: 0xd9b27a, vet: 0x9a6cff, kieu: 'sach' }, dong_co_gvant: { than: 0x9a7a4a, mat: 0xd8b878, vet: 0xc8a04a, kieu: 'ro' }, dao_latter: { than: 0x8296a8, mat: 0xe2ecf0, vet: 0xe9c46a, kieu: 'da' },
   ngai_vo_than: { than: 0x4a4560, mat: 0x8a82a8, vet: 0xe0b04a, kieu: 'da' }, me_cung_nguyet: { than: 0x6272a8, mat: 0xa9b8e6, vet: 0x8ff0ff, kieu: 'trang' },
 };
 const mu = (m, k) => new THREE.Color(m).multiplyScalar(k), doi = m => mu(m, 0.92 + Math.random() * 0.16);
@@ -16,6 +19,7 @@ function khoiTuong(w, S) {
     D.push([tru(r * 0.52, r * 0.62, L, 12), S.than, { p: [0, r * 0.5, 0], r: [0, 0, Math.PI / 2] }], [tru(r * 0.44, r * 0.44, L + 0.03, 12), S.mat, { p: [0, r * 0.5, 0], r: [0, 0, Math.PI / 2] }], [tru(r * 0.25, r * 0.25, L + 0.05, 10), mu(S.mat, 0.8), { p: [0, r * 0.5, 0], r: [0, 0, Math.PI / 2] }]);
     for (let i = 0; i < 5; i++) D.push([cau(0.17, 8, 6), i % 2 ? S.vet : 0x5f8453, { p: [kh(-w.nua, w.nua), r * 0.98, kh(-0.1, 0.1)], s: [kh(1, 1.9), 0.4, 0.9] }]); D.push([tru(0.05, 0.08, 0.4, 6), S.than, { p: [w.nua * 0.5, r * 1.1, 0.05], r: [0.3, 0, -0.5] }]); return D;
   }
+  if (S.kieu === 'sach' && !w.chanLoi) return keSach(w, S); if (S.kieu === 'ro' && !w.chanLoi) return dongRom(w, S); if (S.kieu === 'thep') return tuongThep(w, S); if (S.kieu === 'thung' && w.thap) return lanCan(w, S);
   if (w.chanLoi && S.kieu !== 'thung') return raoChan(w, S);
   const cao = w.thap ? 0.42 : w.xoay ? 1.7 : 1.2, n = Math.max(2, Math.round(L / (S.kieu === 'thung' ? 1.05 : 0.8))), b = L / n;
   for (let i = 0; i < n; i++) {
@@ -27,6 +31,29 @@ function khoiTuong(w, S) {
   if (!w.thap && S.kieu !== 'thung' && !w.nut) for (const s of [-1, 1]) D.push([hop(0.34, cao + 0.34, r + 0.2, 0.08), mu(S.than, 0.86), { p: [s * (L / 2 - 0.1), (cao + 0.34) / 2, 0] }], [tien([[0, 0], [0.24, 0], [0.3, 0.14], [0, 0.3]], 6), S.vet, { p: [s * (L / 2 - 0.1), cao + 0.36, 0] }]);
   if (w.xoay) D.push([tru(0.46, 0.56, cao + 0.5, 10), mu(S.than, 0.8), { p: [0, (cao + 0.5) / 2, 0] }], [cau(0.34, 14, 10), S.vet, { p: [0, cao + 0.72, 0] }], [new THREE.TorusGeometry(0.46, 0.06, 6, 22), S.mat, { p: [0, cao + 0.72, 0], r: [1.2, 0, 0] }]);
   return D;
+}
+/** Kệ sách của Học Viện: hai mặt đầy sách, nóc có viền vàng */
+function keSach(w, S) {
+  const D = [], L = 2 * w.nua + 0.2, r = 2 * w.day, cao = 1.45, M = [0xa8423c, 0x3f6f9a, 0x4f8a5c, 0xc9973f, 0x6a4a8a, 0xd8cdb4]; D.push([hop(L, cao, r - 0.2, 0.03), 0x4a2f26, { p: [0, cao / 2, 0] }], [hop(L + 0.16, 0.13, r + 0.16, 0.04), S.mat, { p: [0, cao + 0.04, 0] }], [hop(L + 0.1, 0.14, r + 0.1, 0.03), S.than, { p: [0, 0.07, 0] }], [hop(L, 0.07, r, 0.02), S.than, { p: [0, 0.78, 0] }]);
+  const n = Math.max(1, Math.round(L / 1.5)); for (let i = 0; i <= n; i++) D.push([hop(0.13, cao, r + 0.06, 0.03), S.than, { p: [-L / 2 + i * L / n, cao / 2, 0] }]); for (const s of [-1, 1]) for (const y of [0.14, 0.82]) { let x = -L / 2 + 0.12; while (x < L / 2 - 0.2) { const b = kh(0.09, 0.17), h = kh(0.36, 0.52); if (Math.random() < 0.9) D.push([hop(b, h, 0.16, 0.015), M[Math.floor(Math.random() * 6)], { p: [x + b / 2, y + h / 2, s * (r / 2 - 0.1)], r: [0, 0, Math.random() < 0.12 ? 0.18 : 0] }]); x += b + 0.015; } }
+  for (const s of [-1, 1]) D.push([tru(0.06, 0.08, 0.3, 8), S.mat, { p: [s * (L / 2 - 0.2), cao + 0.22, 0] }], [cau(0.13, 10, 8), 0xffe08a, { p: [s * (L / 2 - 0.2), cao + 0.44, 0] }]); return D;
+}
+/** Đống rơm bó của Đồng Cỏ */
+function dongRom(w, S) {
+  const D = [], L = 2 * w.nua + 0.3, n = Math.max(2, Math.round(L / 1.3)), b = L / n; for (let i = 0; i < n; i++) { const x = -L / 2 + b * (i + 0.5); D.push([tru(0.52, 0.52, b - 0.06, 14), doi(0xd9b45c), { p: [x, 0.5, 0], r: [0, 0, Math.PI / 2] }], [tru(0.36, 0.36, b - 0.02, 12), 0xc09a48, { p: [x, 0.5, 0], r: [0, 0, Math.PI / 2] }]); for (const q of [-0.26, 0.26]) D.push([new THREE.TorusGeometry(0.53, 0.03, 5, 18), 0x8a5f3c, { p: [x + q * b, 0.5, 0], r: [0, Math.PI / 2, 0] }]); if (i < n - 1) D.push([tru(0.46, 0.46, b - 0.08, 14), doi(0xe3c06a), { p: [x + b / 2, 1.22, 0], r: [0, 0, Math.PI / 2] }], [tru(0.3, 0.3, b - 0.04, 12), 0xc9a450, { p: [x + b / 2, 1.22, 0], r: [0, 0, Math.PI / 2] }]); }
+  for (let i = 0; i < 10; i++) D.push([hop(0.03, 0.03, kh(0.3, 0.5), 0.005), 0xe8cf86, { p: [kh(-L / 2, L / 2), 0.03, kh(-0.8, 0.8)], r: [0, kh(0, 3), 0] }]); return D;
+}
+/** Lan can tàu: cọc tiện, tay vịn, dây thừng. Đoạn vá thì gỗ mới, đóng ván chéo */
+function lanCan(w, S) {
+  const D = [], n = Math.max(2, Math.round(w.nua * 2 / 1.1)), m = w.chanLoi ? 0xd9b27a : S.than; for (let i = 0; i <= n; i++) { const x = -w.nua + i * w.nua * 2 / n; D.push([tien([[0, 0], [0.13, 0], [0.13, 0.1], [0.07, 0.16], [0.11, 0.3], [0.06, 0.44], [0.1, 0.52], [0, 0.54]], 10), m, { p: [x, 0, 0] }]); }
+  D.push([hop(w.nua * 2 + 0.3, 0.1, 0.26, 0.04), w.chanLoi ? 0xe8c890 : S.mat, { p: [0, 0.58, 0] }], [hop(w.nua * 2, 0.06, 0.12, 0.02), m, { p: [0, 0.12, 0] }]); if (w.chanLoi) for (let i = 0; i < n; i++) D.push([hop(1.15 * w.nua * 2 / n, 0.12, 0.05, 0.01), i % 2 ? 0xc99a5c : 0xd9b27a, { p: [-w.nua + (i + 0.5) * w.nua * 2 / n, 0.33, i % 2 ? 0.07 : -0.07], r: [0, 0, i % 2 ? 0.34 : -0.34] }]);
+  else for (let i = 0; i < n; i++) D.push([ongCong([[-w.nua + i * w.nua * 2 / n, 0.4, 0.1], [-w.nua + (i + 0.5) * w.nua * 2 / n, 0.26, 0.12], [-w.nua + (i + 1) * w.nua * 2 / n, 0.4, 0.1]], 0.03, 0.03), 0xd9c49a]); return D;
+}
+/** Vách thép của Xưởng: tấm thép tán đinh, viền sọc vàng đen. Lối bị bịt thì là cửa cuốn */
+function tuongThep(w, S) {
+  const D = [], L = 2 * w.nua + 2 * w.day * 0.7, r = 2 * w.day, cao = 1.3; if (w.chanLoi) { for (let i = 0; i < 6; i++) D.push([hop(L, 0.2, r * 0.6 + (i % 2) * 0.08, 0.05), i % 2 ? 0x8e949e : 0x737a86, { p: [0, 0.12 + i * 0.21, 0] }]); for (const s of [-1, 1]) D.push([hop(0.26, 1.6, r + 0.1, 0.04), S.than, { p: [s * L / 2, 0.8, 0] }], ...socCanhBao(L - 0.2, 0.22, Math.max(4, Math.round(L * 2)), [0, 0.72, s * (r * 0.34 + 0.06)], [0, s > 0 ? 0 : Math.PI, 0])); return D; }
+  const n = Math.max(2, Math.round(L / 1.3)), b = L / n; D.push([hop(L, cao, r, 0.04), 0x2f323c, { p: [0, cao / 2, 0] }]); for (let i = 0; i < n; i++) { const x = -L / 2 + b * (i + 0.5); for (const s of [-1, 1]) { D.push([hop(b - 0.1, cao - 0.24, 0.07, 0.03), i % 2 ? S.than : 0x4c515e, { p: [x, cao / 2, s * (r / 2 + 0.02)] }]); for (const q of [-1, 1]) for (const y of [0.24, cao - 0.24]) D.push([cau(0.045, 6, 5), S.mat, { p: [x + q * (b / 2 - 0.14), y, s * (r / 2 + 0.06)] }]); } }
+  D.push([hop(L + 0.1, 0.13, r + 0.14, 0.04), S.mat, { p: [0, cao + 0.05, 0] }]); for (const s of [-1, 1]) { D.push(...socCanhBao(L - 0.1, 0.16, Math.round(L * 2), [0, 0.12, s * (r / 2 + 0.075)], [0, s > 0 ? 0 : Math.PI, 0])); D.push([tru(0.28, 0.3, cao + 0.3, 12), S.than, { p: [s * (L / 2 - 0.05), (cao + 0.3) / 2, 0] }], [tru(0.33, 0.33, 0.1, 12), S.vet, { p: [s * (L / 2 - 0.05), cao + 0.32, 0] }]); } D.push([ongCong([[-L / 2 + 0.4, cao + 0.2, 0], [0, cao + 0.3, 0], [L / 2 - 0.4, cao + 0.2, 0]], 0.09, 0.09), S.vet]); return D;
 }
 /** Rào chặn lối (biến thể của hiệp): cọc gỗ vót nhọn bó đai sắt, nhìn khác hẳn tường đá để biết "hiệp này lối này bị bịt" */
 function raoChan(w, S) {
@@ -59,7 +86,7 @@ export class DiaHinhVe {
     this.xoa(); const S = this.S = SAC[tran.san.id] || SAC.dau_truong_da;
     this.tuong = (tran.san.tuong || []).filter(w => !w.cua).map(w => { const m = toon({ theoDinh: true }), g = new THREE.Group(), o = luoi(khoiTuong(w, S), m); g.add(o); const q = { w, g, o, m, mo: 1, con: w.con, rung: 0, nut: null }; if (w.nut) { q.nut = luoi(vetNut(w, 0), m, { vien: false, bong: false }); g.add(q.nut); } g.position.set(w.x, 0, w.z); this.s.add(g); return q; });
     // mỗi lối có thể bị bịt đều có hai trụ đèn: xanh là hiệp này đi được, đỏ là đã bịt. Bến Cảng thì là ô sơn vàng để thùng, Rừng thì để trơn
-    if (S.kieu !== 'go') for (const c of tran.san.chan || []) for (const w of c.ds || []) { const dong = tran.san.bt === c, g = new THREE.Group(), m = dong ? 0xff5a4a : 0x7ff08a; if (S.kieu === 'thung') { const n = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.45, depthWrite: false })); for (const [x, z, a, b] of [[0, -0.6, w.nua * 2 + 0.6, 0.1], [0, 0.6, w.nua * 2 + 0.6, 0.1], [-w.nua - 0.25, 0, 0.1, 1.2], [w.nua + 0.25, 0, 0.1, 1.2]]) { const q = new THREE.Mesh(n.geometry, n.material); q.position.set(x, 0.02, z); q.scale.set(a, 1, b); g.add(q); } }
+    if (S.kieu !== 'go') for (const c of tran.san.chan || []) for (const w of c.ds || []) { if (w.thap) continue; const dong = tran.san.bt === c, g = new THREE.Group(), m = dong ? 0xff5a4a : 0x7ff08a; if (S.kieu === 'thung') { const n = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.45, depthWrite: false })); for (const [x, z, a, b] of [[0, -0.6, w.nua * 2 + 0.6, 0.1], [0, 0.6, w.nua * 2 + 0.6, 0.1], [-w.nua - 0.25, 0, 0.1, 1.2], [w.nua + 0.25, 0, 0.1, 1.2]]) { const q = new THREE.Mesh(n.geometry, n.material); q.position.set(x, 0.02, z); q.scale.set(a, 1, b); g.add(q); } }
       else for (const s of [-1, 1]) { const o = luoi([[hop(0.42, 0.16, 0.42, 0.04), mu(S.than, 0.75), { p: [0, 0.08, 0] }], [tru(0.1, 0.13, 0.75, 8), S.than, { p: [0, 0.5, 0] }], [hop(0.3, 0.09, 0.3, 0.02), S.mat, { p: [0, 0.9, 0] }]], toon({ theoDinh: true })), d = new THREE.Mesh(cau(0.12, 10, 8), sang(m)), h = nhan('tia', m, 0.9, 0.5); d.position.y = h.position.y = 1.03; o.add(d, h); o.position.x = s * (w.nua + 0.12); g.add(o); } g.position.set(w.x, 0, w.z); g.rotation.y = -Math.atan2(w.dz, w.dx); this.s.add(g); this.loi.push(g); }
     this.cong = (tran.dia?.cong || []).map((c, i) => { const mau = i ? 0xff8ae0 : 0x5ad8ff, g = new THREE.Group(), s = xoay(mau), d = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), s), dung = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.3), s), D = []; d.rotation.x = -Math.PI / 2; d.position.y = 0.05; dung.position.set(0, 1.25, -0.15); for (let j = 0; j < 14; j++) { const a = j / 14 * 6.283; D.push([hop(0.27, 0.34, 0.22, 0.1), j % 2 ? S.mat : S.than, { p: [Math.cos(a) * 0.95, 1.25 + Math.sin(a) * 1.25, -0.15], r: [0, 0, a] }]); } D.push([cau(0.13, 10, 8), mau, { p: [0, 2.62, -0.15] }]); g.add(d, dung, luoi(D, toon({ theoDinh: true }))); g.position.set(c.x, 0, c.z); this.s.add(g); return { g, s, c }; });
   }
@@ -68,6 +95,7 @@ export class DiaHinhVe {
     for (const q of this.tuong) {
       const w = q.w; q.g.rotation.y = -Math.atan2(w.dz, w.dx); if (w.vo) { q.g.visible = false; continue; }
       if (w.nut && q.con !== w.con) { q.con = w.con; q.rung = 0.25; q.g.remove(q.nut); thaHinh(q.nut); q.nut = luoi(vetNut(w, w.nut - w.con), q.m, { vien: false, bong: false }); q.g.add(q.nut); }
+      const xa = tran.san.vuc && tran.nacVo && (Math.abs(w.x) > tran.bien.w + 0.6 || Math.abs(w.z) > tran.bien.h + 0.6); q.roi = xa ? Math.min(3, (q.roi || 0) + dt) : 0; q.g.visible = q.roi < 3; q.g.position.y = -7 * q.roi * q.roi;                   // sàn dưới chân đã vỡ thì tường rơi theo
       q.rung = Math.max(0, q.rung - dt); q.g.position.x = w.x + (q.rung ? Math.sin(t * 70) * 0.05 : 0); q.g.position.z = w.z;
       if (w.thap) continue; const che = hinh.some(u => { const s = Math.max(-w.nua, Math.min(w.nua, (u.x - w.x) * w.dx + (u.z - w.z) * w.dz)), z = w.z + w.dz * s; return z > u.z && z - u.z < 2 && Math.abs(w.x + w.dx * s - u.x) < 0.7; });
       q.mo += ((che ? 0.34 : 1) - q.mo) * (1 - Math.exp(-10 * dt)); const trong = q.mo < 0.98; if (q.m.transparent !== trong) { q.m.transparent = trong; q.m.needsUpdate = true; q.o.children[0].visible = !trong; } q.m.opacity = trong ? q.mo : 1;

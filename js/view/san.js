@@ -24,7 +24,7 @@ function anhSan(W, H, px) {
 }
 
 // mỗi sân có tường chỉ khác màu: nhuom nhân vào toàn bộ đá
-const SAC = { me_cung_nguyet: { nhuom: 0xb8c8ff, co: 0x4f46a8, troi: 0x12142c }, den_sam_set: { nhuom: 0xb4aef0, co: 0x3f63b8, troi: 0x1a1a38 } };
+const SAC = { dao_rune: { nhuom: 0xa8d4cc, co: 0x2f7f7a, troi: 0x142a2e }, hoc_vien: { nhuom: 0xf0d8c0, co: 0x6a3f9a, troi: 0x2a1c30 }, me_cung_nguyet: { nhuom: 0xb8c8ff, co: 0x4f46a8, troi: 0x12142c }, den_sam_set: { nhuom: 0xb4aef0, co: 0x3f63b8, troi: 0x1a1a38 } };
 export function dungSan(scene, san) {
   const SC = SAC[san.id] || { nhuom: 0xffffff, co: CO, troi: 0x23253a };
   const W = san.w, H = san.h, g = new THREE.Group(); scene.add(g);
@@ -51,7 +51,7 @@ export function dungSan(scene, san) {
   // cờ vải đỏ rượu ở tường sau
   const co = []; for (const x of [-0.41, -0.25, -0.085, 0.085, 0.25, 0.41].map(q => q * W)) { const p = new THREE.PlaneGeometry(1.15, 1.7, 4, 6); p.translate(0, -0.85, 0); const m = new THREE.Mesh(p, toon({ mau: SC.co })); m.material.side = THREE.DoubleSide; m.position.set(x, 1.62, -H / 2 - 0.02 + 0.1); g.add(m); co.push({ p, g0: p.attributes.position.array.slice(), x }); g.add(luoi([[tru(0.05, 0.05, 1.4, 6), 0x3b2f33, { p: [x, 1.64, -H / 2 + 0.08], r: [0, 0, Math.PI / 2] }], [tam([[-0.2, 0.1], [0, 0.3], [0.2, 0.1], [0, -0.35]], 0.02, 0), 0xa8926a, { p: [x, 0.85, -H / 2 + 0.16] }]], chat, { vien: false })); }
   // cột: mỗi cột một chất riêng để làm mờ được
-  const cot = san.cot.filter(c => !c.w).map(c => { const m = toon({ theoDinh: true }); m.color.setHex(SC.nhuom); const o = luoi([[tien([[0, 0], [1.02, 0], [1.02, 0.18], [0.9, 0.3], [0, 0.3]].map(([r, y]) => [r * c.r / 0.9, y]), 10), 0x656f80, { phang: true }], [tru(c.r * 0.84, c.r * 0.9, 1.75, 10), 0x5b6472, { p: [0, 1.15, 0], phang: true }], [tru(c.r * 0.93, c.r * 0.93, 0.13, 10), 0x4a5262, { p: [0, 1.05, 0], phang: true }], [tien([[0, 2.34], [0.86, 2.34], [0.98, 2.24], [0.98, 2.06], [0.82, 1.94], [0, 1.94]].map(([r, y]) => [r * c.r / 0.9, y]), 10), SANG, { phang: true }]], m); o.position.set(c.x, 0, c.z); g.add(o); return { o, m, c, mo: 1 }; });
+  const cot = san.cot.filter(c => !c.w && !c.phaLe).map(c => { const m = toon({ theoDinh: true }); m.color.setHex(SC.nhuom); const o = luoi([[tien([[0, 0], [1.02, 0], [1.02, 0.18], [0.9, 0.3], [0, 0.3]].map(([r, y]) => [r * c.r / 0.9, y]), 10), 0x656f80, { phang: true }], [tru(c.r * 0.84, c.r * 0.9, 1.75, 10), 0x5b6472, { p: [0, 1.15, 0], phang: true }], [tru(c.r * 0.93, c.r * 0.93, 0.13, 10), 0x4a5262, { p: [0, 1.05, 0], phang: true }], [tien([[0, 2.34], [0.86, 2.34], [0.98, 2.24], [0.98, 2.06], [0.82, 1.94], [0, 1.94]].map(([r, y]) => [r * c.r / 0.9, y]), 10), SANG, { phang: true }]], m); o.position.set(c.x, 0, c.z); g.add(o); return { o, m, c, mo: 1 }; });
   let vui = 0;
   return { cot,
     nhom: g, troi: SC.troi, nay() {},

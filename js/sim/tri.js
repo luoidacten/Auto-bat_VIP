@@ -27,7 +27,7 @@ export class Tri {
   }
   /** Phe mình có đang nhìn rõ ô c không. Bụi thì phải ở cùng bụi, lại gần 2,2 đv hoặc có đèn soi */
   nhinO(c) {
-    const p = this.o(c); if (!this.S.thayDiem(this.phe, p)) return false; const i = this.bui[c]; if (i < 0) return true; const b = this.tr.san.bui[i]; return this.S.soi(this.phe, p) || this.tr.tuong.some(u => u.phe === this.phe && u.mau > 0 && (kc(u, p) < 2.2 || kc(u, b) < b.r));
+    const p = this.o(c); if (!this.S.thayDiem(this.phe, p)) return false; const i = this.bui[c]; if (i < 0) return true; const b = this.tr.san.bui[i]; if (!b.r) return true; return this.S.soi(this.phe, p) || this.tr.tuong.some(u => u.phe === this.phe && u.mau > 0 && (kc(u, p) < 2.2 || kc(u, b) < b.r));
   }
   /** Mỗi 0,1 giây nhìn và nhớ; mỗi 0,25 giây bản đồ nghi ngờ lan ra. Máy nào nghĩ trước thì máy đó làm */
   buoc() {

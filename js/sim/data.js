@@ -29,7 +29,7 @@ import { tg, doi, SAN_GOC, SAN_THEM, PHONG, phongTo } from './bando.js';        
 export function raiTuong(tuong) { return tuong.flatMap(w => { if (w.thap) return []; const L = w.nua - w.day * 0.4, n = Math.max(1, Math.ceil(2 * L / 0.42)); return Array.from({ length: n + 1 }, (_, i) => { const l = -L + 2 * L * i / n; return { x: w.x + w.dx * l, z: w.z + w.dz * l, r: w.day, w, l }; }); }); }
 const rai = s => { if (s.tuong) s.cot = [...s.cot.filter(c => !c.w), ...raiTuong(s.tuong)]; return s; };
 /** Các sân đang chơi được. Sân của SAN_THEM thêm vào đây khi đã có luật và hình */
-const DA_XONG = [];
+const DA_XONG = ['xuong_co_khi', 'doi_gio', 'tau_lucas', 'dao_rune', 'hoc_vien', 'dong_co_gvant', 'dao_latter'];
 export const SAN = Object.fromEntries([...SAN_GOC, ...SAN_THEM.filter(s => DA_XONG.includes(s.id))].map(s => [s.id, rai({ ...s })]));
 export const SAN_DA = SAN.dau_truong_da;
 export { tg, doi };

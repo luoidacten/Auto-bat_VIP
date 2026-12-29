@@ -16,7 +16,7 @@ export const danhBia = (o, chieu, con, ten) => (tran, T, u, m, q, d, h, y, chonH
 };
 /** Chạy về chỗ an toàn mà o.nap() chỉ: { lan, den: còn mấy giây, an(p): chỗ này an toàn không, cho(u): các chỗ chạy tới được, co: đang nguy mà chưa tới thì vẫn cố }.
  *  Tới nơi rồi thì vẫn đánh như thường, miễn là không bước ra ngoài chỗ an toàn */
-const veAnToan = (o, ten) => (tran, T, u, m, q, d, h, y, chonHuong, diToi) => {
+export const veAnToan = (o, ten) => (tran, T, u, m, q, d, h, y, chonHuong, diToi) => {
   const N = o.nap(); if (!N) { q.nghiT = -9; q.napT = null; return null; }
   if (q.napT?.lan !== N.lan) { let b = null, x = 1e9; const B = tran.bans(u); for (const p of N.cho(u)) { const s = kc(u, p) + (h.thay && kc(h.o, p) < 2 ? 2 : 0) + B.filter(b => kc(b, p) < 1).length * 3; if (s < x) { x = s; b = p; } } q.napT = { lan: N.lan, p: b }; }
   const p = q.napT.p; if (!p) return null; q.toi = p; const r = { ...khongChieuDi(u, { ...y }), mon: ten };
@@ -27,7 +27,7 @@ const veAnToan = (o, ten) => (tran, T, u, m, q, d, h, y, chonHuong, diToi) => {
 /** ds: địch đang thấy, hoặc vừa khuất dưới 1,5 giây (thường là sau chính cái cây) thì tính theo chỗ thấy cuối */
 export function viecRieng(tran, T, u, m, q, h, them) {
   const R = tran.rieng, M = R.m, V = VIEC.bay, t = tran.t, e = h.thay ? h.o : null, ds = [...T.hs.values()].filter(x => !x.chet && x.gap && t - x.t < 1.5).map(x => x.thay ? x.o : { x: x.x, z: x.z, vx: x.vx * 0.5, vz: x.vz * 0.5, r: 0.5 }), trung = (f, s) => ds.some(d => f(doan(d, 0.2)) && f(doan(d, Math.min(1, s))));
-  if (M.coThu && ds.length && !(q.nghiBay > t)) { let b = null; for (const o of M.coThu.ds) { const thieu = RG.coThu.can - o.dem; if (o.tt !== 0 || thieu > 2 || kc(u, o) > BAY.xa) continue; const g = goc(u, o), f = p => o.trong(p, g); if (!trung(f, 0.6 + 0.6 * thieu)) continue; const s = V.goc + (thieu === 1 ? V.trung + 4 : 18) + BAY.dv * Math.max(0, kc(u, o) - 5); if (!b || s > b.s) b = { o, s }; } if (b) them('bay', b.s, { lam: danhBia(b.o, true, () => b.o.tt === 0, 'đánh cây'), vatM: b.o }); }
-  for (const o of R.ds) if (o.nap?.()) them('nap', BAY.nap, { lam: veAnToan(o, 'về chỗ an toàn') });
+  if (M.coThu && ds.length && !(q.nghiBay > t)) { let b = null; for (const o of M.coThu.ds) { const thieu = M.coThu.can() - o.dem; if (o.tt !== 0 || thieu > 2 || kc(u, o) > BAY.xa) continue; const g = goc(u, o), f = p => o.trong(p, g); if (!trung(f, 0.6 + 0.6 * thieu)) continue; const s = V.goc + (thieu === 1 ? V.trung + 4 : 18) + BAY.dv * Math.max(0, kc(u, o) - 5); if (!b || s > b.s) b = { o, s }; } if (b) them('bay', b.s, { lam: danhBia(b.o, true, () => b.o.tt === 0, 'đánh cây'), vatM: b.o }); }
+  for (const o of R.ds) if (typeof o.nap === 'function' && o.nap()) them('nap', BAY.nap, { lam: veAnToan(o, 'về chỗ an toàn') });
   for (const f of VIEC_MOI) f(tran, T, u, m, q, h, them, { trung, ds, e });
 }
