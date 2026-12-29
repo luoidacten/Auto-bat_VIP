@@ -26,7 +26,7 @@ export const daSuaNut = () => !!NUT[huong()] || NUT.mo !== undefined || NUT.moCa
 
 // ---------- phím ----------
 /** Mỗi việc có một mã gốc; người chơi gán phím nào thì phím ấy được đổi về mã gốc trước khi vào trận */
-export const VIEC = [['KeyW', 'Chạy lên'], ['KeyS', 'Chạy xuống'], ['KeyA', 'Chạy trái'], ['KeyD', 'Chạy phải'], ['Danh', 'Đánh thường (thêm cho chuột trái)'], ['KeyQ', 'Chiêu 1'], ['KeyE', 'Chiêu 2'], ['KeyF', 'Chiêu 3'], ['KeyR', 'Chiêu cuối'], ['ShiftLeft', 'Chiêu phụ (thêm cho chuột phải)'], ['Space', 'Phép bổ trợ'], ['KeyC', 'Phép thứ hai'], ['Digit1', 'Trang bị, mệnh lệnh 1'], ['Digit2', 'Trang bị hai, mệnh lệnh 2'], ['Digit3', 'Mệnh lệnh 3'], ['Digit4', 'Mệnh lệnh 4'], ['KeyP', 'Tạm dừng']];
+export const VIEC = [['KeyW', 'Chạy lên'], ['KeyS', 'Chạy xuống'], ['KeyA', 'Chạy trái'], ['KeyD', 'Chạy phải'], ['Danh', 'Đánh thường (thêm cho chuột trái)'], ['KeyQ', 'Chiêu 1'], ['KeyE', 'Chiêu 2'], ['KeyF', 'Chiêu 3'], ['KeyR', 'Chiêu cuối'], ['ShiftLeft', 'Chiêu phụ (thêm cho chuột phải)'], ['Space', 'Phép bổ trợ'], ['KeyC', 'Phép thứ hai'], ['Digit1', 'Trang bị, mệnh lệnh 1'], ['Digit2', 'Trang bị hai, mệnh lệnh 2'], ['Digit3', 'Mệnh lệnh 3'], ['Digit4', 'Mệnh lệnh 4'], ['Tab', 'Giữ để xem bảng chỉ số'], ['KeyG', 'Đổi tướng đang chỉ đạo'], ['KeyP', 'Tạm dừng']];
 const GAN = lay('ab_phim', {});                                                      // mã gốc → phím đang gán
 const dangGan = g => GAN[g] ?? (g === 'Danh' ? '' : g);
 /** Phím vật lý → mã gốc. Phím gốc đã nhường cho việc khác thì không còn tác dụng */

@@ -19,7 +19,9 @@ Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_
 | 5c | Làm lại tám sân theo lời chê: Đấu Trường tường mọc chông; Rừng đánh đổ cây; Mê Cung hai vòng tường quay; Đảo mây sụp sau lưng; Đền rào điện đổi hình; Hỏa Sơn dung nham ngập, giành chỗ trên đá; Bến Cảng nấp sóng thần; Ngai chiếm Ấn gọi tượng chém | Bài riêng từng sân, biến thể nào cũng còn đường đi | ✅ |
 | 6 | Bảy sân mới, mỗi sân một đặc trưng (không theo nguyên văn `BAN_DO_MOI` vì người dùng chê): Đồi Gió gió đổi hướng, Đảo Rune giành bệ, Gvant đốt cỏ, Con Tàu nghiêng boong, Xưởng hai băng chuyền ngược nhau trên dung nham, Học Viện hai tia quét, Đảo Latter giếng gió | Bài riêng từng sân | ✅ |
 | 6b | Người dùng nhắn: bo thu thì đặc trưng sân mạnh lên; Xưởng có lúc băng chạy gấp đôi, có lúc dừng, thùng dài ngắn rơi xuống làm vật cản, hai lối đứng yên ở mép trên và mép dưới | Bài "Bo thu" cho cả 15 sân | ✅ |
-| 6c | Người dùng nhắn: chỉ giữ thanh máu trên đầu tướng, bỏ thanh máu trên cùng; avatar chuyển vào bảng chỉ số bấm Tab như Liên Minh, Liên Quân | Chụp máy tính, 844×390, 390×844 | |
+| 6c | Người dùng nhắn: chỉ giữ thanh máu trên đầu tướng, bỏ thanh máu trên cùng; avatar chuyển vào bảng chỉ số bấm Tab như Liên Minh, Liên Quân | Chụp máy tính, 844×390, 390×844 | ✅ |
+| 6d | Người dùng nhắn: avatar chỗ thấy địch lần cuối đổi theo máu đã mất lúc còn thấy | Chụp | ✅ |
+| 6e | Người dùng nhắn: tường chỉ tập trung quanh giữa sân, rìa ngoài và bên ngoài sân trống quá | Bài sân, máy đấu máy, chụp | |
 | 7 | Tính cách và phản ứng 81 tướng | Bài thử của `PHAN_UNG_TUONG` | |
 
 ## Cách dựng (để lần sau không phải tìm lại)
@@ -53,6 +55,9 @@ Chưa thử: Võ Đài trên sân mới, chạm trên điện thoại.
 **Bước 6 và 6b (29/12/2026).** Bảy sân mới: số ở `bando.js` (`SAN_THEM`), `riengso.js`; luật ở `js/sim/sanmoi.js`; máy ở `js/sim/maymoi.js`; hình ở `js/view/sanmoi.js`. Bo thu: `rieng.gat` (0 tới 1) là mức sân đã thu, mọi đặc trưng nhanh hơn, đau hơn theo nó và báo một dòng chữ lúc bắt đầu. Đảo Rune: lửa sắp nuốt hai bệ thì bệ giữa sân mọc lên thay. Thẻ chọn sân ghi luôn đặc trưng, đủ 15 ảnh nhỏ.
 Bài kiểm tra: `san1-4` 111 bài, `mang` 12 bài, đều đạt. Máy đấu máy 4–8 trận mỗi sân cấp 9: không lỗi, chạm mặt lần đầu 3,8–4,9 giây, không thấy nhau 14–23% hiệp. Đã chụp trong trận ở 844×390.
 Chưa thử: Võ Đài trên bảy sân mới, điện thoại thật.
+
+**Bước 6c, 6d (29/12/2026).** Bỏ hai bảng máu trên cùng, màn chỉ còn đồng hồ và tỉ số hiệp. Bảng chỉ số ở `js/view/bangso.js`: giữ Tab (đổi phím được) hoặc bấm nút bảng cạnh nút Tạm dừng; hai đội hai bên, mỗi tướng có avatar sáu biến thể, cấp, máu, mana, Hạ / Gục / Cứu, đồ, chiêu, tám chỉ số, sát thương gây ra. Địch đang khuất thì ẩn máu, giữ số thấy lần cuối, không lộ hồi chiêu của địch. Huấn luyện viên đổi tướng bằng phím G (trước là Tab). Ảnh chỗ thấy địch lần cuối dùng đúng biến thể (lành, bị thương, sắp gục) và có vòng đỏ dài theo máu lúc còn nhìn thấy.
+Đã chụp: máy tính, 844×390, 390×844, Solo và Võ Đài. Chưa thử điện thoại thật.
 
 ## Cần hỏi
 - Con mắt đặt trên đầu người đang bị lại gần, cả hai bên đều thấy. Tàng hình thật (không lộ khi lại gần) thì không có viền, không có mắt. Đúng ý không?

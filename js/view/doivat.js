@@ -47,7 +47,7 @@ export const XL_DOI = {
   honMoi(e, u, d, C) { C.he.vong(e.x, e.z, e.r, mauPhe(e.u), { song: 0.5 }); C.chu(u, 'CỨU ĐỒNG ĐỘI!', '#d5ecff', 0.85); },
   honCuu(e, u, d, C) { C.keu('tapTrung'); C.he.vong(u.x, u.z, 1.3, mauPhe(e.u), { song: 0.4 }); },
   honTan(e, u, d, C) { C.he.bui(e.x, e.z, 6, { co: 0.6, toa: 0.7, mau: 0x6a6488 }); },
-  hoiSinh(e, u, d, C) { C.keu('tuThan'); C.keu('hoi'); C.to(u, 'HỒI SINH!', '#9cf0b4', 1); C.he.no(e.x, 1, e.z, 0x9cf0b4, 2.2); C.he.vong(e.x, e.z, 2, 0xffffff, { song: 0.5 }); for (let i = 0; i < 9; i++) C.he.hinh('sao4', i % 2 ? 0xffffff : 0x9cf0b4, e.x + (Math.random() - 0.5) * 1.6, 0.2 + i * 0.22, e.z + (Math.random() - 0.5) * 1.2, 0.8, { song: 0.5, no: 0.6 }); C.san.hoReo(1.6); },
+  hoiSinh(e, u, d, C) { C.gd.bs?.ghiCuu(e.u ^ 2); C.keu('tuThan'); C.keu('hoi'); C.to(u, 'HỒI SINH!', '#9cf0b4', 1); C.he.no(e.x, 1, e.z, 0x9cf0b4, 2.2); C.he.vong(e.x, e.z, 2, 0xffffff, { song: 0.5 }); for (let i = 0; i < 9; i++) C.he.hinh('sao4', i % 2 ? 0xffffff : 0x9cf0b4, e.x + (Math.random() - 0.5) * 1.6, 0.2 + i * 0.22, e.z + (Math.random() - 0.5) * 1.2, 0.8, { song: 0.5, no: 0.6 }); C.san.hoReo(1.6); },
   hoaMoc(e, u, d, C) { C.he.vong(e.x, e.z, 0.9, 0x7ff0a8, { song: 0.5 }); C.he.vun(e.x, 0.3, e.z, 5, [0xffc4da, 0x7ff0a8], { toa: 1.2, len: 2.4, co: 0.07, song: 0.6 }); },
   hoaAn(e, u, d, C) { C.keu('hoi'); C.he.vun(e.x, 0.6, e.z, 12, [0xffc4da, 0xf7a8c8, 0xffe08a], { toa: 2.2, len: 3, co: 0.09, song: 0.7 }); C.he.vong(e.x, e.z, 1.2, 0x7ff0a8, { song: 0.4 }); },
   anGiu(e, u, d, C) { C.keu('goKhien'); C.gd.themSo(u.x, 2.5, u.z, 'GIỮ ẤN', '#ffcf5a', 0.9); },

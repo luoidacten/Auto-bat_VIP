@@ -1,7 +1,7 @@
 // HÌNH CỦA SƯƠNG MÙ: làm tối chỗ phe mình không thấy, giấu người, vật, đạn, hiệu ứng của địch ở đó, đặt ảnh đại diện ở chỗ thấy lần cuối.
 // Chỉ đọc trận đấu. Lưới sáng nửa đv, mỗi giây tính lại 10–15 lần từ các con mắt của phe mình, giữa hai lần thì chuyển dần nên mép sáng trôi mượt.
 import { THREE, SW, NHE } from './toon.js';
-import { TN } from '../sim/suong.js';
+import { TN } from '../sim/suong.js'; import { bienThe } from './avatar.js'; import { avatarCua } from './anh.js';
 const LE = 2, N = 256, K = N / (Math.PI * 2);
 const CO = 96;
 export class SuongVe {
@@ -11,7 +11,9 @@ export class SuongVe {
     if (this.w !== w || this.h !== h) { this.w = w; this.h = h; this.tex?.dispose(); this.d = new Uint8Array(w * h); this.tex = new THREE.DataTexture(this.d, w, h, THREE.RedFormat); this.tex.minFilter = this.tex.magFilter = THREE.LinearFilter; this.tex.unpackAlignment = 1; this.dich = new Float32Array(w * h); this.dangV = new Float32Array(w * h); }
     this.ox = -(S.w / 2 + LE); this.oz = -(S.h / 2 + LE); SW.anh.value = this.tex; SW.khung.value.set(this.ox, this.oz, 1 / (S.w + LE * 2), 1 / (S.h + LE * 2)); this.nhip = 0; this.dau = true;
   }
-  xoa() { for (const o of this.anh.values()) this.s.remove(o.s); this.anh.clear(); this.tran = null; this.dang = false; }
+  /** Avatar của địch ở chỗ thấy cuối: đúng biến thể (lành, bị thương, sắp gục) lúc còn nhìn thấy, không lộ máu thật bây giờ */
+  nhoMat(tran) { const N = this.matC ??= new Map(); tran.tuong.forEach((u, i) => { if (u.phe !== this.nhin && !u.guc && !u.trong && this.thayU(u)) N.set(i, { bt: bienThe(u), p: u.mau / u.mauMax, id: u.id, a: avatarCua(this.kho, u) }); }); for (const v of tran.vat) if (v.ao && !v.het && this.thayP(v)) { const u = tran.tuong[v.u]; N.set('v' + v.id, { bt: bienThe(u), p: u.mau / u.mauMax, id: u.id, a: avatarCua(this.kho, u) }); } }
+  xoa() { this.matC = null; for (const o of this.anh.values()) this.s.remove(o.s); this.anh.clear(); this.tran = null; this.dang = false; }
   /** Phe đang nhìn; null là thấy cả sân (hết trận, hoặc người xem bật "cả sân") */
   get nhin() { return !this.tran?.suong || this.phe === null || this.tran.xong || this.caSan ? null : this.phe; }
   thayU(u) { const p = this.nhin; if (p === null || u.phe === p) return true; return this.tran.tuong.some(q => q.phe === p && q.mau > 0 && this.tran.thay(q, u)); }
@@ -47,7 +49,7 @@ export class SuongVe {
   }
   /** Ảnh đại diện tròn viền đỏ nằm ở chỗ thấy địch lần cuối, mờ dần trong 6 giây, có số giây bên dưới */
   capAnh(tran, dt) {
-    const p = this.nhin, C = p === null ? null : tran.suong.cuoi[p], con = new Set();
+    const p = this.nhin, C = p === null ? null : tran.suong.cuoi[p], con = new Set(); if (C) this.nhoMat(tran);
     if (C) for (const [k, c] of C) {
       const lau = tran.t - c.t; if (lau < 0.12 || lau > TN.anh || (c.ao ? tran.vat.some(v => 'v' + v.id === k && !v.het && this.thayP(v)) : this.thayU(tran.tuong[k]))) continue; con.add(k); let o = this.anh.get(k);
       if (!o) { const cv = document.createElement('canvas'); cv.width = CO; cv.height = CO * 1.3; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false })); s.renderOrder = 7; s.center.set(0.5, 0.35); this.s.add(s); this.anh.set(k, o = { s, t, cv, giay: -1 }); }
@@ -56,7 +58,7 @@ export class SuongVe {
     for (const [k, o] of this.anh) if (!con.has(k)) { this.s.remove(o.s); o.t.dispose(); o.s.material.dispose(); this.anh.delete(k); }
   }
   veAnh(g, c, k, giay) {
-    const R = CO / 2 - 5, m = CO / 2; g.clearRect(0, 0, CO, CO * 1.3); g.save(); g.beginPath(); g.arc(m, m, R, 0, 7); g.fillStyle = '#2a1016'; g.fill(); g.clip(); const a = this.avs?.(c, k); if (a) g.drawImage(a, m - R, m - R, 2 * R, 2 * R); g.fillStyle = 'rgba(40,20,40,.28)'; g.fillRect(0, 0, CO, CO); g.restore();
-    g.lineWidth = 6; g.strokeStyle = '#14121f'; g.beginPath(); g.arc(m, m, R + 1, 0, 7); g.stroke(); g.lineWidth = 4; g.strokeStyle = '#ff3b3b'; g.beginPath(); g.arc(m, m, R - 1, 0, 7); g.stroke(); g.font = '900 24px "Segoe UI",Roboto,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 6; g.strokeStyle = '#14121f'; g.strokeText(giay + 's', m, CO * 1.15); g.fillStyle = '#fff'; g.fillText(giay + 's', m, CO * 1.15);
+    const R = CO / 2 - 5, m = CO / 2; g.clearRect(0, 0, CO, CO * 1.3); g.save(); g.beginPath(); g.arc(m, m, R, 0, 7); g.fillStyle = '#2a1016'; g.fill(); g.clip(); const M = this.matC?.get(k), a = M?.a?.[M.bt] || M?.a?.[0] || this.avs?.(c, k); if (a) g.drawImage(a, m - R, m - R, 2 * R, 2 * R); g.fillStyle = 'rgba(40,20,40,.28)'; g.fillRect(0, 0, CO, CO); g.restore();
+    g.lineWidth = 6; g.strokeStyle = '#14121f'; g.beginPath(); g.arc(m, m, R + 1, 0, 7); g.stroke(); g.lineWidth = 5; g.strokeStyle = '#5a1a22'; g.beginPath(); g.arc(m, m, R - 1, 0, 7); g.stroke(); g.strokeStyle = '#ff3b3b'; g.beginPath(); g.arc(m, m, R - 1, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.03, M?.p ?? 1)); g.stroke(); g.font = '900 24px "Segoe UI",Roboto,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 6; g.strokeStyle = '#14121f'; g.strokeText(giay + 's', m, CO * 1.15); g.fillStyle = '#fff'; g.fillText(giay + 's', m, CO * 1.15);
   }
 }
