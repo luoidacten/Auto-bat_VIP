@@ -24,7 +24,7 @@ const phuSuong = s => {
   s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform sampler2D swAnh; uniform vec4 swKhung; uniform float swBat; varying vec2 vSw;\nvoid main() {').replace('#include <opaque_fragment>', `#include <opaque_fragment>
     if (swBat > 0.5) { float sw = smoothstep(0.04, 0.96, texture2D(swAnh, (vSw - swKhung.xy) * swKhung.zw).r); vec3 c = gl_FragColor.rgb, x = vec3(dot(c, vec3(0.3, 0.59, 0.11))); gl_FragColor.rgb = mix(mix(x, c, 0.5) * vec3(0.19, 0.22, 0.34) + vec3(0.004, 0.006, 0.016), c, sw); }`);
 };
-export function toon({ mau = 0xffffff, theoDinh = false, map = null, vien = null, doVien = 0.55, trong = false } = {}) {
+export function toon({ mau = 0xffffff, theoDinh = false, map = null, vien = null, doVien = 0.55, trong = false, ngoai = false } = {}) {
   const m = new THREE.MeshToonMaterial({ color: mau, vertexColors: theoDinh, map, gradientMap: tong, transparent: trong });
   if (vien !== null) {
     m.defines = { ...m.defines, CO_SANG: 1 };
@@ -62,7 +62,7 @@ export function toon({ mau = 0xffffff, theoDinh = false, map = null, vien = null
         #include <opaque_fragment>`);
     };
     m.customProgramCacheKey = () => 'vien4' + doVien;
-  } else { m.onBeforeCompile = phuSuong; m.customProgramCacheKey = () => 'sw1'; }
+  } else if (!ngoai) { m.onBeforeCompile = phuSuong; m.customProgramCacheKey = () => 'sw1'; }
   return m;
 }
 

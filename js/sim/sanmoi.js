@@ -69,17 +69,16 @@ export const LUAT_MOI = {
     };
     return o;
   },
-  // ---------- Đồng Cỏ Gvant: đánh đổ chum lửa thì cỏ cháy lan ----------
+  // ---------- Đồng Cỏ Gvant: đánh đổ chum lửa thì cỏ cháy lan, cả hiệp một lần; bo thu thì cỏ mọc rộng ra ----------
   chum(R, cho) {
     const tr = R.tr, S = RG.chum, B = tr.san.bui = tr.san.bui.map(b => ({ ...b, r0: b.r, chay: 0, t: 0 })), O = { k: 'chum', bui: B, ds: [], nhip: {} };
     const dot = b => { b.chay = 1; b.t = 0; b.lan = false; b.r = 0; R.baoTron(b.x, b.z, b.r0 + 0.3, S.chay, { nguyNang: 2.4 }); tr.bao('rgCoChay', { x: b.x, z: b.z, r: b.r0 }); };
     /** Các bụi sẽ cháy theo nếu đốt chum c */
     O.vung = c => { const da = [B.reduce((a, b) => kc(b, c) < kc(a, c) ? b : a)]; for (const b of da) for (const n of B) if (!da.includes(n) && kc(b, n) < S.xa) da.push(n); return da; };
-    cho.forEach(([x, z], i) => { const o = { k: 'chum', i, x, z, r: S.r, lua: true, t: 0 }; O.ds.push(o); o.c = R.themCot(x, z, S.r, { tam: true, chum: true }); bia(R, o, { loai: 'chumLua' }); o.trung = u => { if (!o.lua) return; o.lua = false; o.t = 0; o.v.mauMax = 0; const b = O.vung(o)[0]; tr.bao('rgChDo', { u: u.ben, i, x, z, x1: b.x, z1: b.z }); if (!b.chay) { dot(b); for (const n of B) if (n !== b && !n.chay && kc(n, b) < S.xa) R.baoTron(n.x, n.z, n.r0 + 0.3, S.lan, { nguyNang: 1.4 }); } }; });
+    cho.forEach(([x, z], i) => { const o = { k: 'chum', i, x, z, r: S.r, lua: true, t: 0 }; O.ds.push(o); o.c = R.themCot(x, z, S.r, { tam: true, chum: true }); bia(R, o, { loai: 'chumLua' }); o.trung = u => { if (!o.lua) return; for (const c of O.ds) { c.lua = false; c.v.mauMax = 0; c.do = c === o; } const b = O.vung(o)[0]; tr.bao('rgChDo', { u: u.ben, i, x, z, x1: b.x, z1: b.z }); if (!b.chay) { dot(b); for (const n of B) if (n !== b && !n.chay && kc(n, b) < S.xa) R.baoTron(n.x, n.z, n.r0 + 0.3, S.lan, { nguyNang: 1.4 }); } }; });
     O.buoc = () => {
-      for (const o of O.ds) if (!o.lua && (o.t += DT) >= S.lai) { o.lua = true; o.v.mauMax = o.v.mau = 1; tr.bao('rgChLai', { i: o.i, x: o.x, z: o.z }); } tr.chu = null;
-      if (tr.lua !== null) for (const b of B) if (!b.chay && hyp(b.x, b.z) + b.r0 * 0.6 > tr.lua) dot(b);                       // vòng lửa bén tới đâu, cỏ cháy tới đó
-      for (const b of B) { if (!b.chay) continue; b.t += DT; if (b.chay === 1) { if (!b.lan && b.t >= S.lan) { b.lan = true; for (const n of B) if (!n.chay && kc(n, b) < S.xa) dot(n); } if (b.t >= S.chay) { b.chay = 2; b.t = 0; tr.bao('rgCoTan', { x: b.x, z: b.z, r: b.r0 }); } } else if (b.t >= S.moc && (tr.lua === null || hyp(b.x, b.z) + b.r0 < tr.lua)) { b.chay = 0; b.r = b.r0; tr.bao('rgCoMoc', { x: b.x, z: b.z, r: b.r0 }); } }
+      tr.chu = null; const to = 1 + S.thu * R.gat;
+      for (const b of B) { if (!b.chay) { b.r = b.r0 * to; continue; } b.t += DT; if (b.chay === 1) { if (!b.lan && b.t >= S.lan) { b.lan = true; for (const n of B) if (!n.chay && kc(n, b) < S.xa) dot(n); } if (b.t >= S.chay) { b.chay = 2; b.t = 0; tr.bao('rgCoTan', { x: b.x, z: b.z, r: b.r0 }); } } else if (b.t >= S.moc) { b.chay = 0; b.r = b.r0; tr.bao('rgCoMoc', { x: b.x, z: b.z, r: b.r0 }); } }
       for (const u of tr.tuong) { const n = O.nhip[u.ben] = Math.max(0, (O.nhip[u.ben] || 0) - DT); if (n > 0 || !R.datChan(u) || !B.some(b => b.chay === 1 && kc(b, u) < b.r0)) continue; O.nhip[u.ben] = S.nhip; tr.bao('rgCoBong', { u: u.ben, x: u.x, z: u.z }); R.danh(u, S.st, 'chum'); }
     };
     O.gan = () => O.ds.filter(o => o.lua); return O;

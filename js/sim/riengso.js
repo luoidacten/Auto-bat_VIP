@@ -26,7 +26,7 @@ export const RG = {
   gio: { moi: 10, bao: 2, keo: 0.8, dan: 2.2, xuoi: 0.35, nguoc: 0.3, che: 3, thu: 1 },
   nghieng: { tu: 9, moi: 12, bao: 1.5, giay: 4, truot: 2, lan: 7, r: 0.75, st: [80, 9], day: 2.5, mep: 0.9, thu: 0.5 },
   rune: { tu: 9, moi: 17, bao: 2, giay: 12, r: 2, giu: 2.5, dai: 8, hoa: 0.2, phong: 0.25, tho: 0.12, nguyet: 5, vaoGiua: 12.5 },
-  chum: { r: 0.6, lai: 18, xa: 4.2, lan: 1, chay: 4, moc: 14, st: [26, 3], nhip: 0.5 },
+  chum: { r: 0.6, xa: 4.2, lan: 0.8, chay: 4, moc: 9, thu: 0.25, st: [26, 3], nhip: 0.5 },
   laser: { tu: 7, bao: 2, vong: 24, rong: 0.55, st: [65, 7], nhip: 1.6, truoc: 0.5, thu: 0.6 },
   ho: { tu: 6, thoi: 7, lang: 5, bao: 1.2, giay: 0.85, dap: 1.3, thu: 0.4 },
 };

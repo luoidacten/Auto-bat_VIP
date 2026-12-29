@@ -10,6 +10,7 @@ import { NHANH, MON } from './sim/do.js';
 import { ChuanBi, lenhCua } from './view/chuanbi.js';
 import { khungHinh, doDayMuc } from './view/toon.js';
 import { dungSan } from './view/san.js';
+import { dungNgoai } from './view/ngoaisan.js';
 import { dungDao } from './view/dao.js';
 import { dungRung } from './view/rung.js';
 import { dungNgai } from './view/ngai.js';
@@ -57,8 +58,10 @@ nang.position.set(-9, 16, 6); nang.castShadow = true; nang.shadow.mapSize.setSca
 const mat = new THREE.PerspectiveCamera(30, 1, 0.5, 120), he = new HieuUng(canh), lua = new VongLua(canh, SAN_DA), da = new DaLo(canh, he), song = new Song(canh, he), gd = new GiaoDien(el('hud'), el('ve')), bs = gd.bs = new BangSo(el('bangso')), dv = new DoiVat(canh, he), sv = new SuongVe(canh), mv = new MonSanVe(canh, he), rv = new SanRiengVe(canh, he), xt = new XemTri(), gap = new GapGo(), dhv = new DiaHinhVe(canh, he);
 
 const DS_SAN = { dau_truong_da: dungSan, den_sam_set: dungSan, me_cung_nguyet: dungSan, dao_thien_khong: dungDao, mieng_hoa_son: dungDao, ben_cang_bao_to: dungDao, rung_co_thu: dungRung, ngai_vo_than: dungNgai, xuong_co_khi: dungDao, doi_gio: dungDao, tau_lucas: dungDao, dao_latter: dungDao, dao_rune: dungSan, hoc_vien: dungSan, dong_co_gvant: dungRung }, daDung = {}; let san = null;        // sân dựng lần đầu gặp rồi giữ lại
+/** Gắn khung cảnh ngoài sân vào sân vừa dựng */
+function coNgoai(s, S) { const n = dungNgoai(s.nhom, S), c = s.capNhat; let v = 0; const h = s.hoReo; s.hoReo = k => { v = Math.max(v, k ?? 1); h.call(s, k); }; s.capNhat = (...q) => { v *= Math.exp(-1.1 * q[0]); c.apply(s, q); n(q[0], q[1], v); }; return s; }
 function doiSan(S) {
-  const id = S.id + (S.phong ? '_to' : ''), s = daDung[id] ??= DS_SAN[S.id](canh, S); for (const k in daDung) daDung[k].nhom.visible = daDung[k] === s; san = s; for (const q of s.cot || []) q.o.visible = true; canh.background.setHex(s.troi); lua.vua(S);
+  const id = S.id + (S.phong ? '_to' : ''), s = daDung[id] ??= coNgoai(DS_SAN[S.id](canh, S), S); for (const k in daDung) daDung[k].nhom.visible = daDung[k] === s; san = s; for (const q of s.cot || []) q.o.visible = true; canh.background.setHex(s.troi); lua.vua(S);
   const k = S.w / 22, c = nang.shadow.camera; if (c.right !== 15 * k) { Object.assign(c, { left: -15 * k, right: 15 * k, top: 12 * k, bottom: -12 * k, far: 45 * k }); c.updateProjectionMatrix(); nang.position.set(-9 * k, 16 * k, 6 * k); }                       // sân Võ Đài rộng hơn nên đèn phải phủ rộng hơn
 }
 /** Sân của cả trận, mỗi hiệp một sân: bạn chọn sân mở màn và cấm một sân, máy cấm một sân */

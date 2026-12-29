@@ -1,5 +1,5 @@
 // Rừng Cổ Thụ: nền rêu và đất, gốc cổ thụ chắn đạn, bụi rậm che người. Luật bụi ở sim.js (hàm nup), đây chỉ là hình.
-import { THREE, toon, luoi, hop, tru, tien, cau } from './toon.js';
+import { THREE, toon, luoi, gop, hop, tru, tien, cau, NHE } from './toon.js';
 const rnd = (() => { let s = 23; return () => (s = s * 16807 % 2147483647) / 2147483647; })(), kh = (a, b) => a + rnd() * (b - a), doi = (m, k) => new THREE.Color(m).multiplyScalar(k);
 // Hai sân dùng chung khung này, chỉ khác bảng màu: Rừng Cổ Thụ âm u và Đồng Cỏ Gvant vàng nắng
 const SAC = {
@@ -46,9 +46,15 @@ export function buiRam(r) {
 }
 /** Cỏ cao Gvant: bó lá dài vàng óng, ngọn trĩu hạt. Cao quá đầu tướng ở giữa, thấp dần ra rìa */
 export function coCao(r) {
-  const D = [], M = [0xc9a63e, 0xdcbc52, 0xb18f34, 0xe6cd6e], la = new THREE.ConeGeometry(0.17, 1, 3, 3).translate(0, 0.5, 0); { const p = la.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) + y * y * 0.32); } la.computeVertexNormals(); }
-  const n = Math.round(30 * r); for (let i = 0; i < n; i++) { const a = i * 2.4, q = r * Math.sqrt((i + 0.4) / n) * 0.96, c = 1.55 - 0.55 * (q / r) + kh(-0.15, 0.2), x = Math.cos(a) * q, z = Math.sin(a) * q; D.push([la, M[i % 4], { p: [x, 0, z], r: [0, kh(0, 6.28), 0], s: [1.25, c, 0.5] }]); if (i % 3 === 0) D.push([new THREE.CapsuleGeometry(0.055, 0.22, 2, 6), 0xf2dc92, { p: [x + kh(-0.12, 0.12), c * 0.98, z + kh(-0.12, 0.12)], r: [kh(-0.4, 0.4), 0, kh(-0.4, 0.4)] }]); }
-  for (let i = 0; i < 6; i++) { const a = i * 1.05, q = r * kh(0.1, 0.6); D.push([new THREE.IcosahedronGeometry(kh(0.4, 0.5), 1), 0x9c7f30, { p: [Math.cos(a) * q, 0.3, Math.sin(a) * q], s: [1.1, 0.8, 1.1], phang: true }]); } return D;
+  const D = [], M = [0xc9a63e, 0xdcbc52, 0xb18f34, 0xe6cd6e], la = new THREE.ConeGeometry(0.19, 1, 3, 2, true).translate(0, 0.5, 0); { const p = la.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) + y * y * 0.32); } la.computeVertexNormals(); }
+  const n = Math.round((NHE ? 13 : 22) * r), hatC = new THREE.ConeGeometry(0.075, 0.34, 4); for (let i = 0; i < n; i++) { const a = i * 2.4, q = r * Math.sqrt((i + 0.4) / n) * 0.96, c = 1.55 - 0.55 * (q / r) + kh(-0.15, 0.2), x = Math.cos(a) * q, z = Math.sin(a) * q; D.push([la, M[i % 4], { p: [x, 0, z], r: [0, kh(0, 6.28), 0], s: [1.4, c, 0.55] }]); if (i % 3 === 0) D.push([hatC, 0xf2dc92, { p: [x + kh(-0.12, 0.12), c * 0.98, z + kh(-0.12, 0.12)], r: [kh(-0.4, 0.4), 0, kh(-0.4, 0.4)] }]); }
+  for (let i = 0; i < 6; i++) { const a = i * 1.05, q = r * kh(0.1, 0.6); D.push([new THREE.IcosahedronGeometry(kh(0.4, 0.5), 0), 0x9c7f30, { p: [Math.cos(a) * q, 0.3, Math.sin(a) * q], s: [1.1, 0.8, 1.1], phang: true }]); } return D;
+}
+/** Cỏ thấp mọc khắp đồng, chỉ để ngắm, không giấu được ai: chừa lối mòn, giữa sân và chân tường */
+function coThap(g, W, H, san) {
+  const la = new THREE.ConeGeometry(0.07, 0.5, 3, 1, true).translate(0, 0.25, 0), D = [0, 1, 2, 3, 4].map(i => [la, [0xa8b04a, 0xc2bc56, 0x8f9c40][i % 3], { p: [Math.cos(i * 1.26) * 0.16, 0, Math.sin(i * 1.26) * 0.16], r: [Math.sin(i * 1.26) * 0.4, 0, -Math.cos(i * 1.26) * 0.4], s: [1, i % 2 ? 1 : 0.75, 1] }]), n = NHE ? 260 : 620, o = new THREE.InstancedMesh(gop(D), toon({ theoDinh: true }), n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), k = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0); let i = 0;
+  for (let thu = 0; i < n && thu < n * 6; thu++) { const x = kh(-W / 2 + 0.5, W / 2 - 0.5), z = kh(-H / 2 + 0.5, H / 2 - 0.5); if (Math.abs(z) < 2 || Math.hypot(x, z) < 3.4 || san.bui.some(b => Math.hypot(b.x - x, b.z - z) < b.r - 0.2) || san.tuong.some(w => Math.hypot(w.x - x, w.z - z) < w.nua * 0.8)) continue; const s = kh(0.7, 1.35); o.setMatrixAt(i++, M.compose(p.set(x, 0, z), q.setFromAxisAngle(Y, kh(0, 6)), k.set(s, s * kh(0.8, 1.2), s))); }
+  o.count = i; o.receiveShadow = true; o.frustumCulled = false; g.add(o);
 }
 export function dungRung(scene, san) {
   const SC = SAC[san.id] || SAC.rung_co_thu, dong = san.id === 'dong_co_gvant'; const W = san.w, H = san.h, g = new THREE.Group(); scene.add(g); const chat = toon({ theoDinh: true });
@@ -72,6 +78,7 @@ export function dungRung(scene, san) {
   g.add(luoi(D, chat));
   const cot = san.cot.filter(c => !c.w && !c.coThu).map(c => { const m = toon({ theoDinh: true }), lon = c.r > 0.85, o = luoi(gocCay(c.r, lon ? 1.75 : kh(1.45, 1.7), lon), m); o.rotation.y = kh(0, 6); o.position.set(c.x, 0, c.z); g.add(o); return { o, m, c, mo: 1 }; });
   const bui = (san.bui || []).map(c => { const m = toon({ theoDinh: true }), o = luoi(SC.bui(c.r), m); o.position.set(c.x, 0, c.z); g.add(o); return { o, m, c, mo: 1, rung: 0, trong: 0, con: 1 }; });
+  if (dong) coThap(g, W, H, san);
   // ---- vệt nắng xiên và đom đóm ----
   const nang = new THREE.MeshBasicMaterial({ color: 0xf6eec0, transparent: true, opacity: 0.075, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), tia = [-7, -1.5, 5.5].map((x, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6 + i * 0.5, 13), nang); m.position.set(x * W / 22, 3.2, -1.5 + i); m.rotation.set(-0.5, 0, -0.42); m.renderOrder = 6; g.add(m); return m; });
   const N = 46, dom = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 4), new THREE.MeshBasicMaterial({ color: 0xfff0a0 }), N), P = Array.from({ length: N }, () => [kh(-a, a), kh(0.5, 2.4), kh(-b, b), kh(0, 6), kh(0.5, 1.3)]), M = new THREE.Matrix4(); dom.frustumCulled = false; g.add(dom); let vui = 0;
@@ -85,7 +92,7 @@ export function dungRung(scene, san) {
         const B = tran?.san.bui?.[i], T = B?.chay ? B.chay === 1 ? Math.max(0.12, 1 - B.t / 2.6) : 0 : 1; k.con += (T - k.con) * (1 - Math.exp(-(T < k.con ? 5 : 2.4) * dt)); k.o.visible = k.con > 0.03; k.m.color.setScalar(B?.chay === 1 ? Math.max(0.28, 1 - B.t / 1.4) : 1);      // cỏ cháy thì xém đen, lụi xuống, rồi mọc lại
         const ds = (tran?.tuong || []).filter(u => u.mau > 0 && hien(u) && Math.hypot(u.x - k.c.x, u.z - k.c.z) < k.c.r + 0.15), n = ds.length; if (n !== k.trong) { k.trong = n; k.rung = 1; } k.rung = Math.max(0, k.rung - dt * 1.6); if (ds.some(u => Math.hypot(u.vx || 0, u.vz || 0) > 1)) k.rung = Math.max(k.rung, 0.35);
         k.mo += ((n ? 0.42 : 1) - k.mo) * (1 - Math.exp(-9 * dt)); const trong = k.mo < 0.98; if (k.m.transparent !== trong) { k.m.transparent = trong; k.m.depthWrite = !trong; k.m.needsUpdate = true; k.o.children[0].visible = !trong; } k.m.opacity = trong ? k.mo : 1;
-        k.o.rotation.z = Math.sin(t * 1.3 + k.c.x) * 0.015 + Math.sin(t * 24) * 0.05 * k.rung; k.o.rotation.x = Math.cos(t * 1.1 + k.c.z) * 0.015; k.o.scale.y = k.con * (1 - 0.07 * k.rung * Math.abs(Math.sin(t * 17)));
+        k.o.rotation.z = Math.sin(t * 1.3 + k.c.x) * 0.015 + Math.sin(t * 24) * 0.05 * k.rung; k.o.rotation.x = Math.cos(t * 1.1 + k.c.z) * 0.015; k.o.scale.x = k.o.scale.z = B && !B.chay ? B.r / k.c.r : 1; k.o.scale.y = k.con * (1 - 0.07 * k.rung * Math.abs(Math.sin(t * 17)));
       }
     },
   };

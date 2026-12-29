@@ -21,7 +21,9 @@ Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_
 | 6b | Người dùng nhắn: bo thu thì đặc trưng sân mạnh lên; Xưởng có lúc băng chạy gấp đôi, có lúc dừng, thùng dài ngắn rơi xuống làm vật cản, hai lối đứng yên ở mép trên và mép dưới | Bài "Bo thu" cho cả 15 sân | ✅ |
 | 6c | Người dùng nhắn: chỉ giữ thanh máu trên đầu tướng, bỏ thanh máu trên cùng; avatar chuyển vào bảng chỉ số bấm Tab như Liên Minh, Liên Quân | Chụp máy tính, 844×390, 390×844 | ✅ |
 | 6d | Người dùng nhắn: avatar chỗ thấy địch lần cuối đổi theo máu đã mất lúc còn thấy | Chụp | ✅ |
-| 6e | Người dùng nhắn: tường chỉ tập trung quanh giữa sân, rìa ngoài và bên ngoài sân trống quá | Bài sân, máy đấu máy, chụp | |
+| 6e | Người dùng nhắn: tường chỉ tập trung quanh giữa sân, rìa ngoài và bên ngoài sân trống quá | Bài sân, máy đấu máy, chụp | ✅ |
+| 6f | Người dùng nhắn: Gvant nhiều cỏ hơn nữa, cháy mỗi hiệp một lần rồi mọc lại thật nhiều; Đồi Gió thêm cối xay gió và chướng ngại vật | Bài sân, máy đấu máy, chụp | ✅ |
+| 6g | Người dùng nhắn: Percy (10 tầng, ba mũi liên tiếp, tên ghim nổ); Elara S2 giữ càng lâu càng xa, tối đa gấp 1,5 | Bài tướng, chụp | |
 | 7 | Tính cách và phản ứng 81 tướng | Bài thử của `PHAN_UNG_TUONG` | |
 
 ## Cách dựng (để lần sau không phải tìm lại)
@@ -58,6 +60,8 @@ Chưa thử: Võ Đài trên bảy sân mới, điện thoại thật.
 
 **Bước 6c, 6d (29/12/2026).** Bỏ hai bảng máu trên cùng, màn chỉ còn đồng hồ và tỉ số hiệp. Bảng chỉ số ở `js/view/bangso.js`: giữ Tab (đổi phím được) hoặc bấm nút bảng cạnh nút Tạm dừng; hai đội hai bên, mỗi tướng có avatar sáu biến thể, cấp, máu, mana, Hạ / Gục / Cứu, đồ, chiêu, tám chỉ số, sát thương gây ra. Địch đang khuất thì ẩn máu, giữ số thấy lần cuối, không lộ hồi chiêu của địch. Huấn luyện viên đổi tướng bằng phím G (trước là Tab). Ảnh chỗ thấy địch lần cuối dùng đúng biến thể (lành, bị thương, sắp gục) và có vòng đỏ dài theo máu lúc còn nhìn thấy.
 Đã chụp: máy tính, 844×390, 390×844, Solo và Võ Đài. Chưa thử điện thoại thật.
+
+**Bước 6e, 6f (29/12/2026).** Mười bốn sân có thêm tường gắn sát viền (đánh dấu `// rìa` trong `bando.js`), Con Tàu Lucas thì không vì mạn tàu đã kín. Bên ngoài sân có cảnh riêng ở `js/view/ngoaisan.js`, chỉ là hình. Gvant từ 14 lên 40 bụi cỏ và cỏ thấp trang trí; đánh đổ một chum là chum kia cũng tắt, cỏ cháy mọc lại sau 9 giây, bo thu thì cỏ mọc rộng ra. Đồi Gió có bốn cối xay đứng trong sân (chắn gió, cánh quay nhanh theo sức gió), sáu tảng đá, sáu đoạn rào thấp. Bài sân 111 đạt, 0 hỏng; `suong.py` 13 sân, mỗi sân 3 trận: chạm mặt sau 3,4–5,1 giây, không trận nào quá giờ. Chưa đo tốc độ khung hình của Gvant trên điện thoại thật.
 
 ## Cần hỏi
 - Con mắt đặt trên đầu người đang bị lại gần, cả hai bên đều thấy. Tàng hình thật (không lộ khi lại gần) thì không có viền, không có mắt. Đúng ý không?
