@@ -148,7 +148,7 @@ export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, t
     if (sg) { const l = Math.abs(p.z - sg.z); if (l < ds) s -= (ds - l) * 1.6; }                              // sóng sắp quét      // đá sắp rơi
     const ra = hyp(p.x, p.z) - R; if (ra > 0) s -= 1 + ra * 5;                                       // vòng lửa
     if (tranhNon && kc(p, d) < tranhNon) s -= (tranhNon - kc(p, d)) * 2;
-    if (bui && tran.san.bui.some(q => kc(q, p) < q.r - 0.2)) s += bui;
+    if (bui && tran.san.bui.some(q => !q.lo && kc(q, p) < q.r - 0.2)) s += bui;
     for (const q of ban) { const l = kc(p, q); if (l < gian) s -= (gian - l) * (gian > 1.8 ? 0.45 : 0.8); else if (l > 6.5 && gian > 1.8 && !toi) s -= (l - 6.5) * 0.5; }            // Võ Đài: đừng đứng chụm, cũng đừng lạc nhau
     if (!lao) for (const q of khac) { const l = kc(p, q); if (l < (xaBan ? 3.6 : 2)) s -= ((xaBan ? 3.6 : 2) - l) * (xaBan ? 0.7 : 0.3); }
     if (trong) s -= hyp(p.x - ox, p.z - oz) * trong;                                                        // săn mép: đứng phía trong sân

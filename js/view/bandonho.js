@@ -9,7 +9,7 @@ export class BanDoNho {
   veNen(tran) {
     const S = tran.san, k = this.k, c = this.nen = document.createElement('canvas'), g = c.getContext('2d'), X = x => this.X(x), Z = z => this.Z(z); c.width = this.W; c.height = this.H; this.dauNen = this.khoa(tran);
     if (S.vuc) { g.fillStyle = '#1a2036'; g.fillRect(0, 0, c.width, c.height); } const B = tran.bien; g.fillStyle = MAU_NEN[S.id] || '#5b6472'; g.fillRect(X(-B.w), Z(-B.h), 2 * B.w * k, 2 * B.h * k);
-    g.lineCap = 'round'; for (const b of S.bui || []) { g.fillStyle = '#2f4a2c'; g.beginPath(); g.arc(X(b.x), Z(b.z), b.r * k, 0, 7); g.fill(); }
+    g.lineCap = 'round'; for (const b of S.bui || []) { g.fillStyle = S.id === 'dao_thien_khong' ? '#c3cdf0' : '#2f4a2c'; g.beginPath(); g.arc(X(b.x), Z(b.z), b.r * k, 0, 7); g.fill(); }
     for (const w of S.tuong || []) { if (w.vo || w.xoay || w.vg !== undefined) continue; g.strokeStyle = w.chanLoi ? '#e0603c' : w.thap ? 'rgba(20,22,34,.5)' : w.nut ? '#8a5a4a' : '#1b1d2c'; g.lineWidth = (w.thap ? 0.5 : 0.8) * k; g.beginPath(); g.moveTo(X(w.x - w.dx * w.nua), Z(w.z - w.dz * w.nua)); g.lineTo(X(w.x + w.dx * w.nua), Z(w.z + w.dz * w.nua)); g.stroke(); }
     g.fillStyle = '#1b1d2c'; for (const q of S.cot) if (!q.w && !q.do) { g.beginPath(); g.arc(X(q.x), Z(q.z), q.r * k, 0, 7); g.fill(); }
     for (const m of tran.may || []) { g.strokeStyle = '#8fd8ff'; g.lineWidth = 0.3 * k; g.beginPath(); g.arc(X(m.x), Z(m.z), 0.7 * k, 0, 7); g.stroke(); }

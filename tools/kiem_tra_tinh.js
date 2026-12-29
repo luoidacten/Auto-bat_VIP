@@ -13,7 +13,7 @@ import { goi, moGoi } from '../js/sim/goi.js';
 import { Tri } from '../js/sim/tri.js';
 import { kcLon } from '../js/sim/naodoi.js';
 const DS_TUONG = Object.keys(TUONG), im = () => ({}), gan = (a, b, s = 0.02) => Math.abs(a - b) <= s;
-const trong = (s, o = {}) => ({ ...s, cot: [], tuong: [], bui: undefined, thung: [], cong: [], phu: [], may: [], hai: null, song: null, chong: false, coThu: false, vong: null, thuLoi: false, dungNham: null, daiTrieu: false, chan: null, xuong: false, gio: false, laser: false, ho: undefined, mon: {}, ...o });
+const trong = (s, o = {}) => ({ ...s, cot: [], tuong: [], bui: undefined, thung: [], cong: [], phu: [], may: [], hai: null, song: null, chong: false, coThu: false, vong: null, thuLoi: false, dungNham: null, daiTrieu: false, chan: null, xuong: false, gio: false, laser: false, ho: undefined, truc: null, giang: null, vien: null, songNL: null, mayQuet: null, baoDem: null, tauLac: false, congDung: undefined, mon: {}, ...o });
 const BAI = trong(SAN.dau_truong_da), NEP = { ...BAI, cot: [{ x: -4, z: 5, r: 1.2 }, { x: 4, z: -5, r: 1.2 }, { x: -4, z: -5, r: 1.2 }, { x: 4, z: 5, r: 1.2 }], tuong: [{ x: -8, z: 0, nua: 2.5, day: 0.4, dx: 0, dz: 1 }, { x: 8, z: 0, nua: 2.5, day: 0.4, dx: 0, dz: 1 }] };
 const dat = (u, x, z) => { u.x = u.x0 = x; u.z = u.z0 = z; }, chay = (t, g, f) => { const s = []; for (let i = 0; i < g / DT - 1e-6 && !t.xong; i++) { t.suKien = []; t.buoc(); s.push(...t.suKien); if (f?.(t)) break; } return s; };
 /** Máy đánh tướng a, đối thủ do dk1 lái. bon: 2 đấu 2 (a, b, c, d) */

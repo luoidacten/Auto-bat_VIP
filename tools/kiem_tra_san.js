@@ -313,5 +313,10 @@ thu('Biến thể: máy biết dùng', () => {
   const b = lan(5, i => { const t = M3({ congDung: [[-9, 0], [12, 9]] }, { a: 'valerius', b: 'elara', hat: 720 + i }), [u, d] = t.tuong; dat(u, -7, 0); dat(d, -1.5, 0); u.mau = 0.25 * u.mauMax; return co1(chay(t, 4), 'rgCdSang'); }); bai('Máy: yếu máu, cổng ở sát bên thì chui cổng thoát thân; 5 trận', b >= 3, `${b}/5`);
   const c = lan(5, i => { const t = M3({ dinhMenh: true }, { a: 'valerius', b: 'elara', hat: 740 + i }), [u, d] = t.tuong; dat(u, -4, 0); dat(d, 14, 11); u.mau = u.mauMax = 1e5; t.t = RG.dinhMenh.chuTu - 0.1; chay(t, 6); const v = t.rieng.m.dinhMenh.chu; return !!v && v.mau < v.mauMax; }); bai('Máy: rảnh tay thì đánh ác quỷ; 5 trận', c >= 4, `${c}/5`);
 });
+thu('Biến thể: mây bụi', () => {
+  const X = SAN.dao_thien_khong, L = X.truc.mayBui, t = dung({ ...X, ep: { mayBui: 'dat', loxo: 'khong', chan: 0 } }), [u, d] = t.tuong; t.t = 3; dat(u, -11, -2.4); dat(d, -6.5 - 9 + 1, -2.4); d.raLuc = u.raLuc = -9; chay(t, 0.05); const an = !t.thay(d, u), thay = t.thay(u, d);
+  const che = L.find(o => o.id === 'che').bui, q = dung({ ...X, ep: { mayBui: 'che', chan: 0 } }), [v, w] = q.tuong; dat(w, 15, 0); dat(v, -6.5, 4.4); chay(q, RG.mong.dung + RG.mong.rung + 0.3);
+  bai('Đảo Thiên Không: đứng trong mây dày thì khuất; mây che nằm đúng trên ô mây lở, trốn trong đó là rơi', an && thay && che.length === 6 && che.every(b => b.lo && X.mon.mong.some(([x, z]) => gan(x, b.x) && gan(z, b.z))) && !(v.mau > 0), `${an} ${thay} ${v.mau}`);
+});
 //<<THÊM>>
 }

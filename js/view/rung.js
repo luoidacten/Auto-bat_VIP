@@ -44,6 +44,12 @@ export function buiRam(r) {
   for (let i = 0; i < 26; i++) { const a = i * 2.4, q = r * kh(0.55, 1), n = kh(0.35, 0.7); D.push([new THREE.ConeGeometry(0.13, 0.95, 4).translate(0, 0.47, 0), M[(i + 1) % 4], { p: [Math.cos(a) * q * 0.86, 0.08, Math.sin(a) * q * 0.86], r: [Math.sin(a) * n, 0, -Math.cos(a) * n], s: [1, kh(0.8, 1.25), 0.45] }]); }
   for (let i = 0; i < 7; i++) { const a = i * 0.9, q = r * kh(0.2, 0.85); D.push([cau(0.075, 7, 5), i % 2 ? 0xe8c0d2 : 0xf0e2b0, { p: [Math.cos(a) * q, kh(0.9, 1.2) - q * 0.25, Math.sin(a) * q] }]); } return D;
 }
+/** Đám mây dày trên Đảo Thiên Không: nhiều cụm tròn chồng lên nhau, chân ngả tím xanh, đỉnh trắng ấm. Đứng trong là khuất */
+export function mayDay(r) {
+  const D = [], n = NHE ? 9 : 14, C = (y, i) => y < 0.5 ? [0xa9b4ea, 0xb9c4f2][i % 2] : y < 0.95 ? [0xd6def9, 0xe4e9fc][i % 2] : [0xffffff, 0xfff4e6][i % 2], cum = new THREE.SphereGeometry(1, NHE ? 10 : 14, NHE ? 8 : 10);
+  for (let i = 0; i < n; i++) { const a = i * 2.4, q = r * Math.sqrt((i + 0.4) / n) * 0.8, k = 1 - q / r, c = 0.46 + 0.3 * k + kh(0, 0.12), y = 0.3 + k * 0.62; D.push([cum, C(y, i), { p: [Math.cos(a) * q, y, Math.sin(a) * q], s: [c * 1.25, c * 0.92, c * 1.15] }]); if (y > 0.5) D.push([cum, C(y + 0.5, i), { p: [Math.cos(a) * q + 0.08, y + c * 0.42, Math.sin(a) * q - 0.05], s: [c * 0.82, c * 0.66, c * 0.8] }]); }
+  for (let i = 0; i < 9; i++) { const a = i * 0.7 + 0.2, c = kh(0.26, 0.38); D.push([cum, i % 2 ? 0x9da9e4 : 0xc3ccf4, { p: [Math.cos(a) * r * 0.93, 0.17, Math.sin(a) * r * 0.93], s: [c * 1.4, c * 0.75, c * 1.2] }]); } return D;
+}
 /** Cỏ cao Gvant: bó lá dài vàng óng, ngọn trĩu hạt. Cao quá đầu tướng ở giữa, thấp dần ra rìa */
 export function coCao(r) {
   const D = [], M = [0xc9a63e, 0xdcbc52, 0xb18f34, 0xe6cd6e], la = new THREE.ConeGeometry(0.19, 1, 3, 2, true).translate(0, 0.5, 0); { const p = la.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) + y * y * 0.32); } la.computeVertexNormals(); }

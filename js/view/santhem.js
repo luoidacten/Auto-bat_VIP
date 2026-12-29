@@ -7,7 +7,7 @@ import { SAN } from '../sim/data.js';
 import { vaiVe, tamSan, chatT, dongBo, thungHang } from './sanrieng.js';
 import { loHo, matNham } from './loho.js';
 import { vongSan } from './monsan.js';
-import { buiRam, coCao } from './rung.js';
+import { buiRam, coCao, mayDay } from './rung.js';
 import { conDe } from './tuong/july.js';
 import { quyNho } from './quai.js';
 const em = (k, dt) => 1 - Math.exp(-k * dt), TAU = Math.PI * 2, giua = (C, chu, mau, z = 0) => C.to({ x: 0, z }, chu, mau, 1), xoayY = w => -Math.atan2(w.dz, w.dx), G3 = () => new THREE.Group(), dat = (o, x, y, z) => { o.position.set(x, y, z); return o; };
@@ -42,7 +42,7 @@ export const VE_THEM = {
   mon(V, o, tran) {
     const S0 = SAN[tran.san.id], kq = [], n0 = S0?.cot?.filter(c => !c.w).length || 0, b0 = S0?.bui?.length || 0;
     for (const c of tran.san.cot.filter(c => c.gocTo)) { const m = chatT(), q = luoi(gocTo(c.r), m); q.position.set(c.x, 0, c.z); q.rotation.y = c.z > 1 ? 0.6 : c.z < -1 ? 2 : 0; V.them(q); const h = nhan('tia', 0x9fffc0, c.r * 1.5, 0.4); h.position.set(c.x, 1.95, c.z); V.them(h); kq.push((dt, t) => { h.material.opacity = 0.3 + 0.12 * Math.sin(t * 1.8 + c.x); }); }
-    (tran.san.bui || []).slice(b0).forEach(c => { const m = toon({ theoDinh: true }), q = luoi((tran.san.id === 'doi_gio' ? coCao : buiRam)(c.r), m); q.position.set(c.x, 0, c.z); V.them(q); let k = 1; kq.push((dt, t, C) => { const co = C.hinh.some(u => u.u && u.u.mau > 0 && Math.hypot(u.x - c.x, u.z - c.z) < c.r + 0.15 && C.sw.thayU?.(u.u) !== false); k += ((co ? 0.42 : 1) - k) * em(9, dt); const tr = k < 0.98; if (m.transparent !== tr) { m.transparent = tr; m.depthWrite = !tr; m.needsUpdate = true; if (q.children[0]) q.children[0].visible = !tr; } m.opacity = tr ? k : 1; q.rotation.z = Math.sin(t * 1.3 + c.x) * 0.015 + (co ? Math.sin(t * 20) * 0.02 : 0); }); });
+    (tran.san.bui || []).slice(b0).forEach(c => { const m = toon({ theoDinh: true }), q = luoi(({ doi_gio: coCao, dao_thien_khong: mayDay }[tran.san.id] || buiRam)(c.r), m); q.position.set(c.x, 0, c.z); V.them(q); let k = 1; kq.push((dt, t, C) => { const co = C.hinh.some(u => u.u && u.u.mau > 0 && Math.hypot(u.x - c.x, u.z - c.z) < c.r + 0.15 && C.sw.thayU?.(u.u) !== false); k += ((co ? 0.42 : 1) - k) * em(9, dt); const tr = k < 0.98; if (m.transparent !== tr) { m.transparent = tr; m.depthWrite = !tr; m.needsUpdate = true; if (q.children[0]) q.children[0].visible = !tr; } m.opacity = tr ? k : 1; q.rotation.z = Math.sin(t * 1.3 + c.x) * 0.015 + (co ? Math.sin(t * 20) * 0.02 : 0); }); });
     kq.push(dongBo(V, () => tran.san.cot.filter(c => c.vatCau), c => luoi([[tien([[0, 0], [c.r * 1.1, 0], [c.r * 0.95, 0.5], [c.r * 0.7, 1.1], [c.r * 0.3, 1.5], [0, 1.55]], 8), 0x5d5058, { phang: true }], [ongCong([[c.r * 0.9, 0.2, 0.2], [c.r * 0.7, 0.8, 0.35], [c.r * 0.3, 1.3, 0.2]], 0.05, 0.02), 0xff8a2e]], chatT())));
     return { cap(dt, t, C) { for (const f of kq) f(dt, t, C); } };
   },

@@ -69,7 +69,9 @@ export const SAN_GOC = [
   { id: 'dao_thien_khong', ten: 'Đảo Thiên Không', y: 'Dải mây rộng sụp dây chuyền sau lưng bạn, chỉ cầu đá giữa là chắc', w: 40, h: 30, vuc: true, voCo: [[16.5, 12.5], [13, 10], [10, 8], [7.8, 6]],
     cot: cot(0.9, goc4(12, 6)), tuong: [...doi(tg(0, -7, NGANG, 2.5)), ...bon(tg(-14.4, -10.2, NGANG, 2.2), tg(-3.1, -12.6, DOC, 1.6))],      // rìa
     chan: [{ ten: 'Cầu đá bị chặn', ds: doi(tg(-6.5, 0, DOC, 1.35)) }],
-    truc: { cong: congBen(18.3, 'cong'), loxo: [KO(), { id: 'co', ten: 'Lò xo mây', may: cot(0.75, hai([-10.6, 1.9], [-1.9, -5])) }] },
+    truc: { cong: congBen(18.3, 'cong'), loxo: [KO(), { id: 'co', ten: 'Lò xo mây', may: cot(0.75, hai([-10.6, 1.9], [-1.9, -5])) }],
+      // Mây dày: đứng vào là khuất như bụi rậm. `lo` là đám nằm đè lên ô mây hay sụp, máy không chọn làm chỗ nằm chờ
+      mayBui: [KO(), { id: 'dat', ten: 'Mây dày làm bụi nấp', bui: cot(1.7, hai([-16, 5.4], [-11, -2.4], [-10.8, 11.6])) }, { id: 'che', ten: 'Mây dày che kín chỗ sàn lở', bui: cot(2.5, hai([-6.5, -8.5], [-6.5, 4.4], [-6.5, 12.6]), { lo: true }) }] },
     mon: { mong: [-12.6, -8.5, -4.4, 4.4, 8.5, 12.6].flatMap(z => [[-6.5, z], [6.5, z]]), hoa: [[0, 0]], suc: hai([0, -10.5]) }, xuatPhat: hai([-15.5, 0]) },
   // Bốn cột dựng thành ô vuông giữa sân. Rào điện nối các cột theo ba hình lần lượt: hai bên, trên dưới, chéo. Phải canh nhịp mà qua.
   { id: 'den_sam_set', ten: 'Đền Sấm Sét', y: 'Bốn cột nối rào điện đổi hình theo nhịp, canh lúc tắt mà qua', w: 40, h: 30, vongLua: true, thuLoi: true,
