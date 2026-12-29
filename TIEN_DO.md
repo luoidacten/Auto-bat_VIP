@@ -69,6 +69,8 @@ Chưa thử: Võ Đài trên bảy sân mới, điện thoại thật.
 Lỗi đã sửa: lệnh đội "Cùng rút", "Bảo vệ" bị hướng đi cũ của tướng đè nên chỉ được nghe khoảng một nửa thời gian (giờ 30/30 lần đo đều chạy về bên bạn), và bị bỏ qua khi không thấy địch; Vương Quốc của Aurelion không đóng khi chủ gục giữa chừng làm trận Võ Đài kẹt mãi (đã soát chiêu của cả 81 tướng, không ai khác bị).
 Kiểm cuối: bài luật chạy đủ mọi phần, không bài nào hỏng; 81 tướng đấu trọn trận có hình trên đủ 15 sân, không lỗi; 6 Võ Đài trọn (97 trận) không lỗi, không kẹt; bấm đủ nút chạm của 81 tướng ở 844×390 (chỉ còn nút rút kiếm của Arthur báo nhầm vì phải đứng cạnh đá) và 194 nút biến hình; hai trình duyệt chơi mạng không lệch; đổi trận liên tục trên 15 sân không rò bộ nhớ.
 
+**Bước 8 (29/12/2026).** Biến thể cho mọi sân, hai sân mới, sửa Lucy, Arthur, Số 7, Cây Sức Mạnh. Yêu cầu gốc, chỗ tự chọn ở `YEU_CAU_SAN_3.md`; phần đã kiểm ở nhật ký trong `CLAUDE.md`.
+
 ## Chưa chạy hoặc chưa đạt
 - **Chưa chạy vì đang ngừng đo cân bằng:** bài 4 (số đo theo từng tướng) và bài 7 (tính cách không làm lệch quá 5% tỉ lệ thắng) của `PHAN_UNG_TUONG`; bài 15 của `AI_SUONG_MU`.
 - **Chưa đủ số để kết luận:** bài 8 của `AI_SUONG_MU` (giây 30 máy ở gần hoa, đích 80%): đo được 8/15 ở bước 4, chưa đo lại sau khi sân đổi.

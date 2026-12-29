@@ -16,7 +16,7 @@
 - **Mẫu 3D phải giống splash art**: Zero cầm súng lục, Koda là người sói. Sửa tướng nào thì đặt cạnh `anh/splash/<id>.webp` mà so.
 - **`THAY_DOI_2.md` (27/12/2026) là bản mới nhất**, đè lên `THAY_DOI_1.md` ở chỗ nào khác nhau. Các file `DOT` đã có số mới. Không tự sửa file này.
 - **Đây cũng là game điện thoại.** Tính năng nào mới cũng phải bấm được bằng chạm, thử ở khung 844×390. Camera và cách xếp nút điện thoại học theo Liên Quân (người dùng yêu cầu 25/12/2026), xem mục "Màn hình điện thoại".
-- **Bản đồ (29/12/2026, người dùng chê `BAN_DO_MOI.md` là "một đống đồ vô nghĩa", đè lên tài liệu đó):** mỗi sân **một đặc trưng**, bố cục cố định có lý do; ngẫu nhiên chỉ là lối này hiệp này mở, hiệp sau bịt; bo thu thì đặc trưng mạnh lên; rìa sân và bên ngoài sân không để trống.
+- **Bản đồ (29/12/2026, người dùng chê `BAN_DO_MOI.md` là "một đống đồ vô nghĩa", đè lên tài liệu đó):** mỗi sân **một đặc trưng**, bố cục cố định có lý do; bo thu thì đặc trưng mạnh lên; rìa sân và bên ngoài sân không để trống. **Mỗi lần sân hiện ra phải một khác** (lời nhắn sau cùng ngày, chép ở `YEU_CAU_SAN_3.md`): mỗi sân vài trục biến thể bốc riêng. **Mọi sát thương của sân tính theo % máu tối đa, 1–25%.**
 - **Màn trong trận chỉ có thanh máu trên đầu tướng**, không có bảng máu trên cùng. Avatar và chỉ số nằm ở bảng Tab.
 - **Máy không được biết điều người chơi không biết:** địch khuất thì không đọc vị trí, máu, hồi chiêu thật; chỉ hỏi `Tri`.
 
@@ -24,8 +24,8 @@
 - Chơi: bấm đúp `CHOI_GAME.bat` (cần Python), hoặc `python server.py` rồi mở http://localhost:8771.
 - **Chơi mạng:** `CHOI_VOI_BAN.bat` (`server.py 8772 --mang --mo`), mọi người mở địa chỉ hiện trong phòng rồi gõ mã 4 số. Chỉ trong cùng mạng Wi-Fi; muốn chơi qua internet thì cần đưa `server.py` lên một máy chủ có địa chỉ công khai, chưa làm. Máy chủ mở từ trước khi có `mang.py` thì không có `/phong`, phải mở lại.
 - Điện thoại: `CHOI_DIEN_THOAI.bat` (cổng 8772, mở ra mạng Wi-Fi nhà). `server.py` chỉ đưa ra thư mục trong `CHO_PHEP`, thêm thư mục mới thì phải khai vào đó.
-- Kiểm tra luật: http://localhost:8771/tools/kiem_tra.html. Phải xanh hết (khoảng 730 bài), bên dưới có thống kê máy đấu máy. Trang nặng, muốn nhanh thì mở nhiều trang song song với `?phan=luat1|luat2|luat3|moi|solo|dao|cap1|cap2|san|tinh|d18|tap|mang` (`luat` là cả ba phần luật; `luatI.N` là phần I trong N phần, ví dụ `luat2.6`; `moi` là địa hình, tướng làm lại, Võ Đài, Lõi); hai bài "chiêu nào cũng được dùng" và "gục chưa dùng chiêu cuối" cần gộp số `thieu`, `uCuoi` của cap1 và cap2.
-- **Chạy đủ bộ cho nhanh** (mỗi lệnh khoảng một phút): `P=5 python kt.py luat1.10 … luat10.10 moi tap san1.4 … san4.4`, rồi `P=5 python kt.py solo dao tinh1.3 tinh2.3 tinh3.3 mang1.8 … mang8.8`, rồi `P=2 python kt.py cap1 cap2`. Hai dòng "chiêu nào cũng dùng", "gục chưa dùng chiêu cuối" báo hỏng với `{}` khi không chạy cap1, cap2: báo nhầm.
+- Kiểm tra luật: http://localhost:8771/tools/kiem_tra.html. Phải xanh hết (khoảng 780 bài), bên dưới có thống kê máy đấu máy. Trang nặng, muốn nhanh thì mở nhiều trang song song với `?phan=luat1|luat2|luat3|moi|solo|dao|cap1|cap2|san|tinh|d18|tap|mang` (`luat` là cả ba phần luật; `luatI.N` là phần I trong N phần, ví dụ `luat2.6`; `moi` là địa hình, tướng làm lại, Võ Đài, Lõi); hai bài "chiêu nào cũng được dùng" và "gục chưa dùng chiêu cuối" cần gộp số `thieu`, `uCuoi` của cap1 và cap2.
+- **Chạy đủ bộ cho nhanh** (mỗi lệnh dưới khoảng 1–1,5 phút): `P=6 python kt.py san1.8 … san8.8`, `tinh1.6 … tinh6.6`, `luat1.10 … luat10.10` (hai lần, mỗi lần năm phần), `moi tap solo dao d18`, `mang1.8 … mang8.8`, rồi `P=2 python kt.py cap1 cap2`. Hai dòng "chiêu nào cũng dùng", "gục chưa dùng chiêu cuối" báo hỏng với `{}` khi không chạy cap1, cap2: báo nhầm.
 - Máy không có Node nên code là JS module thuần, không có bước dựng. Three.js 0.188.0 nằm sẵn trong `lib/three` (MIT).
 - Trình duyệt trong app Claude tắt WebGL, chỉ chạy được trang kiểm tra luật. Muốn chụp hình game: mở Chrome `--headless=new --use-angle=d3d11 --remote-debugging-port` với hồ sơ tạm.
 - `window.__thu`: `tay = true` để dừng vòng lặp, `toi(giây, (tran, tuong) => điều_kiện)` để tua tới một khoảnh khắc. `window.__g` là trận hiện tại.
@@ -43,8 +43,10 @@
 | `js/sim/solo.js` | Trận Solo 5 hiệp: vàng, mua bán, cấp, `raLenh` |
 | `js/view/chuanbi.js` | Màn chuẩn bị giữa hai hiệp |
 | `js/sim/diahinh.js`, `js/view/diahinh.js` | **Địa hình**: tường dài, tường thấp, tường nứt, cổng đá xoay, thùng nổ, cổng dịch chuyển, ngọc phù. Đặt ở đâu thì khai trong `tuong`, `thung`, `cong`, `phu` của sân (`data.js`) |
-| `js/sim/bando.js`, `riengso.js` | **Số liệu 15 sân**: chỗ đặt ở `bando.js` (`y` là câu nói đặc trưng, `chan` là lối có hiệp bịt, `mon` là vật thể), con số của đặc trưng ở `riengso.js` (`RG`). Đọc ba điều phải giữ ở đầu `bando.js` trước khi sửa |
+| `js/sim/bando.js`, `riengso.js` | **Số liệu 17 sân**: chỗ đặt ở `bando.js` (`y` là câu nói đặc trưng, `chan` là lối có hiệp bịt, `truc` là các trục biến thể, `mon` là vật thể), con số của đặc trưng ở `riengso.js` (`RG`). Đọc ba điều phải giữ ở đầu `bando.js` trước khi sửa |
 | `js/sim/sanrieng.js`, `sanmoi.js`, `js/view/` cùng tên | Đặc trưng của tám sân đầu và bảy sân sau: mỗi sân một hàm trong `LUAT_RIENG`, hình ở `VE_RIENG`, `VE_MOI`. Máy né và dùng ở `mayrieng.js`, `maymoi.js` |
+| `js/sim/santhem.js`, `sanquai.js`, `js/view/santhem.js`, `quai.js` | **Món của các biến thể**: cưa, bẫy chông, đá rơi, đá lăn, cổng đứng, tường ẩn, Vực Mực, lốc, sóng năng lượng, sách, máy quét, pháo laser; và kẻ lạ: cướp biển, quỷ nhỏ, Ác Quỷ, đàn dê, tàu buôn, Hư Ảnh, bão đêm, cây cỏ Đảo Quỷ. Máy dùng chúng ở `js/sim/maythem.js`, điểm ở `VIEC.them` (`triso.js`) |
+| `js/view/loho.js` | Lỗ thủng thật trên sàn, biển mây đi được, mặt dung nham chảy |
 | `js/sim/monso.js`, `monsan.js`, `js/view/monsan.js` | Cây Sức Mạnh, Hoa Sinh Mệnh, Đá Tỏa Sáng (Cây Sự Sống vẫn chạy được nhưng không sân nào đặt). Máy chọn việc với chúng ở `mayviec.js` |
 | `js/view/ngoaisan.js` | Khung cảnh bên ngoài từng sân, chỉ là hình |
 | `js/sim/suong.js`, `js/view/suongve.js` | **Sương mù**: phe này có thấy chỗ kia không (`tr.suong`, tầm 9 đv); hình sân tối, giấu người, đạn, hiệu ứng |
@@ -57,8 +59,9 @@
 | `js/view/thanhmau.js`, `bangso.js`, `bandonho.js`, `xemtri.js` | Thanh trên đầu tướng; bảng chỉ số (giữ Tab); bản đồ nhỏ; màn hình xem máy nghĩ gì (bật ở Tạm dừng) |
 | `tools/kiem_tra_san.js`, `kiem_tra_tinh.js`, `san_cu.js` | Bài thử của sân, vật thể, sương, máy trong sương; bài thử tính cách, phản ứng, phối hợp; sân cỡ cũ chỉ dùng cho bài thử luật |
 | `tools/may/toansan.py`, `suong.py`, `bandomd.py` | Chụp toàn cảnh sân (`toansan.py ra.jpg id@giây …`); máy đấu máy trong sương, đo giây chạm mặt đầu và phần không thấy nhau; viết lại `BAN_DO.md` |
-| `tools/may/bienthe.py [id…]`, `ban_do/` | Ảnh toàn cảnh từng sân ở mọi biến thể (khoảng 70 giây). **Chạy lại khi sửa sân** |
-| `BAN_DO.md` | Mô tả mười lăm sân để người dùng đưa cho AI khác lên ý tưởng (29/12/2026): luật, món địa hình, sơ đồ chữ, tọa độ, việc dễ hay khó, đề bài mẫu. **Sửa sân trong `bando.js` thì chạy `python tools/may/bandomd.py`** để viết lại mục 4, 5; lời tả luật ở `LOI` trong công cụ đó |
+| `tools/may/bienthe.py [id…]`, `ban_do/` | Ảnh toàn cảnh từng sân, mỗi hình đổi đúng một trục hoặc bịt một nhóm lối. Chạy từng nhóm 4–5 sân cho nhanh. **Chạy lại khi sửa sân** |
+| `tools/may/chupbien.py ra.jpg "id:trục=chọn,chan=i@giây~điều kiện/js"` | Chụp một sân ở đúng biến thể, đúng khoảnh khắc mình muốn; `D=15 CAO=13` là cận cảnh, `HUD=1` là có giao diện |
+| `BAN_DO.md` | Mô tả mười bảy sân để người dùng đưa cho AI khác lên ý tưởng (29/12/2026): luật, món địa hình, sơ đồ chữ, tọa độ, việc dễ hay khó, đề bài mẫu. **Sửa sân trong `bando.js` thì chạy `python tools/may/bandomd.py`** để viết lại mục 4, 5; lời tả luật ở `LOI` trong công cụ đó |
 | `js/sim/combo.js` | Chuỗi chiêu máy thuộc lòng của từng tướng (`COMBO`), chạy bằng `muaCombo` trong `maychung.js` |
 | `js/sim/naodoi.js` | **Bộ não đội của Võ Đài** theo `AI_VO_DAI.md`: `NaoDoi` (một cái cho mỗi phe, ở `tran.nao[phe]`) giữ mục tiêu chung, thế, chiến thuật, mức kêu cứu, chiêu địch đã lộ; `raLenhDoi` là lệnh đội của người chơi. Chỉ quyết định; `maydoi.js` đọc rồi sửa ý định từng tướng |
 | `js/sim/vodai.js`, `loinc.js`, `sandoi.js`, `maydoi.js` | Võ Đài: 4 đội, máu đội, ghép cặp, Bóng Ma; 18 Lõi; vòng hồn, hoa, Ấn trong trận 2 đấu 2; máy đánh theo cặp |
@@ -233,13 +236,12 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - Đẩy và choáng làm ngắt chiêu đang gồng, trừ Khiên Chắn (không bị đẩy).
 - Hủy Kéo Căng Dây giữa chừng: mất mana, hồi chiêu còn một nửa.
 - Avatar nộ chỉ sáng khi đang tung hoặc đang hưởng chiêu cuối.
-- Đá lở: không sân đấu nào còn dùng, luật vẫn còn.
 - Vòng lửa: tâm giữa sân, từ giây 60 (Võ Đài 55), khép về bán kính 4 trong 40 giây. Từ giây 90 sát thương +10% mỗi 3 giây. Chiêu bất tử đỡ được lửa cho tới khi hết giờ.
 - Nhiều hiệu ứng làm chậm thì lấy cái mạnh nhất, tăng tốc thì cộng dồn.
 - Tướng vẽ nhỏ lại 0,86 (`CO_TUONG`), vòng chân và luật giữ nguyên.
 - **Đồ và nhánh:** Mưa Băng bán kính 1,5; khiên Bất Khuất 4 giây; Bộ Pháp chạy lùi 12→24%; phép bổ trợ chỉ chọn trước hiệp 1; biểu tượng đồ tạm dùng emoji. Phím: Space phép, 1 trang bị, 1 2 3 mệnh lệnh khi làm huấn luyện viên.
 - **Sân vực:** 5 giây đầu có rào sáng. Đi bộ thì dừng ở mép, chỉ bị đẩy mới rớt. Đang bay ra ngoài vẫn dùng được Tốc Biến, Neo. Bất tử rớt vẫn chết. Từ giây 60 rìa vỡ mỗi 6,5 giây (`voCo`), ai đứng trên mảng vỡ mất 15% máu và bị hất vào trong.
-- **Bệ bật, thùng nổ, cổng dịch chuyển, ngọc phù, tường nứt:** không sân nào đặt nữa, luật vẫn chạy nếu đặt lại.
+- **Thùng nổ, cổng đi liền (`cong`), ngọc phù, tường nứt:** không sân nào đặt nữa, luật vẫn chạy nếu đặt lại. Lò xo là bệ bật cũ (`may`).
 - **Nguy hiểm của sân** là đặc trưng, số ở `RG` trong `riengso.js`, sát thương đều là phép.
 - Sân ngẫu nhiên: bạn cấm một, máy cấm một, bốc trong số còn lại.
 - Bấm chiêu lúc đang vung đòn thường thì lệnh được giữ, vung xong ra ngay.
@@ -344,6 +346,10 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 ## Bản đồ, sương mù, tính cách: những điều phải giữ (29/12/2026)
 **Sân**
 - Sự kiện của đặc trưng bắt đầu bằng `rg…`, không có trường tên `k`. Hàm đặc trưng nhận `(R, chỗ đặt, sân)`; `R` là `tr.rieng`. Móc: `nap()` chỗ an toàn khi cả sân sắp nguy, `keo(p)` sàn kéo người, `lech` gió bẻ đạn, `dan`, `gan`, `heDay` nhân lực đẩy. Vùng sắp nguy thì đặt bằng `R.bao`, `R.baoTron` để máy tự né.
+- **Biến thể:** `truc: { tên: [{ id, ten, nang, …trường đè lên sân }] }`, mỗi trục bốc một kiểu, `chan` bốc riêng. `ten` hiện trong bảng nhỏ đầu hiệp, bỏ trống là "không có gì thêm"; `nang` là bốc hay gặp gấp mấy. Ép kiểu để thử: `{ ...SAN.x, ep: { truc: 'id', chan: 0 } }`. Trường mới nào có tọa độ thì thêm vào `phongPhan` (`bando.js`) để Võ Đài phóng to đúng, và cho rỗng trong hàm `trong()` của `kiem_tra_san.js`, `kiem_tra_tinh.js`.
+- Sát thương của sân đi qua `R.danh(u, phần máu, tên, hướng, loại)`, trần 25% ở `RG.tran`. Thứ ném vào một người phải có bản đối xứng qua tâm sân.
+- Quái là vật có `quai: true`, `u: 0.5`. Bụi có `lo: true` là bụi nằm trên chỗ hiểm (mây che sàn lở), máy không chọn để nấp.
+- Lâu quá 15 giây không gặp nhau (1 đấu 1) thì máy về giữa sân đợi 5 giây (`dichTim` trong `maysuong.js`), nhờ vậy sân thêm tường, thêm cổng không làm hai bên lạc nhau.
 - `R.gat` từ 0 tới 1 là mức bo đã thu; mọi nhịp, độ đau phải nhân theo nó và báo một lần (`rgThu`, chữ ở `CHU_THU`).
 - `tr.ho` là lỗ thủng giữa sân, tính như vực. Dời cột, tường giữa trận thì tăng `tr.san.cotDoi` để sương, máy, hình tính lại. Vật hỏi `tr.chamVat` phải có `ben`.
 - `tr.sanYen = true` tắt đặc trưng (dùng khi thử tướng). Sân Võ Đài là sân Solo phóng `PHONG` 1,15 lần (`phongTo`).
@@ -365,7 +371,7 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - Lời báo cho đồng đội: sự kiện `loiBao` (`mat`, `thay`, `nham`, `rinh`, `rut`, `hoa`), mỗi loại cách 4 giây, chỉ trong 2 đấu 2, địch không thấy.
 - Câu thắng của đội ở `CAU`, oẳn tù tì ba kiểu đội ở `KIEU_DOI`, `KEO` (`naodoi.js`).
 
-**Tướng sửa theo lời nhắn 29/12/2026:** Percy (`DON`, `GHIM` trong `percy.js`: 10 tầng, ba mũi liên tiếp, tên ghim nổ và làm chậm); Elara S2 giữ càng lâu càng xa, 12 tới 18 đv; Raven S2 thấy người thì bám theo kẻ đó, Raven được một phát tầm xa chỉ bắn kẻ bị đánh dấu (`MANH`); Kestrel một mũi Ngắm Bắn bằng ba lần tổng ba mũi thường; Vector bắn xuyên tường; Lucy, Grimm, Zafir theo luật Ngụy Trang.
+**Tướng sửa theo lời nhắn 29/12/2026:** Percy (`DON`, `GHIM` trong `percy.js`: 10 tầng, ba mũi liên tiếp, tên ghim nổ và làm chậm); Elara S2 giữ càng lâu càng xa, 12 tới 18 đv; Raven S2 thấy người thì bám theo kẻ đó, Raven được một phát tầm xa chỉ bắn kẻ bị đánh dấu (`MANH`); Kestrel một mũi Ngắm Bắn bằng ba lần tổng ba mũi thường; Vector bắn xuyên tường; Lucy, Grimm, Zafir theo luật Ngụy Trang. **Sửa tiếp cùng ngày:** Lucy bị thấy từ đúng tầm đánh thường (có Hơi Thở Lá thì gần hơn 1,2 đv), sát thương nhẹ đi; Arthur cầm Excalibur được +12% SMVL, giáp, kháng phép, tốc đánh, tốc chạy và giáp ảo lúc nhấc kiếm (`camKiem`); Số 7 hồi máu khi Cắt Đứt, hồi chiêu ngắn lại; Cây Sức Mạnh hồi 7% máu, 12% mana, giáp ảo 6% mỗi đòn. Đều đặt bằng cảm giác, chưa đo.
 
 ## Nhật ký
 ### Đợt 1 (25/12/2026): sân, chạy, đánh thường, đẩy, đập tường
@@ -544,3 +550,10 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - Lỗi cũ tìm ra lúc soát: lệnh đội bị hướng đi cũ đè; trận Võ Đài có Aurelion có thể kẹt mãi. Đã soát chiêu của cả 81 tướng: chủ gục giữa chừng thì không ai khác bị kẹt.
 - **Không đo cân bằng** theo lời người dùng, nên chưa biết tính cách và sân mới làm lệch tỉ lệ thắng bao nhiêu.
 - Chưa kiểm: điện thoại thật, Wi-Fi thật, Edge, Firefox, nghe tiếng bằng tai, tốc độ khung hình của Gvant trên máy yếu.
+
+### Mỗi lần một sân khác, hai sân mới (29/12/2026). Yêu cầu gốc và chỗ tự chọn ở `YEU_CAU_SAN_3.md`
+- Xong: 16 trong 17 sân có trục biến thể (Xưởng chỉ có lối bịt, người dùng không nhắc tới), hai sân mới Viện Công Nghệ Cao và Đảo Quỷ, Ngày Định Mệnh ở Gvant, mây dày làm bụi nấp trên Đảo Thiên Không, sát thương sân theo % máu, máy biết đi cổng, nhặt đồ, đánh quái, nấp Hư Ảnh; sửa Lucy, Arthur, Số 7, Cây Sức Mạnh.
+- Đã kiểm: khoảng 820 bài luật (`kt.py` đủ mọi phần); 81 tướng đấu trọn trận có hình trên 17 sân (`ben.py`); máy đấu máy ở mọi kiểu của mọi trục, 88 trận không lỗi; nút chạm của 81 tướng (`cham.py`, chỉ còn nút rút kiếm của Arthur báo nhầm); 184 nút biến hình (`tap.py`); Võ Đài trọn ở Ngai, Viện Công Nghệ, Đảo Quỷ, Gvant, Hỏa Sơn; chụp ở 844×390 và 390×844.
+- Lỗi tìm ra lúc soát, đã sửa: bảng Đấu Tập đè lên bản đồ nhỏ ở điện thoại; nhãn báo biến thể chạm bản đồ nhỏ (màn ngang) và đè chữ "Hiệp" (màn dọc); máy hai bên lạc nhau khi sân thêm tường.
+- `cham.py` giờ chia mỗi trang bốn khúc vì một lệnh quá 90 giây là `lai.py` cắt.
+- Chưa kiểm: điện thoại thật, Wi-Fi thật, Edge, Firefox, nghe tiếng bằng tai, sức mạnh các tướng vừa sửa, tốc độ khung hình của Ngày Định Mệnh trên máy yếu.

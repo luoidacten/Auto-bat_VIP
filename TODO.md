@@ -1,8 +1,16 @@
 # Việc sẽ làm
 
 ## Bạn thử giúp (bấm đúp `CHOI_GAME.bat`)
-**Mới nhất: bản đồ, sương mù, tính cách (29/12/2026):**
-- [ ] **Mười lăm sân, mỗi sân một đặc trưng.** Sân nào vẫn nhạt, rối hoặc khó hiểu luật? Đọc nhanh từng sân ở `BAN_DO.md` mục 4.
+**Mới nhất: mỗi lần một sân khác, thêm hai sân (29/12/2026).** Xem nhanh mọi kiểu ở thư mục `ban_do/`, chỗ mình tự chọn ghi cuối `YEU_CAU_SAN_3.md`.
+- [ ] **Đảo Thiên Không:** mây sụp đã đẹp và đáng sợ chưa? Mây dày làm bụi nấp, và kiểu mây che kín chỗ sàn lở có đúng ý không?
+- [ ] **Ngày Định Mệnh ở Gvant** (hiệp hiếm): Ác Quỷ giây 20 có quá trâu hay quá đau không? Phần thưởng đã đáng tranh chưa?
+- [ ] **Miệng Hỏa Sơn, Vực Mực:** giây 20 dung nham dâng luôn, chỉ còn sàn giữa. Có bị dồn quá nhanh không?
+- [ ] **Hai sân mới:** Viện Công Nghệ Cao, Đảo Quỷ. Bão bóng đêm và sóng câm lặng có khó chịu quá không?
+- [ ] **Lucy, Arthur, Số 7, Cây Sức Mạnh** đã chỉnh, số đặt bằng cảm giác. Còn lệch thì nhắn.
+- [ ] Mỗi hiệp một kiểu có làm rối không? Muốn kiểu nào gặp nhiều hơn hay ít đi thì nhắn tên.
+
+**Bản đồ, sương mù, tính cách (29/12/2026):**
+- [ ] **Mỗi sân một đặc trưng.** Sân nào vẫn nhạt, rối hoặc khó hiểu luật? Đọc nhanh từng sân ở `BAN_DO.md` mục 4.
 - [ ] **Xưởng Cơ Khí:** băng chuyền ngược nhau, lúc nhanh gấp đôi lúc dừng, thùng rơi, hai lối đứng yên trên dưới. **Gvant:** thật nhiều cỏ, cháy một lần rồi mọc lại. Đúng ý chưa? Gvant có giật trên điện thoại không?
 - [ ] **Sương mù:** tầm nhìn 9 đv có hẹp quá không? Ảnh địch ở chỗ thấy cuối có dễ hiểu không?
 - [ ] **Tính cách:** thử xem Valerius, Zafir, Koda, Mochi đấu nhau. Có thấy mỗi tướng một kiểu không? Biểu tượng tâm trạng cạnh tên có rối không?
@@ -88,8 +96,8 @@
 - [ ] **Cân bằng đang tạm ngừng theo lời bạn.** Khi nào muốn làm tiếp thì nhắn, có sẵn danh sách lệch ở mục Nợ nhỏ.
 
 ## Làm tiếp ngay
-- [ ] Sửa theo lời bạn sau khi chơi thử mười lăm sân, sương mù, tính cách.
-- [ ] Dựng sân mới khi bạn có ý tưởng. `BAN_DO.md` mô tả mười lăm sân đang có để đưa cho AI, cuối file có đề bài mẫu.
+- [ ] Sửa theo lời bạn sau khi chơi thử mười bảy sân và các biến thể.
+- [ ] Dựng sân mới khi bạn có ý tưởng. `BAN_DO.md` mô tả mười bảy sân đang có để đưa cho AI, cuối file có đề bài mẫu.
 - [ ] Mọi việc từ đợt 14 tới nay đã commit ở nhánh `dot-14-menu-choi-mang`, chưa đẩy lên GitHub.
 
 ## Các đợt sau
@@ -108,6 +116,7 @@ Các dòng về cân bằng dưới đây để đó, chỉ làm khi bạn bảo
 - [ ] Thử trên Edge, Firefox, máy yếu.
 
 ## Đã xong
+- **Mỗi lần một sân khác** (`YEU_CAU_SAN_3.md`): 17 sân, mỗi sân vài trục biến thể, hai sân mới, Ngày Định Mệnh, quái, cổng, sát thương sân theo % máu.
 - **Bản đồ, sương mù, tính cách:** 15 sân mỗi sân một đặc trưng, máy nhìn và nhớ như người, tính cách và phản ứng của 81 tướng, thanh trên đầu, bảng chỉ số Tab, cảnh ngoài sân.
 - **DOT_18, `LAM_LAI.md`:** Số 7, Lucy, Grimm (**đủ 81 tướng, đủ ảnh 81/81**), sáu tướng làm lại, tám tướng chỉnh theo lời bạn, sân luân phiên, luật tàng hình mới.
 - **DOT_17:** Lazarus, Arthur, Belphegor (**đủ 78 tướng**), cầu giáo trơn và 12 giáo quay của Antony; **đủ ảnh 78/78 tướng** (splash, avatar, ô chiêu).
