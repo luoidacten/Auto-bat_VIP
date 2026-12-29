@@ -33,6 +33,7 @@ import { CHE_DO, theCheDo, theMang, theSan, theCam, locVaiTro, nhomVai, vaiRo, b
 import { TuongHinh, hinhVung, xaMep } from './view/tuonghinh.js';
 import { SuongVe } from './view/suongve.js';
 import { XemTri } from './view/xemtri.js';
+import { noiTinh } from './sim/tinhcach.js';
 import { VE } from './view/tuong/index.js';
 import { DAN, VAT } from './view/danvat.js';
 import { dungSanAnh } from './view/aoanh.js';
@@ -375,6 +376,8 @@ const XL = {
   bat(e, u) { if (e.may) { san.nay(u.x, u.z); gd.themSo(u.x, 2.2, u.z, 'BẬT!', '#8fd8ff', 0.9); } he.bui(u.x, u.z, 8, { co: 0.6, toa: 1.2 }); he.vong(u.x, u.z, 1.4, 0xffffff, { song: 0.35 }); keu('nhay'); },
   chamTuong(e) { he.bui(e.x, e.z, 4); },
   choang(e) { if (e.giay >= 0.5) keu('choang'); },
+  phanUng(e, u) { if (e.th !== 'L') return; hinh[e.u]?.giatMinh(e.kieu); if (!an0()) gd.themSo(u.x, 2.5, u.z, e.kieu === 'cuoi' ? '…' : '!', e.kieu === 'hoang' ? '#8cc4ff' : '#ffd84a', 0.6); },
+  lamDang(e, u) { const h = hinh[e.u]; if (h) h.tuTin = tran.t + 1.2; },
   hoangSo(e, u) { keu('choang'); gd.themSo(u.x, 2.3, u.z, 'HOẢNG SỢ', '#ff8a9a', 1); he.vong(u.x, u.z, 0.8, 0xff6a7c, { song: 0.4 }); he.bui(u.x, u.z, 6, { co: 0.5 }); },
   chanDay(e, u) { gd.themSo(u.x, 2.3, u.z, 'KHÔNG ĐẨY ĐƯỢC', '#bfe0ff', 0.8); he.loeKhien(); },
   guc(e, u) { bs.ghiHa(u); if (e.con) { keu('guc'); khung = 0.05; rung(8, 0.25); if (e.u === nguoi) { cham.buong(); rungMay(60); } if (!u.rot) { he.no(u.x, 1, u.z, 0xffffff, 1.8); he.bui(u.x, u.z, 7, { co: 0.6, toa: 1.2 }); gd.chuTo(u.x, 2.9, u.z, e.u === nguoi ? 'BẠN ĐÃ GỤC!' : 'HẠ GỤC!', '#ffcf5a', 0.8); } san.hoReo(1.2); return; } if (u.rot) { keu('guc'); san.hoReo(2.2); return; } khung = 0.12; rung(10, 0.35); quayCham = 1.1; cham.buong(); rungMay(60); he.no(u.x, 1, u.z, 0xffffff, 2.2); he.bui(u.x, u.z, 9, { co: 0.7, toa: 1.4 }); gd.chuTo(u.x, 2.9, u.z, 'HẠ GỤC!', '#ffcf5a', 1.1); keu('guc'); san.hoReo(2.2); },
@@ -382,7 +385,7 @@ const XL = {
 function vetTruot(u, e) { for (const s of [-0.18, 0.18]) { const g = new THREE.PlaneGeometry(0.13, 1); g.userData.rieng = true; g.translate(0, 0.5, 0); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x23263a, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })), x0 = u.x, z0 = u.z, c = Math.cos(e.huong), n = Math.sin(e.huong); m.rotation.set(-Math.PI / 2, 0, e.huong + Math.PI); m.position.set(x0 + c * s, 0.02, z0 - n * s); let dai = 0; he.them(m, 1, p => { dai = Math.max(dai, Math.min(e.q, Math.hypot(u.x - x0, u.z - z0) * (p < 0.4 ? 1 : 0))); m.scale.y = Math.max(0.01, dai); m.material.opacity = 0.5 * Math.min(1, (1 - p) * 2); }).o.renderOrder = 1; } }
 Object.assign(XL, XL_SUNG, XL_DOI, XL_DIA, XL_MON, XL_RIENG, XL_DO, XL_BONG); for (const id in VE) Object.assign(XL, VE[id].xl);                                   // tên sự kiện riêng của mỗi tướng không trùng nhau
 function xuLy() { dongHinh(); for (const e of tran.suKien) { const u = tran.tuong[e.u]; const an = !!tran.suong && e.k !== 'guc' && sv.anSuKien(e, u); he.an = amThanh.nin = an; gd.nin = an && e.k !== 'trung'; khacLop = an || (!!u && tran.cois.length > 0 && tran.coiTai(u) !== coiNhin()); XL[e.k]?.(e, u, !u ? u : !tran.doi2 ? tran.dich(u) : e.tu >= 0 && e.tu !== null && typeof e.tu === 'number' ? tran.tuong[e.tu] : u.trungT === e.t ? tran.tuong[u.trungD] : tran.dich(u), C); } khacLop = he.an = amThanh.nin = gd.nin = false; tran.suKien = []; }
-let khacLop = false;                                                                 // sự kiện của người ở đấu trường khác: không rung màn, không khựng hình của mình
+let khacLop = false; const an0 = () => gd.nin;                                                                // sự kiện của người ở đấu trường khác: không rung màn, không khựng hình của mình
 
 function hienKet() {
   if (solo?.voDai) return ketVoDai();
@@ -588,11 +591,11 @@ function veHoSo() {
   const id = chon[oDang], t = TUONG[id], n = t ? id : ''; if (el('menu').dataset.buoc !== 'bia') datNen(n); if (hsCu !== n) { hsCu = n; boDang = 0; oChon = 's1'; if (xem3 && n) bat3D(n); else if (!n) bat3D(null); if (n && !CHUP) napDu(chanDung, n).then(() => veAnh(n)); }
   el('menu').style.setProperty('--m', t ? '#' + t.mau.toString(16).padStart(6, '0') : '#f2c65c');
   if (!t) { el('tentuong').innerHTML = `<h2>Bất kỳ</h2><p>${vdCu ? 'Bốc một đồng đội ngẫu nhiên' : 'Mỗi trận gặp một tướng khác nhau'}</p>`; el('bodang').innerHTML = el('bochieu').innerHTML = el('motachieu').innerHTML = ''; return; }
-  el('tentuong').innerHTML = `<h2>${t.ten}</h2><p><i>${HINH_VAI[nhomVai(id)] || ''}${vaiRo(id)}</i><button id="nut3d" aria-pressed="${!!xem3}">${xem3 ? 'Xem tranh' : 'Xem 3D'}</button></p>`; el('nut3d').onclick = e => { e.stopPropagation(); keu('bam'); bat3D(xem3 ? null : id); veHoSo(); };
+  el('tentuong').innerHTML = `<h2>${t.ten}</h2><p><i>${HINH_VAI[nhomVai(id)] || ''}${vaiRo(id)}</i>${noiTinh(id) ? `<span class="nettinh" title="${noiTinh(id).cau}">${noiTinh(id).nut.join(' · ')}</span>` : ''}<button id="nut3d" aria-pressed="${!!xem3}">${xem3 ? 'Xem tranh' : 'Xem 3D'}</button></p>`; el('nut3d').onclick = e => { e.stopPropagation(); keu('bam'); bat3D(xem3 ? null : id); veHoSo(); };
   const B = cacBo(id), b = B[boDang] || B[0]; el('bodang').innerHTML = B.length > 1 ? B.map((q, i) => `<button data-bo="${i}" aria-pressed="${q === b}">${q.ten}</button>`).join('') : '';
   const ds = [['nt', { ten: t.noiTai?.ten, kieu: 'nt' }], ...['p', 's1', 's2', 's3', 's4'].filter(k => b.c[k] || t.chieu[k]).map(k => [k, b.c[k] || t.chieu[k]])]; if (!ds.some(([k]) => k === oChon)) oChon = 's1';
   el('bochieu').innerHTML = ds.map(([k, c]) => `<button data-o="${k}" class="${k}" aria-pressed="${k === oChon}" title="${c.ten || ''}"><span>${k === 'nt' ? oVe(id, 'nt') || HINH_DANH[t.danh.xa ? 'xa' : 'gan'] : hinhO(id, c.kieu)}</span><kbd>${k === 'nt' ? 'Nội tại' : tenPhim(k === 'p' ? 'Shift' : c.phim || 'P')}</kbd></button>`).join('');
-  const c = ds.find(([k]) => k === oChon)[1], mt = moTa(id, c.ten); el('motachieu').innerHTML = `<h3>${c.ten || 'Nội tại'}</h3>${c.hoi ? `<p class="soc">Hồi <b>${soGon(c.hoi)}s</b>${c.mana ? ` · ${t.nl?.ten || 'Mana'} <b>${soGon(c.mana)}</b>` : ''}</p>` : ''}<p>${mt || 'Chưa có mô tả.'}</p>${k0(id) && oChon === 'nt' ? HAT_MOTA : ''}`;
+  const c = ds.find(([k]) => k === oChon)[1], mt = moTa(id, c.ten); el('motachieu').innerHTML = `<h3>${c.ten || 'Nội tại'}</h3>${c.hoi ? `<p class="soc">Hồi <b>${soGon(c.hoi)}s</b>${c.mana ? ` · ${t.nl?.ten || 'Mana'} <b>${soGon(c.mana)}</b>` : ''}</p>` : ''}<p>${mt || 'Chưa có mô tả.'}</p>${k0(id) && oChon === 'nt' ? HAT_MOTA : ''}${oChon === 'nt' && noiTinh(id) ? `<p class="soc">Tính nết: ${noiTinh(id).cau}</p>` : ''}`;
 }
 const k0 = id => MA[id]?.laThieuNu, HAT_MOTA = '<p>💠 <b>Hạt Thanh Tẩy</b> mọc sau lưng mỗi 9s, lại gần 2 đv là tự bay vào tay. Mỗi hạt: hồi 6% máu tối đa và 12% máu đã mất, S1 S2 S3 bớt 1.5s hồi, +20% tốc chạy 2s, và một tầng <b>Tinh Quang</b> (+3% sát thương tới hết hiệp, tối đa 5, giữ cả khi biến hình; hóa phù thủy hồi thêm 4% máu mỗi tầng). Phù thủy nhặt thì ngưng tự mất máu 4s.</p>';
 el('bochieu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; keu('bam'); const dong = innerHeight < 500 && oChon === b.dataset.o && document.body.classList.contains('momota'); oChon = b.dataset.o; document.body.classList.toggle('momota', !dong); veHoSo(); });

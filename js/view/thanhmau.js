@@ -75,6 +75,19 @@ const TT = {
   manh: ['#ff9a4a', (g, r) => { net(g, r, [[-0.5, 0.1], [0, -0.5], [0.5, 0.1]]); g.stroke(); net(g, r, [[-0.5, 0.6], [0, 0], [0.5, 0.6]]); g.stroke(); }],
   an: ['#a8d0ff', (g, r) => { g.setLineDash([2, 2]); g.beginPath(); g.arc(0, 0, 0.6 * r, 0, 7); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(0, 0, 0.2 * r, 0, 7); g.fill(); }],
 };
+// ---------- tâm trạng ----------
+// Khuôn mặt nhỏ cạnh tên (PHAN_UNG_TUONG.md mục 6): hang hăng, cay cay cú, chun chùn, chac chắc thắng, cung đường cùng, matBan mất bạn.
+const matTam = (mau, may, mieng, them) => (g, r) => {
+  g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = mau; g.strokeStyle = MUC; g.lineWidth = 3; g.stroke(); g.fill(); g.strokeStyle = g.fillStyle = MUC; g.lineCap = 'round'; g.lineWidth = Math.max(1.3, r * 0.2);
+  for (const s of [-1, 1]) { if (may) { g.beginPath(); g.moveTo(s * 0.62 * r, may[0] * r); g.lineTo(s * 0.16 * r, may[1] * r); g.stroke(); g.beginPath(); g.arc(s * 0.36 * r, -0.05 * r, 0.13 * r, 0, 7); g.fill(); } else { g.beginPath(); g.arc(s * 0.36 * r, -0.14 * r, 0.2 * r, 0.3, 2.84); g.stroke(); } }
+  g.beginPath(); g.moveTo(-0.4 * r, mieng[0] * r); g.quadraticCurveTo(0, mieng[1] * r, 0.4 * r, mieng[0] * r); g.stroke(); them?.(g, r);
+};
+const TAMV = {
+  hang: matTam('#ff9f3a', [-0.5, -0.28], [0.34, 0.78]), cay: matTam('#ff4d43', [-0.56, -0.2], [0.62, 0.22]), chac: matTam('#7fd86a', null, [0.3, 0.72]),
+  chun: matTam('#8cc4ff', [-0.28, -0.52], [0.6, 0.3], (g, r) => { g.beginPath(); g.moveTo(0.86 * r, -0.95 * r); g.quadraticCurveTo(1.3 * r, -0.2 * r, 0.86 * r, -0.15 * r); g.quadraticCurveTo(0.45 * r, -0.2 * r, 0.86 * r, -0.95 * r); g.fillStyle = '#fff'; g.lineWidth = 1.2; g.stroke(); g.fill(); }),
+  cung(g, r) { g.beginPath(); g.moveTo(0, -1.3 * r); g.bezierCurveTo(0.25 * r, -0.6 * r, r, -0.35 * r, 0.9 * r, 0.35 * r); g.bezierCurveTo(0.8 * r, 1.05 * r, -0.8 * r, 1.05 * r, -0.9 * r, 0.35 * r); g.bezierCurveTo(-0.95 * r, -0.1 * r, -0.5 * r, -0.2 * r, -0.45 * r, -0.65 * r); g.bezierCurveTo(-0.2 * r, -0.5 * r, -0.05 * r, -0.9 * r, 0, -1.3 * r); to(g, '#ff5a2a'); g.beginPath(); g.ellipse(0.05 * r, 0.45 * r, 0.38 * r, 0.42 * r, 0, 0, 7); g.fillStyle = '#ffd84a'; g.fill(); },
+  matBan(g, r) { g.beginPath(); g.moveTo(0, 0.95 * r); g.bezierCurveTo(-1.5 * r, -0.1 * r, -0.75 * r, -1.25 * r, 0, -0.45 * r); g.bezierCurveTo(0.75 * r, -1.25 * r, 1.5 * r, -0.1 * r, 0, 0.95 * r); to(g, '#c86bff'); net(g, r, [[0, -0.45], [0.22, -0.1], [-0.18, 0.2], [0.05, 0.55]]); g.strokeStyle = MUC; g.lineWidth = 1.8; g.stroke(); },
+};
 /** Tối đa ba trạng thái, nặng xếp trước */
 export const trangThai = (u, t) => [u.choang > 0 && 'choang', u.hoangS && 'hoang', u.kk && 'khieu', u.cam > 0 && 'cam', u.troi > 0 && 'troi', u.mu > 0 && 'mu', u.cham.some(o => !o.tuMinh) && 'cham', u.suy?.het > t && 'yeu', u.tang > 0 && 'an', u.hoaHS && 'hoa', u.sucCay?.het > t && 'manh'].filter(Boolean).slice(0, 3);
 
@@ -97,7 +110,7 @@ export function veThanh(g, K, x, y, u, t, dt, o) {
   if (mn || V) { const Y = y + H + 1; g.fillStyle = V ? mauThanh(o.dich) : u.gt.nl?.mau || MANA; g.fillRect(x, Y, W * (V ? o.p : kep(u.mana / u.manaMax)), M); if (V?.rx) { const q = Math.max(0, o.p - (u.n.gheEm ? 0.6 : 0.8) * u.nho.mauLen / u.mauMax); g.fillStyle = '#ff3a3a'; g.fillRect(Math.round(x + W * q) - 1, Y - 2, 3, M + 4); } for (const k of (!V && u.gt.nl?.vach) || []) { g.fillStyle = '#fff'; g.fillRect(Math.round(x + W * (k > 1 ? k / u.manaMax : k)) - 1, Y - 1, 2, M + 2); } if (u.id === 'so7' && u.mana >= u.manaMax && Math.sin(t * 12) > 0) { g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(x, Y, W, M); } }
   // ô cấp bát giác chồng lên đầu trái
   { const X = x - R * 0.55, Y = y + cao / 2; g.beginPath(); for (let k = 0; k < 8; k++) g[k ? 'lineTo' : 'moveTo'](X + Math.cos(k * 0.7854 + 0.3927) * R, Y + Math.sin(k * 0.7854 + 0.3927) * R); g.closePath(); g.lineJoin = 'round'; g.strokeStyle = MUC; g.lineWidth = 4.5; g.stroke(); g.fillStyle = '#1c2333'; g.fill(); g.strokeStyle = o.dich ? '#e8443c' : '#d9a62e'; g.lineWidth = 1.8; g.stroke(); veChu(g, u.cap, X, Y + 0.5, R * 1.15, '#fff'); }
-  if (o.ten) veChu(g, o.ten, x + W / 2, y - K.chu * 0.72 - 2, K.chu, '#fff');
+  if (o.ten) { const Y = y - K.chu * 0.72 - 2, T = TAMV[o.tam], r = K.chu * 0.5, s0 = 1; veChu(g, o.ten, x + W / 2 - (T ? r + 1 : 0), Y, K.chu, '#fff'); const c = o.nho ? o.nho.tam ??= {} : {}; if (c.k !== o.tam) { c.k = o.tam; c.nay = 0.45; } c.nay = Math.max(0, (c.nay || 0) - dt); if (T) { g.save(); const s = s0 + 0.8 * (c.nay / 0.45); g.translate(x + W / 2 + g.measureText(o.ten).width / 2 + 4 + r * (s - 1), Y - r * (s - 1)); g.scale(s, s); T(g, r); g.restore(); } }
   const ds = o.hang; if (ds?.length) veHang(g, K, x + R * 0.45, y + cao + 4 + N / 2, W - R * 0.45, ds, t, dt, o.nho);
   return cao;
 }

@@ -2,6 +2,7 @@
 // Chỉ đọc. Bật ở màn Tạm dừng, chạm vào bảng để đổi phe.
 import { TEN_TT } from '../sim/maysuong.js';
 import { TUONG } from '../sim/data.js';
+import { NUT, TEN_NUT, TAM } from '../sim/tinhcach.js';
 const TEN_VIEC = { danh: 'Đánh', truy: 'Truy', do: 'Dò', rut: 'Rút', rinh: 'Rình', hoa: 'Hoa Sinh Mệnh', cay: 'Cây Sự Sống', suc: 'Cây Sức Mạnh', da: 'Đá Tỏa Sáng', bay: 'Dùng bẫy', pha: 'Phá địch ăn hoa' }, ten = u => TUONG[u.idGoc || u.id]?.ten || u.id;
 export class XemTri {
   constructor() {
@@ -18,6 +19,7 @@ export class XemTri {
       g.fillStyle = '#5fe03a'; g.beginPath(); g.arc(X(u.x), Z(u.z), 5, 0, 7); g.fill(); const q = T.nguoi.get(u.ben); if (!q) continue; if (q.viec !== 'danh' && q.duong?.length) { g.strokeStyle = '#ffd84a'; g.beginPath(); g.moveTo(X(u.x), Z(u.z)); for (const p of q.duong) g.lineTo(X(p.x), Z(p.z)); g.stroke(); }
       const e = q.nap || q.toi; if (e && q.viec !== 'danh') { g.strokeStyle = '#ffd84a'; g.beginPath(); g.arc(X(e.x), Z(e.z), 7, 0, 7); g.stroke(); }
       chu += `${ten(u)}: ${TEN_TT[q.tt] || q.tt}${q.soi ? ' (soi bụi)' : ''} · thế ${(q.the ?? 1).toFixed(2)}\n  ${q.ds.slice(0, 3).map(x => `${TEN_VIEC[x.k] || x.k} ${Math.round(x.d)}`).join(' · ')}\n`;
+      if (u.tc) chu += `  ${NUT.map(k => `${TEN_NUT[k]} ${Math.round(u.tc.n[k])}`).join(' ')}${u.tc.tam ? ' · ' + TAM[u.tc.tam.k].ten : ''}${u.tc.pu ? ` · phản ứng ${u.tc.pu.k}` : ''}\n`;
     }
     for (const h of T.hs.values()) { const d = h.o; if (h.chet) continue; g.strokeStyle = '#fff'; g.beginPath(); g.arc(X(d.x), Z(d.z), 5, 0, 7); g.stroke(); const p = T.diem(h); g.strokeStyle = '#ff3b3b'; g.beginPath(); g.moveTo(X(p.x) - 5, Z(p.z) - 5); g.lineTo(X(p.x) + 5, Z(p.z) + 5); g.moveTo(X(p.x) + 5, Z(p.z) - 5); g.lineTo(X(p.x) - 5, Z(p.z) + 5); g.stroke(); chu += `→ ${ten(d)}: ${h.thay ? 'đang thấy' : `khuất ${(tran.t - h.t).toFixed(1)}s, vùng ${T.rong(h).toFixed(1)} đv`} · tin ${Math.round(T.mauTin(h))} máu (thật ${Math.round(d.mau)})\n`; }
     this.chu.textContent = chu + 'Chấm xanh: mình · vòng trắng: địch thật · ✕ đỏ: chỗ máy đoán';

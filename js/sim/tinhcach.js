@@ -106,5 +106,7 @@ export const TAM = {
   cung: { hinh: '🔥', ten: 'Đường cùng', nut: { lieu: 2 }, cuoi: 0.65 },
   matBan: { hinh: '💔', ten: 'Mất bạn', nut: { gan: 3 }, ban: 3 },
 };
+/** Màn chọn tướng: hai nút cao nhất và một nút thấp nhất, kèm một câu tính nết */
+export const noiTinh = id => { const t = TINH[id]; if (!t) return null; const ds = NUT.map((k, i) => [k, t[i]]).sort((a, b) => b[1] - a[1]); return { nut: [ds[0], ds[1], ds[6]].map(([k, v]) => `${TEN_NUT[k]} ${v}`), cau: t[7] }; };
 /** Tướng kiêu ngạo: chắc thắng thì làm dáng một lần mỗi hiệp */
 export const KIEU_NGAO = ['aurelion', 'antony', 'dracula', 'luca', 'florian', 'tesla'];
