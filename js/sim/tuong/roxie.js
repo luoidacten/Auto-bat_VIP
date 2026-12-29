@@ -5,7 +5,7 @@ import { goc, kc, diem, xoayToi } from '../toan.js';
 import { hetDa, vung, quat, luotQua, noTron, bac, trongSan, diemNgam, baoVung, vungCham, nguyDoan } from '../chieuchung.js';
 import { nghiChung, dangRaChieu } from '../maychung.js';
 
-export const MOC = [3, 5, 8, 10, 15, 20, 25, 30, 35, 40], SO_U = 3, GOP_TU = 12, ROI = 1.5, HE_U = 0.5;      // HE_U: ụ và Đạn Cường Hóa đúng số tài liệu thì thắng gần hết từ cấp 9
+export const MOC = [3, 5, 8, 10, 15, 20, 25, 30, 35, 40], SO_U = 3, GOP_TU = 12, ROI = 2.3, HE_U = 0.5;      // HE_U: ụ và Đạn Cường Hóa đúng số tài liệu thì thắng gần hết từ cấp 9
 export const hopKim = u => Math.floor(u.nhoTran?.rxHK || 0);
 /** Đã tới mốc m chưa. Mốc 35 và 40 là Tiến Hóa Cuối: phải chọn nhánh cấp 12 mới mở */
 export const moc = (u, m) => hopKim(u) >= m && (m < 35 || !!(u.n.loiKep || u.n.luoiLua || u.n.hopPandora));

@@ -71,10 +71,12 @@ const TT = {
   khieu: ['#ff6a4a', (g, r) => { net(g, r, [[0, -0.65], [0, 0.15]]); g.stroke(); g.beginPath(); g.arc(0, 0.55 * r, 0.14 * r, 0, 7); g.fill(); }],
   cham: ['#7ab8ff', (g, r) => { for (const y of [-0.45, 0.1]) { net(g, r, [[-0.5, y], [0, y + 0.42], [0.5, y]]); g.stroke(); } }],
   yeu: ['#e0b0a0', (g, r) => { net(g, r, [[-0.55, -0.55], [0, 0], [-0.1, 0.2]]); g.stroke(); net(g, r, [[0.15, 0.1], [0.55, 0.55]]); g.stroke(); }],
+  hoa: ['#ff9cc0', (g, r) => { for (let i = 0; i < 5; i++) { const a = i * 1.257; g.beginPath(); g.arc(Math.sin(a) * 0.38 * r, -Math.cos(a) * 0.38 * r, 0.27 * r, 0, 7); g.fill(); } g.fillStyle = '#ffe08a'; g.beginPath(); g.arc(0, 0, 0.2 * r, 0, 7); g.fill(); }],
+  manh: ['#ff9a4a', (g, r) => { net(g, r, [[-0.5, 0.1], [0, -0.5], [0.5, 0.1]]); g.stroke(); net(g, r, [[-0.5, 0.6], [0, 0], [0.5, 0.6]]); g.stroke(); }],
   an: ['#a8d0ff', (g, r) => { g.setLineDash([2, 2]); g.beginPath(); g.arc(0, 0, 0.6 * r, 0, 7); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(0, 0, 0.2 * r, 0, 7); g.fill(); }],
 };
 /** Tối đa ba trạng thái, nặng xếp trước */
-export const trangThai = (u, t) => [u.choang > 0 && 'choang', u.hoangS && 'hoang', u.kk && 'khieu', u.cam > 0 && 'cam', u.troi > 0 && 'troi', u.mu > 0 && 'mu', u.cham.some(o => !o.tuMinh) && 'cham', u.suy?.het > t && 'yeu', u.tang > 0 && 'an'].filter(Boolean).slice(0, 3);
+export const trangThai = (u, t) => [u.choang > 0 && 'choang', u.hoangS && 'hoang', u.kk && 'khieu', u.cam > 0 && 'cam', u.troi > 0 && 'troi', u.mu > 0 && 'mu', u.cham.some(o => !o.tuMinh) && 'cham', u.suy?.het > t && 'yeu', u.tang > 0 && 'an', u.hoaHS && 'hoa', u.sucCay?.het > t && 'manh'].filter(Boolean).slice(0, 3);
 
 /** Kích thước theo màn: tài liệu tính trên màn cao 1080, điện thoại nhân 1,2; không để nhỏ quá mức đọc được */
 export function coThanh(h, dt, doi) { const k = h / 1080 * (dt ? 1.2 : 1), W = Math.round(Math.max(dt ? doi ? 64 : 72 : doi ? 88 : 98, Math.min(130, 120 * k))), q = W / 120; return { W, H: Math.round(Math.max(7, 10 * q)), M: Math.max(3, Math.round(4 * q)), N: Math.max(5, Math.round(7 * q)), R: Math.max(9, 13 * q), chu: Math.max(10, Math.round(14 * q)) }; }

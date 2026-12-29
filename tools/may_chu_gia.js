@@ -7,7 +7,8 @@ export class MayChuGia {
     this.bd = { k: 'bd', hat: Math.floor(r() * 2 ** 31), cfg, nguoi: ds.map((d, i) => ({ so: i + 1, ten: 'N' + d.ghe, ...d })) }; this.may = ds.map(d => { const c = { ghe: d.ghe, noi: true, vang: false, den: 0, di: 0, xong: false }; this.moi(c, () => new VanMang(this.bd, d.ghe, this.noiVoi(c))); return c; });
   }
   moi(c, f) { c.v = f(); c.mua = false; c.het = false; }
-  noiVoi(c) { const phien = c.phien = {}; return { gui: tin => { if (!c.noi || c.phien !== phien) return false; const s = JSON.stringify(tin); c.di = Math.max(c.di, this.t + this.cham()); this.duong.push({ t: c.di, f: () => { if (c.noi && c.phien === phien) this.nhan(c, JSON.parse(s)); } }); }, bao: (k, d) => c.bao?.(k, d) }; }
+  /** giu: dựng lại trang trên cùng một đường dây, tin đang bay tới không được rơi */
+  noiVoi(c, giu) { const phien = giu && c.phien || (c.phien = {}); return { gui: tin => { if (!c.noi || c.phien !== phien) return false; const s = JSON.stringify(tin); c.di = Math.max(c.di, this.t + this.cham()); this.duong.push({ t: c.di, f: () => { if (c.noi && c.phien === phien) this.nhan(c, JSON.parse(s)); } }); }, bao: (k, d) => c.bao?.(k, d) }; }
   cham() { return this.tre[0] + Math.floor(this.r() * (this.tre[1] - this.tre[0] + 1)); }
   guiToi(c, s) { c.den = Math.max(c.den, this.t + this.cham()); const p = c.phien; this.duong.push({ t: c.den, f: () => { if (c.noi && c.phien === p) { const m = JSON.parse(s); m.k === 'lai' ? this.vaoLai(c, m) : c.v?.nhan(m); } } }); }
   tat(m, ghi) { const s = JSON.stringify(m); if (ghi) this.nk.push(s); for (const c of this.may) if (c.noi) this.guiToi(c, s); }
@@ -21,7 +22,7 @@ export class MayChuGia {
   rut(ghe) { const c = this.may.find(c => c.ghe === ghe); c.noi = false; c.vang = true; c.v.noi = false; c.phien = null; this.tat({ k: 'roi', s: ghe }, true); this.xet(); }
   /** Cắm lại. moi: trang tải mới, không còn nhớ gì */
   cam(ghe, moi) { const c = this.may.find(c => c.ghe === ghe); c.noi = true; c.den = this.t; c.di = this.t; const p = this.noiVoi(c); if (moi) c.v = null; else c.v.gui = p.gui; this.guiToi(c, `{"k":"lai","bd":${JSON.stringify(this.bd)},"g":${this.g},"san":${JSON.stringify(Object.keys(this.ds).map(Number))},"nk":[${this.nk.join(',')}]}`); }
-  vaoLai(c, m) { if (c.v?.noiLai(m)) return; const p = { gui: null, bao: (k, d) => c.bao?.(k, d) }, q = this.noiVoi(c); p.gui = q.gui; this.moi(c, () => VanMang.lai(m, c.ghe, p)); c.bu = true; }
+  vaoLai(c, m) { if (c.v?.noiLai(m)) return; const p = { gui: null, bao: (k, d) => c.bao?.(k, d) }, q = this.noiVoi(c, true); p.gui = q.gui; this.moi(c, () => VanMang.lai(m, c.ghe, p)); c.bu = true; }
   /** Một bước 1/60 giây của cả phòng. doc(v, tran, u): người chơi bấm gì; chon(v): mua sắm */
   buoc(doc, chon, khiHet) {
     this.t++; if (this.g && this.t % 30 === 0 && this.may.some(c => c.vang) && this.may.some(c => c.noi)) this.tat({ k: 'nhip' }, true);

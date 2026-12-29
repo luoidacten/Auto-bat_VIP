@@ -5,9 +5,10 @@ if not sans: t=open('../../js/sim/bando.js',encoding='utf8').read(); d=re.search
 P=int(os.environ.get('P','5')); ps=[]
 for p in range(min(P,len(sans))):
     kb=[{"mo":"http://127.0.0.1:8771/tools/suong.html"}]+[{"js":"JSON.stringify(__suong(%s,%s,['%s'],%s,{doi:%s%s}))"%(n,cap,s,L,str(doi).lower(),','+them if them else '')} for s in sans[p::P]]
-    json.dump(kb,open(f'suong_{p}.json','w')); ps.append(subprocess.Popen([sys.executable,'lai.py',f'suong_{p}.json'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT))
+    json.dump(kb,open(f'suong_{os.getpid()}_{p}.json','w')); ps.append(subprocess.Popen([sys.executable,'lai.py',f'suong_{os.getpid()}_{p}.json'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT))
 for p in ps:
     for x in p.communicate()[0].decode('utf8','replace').splitlines():
         if x.startswith('[{'):
-            r=json.loads(x)[0]; print(f"{r['san'][:16]:16} chạm {r['cham']:5}s (lâu nhất {r['chamMax']:.0f}) khuất {r['khuat']*100:3.0f}% dài {r['giay']:5.1f}s thắng {r['thang']} hòa {r['hoa']} quá giờ {r['qua']} soi {r['soi']} {r['tt']} {r['ms']}ms/trận",'\n   LỖI '+r['loi'] if r['loi'] else '')
+            r=json.loads(x)[0]; print(f"{r['san'][:16]:16} chạm {r['cham']:5}s (lâu nhất {r['chamMax']:.0f}) khuất {r['khuat']*100:3.0f}% dài {r['giay']:5.1f}s thắng {r['thang']} hòa {r['hoa']} quá giờ {r['qua']} soi {r['soi']} {r['tt']} {r['ms']}ms/trận\n   {r['mon']} giây 30 ở gần hoa {r['g30'][0]}/{r['g30'][1]}",'\n   LỖI '+r['loi'] if r['loi'] else '')
         elif 'LỖI' in x and 'không có' not in x: print(x[:600])
+for p in range(len(ps)): os.remove(f'suong_{os.getpid()}_{p}.json')

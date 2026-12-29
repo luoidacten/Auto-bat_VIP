@@ -8,10 +8,15 @@ export const DOI = {
   hoaTu: 15, hoaMoi: 15, hoaHoi: 0.1, hoaR: 0.55,                                     // hai bông hoa, hồi 10% máu; hái rồi thì 15 giây sau mọc lại (tự chọn)
   anGiu: 2, anThem: 0.15, anGiay: 8, anDau: 6, anHoi: 12,                             // Ấn: giữ 2 giây, +15% sát thương 8 giây; mở từ giây 6, dùng xong 12 giây sau mở lại (tự chọn)
 };
+/** Đứng dậy sau khi gục: xóa mọi thứ đang mang, còn `tiLe` máu. Dùng chung cho vòng hồn và Hồi Sinh của Hoa Sinh Mệnh */
+export function dungDay(u, tiLe) {
+  Object.assign(u, { guc: false, mau: u.mauMax * tiLe, gay: null, bay: null, bat: null, rot: null, vo: null, cham: [], nhanh: [], khien: [], dots: {}, giamHoi: null, giamKhien: null, khoaTD: null, dietQ: null, giamGiap: null, toiMat: null, mienST: 1, x0: u.x, z0: u.z, vx: 0, vz: 0, xuyen: false, khongDay: false, quaMep: false, cao: 0, muc: null });
+  for (const k of ['choang', 'cam', 'troi', 'mu', 'kiet', 'truVung', 'khoaMau', 'hoaVang', 'tang', 'vang', 'tung', 'no', 'camLuot']) u[k] = 0; u.ghiNo = null; u.lai = {};
+}
 export class SanDoi {
   constructor(tr) {
     this.tr = tr; this.hon = []; this.so = 0; const S = tr.san;
-    this.hoa = (S.hoa || [[0, -S.h * 0.32], [0, S.h * 0.32]]).map(([x, z], i) => ({ x: x + (S.cot.some(c => kc(c, { x, z }) < c.r + 1) ? (i ? -2.4 : 2.4) : 0), z, i, co: false, luc: DOI.hoaTu }));          // hoa không mọc trong cột; hai bông lệch về hai phía ngược nhau cho cân hai bên
+    this.hoa = S.mon ? [] : (S.hoa || [[0, -S.h * 0.32], [0, S.h * 0.32]]).map(([x, z], i) => ({ x: x + (S.cot.some(c => kc(c, { x, z }) < c.r + 1) ? (i ? -2.4 : 2.4) : 0), z, i, co: false, luc: DOI.hoaTu }));          // hoa không mọc trong cột; hai bông lệch về hai phía ngược nhau cho cân hai bên
     this.an = S.an ? { ...S.an, giu: 0, phe: null, mo: DOI.anDau } : null;
   }
   /** Một người vừa gục mà đồng đội còn sống */
@@ -20,8 +25,7 @@ export class SanDoi {
     if (u.rot || u.daHoi) return; const h = { id: ++this.so, u: u.ben, phe: u.phe, x: u.x, z: u.z, t: DOI.honGiay, dem: 0, r: DOI.honR }; this.hon.push(h); this.tr.bao('honMoi', { u: u.ben, id: h.id, x: h.x, z: h.z, r: h.r });
   }
   hoiSinh(u, im = false) {
-    Object.assign(u, { guc: false, daHoi: true, mau: u.mauMax * DOI.honMau, gay: null, bay: null, bat: null, rot: null, vo: null, cham: [], nhanh: [], khien: [], dots: {}, giamHoi: null, giamKhien: null, khoaTD: null, dietQ: null, giamGiap: null, toiMat: null, mienST: 1, x0: u.x, z0: u.z, vx: 0, vz: 0, xuyen: false, khongDay: false, quaMep: false, cao: 0, muc: null });
-    for (const k of ['choang', 'cam', 'troi', 'mu', 'kiet', 'truVung', 'khoaMau', 'hoaVang', 'tang', 'vang', 'tung', 'no', 'camLuot']) u[k] = 0; u.ghiNo = null; u.lai = {}; if (im) return;
+    dungDay(u, DOI.honMau); u.daHoi = true; if (im) return;
     this.tr.bao('hoiSinh', { u: u.ben, x: u.x, z: u.z });
   }
   /** Luật chống khóa cứng, chỉ Võ Đài: choáng, trói, ngủ, hất tung cộng lại đủ 3 giây trong 5 giây thì miễn những thứ đó 2 giây */

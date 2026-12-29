@@ -17,7 +17,7 @@ export const VIEC = {
   pha: { goc: 90, tre: -40 },
   danh: { goc: 50, hon: 20, du: 15, phi: 20, batTu: -30, het: -15 },
   truy: { goc: 45, yeu: 25, hetThoat: 10, minhYeu: -20, lau: -8, lauSau: 3 },
-  hoa: { goc: 40, vang: 30, vangGiay: 5, thua: 20, rong: 25, biThay: -50 },
+  hoa: { goc: 40, vang: 30, vangGiay: 5, thua: 20, rong: 25, biThay: -50, gio: 15 },
   do: { goc: 35, giay: 5, yeu: -20 },
   cay: { goc: 30, can: 25, vang: 10, dv: -3 },
   suc: { goc: 25, chieu: 12, cuoi: 20, mau: 10, dv: -3, nguy: -25 },
@@ -31,5 +31,7 @@ export const DUOI = { han: 3, nghi: 3, yeu: 0.3, xaBan: 7, gocTuong: 2.2 };
 export const RINH = { toiDa: 5 };
 /** Mục 5: soi bụi. m1, m2, m3: mốc khả năng; le: đi lệch cách mép bụi; toiDa: giây cho một chỗ; soCho: tối đa mấy chỗ liền; nem: hồi chiêu tối đa của chiêu được ném vào bụi */
 export const SOI = { m1: 0.10, m2: 0.25, m3: 0.60, yeu: 0.4, le: 2.5, quanh: 4, toiDa: 2, soCho: 3, nghi: 6, nem: 6, cachNem: 6, mep: 0.8 };
+/** Mục 7: đổi đòn. xet: chờ mấy giây mới biết chiêu địch hụt; hut: mất dưới mấy phần máu thì coi là hụt; vao: đánh mấy giây rồi lùi; hon, thua, liLe: so thế; ne: giữ xa mấy giây khi đang thua, neLai: bao lâu mới được giữ xa lần nữa; du…: dụ chiêu */
+export const DOI = { xet: 0.7, hut: 0.035, vao: [1.5, 2.5], lui: 1, hon: 1.4, thua: 0.75, liLe: 0.6, ne: 2.5, neLai: 9, tamToiDa: 6.5, duToiDa: 2, duNghi: 1.5, duVao: 0.3, duRa: 0.35, hsGiu: 0.35 };
 /** Mục 7: bắn mò khi địch vừa khuất */
 export const MO = { rong: 3, hoi: 8, cuoiXs: 0.6 };

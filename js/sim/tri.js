@@ -19,7 +19,7 @@ export class Tri {
   capLuoi() {
     const tr = this.tr, dau = (tr.san.tuong || []).filter(w => w.vo).length * 100 + tr.can.filter(v => !v.het).length + (tr.san.cotDoi || 0) * 1000; if (dau === this.dauL) return; this.dauL = dau; const L = this.L ??= new Uint8Array(this.mx * this.mz), G = this.G ??= new Float32Array(this.mx * this.mz), D = this.di = new Uint8Array(this.n), W = (tr.san.tuong || []).filter(w => !w.vo && !w.thap), vuc = tr.san.vuc;
     for (let j = 0; j < this.mz; j++) for (let i = 0; i < this.mx; i++) {
-      const c = j * this.mx + i, p = { x: this.ox + (i + 0.5) / 2, z: this.oz + (j + 0.5) / 2, r: 0.5 }, v = tr.chamVat(p); L[c] = v && hyp(v.x - p.x, v.z - p.z) > 0.12 ? 1 : 0; if (!L[c]) D[(j >> 1) * this.nx + (i >> 1)] = 1;
+      const c = j * this.mx + i, p = { x: this.ox + (i + 0.5) / 2, z: this.oz + (j + 0.5) / 2, r: 0.5, ben: this.phe }, v = tr.chamVat(p); L[c] = v && hyp(v.x - p.x, v.z - p.z) > 0.12 ? 1 : 0; if (!L[c]) D[(j >> 1) * this.nx + (i >> 1)] = 1;
       let g = 0; for (const w of W) for (const s of [-1, 1]) { const k = hyp(p.x - w.x - w.dx * w.nua * s, p.z - w.z - w.dz * w.nua * s); if (k < 2.4) g = Math.max(g, 2.2 - k * 0.75); }                       // mở góc rộng: đi sát đầu tường thì đắt
       if (vuc) { const l = Math.min(tr.san.w / 2 - Math.abs(p.x), tr.san.h / 2 - Math.abs(p.z)); if (l < 2) g += (2 - l) * 0.8; } G[c] = Math.max(0, g);
     }
@@ -35,7 +35,7 @@ export class Tri {
     for (const h of this.hs.values()) {
       const d = h.o; if (d.mau <= 0) { h.chet = true; h.thay = false; continue; } if (h.chet) { h.chet = false; this.dat(h, d.x, d.z); }
       const thay = !(d.vang > 0) && ta.some(u => tr.thay(u, d)); h.truoc = h.thay; h.thay = thay;
-      if (thay) { h.t = T; h.gap = true; h.x = d.x; h.z = d.z; h.vx = d.vx; h.vz = d.vz; h.g = d.g; h.mau = d.mau; h.mana = d.mana; h.toc = d.cs.tocChay; h.an = 0; h.lanDau ??= T; if (d.gay !== h.gay) { h.gay = d.gay; const g = d.gay; if (g?.c?.hoi && g.ten !== 'danh') h.hoi[g.ten] = T + (g.c.hoi[Math.min(g.c.hoi.length, d.capC[g.ten] || 1) - 1] || 8) * (0.9 + tr.rnd() * 0.2); } h.sach = true; continue; }
+      if (thay) { h.t = T; h.gap = true; h.x = d.x; h.z = d.z; h.vx = d.vx; h.vz = d.vz; h.g = d.g; h.mau = d.mau; h.mana = d.mana; h.toc = d.cs.tocChay; h.an = 0; h.lanDau ??= T; if (d.gay !== h.gay) { h.gay = d.gay; const g = d.gay; if (g?.c?.hoi && g.ten !== 'danh') { h.raK = g.ten; h.raT = T; const H = (g.c.hoi[Math.min(g.c.hoi.length, d.capC[g.ten] || 1) - 1] || 8) * (0.9 + tr.rnd() * 0.2); if (g.c.luot > 1) { const L = (h.luotN ??= {})[g.ten] ??= { n: g.c.luot, t: T }; while (L.n < g.c.luot && T - L.t >= H) { L.n++; L.t += H; } if (L.n >= g.c.luot) L.t = T; L.n = Math.max(0, L.n - 1); h.hoi[g.ten] = L.n > 0 ? T : L.t + H; } else h.hoi[g.ten] = T + H; } } h.sach = true; continue; }
       if (h.truoc) { h.G.fill(0); h.G[this.cua(h.x, h.z)] = 1; h.gay = null; h.an = d.tang > 0 ? T + 6 : 0; h.sach = false; if (!h.an && this.nhinO(this.cua(h.x, h.z))) this.vut(h); }                    // đúng lúc biến mất thì thấy nó tàng hình hay là phóng ra khỏi tầm mắt
       else if (h.sach) { h.G.fill(0); h.G[this.cua(h.x, h.z)] = 1; h.sach = false; }
       if (lan) this.lan(h);

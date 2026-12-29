@@ -14,6 +14,8 @@ const CUU = {
 /** Vật vùng của phe mình mà địch đang đứng trong: đừng đẩy nó ra */
 const vungTa = (tran, u, d) => tran.vat.find(v => !v.het && (v.u - u.ben) % 2 === 0 && v.r >= 1.5 && v.loai !== 'nguyDoan' && !v.moi && kc(v, d) < v.r);
 const soDay = (u, c, k) => Array.isArray(c.day) ? c.day[Math.max(0, u.capC[k] - 1)] : c.day || 0;
+/** Chỗ hồi máu nhặt được ngay: bông hoa kiểu cũ, hoặc quả xanh đang nằm mà phe mình thấy */
+const hoaCua = (tran, u) => (tran.monSan ? tran.monSan.quaCua(u.phe) : tran.doi.hoa);
 export function doiNgu(tran, u, d, m, y, chonHuong) {
   if (tran.phoiHop?.[u.phe] === 'cu') return doiNguCu(tran, u, d, m, y, chonHuong);
   const n = layNao(tran, u.phe), S = tran.doi, [b] = tran.bans(u), pU = phanMau(u), ds = tran.dichs(u), ganNhat = p => ds.reduce((x, e) => Math.min(x, kc(e, p)), 99), ran = !u.gay || u.gay.ten === 'danh', lenh = m.lenh;
@@ -35,7 +37,7 @@ export function doiNgu(tran, u, d, m, y, chonHuong) {
     }
   }
   // 2. vòng hồn, hoa, Ấn
-  if (viecChung(tran, u, d, m, y, chonHuong, n)) return; if (!ran || !b) return;
+  if (viecChung(tran, u, d, m, y, chonHuong, n) || y.mon) return; if (!ran || !b) return;
   u.viec = the;
   // 3. mình đang được cứu: chạy về phía bạn, vòng ra sau lưng bạn, vẫn bắn khi lùi
   const e0 = n.gan[u.ben]; if (!thu.chay && keuU >= 2 && e0 && (xa || pU < 0.35) && phanMau(b) > pU && the !== 'vao') { const p = diem(b, goc(e0, b), 1.9); if (kc(u, p) > 0.9 && kc(b, e0) > 1.2) return di(p); }
@@ -44,7 +46,7 @@ export function doiNgu(tran, u, d, m, y, chonHuong) {
   if (!thu.mat && e0 && !kl && cung(b) < 0.4 && phanMau(d) > 0.15) {
     if (!(ne > tran.t) && biU > 0 && biU >= biB && pU < (thu.mat2 || 0.5) && sU < (thu.tl || 0.6) * sB && (xa || !thu.chiXa) && kc(u, b) < 8 && !(n.neNghi?.[u.ben] > tran.t)) { n.ne[u.ben] = tran.t + 3; (n.neNghi ??= {})[u.ben] = tran.t + (thu.nghi || 6); n.soNe = (n.soNe || 0) + 1; }
     if (n.ne[u.ben] > tran.t && biU > 0) {
-      const f = S.hoa.filter(f => (f.co || f.luc - tran.t < 1) && kc(u, f) < 8 && Math.cos(lechGoc(goc(u, f), goc(u, e0))) < 0.5).sort((p, q) => kc(u, p) - kc(u, q))[0], xaDu = kc(b, e0) + 4.5;
+      const f = hoaCua(tran, u).filter(f => (f.co || f.luc - tran.t < 1) && kc(u, f) < 8 && Math.cos(lechGoc(goc(u, f), goc(u, e0))) < 0.5).sort((p, q) => kc(u, p) - kc(u, q))[0], xaDu = kc(b, e0) + 4.5;
       if (u.gt.chieu[y.chieu]?.luotDi && Math.cos(lechGoc(goc(u, d), goc(u, b))) < 0.5) delete y.chieu; if (f) return di(f); if (kc(u, e0) < xaDu) return di(diem(b, goc(e0, b), 5)); return xaDich(Math.max(6.5, u.cs.tam), m.vong);
     }
   }
@@ -106,7 +108,7 @@ function choDung(u, h, ds, che) {
 }
 /** Không thấy địch nào: vẫn cứu bạn, hái hoa, giữ Ấn; còn lại thì đi tìm cùng nhau, không tách quá 7 đv */
 export function doiNguKhuat(tran, u, d, m, y, chonHuong) {
-  const n = layNao(tran, u.phe), [b] = tran.bans(u); if (n) { n.cap(); if (m.hoiD !== n.hoiD) { m.hoiD = n.hoiD; m.hoi = n.hoiCua(d); } } if (viecChung(tran, u, d, m, y, chonHuong, n)) return;
+  const n = layNao(tran, u.phe), [b] = tran.bans(u); if (n) { n.cap(); if (m.hoiD !== n.hoiD) { m.hoiD = n.hoiD; m.hoi = n.hoiCua(d); } } if (viecChung(tran, u, d, m, y, chonHuong, n) || y.mon) return;
   if (b && !y.chieu && kc(u, b) > 7) Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: b }));
 }
 /** Vòng hồn, hoa, Ấn: việc ai cũng làm, có bộ não thì biết nhường nhau. Trả về true nếu đã lo xong đường đi */
@@ -134,7 +136,7 @@ function viecChung(tran, u, d, m, y, chonHuong, n = null) {
       const gan = b && !thu.canhGan ? 1.7 : u.gt.danh.xa ? 3.2 : 1.6; if (k > gan && (gan < 2 || !(kc(u, e) - e.r < u.cs.tam))) return di(diem(hd, goc(hd, e) + (u.gt.danh.xa ? Math.PI : 0), 1), { lao: xaE < 3.5 }, 'canh vòng'); }
   }
   // hoa: người ít máu hơn hái trước
-  const lay = L === 'layHoa' && !(b && phanMau(b) < pU); if ((pU < (n ? 0.8 : 0.72) || lay) && ran) { const f = S.hoa.filter(f => f.co || f.luc - tran.t < 1).sort((p, q) => kc(u, p) - kc(u, q))[0]; if (f) { const k = kc(u, f), nhuong = n && b && !lay && phanMau(b) < pU - 0.05 && phanMau(b) < 0.8 && kc(b, f) < 7; if (!nhuong && k < (lay ? 20 : pU < 0.5 ? 9 : n ? thu.hoaR || 4 : 4) && (k < ganNhat(f) + 0.5 || pU < 0.35 || lay) && !(n && n.the === 'vao' && !lay && phanMau(d) < 0.35) && !(tran.lua !== null && Math.hypot(f.x, f.z) > tran.lua - 0.6)) return di(f); } }
+  const lay = L === 'layHoa' && !(b && phanMau(b) < pU); if ((pU < (n ? 0.8 : 0.72) || lay) && ran) { const f = hoaCua(tran, u).filter(f => f.co || f.luc - tran.t < 1).sort((p, q) => kc(u, p) - kc(u, q))[0]; if (f) { const k = kc(u, f), nhuong = n && b && !lay && phanMau(b) < pU - 0.05 && phanMau(b) < 0.8 && kc(b, f) < 7; if (!nhuong && k < (lay ? 20 : pU < 0.5 ? 9 : n ? thu.hoaR || 4 : 4) && (k < ganNhat(f) + 0.5 || pU < 0.35 || lay) && !(n && n.the === 'vao' && !lay && phanMau(d) < 0.35) && !(tran.lua !== null && Math.hypot(f.x, f.z) > tran.lua - 0.6)) return di(f); } }
   // Ấn Võ Thần: người gần hơn trong cặp vào giữ, khi không bị dí
   const A = S.an; if (A && ran && tran.t > A.mo - 1.2 && !(u.anT > 2) && pU > 0.35 && !(b && kc(b, A) < kc(u, A) - 0.3 && b.mau > 0.35 * b.mauMax)) { const k = kc(u, A), g = ganNhat(A); if (k < 7 && (g > 2.6 || k < A.r) && (kc(u, d) > 2.4 || k < A.r + 1)) return di(k < A.r * 0.5 ? { x: u.x, z: u.z } : A); }
   return false;

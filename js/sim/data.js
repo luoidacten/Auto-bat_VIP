@@ -79,7 +79,7 @@ export const TUONG = {
         tich: 1.5, cham: 0.4, dai: 12, rong: 0.3, tocDan: 34, st: [70, 110, 150, 190, 230], smvl: 1, day: 2, thu: 0.3,
       },
       s3: { kieu: 'nhay', ten: 'Sao Băng Lùi', phim: 'F', hoi: [14, 13, 12, 11, 10], mana: 50, tung: 0.05, lui: 3.5, bay: 0.4, no: 0.18, tam: 4.6, goc: 70, st: [60, 90, 120, 150, 180], smvl: 0.4, cham: 0.4, chamGiay: 1.5, thu: 0.2 },
-      s4: { kieu: 'thantien', ten: 'Thần Tiễn', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.6, dai: 30, rong: 0.6, tocDan: 24, st: [450, 675, 900], smvl: 1.6, xaThem: [0.04, 0.4], choang: [0.5, 1.25], xaNhat: 14, thu: 0.4 },
+      s4: { kieu: 'thantien', ten: 'Thần Tiễn', phim: 'R', hoi: [90, 75, 60], mana: 100, tung: 0.6, dai: 30, rong: 0.6, tocDan: 24, st: [450, 675, 900], smvl: 1.6, xaThem: [0.04, 0.4], choang: [0.5, 1.25], xaNhat: 16, thu: 0.4 },
       p: { kieu: 'non', ten: 'Tên Hình Nón', phim: 'Shift', hoi: [10], mana: 30, tung: 0.08, tam: 3.4, goc: 60, st0: 30, stCap: 6, smvl: 0.35, day: 1.6, thu: 0.25 },
     },
   },

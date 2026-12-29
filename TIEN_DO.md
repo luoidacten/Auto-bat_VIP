@@ -4,7 +4,7 @@ Bắt đầu 29/12/2026. Hết phiên giữa chừng thì đọc mục "Đang �
 Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_DAI.md`, `PHAN_UNG_TUONG.md`, `DO_HOA.md` mục 8.1.
 
 ## Đang ở đâu
-Bước 4 (bốn vật thể mới).
+Bước 5 (nguy hiểm mới của 8 sân cũ).
 
 ## Kế hoạch
 | Bước | Việc | Xong khi | Trạng thái |
@@ -13,7 +13,7 @@ Bước 4 (bốn vật thể mới).
 | 1 | Cỡ sân mới, nhịp hiệp mới, camera, bản đồ nhỏ, Hành Quân, xếp lại 8 sân cũ | Mọi sân chạy được, máy không kẹt | ✅ |
 | 2 | Sương mù; màn hình xem máy nghĩ gì; máy nhớ, truy vết, sáu trạng thái, soi bụi | Bài thử 1–4 của `BAN_DO_MOI`, 1–6 của `AI_SUONG_MU` | ✅ |
 | 3 | Thanh máu địch chỉ hiện khi thấy, ảnh đại diện chỗ cuối, thanh trên đầu kiểu mới | Bài thử 5 | ✅ |
-| 4 | Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh; máy chọn việc lớn, cách đổi đòn | Bài thử 6, 7, 8, 14 | |
+| 4 | Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh; máy chọn việc lớn, cách đổi đòn | Bài thử 6, 7, 8, 14 | ✅ |
 | 5 | Nguy hiểm mới của 8 sân cũ, từng sân một | Bài thử 9 và bài riêng từng sân | |
 | 6 | Bảy sân mới: Đồi Gió, Đảo Rune, Đồng Cỏ Gvant, Con Tàu Lucas, Xưởng Cơ Khí, Học Viện, Đảo Latter | Bài thử 10–13, 15–17 | |
 | 7 | Tính cách và phản ứng 81 tướng | Bài thử của `PHAN_UNG_TUONG` | |
@@ -29,6 +29,11 @@ Bước 4 (bốn vật thể mới).
 Bài kiểm tra: 610 đạt, 0 hỏng. Máy đấu máy 8 sân (`tools/may/suong.py`): chạm mặt lần đầu 1,6–3,2 giây, Mê Cung 11,8 giây; không thấy nhau 9–28% hiệp (đích: dưới 12 giây, dưới 35%). Đã chụp ở máy tính và 844×390. Chưa đo tốc độ trên điện thoại thật.
 
 **Bước 3 (29/12/2026).** Thanh trên đầu kiểu mới ở `js/view/thanhmau.js`: tên, ô cấp bát giác, máu xanh lá (phe mình) hoặc đỏ (địch), vạch mỗi 250 và 1000, khiên xám trắng nối sau máu, mana, hàng nội tại sáu kiểu (bảng `HANG`), biểu tượng trạng thái; hai thanh gần nhau tự đẩy lên xuống. Địch khuất: thanh trên đầu biến mất, bảng ở góc chỉ còn ảnh xám và dòng "chưa thấy" hoặc "khuất 3s", ảnh chỗ thấy cuối trên sàn và bản đồ nhỏ. Hồi chiêu của địch không còn hiện khi mình đang chơi (ngồi xem và Đấu Tập vẫn hiện). Đã chụp ở máy tính và 844×390, đấu thử có hình 14 tướng. Sửa luôn lỗi cũ: Borg và Boran trùng tên sự kiện `boHut` nên trận có Borg báo lỗi hình.
+
+**Bước 4 (29/12/2026).** Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh: số ở `js/sim/monso.js`, luật ở `js/sim/monsan.js`, hình ở `js/view/monsan.js`. Máy chọn việc lớn ở `js/sim/mayviec.js`, cách đổi đòn (vào sau chiêu hụt, đếm lượt lướt, dụ chiêu, giữ chiêu cuối khi địch còn Hồi Sinh) ở `js/sim/doidon.js`. Roxie bánh răng 2,3 giây, Elara S4 choáng tối đa ở 16 đv (mục 9).
+Bài kiểm tra: 635 bài, tất cả đạt (bài thử 6, 7, 8, 14 của `BAN_DO_MOI`; 14 của `AI_SUONG_MU`). 20 tướng đấu trọn trận có hình trên 8 sân cũ. Máy đấu máy: 6 trận mỗi sân, dùng đủ bốn vật thể, không lỗi, không đứng kẹt. Đã chụp ở máy tính và 844×390.
+Lỗi đã sửa: máy đi thẳng vào Đá, Cây rồi kẹt (vật cản không thuộc phe nào bị coi như đi xuyên được); đánh vào cây vừa hết lượt thì hỏng trận; máy đứng quá xa cây khi đánh nên đứng yên tới 5 giây.
+Chưa đạt: giây 30 máy ở trong 8 đv quanh hoa (bài 8 của `AI_SUONG_MU`, đích 80%): mới đo được 14 lượt, 9 lượt đạt. Phần lớn hiệp giây 30 đang đánh nhau nên ít số để đo.
 
 ## Cần hỏi
 - Người ngồi xem mặc định thấy theo mắt phe xanh, bấm nút con mắt để xem cả sân. Có muốn mặc định là cả sân không?

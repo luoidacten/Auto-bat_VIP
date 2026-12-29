@@ -5,6 +5,7 @@ import { kc, goc, hyp, diem, lechGoc, xaDoan, kep, tiMau } from './toan.js';
 import { VIEC, DUOI, SOI, MO, VUNG, DO_TIM } from './triso.js';
 import { stTrong, voiThat } from './naodoi.js';
 import { uoc, xaTuong } from './ai.js';
+import { doiDon, giuCuoi } from './doidon.js';
 const K3 = ['s1', 's2', 's3'], K4 = ['s1', 's2', 's3', 's4'], K5 = [...K4, 'p'];
 export const TEN_TT = { do: '🔍 Dò', truy: '👣 Truy', danh: '⚔ Đánh', rinh: '🌫 Rình', rut: '🏃 Rút', loi: '🌳 Lấy lợi' };
 const mauO = u => u.mau + u.khien.reduce((q, k) => q + k.v, 0), hoiGoc = (u, k) => { const h = u.gt.chieu[k]?.hoi; return h ? h[Math.min(h.length, u.capC[k] || 1) - 1] : 99; };
@@ -94,11 +95,11 @@ export function nghiSuong(tran, T, u, m, d, that, y0, chonHuong) {
   const mat = q.viec === 'danh' && !thay, thayMoi = thay && !q.thayT; q.thayT = thay; if (t - q.nghiT >= V.nhip || mat || thayMoi) {
     q.nghiT = t; const ds = q.ds = chamViec(tran, T, u, m, q, h), cu = ds.find(x => x.k === q.viec), moi = ds[0]; if (!cu || thayMoi || (moi.k !== q.viec && moi.d > cu.d + V.doi && t - q.viecT >= V.giu)) { if (q.viec !== moi.k) { q.viec = moi.k; q.viecT = t; q.soi = null; q.duongP = null; q.nap = null; q.doi = false; } } q.o = ds.find(x => x.k === q.viec);
   }
-  q.tt = q.viec === 'do' && !thay && T.rong(h) < VUNG.hep ? 'truy' : TT[q.viec] || 'loi'; const k = q.viec, y = { ...y0 };
+  q.tt = q.viec === 'do' && !thay && T.rong(h) < VUNG.hep ? 'truy' : TT[q.viec] || 'loi'; const k = q.viec, y = { ...y0 }; if (thay) giuCuoi(u, h.o, y);
   if (tich) return y; if (q.o?.lam) { const r = q.o.lam(tran, T, u, m, q, d, h, y, chonHuong, diToi); if (r) return r; }
   if (k === 'rut') { const r = rut(tran, T, u, m, q, d, h, chonHuong); if (y.chieu && u.gt.chieu[y.chieu]?.luotDi && Math.cos(lechGoc(Math.atan2(r.mx || 0, r.mz || 0), goc(u, h.thay ? h.o : T.diem(h)))) > 0.3) delete y.chieu; return { ...y, mx: 0, mz: 0, ...r }; }
   if (thay) {
-    if (k === 'danh') { const e = h.o, x = kc(u, e) - e.r; if (e === that && !u.gt.danh.xa && !y.chieu && q.duoi && t - q.duoi.t > 0.25 && x > u.cs.tam + 1.5 && !tran.biChan(u, e, 0.2)) Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: don(tran, u, e) })); q.dich = null; return y; }
+    if (k === 'danh') { const e = h.o, x = kc(u, e) - e.r; if (e === that && !u.gt.danh.xa && !y.chieu && q.duoi && t - q.duoi.t > 0.25 && x > u.cs.tam + 1.5 && !tran.biChan(u, e, 0.2)) Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: don(tran, u, e) })); q.dich = null; doiDon(tran, T, u, m, q, h, y, chonHuong); return y; }
     if (q.boT > t || k === 'do') { const O = tran.tamSan(u); if (kc(u, h.o) - h.o.r > u.cs.tam + 0.5) { if (u.gt.chieu[y.chieu]?.luotDi) delete y.chieu; Object.assign(y, kc(u, O) > 1.2 ? diToi(tran, T, u, m, q, d, O, chonHuong) : { mx: 0, mz: 0 }); } return y; }
     return y;
   }

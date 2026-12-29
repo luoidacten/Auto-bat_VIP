@@ -1,7 +1,7 @@
 // Bài thử của đợt LAM_LAI.md + DOT_18.md và các chỉnh sửa kèm theo. Gọi từ kiem_tra.js, chạy trong phần `luat`.
 import { datAn, phaAn } from '../js/sim/tuong/florian.js';
 import { TranDau } from '../js/sim/sim.js';
-import { DT, xepSan } from '../js/sim/data.js'; import { SAN } from './san_cu.js';
+import { DT, xepSan, SAN as SAN_MOI } from '../js/sim/data.js'; import { SAN } from './san_cu.js';
 import { Solo } from '../js/sim/solo.js';
 import { VoDai } from '../js/sim/vodai.js';
 import { goi, moGoi } from '../js/sim/goi.js';
@@ -154,7 +154,7 @@ thu(() => {
   const g = giap => { const e = dung('grimm', { dx: 1.6, trau: 99999 }); e.d.cs.giap = giap; e.d.cs.khang = 0; const m = e.d.mau; danh(e, 0.5); return m - e.d.mau; }, p0 = g(0), p2 = g(200); bai('Grimm: đòn thường là sát thương phép, giáp không cản', p0 > 30 && gan(p0, p2, 0.5), `${p0.toFixed(0)} ${p2.toFixed(0)}`);
 });
 thu(() => {
-  let dk = 0, tong = 0, cao = 0, s4 = 0; for (let i = 0; i < 6; i++) { const t = new TranDau({ ben: [{ id: 'grimm', cap: 9 }, { id: ['ryoma', 'valerius', 'zero'][i % 3], cap: 9 }], dieuKhien: [taoMay('kho'), taoMay('kho')], hat: 71 + i }), u = t.tuong[0], d = t.tuong[1]; let yen = 9; while (!t.xong && t.t < 80) { t.suKien = []; const g0 = u.gayRa, m = d.mau / d.mauMax; t.buoc(); if (t.suKien.some(e => e.k === 'grBay')) { s4++; if (m > 0.6) cao++; } if (u.gayRa > g0 + 1) { if (yen > 3) { tong++; if (t.suKien.some(e => e.k === 'grVo')) dk++; } yen = 0; } else yen += DT; } }
+  let dk = 0, tong = 0, cao = 0, s4 = 0; for (let i = 0; i < 14; i++) { const t = new TranDau({ ben: [{ id: 'grimm', cap: 9 }, { id: ['ryoma', 'valerius', 'zero'][i % 3], cap: 9 }], dieuKhien: [taoMay('kho'), taoMay('kho')], hat: 71 + i, san: { ...SAN_MOI.dau_truong_da, mon: {} } }), u = t.tuong[0], d = t.tuong[1]; let yen = 9; while (!t.xong && t.t < 80) { t.suKien = []; const g0 = u.gayRa, m = d.mau / d.mauMax; t.buoc(); if (t.suKien.some(e => e.k === 'grBay')) { s4++; if (m > 0.6) cao++; } if (u.gayRa > g0 + 1) { if (yen > 3) { tong++; if (t.suKien.some(e => e.k === 'grVo')) dk++; } yen = 0; } else yen += DT; } }
   bai('Grimm: máy mở giao tranh bằng Đột Kích, giữ Đoạt Mệnh cho kẻ thấp máu', tong > 3 && dk / tong >= 0.6 && cao <= s4 * 0.15, `${dk}/${tong}, Đoạt Mệnh ${s4} lần, ${cao} lần lúc địch trên 60% máu`);
 });
 //<<THÊM>>

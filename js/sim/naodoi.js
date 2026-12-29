@@ -158,7 +158,7 @@ export function raLenhDoi(tran, phe, k, ai = null) {
   const v = n.viec, mo = ta.find(u => v[u.ben]?.mo) || ta[0], duoc = {
     danhNo: () => { const d = ai && ai.phe !== phe ? ai : dich.filter(d => d !== n.muc && conDanh(d))[0]; if (!d || !conDanh(d)) return false; return { d }; }, cungVao: () => hai && K4.some(s => n.san(mo, s, 0.3)), cungRut: () => hai, baoVe: () => { if (!hai) return false; const b = ai && ai.phe === phe && ai.mau > 0 ? ai : ta.slice().sort((p, q) => phanMau(p) - phanMau(q))[0]; return { b }; },
     cuuDay: () => hon(phe), boMang: () => hon(phe), chanCuu: () => hon(1 - phe), kepNo: () => hai && !!n.muc, tachRa: () => hai && dich.length > 1, lamMoi: () => { if (!hai) return false; const b = ai && ai.phe === phe && ai.mau > 0 ? ai : ta.slice().sort((p, q) => q.mau * (100 + q.cs.giap) - p.mau * (100 + p.cs.giap))[0]; return { b }; },
-    noiCuoi: () => hai && ta.every(u => n.san(u, 's4', 0.3)), layHoa: () => tran.doi.hoa.some(f => f.co || f.luc - tran.t < 1.5),
+    noiCuoi: () => hai && ta.every(u => n.san(u, 's4', 0.3)), layHoa: () => (tran.monSan ? tran.monSan.qua.length > 0 || tran.monSan.ds.some(o => o.k === 'song' && o.co) : tran.doi.hoa.some(f => f.co || f.luc - tran.t < 1.5)),
   }[k](); if (!duoc) return false;
   Q.luot--; Q.sau = tran.t + CACH_DOI; n.lenh = { k, het: tran.t + P.giay, luc: tran.t, ...(duoc === true ? {} : duoc) }; for (const u of ta) u.lenh = null; if (k === 'danhNo') { n.muc = n.lenh.d; n.mucT = tran.t; n.rieng = {}; } n.t = -1; n.cap(); tran.bao('lenhDoi', { u: (n.lenh.b || mo).ben, lenh: k, d: n.lenh.d?.ben }); return true;
 }
