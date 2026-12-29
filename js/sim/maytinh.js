@@ -41,7 +41,7 @@ export const themDuoi = u => TC.duoi * (n(u, 'duoi') - 5);
 export const themRinh = u => TC.rinh * (n(u, 'kien') - 5);
 /** Điểm Đánh khi chưa đủ chuỗi chiêu: kiên nhẫn thì đợi, nóng vội thì vào luôn */
 export const thieuChuoi = u => Math.max(0, 5 - n(u, 'kien')) * TC.thieuChuoi;
-const LOI = new Set(['hoa', 'cay', 'suc', 'da', 'rune', 'bay']), BUOC = new Set(['nap', 'nhay', 'pha']);
+const LOI = new Set(['hoa', 'cay', 'suc', 'da', 'rune', 'bay', 'nhat', 'quai']), BUOC = new Set(['nap', 'nhay', 'pha']);
 /** Cộng nút vào bảng điểm việc (đã xếp xong thì xếp lại) */
 export function chinhDiem(u, ds) { const it = n(u, 'rinh') <= TC.khongRinh, kl = u.tc?.khongLui, r = it || kl ? ds.filter(x => !(it && x.k === 'rinh') && !(kl && x.k === 'rut')) : ds; for (const x of r) x.d += x.k === 'danh' ? bac(u, 'gan') : x.k === 'truy' ? bac(u, 'duoi') : x.k === 'rinh' ? bac(u, 'rinh') : LOI.has(x.k) ? bac(u, 'tham') : 0; return r.sort((a, b) => b.d - a.d); }
 /** Hai việc sát điểm nhau thì đôi khi làm việc thứ hai, trừ việc né chết */

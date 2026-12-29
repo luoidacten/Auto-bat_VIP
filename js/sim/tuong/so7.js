@@ -12,14 +12,14 @@ const laTuong = d => !!d.nho && !!d.cs && d.ben !== undefined, hang = (u, k) => 
 export const MANH = { toiDa: 30, gam: 5, trung: 15, giay: 6, toc: 17 }, XOAY7 = { giay: 1, nhip: 0.25, r: 1.15 }, VONG7 = { r: 4.3, giay: 4, nhip: 0.5, manh: 28 };
 const BO7 = {
   keo: {
-    s1: { kieu: 'phiKeo7', ten: 'Ngự Kéo', phim: 'Q', loai: 'vl', hoi: bac(9, 6.5), mana: 0, tung: 0.14, xa: 7, st: bac(35, 95), smvl: 0.2, stX: bac(12, 32), smvlX: 0.06, thu: 0.1, di: 0.8 },
+    s1: { kieu: 'phiKeo7', ten: 'Ngự Kéo', phim: 'Q', loai: 'vl', hoi: bac(8, 5.5), mana: 0, tung: 0.14, xa: 7, st: bac(35, 95), smvl: 0.2, stX: bac(12, 32), smvlX: 0.06, thu: 0.1, di: 0.8 },
     s2: { kieu: 'giaDang7', ten: 'Không Thấy Ta', phim: 'E', luotDi: true, giuTang: true, tuThan: true, hoi: bac(13, 10), mana: 0, tung: 0.05, lui: 2.5, bay: 0.2, an: 3, thu: 0.05 },
-    s3: { kieu: 'tachKeo7', ten: 'Tách Đôi', phim: 'F', loai: 'vl', giu: true, hoi: bac(14, 10), mana: 0, tich: 1.6, cham: 0.3, xa: 6, rong: 0.75, doi: 2.8, st: bac(50, 130), stMax: bac(110, 290), smvl: 0.5, smvlMax: 1.1, choang: 0.5, choangMax: 0.9, thu: 0.32 },
+    s3: { kieu: 'tachKeo7', ten: 'Tách Đôi', phim: 'F', loai: 'vl', giu: true, hoi: bac(12, 8.5), mana: 0, tich: 1.6, cham: 0.3, xa: 6, rong: 0.75, doi: 2.8, st: bac(50, 130), stMax: bac(110, 290), smvl: 0.5, smvlMax: 1.1, choang: 0.5, choangMax: 0.9, thu: 0.32 },
   },
   dao: {
     s1: { kieu: 'xichDao7', ten: 'Xích Đao', phim: 'Q', loai: 'vl', hoi: bac(8, 6), mana: 0, tung: 0.24, dai: 5.5, rong: 0.45, troi: 1.2, choang: 0.5, gan: 2, st: bac(60, 170), smvl: 0.7, thu: 0.22 },
     s2: { kieu: 'maDaoBo7', ten: 'Gió Tanh', phim: 'E', loai: 'vl', luotDi: true, hoi: bac(12, 9), mana: 0, tung: 0.06, dai: 4, toc: 19, rong: 0.6, loc: 2.2, stL: bac(8, 20), smvlL: 0.05, r: 2, st: bac(50, 140), smvl: 0.5, thu: 0.06 },
-    s3: { kieu: 'vanDao7', ten: 'Bầy Én Thép', phim: 'F', loai: 'vl', hoi: bac(11, 8), mana: 0, tung: 0.4, dai: 9, rong: 0.6, tocDan: 22, st: bac(50, 140), smvl: 0.5, no: 1.3, cho: 0.5, thu: 0.2, di: 0.4 },
+    s3: { kieu: 'vanDao7', ten: 'Bầy Én Thép', phim: 'F', loai: 'vl', hoi: bac(10, 7), mana: 0, tung: 0.4, dai: 9, rong: 0.6, tocDan: 22, st: bac(50, 140), smvl: 0.5, no: 1.3, cho: 0.5, thu: 0.2, di: 0.4 },
   },
 };
 /** Số mảnh trên sàn */
@@ -57,7 +57,7 @@ function vetCat(tr, u, d, so = 1, phi) {
   if (!laTuong(d) || d.mau <= 0) return; const n = u.nho, o = n.b7vet[d.ben] ??= { n: 0, het: 0 }; if (o.het <= tr.t) o.n = 0; o.n += so; o.het = tr.t + (u.n.tiaGon7 ? 8 : 5); if (o.n < 3) { tr.bao('b7Vet', { u: u.ben, d: d.ben, so: o.n }); return; }
   if (phi) { if (phi.dut >= 3) { o.n = 2; return; } phi.dut++; } o.n -= 3; if (d.khien.some(k => k.v > 0)) tr.bao('voKhien', { u: d.ben }); d.khien = [];
   tr.satThuong(u, d, 40 + 7 * u.cap + 0.25 * u.cs.smvl, 'chuan', { chieu: 'catDut7', huong: goc(u, d) }); tr.lamCham(d, 0.35, 1.5); const khoa = tr.t >= (n.b7khoa[d.ben] || 0); if (khoa) { n.b7khoa[d.ben] = tr.t + 4; tr.camLang(d, 1.5); }
-  if (u.n.caoSach7) tr.hoiMau(u, 0.06 * u.mauMax); tr.bao('b7Dut', { u: u.ben, d: d.ben, x: d.x, z: d.z, khoa });
+  tr.hoiMau(u, (u.n.caoSach7 ? 0.09 : 0.03) * u.mauMax); tr.bao('b7Dut', { u: u.ben, d: d.ben, x: d.x, z: d.z, khoa });
 }
 /** Trúng tướng bằng đồ của Kéo: tích Giải Phóng và Vết Cắt */
 const trungKeo = (tr, u, d, phi) => { if (!laTuong(d)) return; giaiPhong(tr, u, 4); vetCat(tr, u, d, 1, phi); };
@@ -218,7 +218,7 @@ export default {
   nhanh: {
     3: [{ id: 'maiKeo7', ten: 'Mài Kéo', mota: 'Đòn thường Kéo +12% tốc đánh' }, { id: 'daoDai7', ten: 'Đao Dài', mota: 'Mảnh Đao giữ 9s thay vì 6s' }, { id: 'tayQuen7', ten: 'Tay Quen', mota: 'Đổi Vũ Khí hồi 1s thay vì 1.5s' }],
     6: [{ id: 'tiaGon7', ten: 'Tỉa Gọn', mota: 'Vết Cắt giữ 8s thay vì 5s' }, { id: 'muaManh7', ten: 'Mưa Mảnh', mota: 'Thu mảnh gây thêm 30% sát thương' }, { id: 'xeDoi7', ten: 'Xẻ Đôi', mota: 'Xẻ Gió rộng 3 đv, trúng tướng thì mọi chiêu bớt 1s hồi' }],
-    9: [{ id: 'caoSach7', ten: 'Cạo Sạch', mota: 'Cắt Đứt hồi 6% máu tối đa' }, { id: 'nganLuoi7', ten: 'Ngàn Lưỡi', mota: 'Mỗi 5 mảnh trên sàn: +4% tốc chạy, tối đa +20%' }, { id: 'nhoRa7', ten: 'Nhớ Ra Rồi', mota: 'Dưới 35% máu, Giải Phóng tích gấp đôi' }],
+    9: [{ id: 'caoSach7', ten: 'Cạo Sạch', mota: 'Cắt Đứt hồi 9% máu tối đa thay vì 3%' }, { id: 'nganLuoi7', ten: 'Ngàn Lưỡi', mota: 'Mỗi 5 mảnh trên sàn: +4% tốc chạy, tối đa +20%' }, { id: 'nhoRa7', ten: 'Nhớ Ra Rồi', mota: 'Dưới 35% máu, Giải Phóng tích gấp đôi' }],
     12: [{ id: 'haiKeo7', ten: 'Hai Cây Kéo', mota: 'Ngự Kéo phóng thêm cây thứ hai về phía ngược lại, 50% sát thương' }, { id: 'daoTran7', ten: 'Đao Trận', mota: 'Bầy Én Thép bay xong, mảnh không mất mà cắm lại dọc đường bay' }, { id: 'soMot7', ten: 'Sát Thủ Số Một', mota: 'Sau chiêu cuối, 6s cầm cả hai vũ khí: đòn thường vừa thêm Vết Cắt vừa rải mảnh, vừa xuyên giáp' }],
   },
   lenh: { ten: 'Quy tông!', hinh: '✂️', chieu: 's4', mota: 'Mở Vạn Nhận Quy Tông khi đủ 100% Giải Phóng' },

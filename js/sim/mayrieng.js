@@ -4,6 +4,7 @@ import { kc, goc, diem } from './toan.js';
 import { VIEC } from './triso.js';
 import { BAY, RG } from './riengso.js';
 import { VIEC_MOI } from './maymoi.js';
+import { VIEC_THEM } from './maythem.js';
 const dung0 = { mx: 0, mz: 0 }, K5 = ['s1', 's2', 's3', 'p', 's4'];
 const khongChieuDi = (u, y) => { if (u.gt.chieu[y.chieu]?.luotDi) delete y.chieu; return y; };
 /** Chỗ địch sẽ đứng sau s giây nếu cứ đi như bây giờ */
@@ -29,5 +30,5 @@ export function viecRieng(tran, T, u, m, q, h, them) {
   const R = tran.rieng, M = R.m, V = VIEC.bay, t = tran.t, e = h.thay ? h.o : null, ds = [...T.hs.values()].filter(x => !x.chet && x.gap && t - x.t < 1.5).map(x => x.thay ? x.o : { x: x.x, z: x.z, vx: x.vx * 0.5, vz: x.vz * 0.5, r: 0.5 }), trung = (f, s) => ds.some(d => f(doan(d, 0.2)) && f(doan(d, Math.min(1, s))));
   if (M.coThu && ds.length && !(q.nghiBay > t)) { let b = null; for (const o of M.coThu.ds) { const thieu = M.coThu.can() - o.dem; if (o.tt !== 0 || thieu > 2 || kc(u, o) > BAY.xa) continue; const g = goc(u, o), f = p => o.trong(p, g); if (!trung(f, 0.6 + 0.6 * thieu)) continue; const s = V.goc + (thieu === 1 ? V.trung + 4 : 18) + BAY.dv * Math.max(0, kc(u, o) - 5); if (!b || s > b.s) b = { o, s }; } if (b) them('bay', b.s, { lam: danhBia(b.o, true, () => b.o.tt === 0, 'đánh cây'), vatM: b.o }); }
   for (const o of R.ds) if (typeof o.nap === 'function' && o.nap()) them('nap', BAY.nap, { lam: veAnToan(o, 'về chỗ an toàn') });
-  for (const f of VIEC_MOI) f(tran, T, u, m, q, h, them, { trung, ds, e });
+  for (const f of VIEC_MOI) f(tran, T, u, m, q, h, them, { trung, ds, e }); for (const f of VIEC_THEM) f(tran, T, u, m, q, h, them);
 }

@@ -3,7 +3,7 @@
 import { TEN_TT } from '../sim/maysuong.js';
 import { TUONG } from '../sim/data.js';
 import { NUT, TEN_NUT, TAM } from '../sim/tinhcach.js';
-const TEN_VIEC = { danh: 'Đánh', truy: 'Truy', do: 'Dò', rut: 'Rút', rinh: 'Rình', hoa: 'Hoa Sinh Mệnh', cay: 'Cây Sự Sống', suc: 'Cây Sức Mạnh', da: 'Đá Tỏa Sáng', bay: 'Dùng bẫy', pha: 'Phá địch ăn hoa' }, ten = u => TUONG[u.idGoc || u.id]?.ten || u.id;
+const TEN_VIEC = { danh: 'Đánh', truy: 'Truy', do: 'Dò', rut: 'Rút', rinh: 'Rình', hoa: 'Hoa Sinh Mệnh', cay: 'Cây Sự Sống', suc: 'Cây Sức Mạnh', da: 'Đá Tỏa Sáng', bay: 'Dùng bẫy', pha: 'Phá địch ăn hoa', nap: 'Về chỗ an toàn', rune: 'Giành rune', nhay: 'Nhảy giếng gió', nhat: 'Nhặt đồ', cong: 'Đi cổng', quai: 'Đánh quái', huAnh: 'Nấp hư ảnh' }, ten = u => TUONG[u.idGoc || u.id]?.ten || u.id;
 export class XemTri {
   constructor() {
     this.phe = 1; this.bat = location.search.includes('tri'); this.dem = 0; const g = this.goc = document.createElement('div'); g.id = 'xemtri'; g.hidden = true; g.innerHTML = '<header></header><canvas width="320" height="232"></canvas><pre></pre>'; document.body.append(g);

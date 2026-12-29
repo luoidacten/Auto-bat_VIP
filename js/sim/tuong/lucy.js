@@ -1,19 +1,21 @@
 // LUCY, Bóng Tiên. Luật theo DOT_18.md mục 2. Nấp, hiện ra đánh một đòn chí mạng rồi nhảy đi; mỗi đòn thường là một cú nhún.
 // Né gồm hai lớp: Né theo tỉ lệ (chỉ đòn thường, móc `neDanh`) rồi tới lượt né 10 giây (dùng chung với Elara, `noiTai.neHoi`, móc `ne`).
-// Hai mức tàng hình: Ẩn Nấp (vào 1,8 đv là thấy, 3,5 đv là thấy "?") và tàng hình thật (không ai thấy, trừ chiêu soi).
+// Hai mức tàng hình: Ẩn Nấp (vào tầm đánh thường là thấy, thêm 1,7 đv nữa là thấy "?") và tàng hình thật (không ai thấy, trừ chiêu soi).
 import { goc, kc, diem, lechGoc } from '../toan.js';
 import { hetDa, bac, phongToi, luotQua, hien, diemNgam, nguyDoan, satTuong, ganTuong, trongSan } from '../chieuchung.js';
 import { nghiChung, huongThoat, dangRaChieu, anToan } from '../maychung.js';
 import { DT } from '../data.js';
 
-const CH = { tam: 6, hoi: 3, giu: 5, day: 1, lui: 3 }, GAN = 1.8, HOI = 3.5, CUNG = 7.6, laTuong = d => !!d?.nho && !!d.cs && d.ben !== undefined, hang = (u, k) => Math.max(0, u.capC[k] - 1);
+const CH = { tam: 6, hoi: 3, giu: 5, day: 1, lui: 3 }, HOI = 1.7, CUNG = 7.6, laTuong = d => !!d?.nho && !!d.cs && d.ben !== undefined, hang = (u, k) => Math.max(0, u.capC[k] - 1);
+/** Ngụy Trang: địch vào trong tầm này là thấy (lời người dùng 29/12/2026: bằng tầm đánh thường, có Hơi Thở Lá thì hụt đi một chút) */
+export const tamLoL = u => (u.nho.lcGoc || u.cs.tam) - (u.n.hoiThoLa ? 1.2 : 0);
 /** Tỉ lệ né đòn thường: 5% + 0,2% mỗi 1% chí mạng + 1% mỗi 0,1 tốc chạy trên 3,65 (tính cả tăng tốc tạm thời) */
 export const tiLeNe = (tr, u) => Math.min(u.n.muaTen ? 0.5 : 0.35, 0.05 + 0.2 * u.cs.chiMang + 0.1 * Math.max(0, tr.tocChay(u, 0, 0) - 3.65));
 export const trongCung = u => !!u.nho.lcS4;
 const conCH = (tr, u) => !u.nho.lcS4 && (u.nho.lcCHn || (tr.t >= (u.nho.lcCH || 0) && u.capC.s2 > 0)) && (u.nho.lcCHn || u.nho.lcRoi > tr.t || u.tang > 0);
 const CUONG = { kieu: 'cuongHoaL', ten: 'Đòn Cường Hóa', thu: 0.1, di: 0, tuThan: true, tam: 4 };
 function an(tr, u, t, that) {
-  const n = u.nho; if (u.loLuc > tr.t) return false; const moi = !(u.tang > 0); if (that) n.lcThat = tr.t + t; u.tangGan = n.lcThat > tr.t ? 0.01 : u.n.hoiThoLa ? 1.2 : GAN; if (!moi) { u.tang = Math.max(u.tang, t); return true; }
+  const n = u.nho; if (u.loLuc > tr.t) return false; const moi = !(u.tang > 0); if (that) n.lcThat = tr.t + t; u.tangGan = n.lcThat > tr.t ? 0.01 : tamLoL(u); if (!moi) { u.tang = Math.max(u.tang, t); return true; }
   tr.anThan(u, t); if (!(u.tang > 0)) return false; n.lcTu = tr.t; tr.bao('lcAn', { u: u.ben, x: u.x, z: u.z, that: !!that }); return true;
 }
 /** Thêm Dấu Tên lên d, đủ thì nổ */
@@ -77,10 +79,10 @@ export default {
       if (n.lcDen > T && sat) n.lcDen = Math.max(n.lcDen, T + 0.12);
       const roi = T - n.lcHien >= 1.5, tuAn = u.capC.s2 > 0 && !S && roi && !(u.choang > 0) && (n.lcYen >= 1.5 || bui || (T - n.lcDanh >= 4 && T > 4)); if (tuAn && n.lcDen <= T + 0.12) n.lcDen = u.tang > 0 ? T + 0.12 : T + 1.5;
       if (n.lcDen > T && T >= n.lcLo && (!g || g.pha === 'thu' || g.c?.giuTang)) { if (u.tang > 0) u.tang = Math.max(u.tang, n.lcDen - T); else an(tr, u, n.lcDen - T); }
-      u.tangGan = n.lcThat > T ? 0.01 : u.n.hoiThoLa ? 1.2 : GAN; if (u.tang > 0 && u.n.nheChan) u.nhanh.push({ m: 0.15 * 1.25, t: 0.01, lc: true });
+      u.tangGan = n.lcThat > T ? 0.01 : tamLoL(u); if (u.tang > 0 && u.n.nheChan) u.nhanh.push({ m: 0.15 * 1.25, t: 0.01, lc: true });
       // Rời Bóng: vừa thoát khỏi chỗ tối
       const toi = u.tang > 0 || (bui && T - n.lcThay > 0.3); if (n.lcAnT && !toi && u.capC.s2 > 0) { n.lcRoi = T + CH.giu; tr.tangTocDanh(u, 'lcRoi', bac(0.3, 0.5)[hang(u, 's2')], 3); tr.bao('lcRoi', { u: u.ben }); } n.lcAnT = toi;
-      if (u.tang > 0 && !(n.lcThat > T) && T >= n.lcHoiT) { const gan = ds.some(d => kc(d, u) < HOI); if (gan) { n.lcHoiT = T + 0.9; const a = tr.rnd() * 6.2832, p = trongSan(tr, diem(u, a, 0.4 + tr.rnd() * 0.9)); n.lcCho = p; tr.bao('lcHoi', { u: u.ben, x: p.x, z: p.z }); } }
+      if (u.tang > 0 && !(n.lcThat > T) && T >= n.lcHoiT) { const gan = ds.some(d => kc(d, u) < tamLoL(u) + HOI); if (gan) { n.lcHoiT = T + 0.9; const a = tr.rnd() * 6.2832, p = trongSan(tr, diem(u, a, 0.4 + tr.rnd() * 0.9)); n.lcCho = p; tr.bao('lcHoi', { u: u.ben, x: p.x, z: p.z }); } }
       u.cs.tam = S ? CUNG + (n.lcPhan > T ? 1.5 : 0) : conCH(tr, u) ? Math.max(CH.tam, n.lcGoc) : n.lcGoc + (n.lcPhan > T ? 1.5 : 0);
     },
     /** Né theo tỉ lệ, xét trước lượt né 10 giây */
@@ -136,7 +138,7 @@ export default {
   },
   nhanh: {
     3: [{ id: 'noCang', ten: 'Nỏ Căng', mota: 'Tầm nỏ 5.5→5.9' }, { id: 'nheChan', ten: 'Nhẹ Chân', mota: 'Tàng hình thì +15% tốc chạy' }, { id: 'daGio', ten: 'Đà Gió', mota: 'Nhún xa hơn 25%' }],
-    6: [{ id: 'tenBac', ten: 'Mũi Tên Bạc', mota: 'S1 trúng tính luôn 2 Dấu Tên' }, { id: 'hoiThoLa', ten: 'Hơi Thở Lá', mota: 'Địch phải vào 1.2 đv mới thấy hẳn' }, { id: 'tienTriL', ten: 'Tiên Tri', mota: 'Né xong hồi 4% máu tối đa' }],
+    6: [{ id: 'tenBac', ten: 'Mũi Tên Bạc', mota: 'S1 trúng tính luôn 2 Dấu Tên' }, { id: 'hoiThoLa', ten: 'Hơi Thở Lá', mota: 'Địch phải vào gần hơn tầm nỏ 1.2 đv mới thấy' }, { id: 'tienTriL', ten: 'Tiên Tri', mota: 'Né xong hồi 4% máu tối đa' }],
     9: [{ id: 'dongMauCT', ten: 'Dòng Máu Cung Thủ', mota: 'Dấu Tên cần 4 thay vì 5' }, { id: 'daoLanhL', ten: 'Dao Lạnh', mota: 'Đòn Cường Hóa hồi 3→2s' }, { id: 'khoBat', ten: 'Khó Bắt', mota: 'Lượt né 10→7s' }],
     12: [{ id: 'haiTheHe', ten: 'Hai Thế Hệ', mota: 'Kết Tích bắn thêm mũi thứ hai của bóng Elara, 40% sát thương' }, { id: 'khongCoAi', ten: 'Không Có Ai Ở Đây', mota: 'Hạ gục hoặc trúng S1 choáng thì hồi lại S3' }, { id: 'muaTen', ten: 'Múa Trong Mưa Đạn', mota: 'Trần Né 35→50%, mỗi lần né giảm 1s hồi mọi chiêu' }],
   },
@@ -153,7 +155,7 @@ export default {
       if (!n.lcS4 && tran.t < 7 && k > 8 && tran.t - n.lcDanh > 3 && anToan(tran, u)) { const w = ganTuong(tran, u); if (w && w.k < 5) return w.k < 0.8 ? { x: u.x, z: u.z } : { x: w.x + w.nx * 0.2, z: w.z + w.nz * 0.2 }; }
       return null;
     },
-    khongDanh: o => { const { u, tran, k } = o, n = u.nho; if (!(u.tang > 0.12) || o.ketD || n.lcS4) return false; return !conCH(tran, u) && n.lcCH - tran.t < 1.4 && k > GAN; },
+    khongDanh: o => { const { u, tran, k } = o, n = u.nho; if (!(u.tang > 0.12) || o.ketD || n.lcS4) return false; return !conCH(tran, u) && n.lcCH - tran.t < 1.4 && k > tamLoL(u); },
     chon(o) {
       const { u, d, k, h, mep, co, lai, tran, mauU, mauD, y } = o, n = u.nho, an2 = u.tang > 0, khuat = tran.t - n.lcThay >= 0.85, S = n.lcS4;
       if (lai('s4') && S && o.nhin | 1) { const st = (tran.stChieu(u, 's4') * 1.2 + ghiKT(u, d)) * 100 / (100 + Math.max(0, d.cs.giap)); if (S.d === d.ben && (st > d.mau * 0.95 || S.het - tran.t < 1 || (mep < 1.6 && o.sat && S.ghi > 0.12 * d.mauMax))) { y.ngamDat = h; return 's4'; } }

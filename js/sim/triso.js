@@ -26,6 +26,8 @@ export const VIEC = {
   bay: { goc: 20, trung: 50 },
   rune: { goc: 106, minh: 20, dich: 25, dv: -2, yeu: -30 },
   nhay: { goc: 78 },
+  /** Món của biến thể (maythem.js) */
+  them: { nhat: { goc: 60, dv: -3, xa: 10, yeu: 28 }, cong: { xa: 9, yeu: 0.45, tron: 100, tat: 56, dv: -2 }, quai: { goc: 60, dv: -3, xa: 5.5 }, acQuy: { goc: 68, cuoi: 45, yeu: -20, vuong: -14 }, huAnh: { goc: 58, dv: -2, giay: 4 } },
   rut: { goc: 20, mau: 40, het: 20, chung: -20 },
 };
 /** Mục 4: đuổi, rút, rình */

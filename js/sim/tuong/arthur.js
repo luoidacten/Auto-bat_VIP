@@ -31,8 +31,8 @@ function danhA(tr, u, g, d, st, k, huong) {
 }
 const dungChieuA = (u, B) => { for (const k in B) if (u.gt.chieu[k]) u.gt.chieu[k] = { ...u.gt.chieu[k], ...B[k] }; };
 /** Kiếm vào tay. giay: cầm được bao lâu; goi: gọi bằng chiêu cuối nên hết giờ thì phải trả */
-function camKiem(tr, u, { giay = Infinity, goi = false } = {}) { const n = nho(u); if (n.kiemA) return; Object.assign(n, { kiemA: true, bayA: false, kiemHet: tr.t + giay, goiA: goi, tuA: false }); u.cs.tam += 0.5; dungChieuA(u, VUA); if (goi) tr.moLai(u, 's4', giay, { ...u.gt.chieu.s4 }); tr.bao('arCam', { u: u.ben, x: u.x, z: u.z, goi }); }
-function traKiem(tr, u) { const n = nho(u); if (!n.kiemA) return; const da = daCua(tr, u); n.kiemA = n.goiA = false; u.cs.tam -= 0.5; dungChieuA(u, THUONG); delete u.lai.s4; tr.bao('arTra', { u: u.ben, x: u.x, z: u.z, x1: da?.x ?? 0, z1: da?.z ?? 0 }); }
+function camKiem(tr, u, { giay = Infinity, goi = false } = {}) { const n = nho(u); if (n.kiemA) return; Object.assign(n, { kiemA: true, bayA: false, kiemHet: tr.t + giay, goiA: goi, tuA: false }); u.cs.tam += 0.5; dungChieuA(u, VUA); { const c = u.cs, D = n.csA = { smvl: 0.12 * c.smvl, giap: 10 + u.cap, khang: 10 + u.cap, tocDanh: 0.12 * c.tocDanh, tocChay: 0.15 }; for (const k in D) c[k] += D[k]; tr.taoKhien(u, (80 + 12 * u.cap + 0.08 * u.mauMax) * (goi ? 0.6 : 1), 5); } if (goi) tr.moLai(u, 's4', giay, { ...u.gt.chieu.s4 }); tr.bao('arCam', { u: u.ben, x: u.x, z: u.z, goi }); }
+function traKiem(tr, u) { const n = nho(u); if (!n.kiemA) return; const da = daCua(tr, u); n.kiemA = n.goiA = false; u.cs.tam -= 0.5; for (const k in n.csA || {}) u.cs[k] -= n.csA[k]; n.csA = null; dungChieuA(u, THUONG); delete u.lai.s4; tr.bao('arTra', { u: u.ben, x: u.x, z: u.z, x1: da?.x ?? 0, z1: da?.z ?? 0 }); }
 /** Kiếm tự bay từ đá về tay, xuyên qua mọi thứ */
 function goiKiem(tr, u, st, o) {
   const n = nho(u), da = daCua(tr, u) || { x: 0, z: 0 }, g = { xdDa: 0 }, da2 = new Set(); n.bayA = true; tr.bao('arGoi', { u: u.ben, x: da.x, z: da.z });

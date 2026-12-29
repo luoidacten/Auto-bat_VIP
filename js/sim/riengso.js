@@ -39,7 +39,7 @@ export const RG = {
   phucKich: { tu: 14, moi: 24, so: 3, toiDa: 6 },
   danThu: { de: { tu: 13, moi: 22, bao: 2.2, toc: 10, nua: 2.6, dan: 9, st: 0.14, loai: 'vl', day: 3 }, quy: { tu: 11, moi: 12, bao: 1.6, toc: 15, nua: 3.2, dan: 13, st: 0.16, loai: 'phep', day: 3 } },
   /** Ngày Định Mệnh. mau: máu ác quỷ gấp mấy lần máu trung bình của các tướng */
-  dinhMenh: { quyTu: 6, quyMoi: 7, quySo: 2, quyToiDa: 6, chuTu: 20, bao: 2.5, mau: 3.2, giay: 25, luc: 0.25, khien: 0.25, danh: 0.3, chay: 0.15 },
+  dinhMenh: { quyTu: 6, quyMoi: 7, quySo: 2, quyToiDa: 6, chuTu: 20, bao: 2.5, mau: 0.8, giay: 25, luc: 0.25, khien: 0.25, danh: 0.3, chay: 0.15 },
   /** Quái trung lập. mau: phần máu trung bình của các tướng; st: phần máu mất mỗi đòn; thuong: hạ được thì hồi mấy phần máu */
   quai: { cuop: { mau: 0.22, st: 0.06, toc: 2.9, tam: 1.1, nhip: 1.3, bao: 0.45, r: 0.45, thuong: 0.06 }, quyNho: { mau: 0.14, st: 0.05, toc: 3.3, tam: 1, nhip: 1.2, bao: 0.4, r: 0.4, thuong: 0.05 } },
   songNL: { tu: 14, moi: 20, bao: 2.5, toc: 13, cam: 1.3, lo: 2.5 },
