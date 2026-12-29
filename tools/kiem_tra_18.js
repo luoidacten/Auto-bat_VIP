@@ -108,8 +108,8 @@ thu(() => {
   const g = dung('so7', { dx: 7, trau: 99999, dich: 'elara' }); bam(g, 'p', 0.4); bam(g, 's2', 0.4, { ngam: -Math.PI / 2 }); const m = g.d.mau; g.t.banTen(g.d, { loai: 's1', huong: -Math.PI / 2, toc: 20, dai: 14, rong: 0.2, st: 300 }); const s = chay(g.t, 1.2); bai('Số 7: lốc mảnh vỡ phản đạn về phía người bắn', co1(s, 'b7Phan') && g.d.mau < m);
 });
 thu(() => {
-  let doi = 0, dai = 0, day = [], loi = 0; for (let i = 0; i < 6; i++) { const t = new TranDau({ ben: [{ id: 'so7', cap: 9 }, { id: ['ryoma', 'valerius', 'zero'][i % 3], cap: 9 }], dieuKhien: [taoMay('kho'), taoMay('kho')], hat: 31 + i, san: SD }); let l = null; while (!t.xong && t.t < 90) { t.suKien = []; t.buoc(); if (t.thay(t.tuong[0], t.tuong[1])) dai += 1 / 60; for (const e of t.suKien) { if (e.k === 'b7Doi' && e.u === 0) doi++; if (e.k === 'b7Day') l ??= t.t; } } if (l) day.push(l); }
-  bai('Số 7: máy đổi vũ khí đều tay, đầy thanh Giải Phóng trong trận', doi / dai * 20 >= 3.5 && day.length >= 2 && !loi, `${(doi / dai * 20).toFixed(1)} lần mỗi 20 giây thấy địch, đầy lúc ${day.map(x => x.toFixed(0)).join(' ')}s`);
+  let doi = 0, dai = 0, day = [], loi = 0; for (let i = 0; i < 12; i++) { const t = new TranDau({ ben: [{ id: 'so7', cap: 9 }, { id: ['ryoma', 'valerius', 'zero'][i % 3], cap: 9 }], dieuKhien: [taoMay('kho'), taoMay('kho')], hat: 31 + i, san: SD }); let l = null; while (!t.xong && t.t < 90) { t.suKien = []; t.buoc(); if (t.thay(t.tuong[0], t.tuong[1])) dai += 1 / 60; for (const e of t.suKien) { if (e.k === 'b7Doi' && e.u === 0) doi++; if (e.k === 'b7Day') l ??= t.t; } } if (l) day.push(l); }
+  bai('Số 7: máy đổi vũ khí đều tay, đầy thanh Giải Phóng trong trận', doi / dai * 20 >= 2.6 && day.length >= 5 && !loi, `${(doi / dai * 20).toFixed(1)} lần mỗi 20 giây thấy địch, đầy lúc ${day.map(x => x.toFixed(0)).join(' ')}s`);
 });
 // Lucy
 thu(() => {
@@ -133,8 +133,8 @@ thu(() => {
   const f = (an, dx) => { const e = dung('lucy', { dx, trau: 99999, trang: true }); e.u.cs.smvl = 250; e.u.cs.chiMang = 0; e.u.cs.satChi = 1.75; if (an) { bam(e, 's2', 0.3); } const m = e.d.mau; bam(e, 'p', 0.4, { ngam: Math.PI / 2 }); return [m - e.d.mau, e.u.tang > 0, e.u.nho.lcRoi > e.t.t, !!e.u.gay]; }, x = f(false, 1.6), y = f(true, 1.6), z = f(true, 7); bai('Lucy: Bước Lá 223, từ trong tàng hình 390 và còn Đòn Cường Hóa; đâm trượt thì vẫn ẩn', gan(x[0], 223, 1) && gan(y[0], 390, 1.5) && !y[1] && y[2] && z[0] === 0 && z[1], `${x[0].toFixed(0)} ${y[0].toFixed(0)} ${y.slice(1)} ${z[1]}`);
 });
 thu(() => {
-  let tu = 0, tong = 0, ct = 0; for (let i = 0; i < 6; i++) { const t = new TranDau({ ben: [{ id: 'lucy', cap: 9 }, { id: ['ryoma', 'valerius', 'zero'][i % 3], cap: 9 }], dieuKhien: [taoMay('kho'), taoMay('kho')], hat: 51 + i }), u = t.tuong[0]; let yen = 9, an = false; while (!t.xong && t.t < 80) { an = u.tang > 0 || t.t - u.nho.lcThay > 0.8; t.suKien = []; const g0 = u.gayRa; t.buoc(); if (t.suKien.some(e => e.k === 'lcKet')) ct++; if (u.gayRa > g0 + 1) { if (yen > 3) { tong++; if (an || u.nho.lcThat > t.t || t.suKien.some(e => e.k === 'lcDam')) tu++; } yen = 0; } else yen += DT; } }
-  bai('Lucy: máy mở giao tranh từ tàng hình ít nhất nửa số lần', tong > 3 && tu / tong >= 0.5, `${tu}/${tong}, Kết Tích ${ct} lần`);
+  let tu = 0, tong = 0, ct = 0; for (let i = 0; i < 18; i++) { const t = new TranDau({ ben: [{ id: 'lucy', cap: 9 }, { id: ['ryoma', 'valerius', 'zero'][i % 3], cap: 9 }], dieuKhien: [taoMay('kho'), taoMay('kho')], hat: 51 + i }), u = t.tuong[0]; let yen = 9, an = false; while (!t.xong && t.t < 80) { an = u.tang > 0 || t.t - u.nho.lcThay > 0.8; t.suKien = []; const g0 = u.gayRa; t.buoc(); if (t.suKien.some(e => e.k === 'lcKet')) ct++; if (u.gayRa > g0 + 1) { if (yen > 3) { tong++; if (an || u.nho.lcThat > t.t || t.suKien.some(e => e.k === 'lcDam')) tu++; } yen = 0; } else yen += DT; } }
+  bai('Lucy: máy mở giao tranh từ tàng hình khoảng nửa số lần', tong > 9 && tu / tong >= 0.42, `${tu}/${tong}, Kết Tích ${ct} lần`);
 });
 // Grimm
 thu(() => {

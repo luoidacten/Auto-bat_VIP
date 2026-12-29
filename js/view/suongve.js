@@ -1,7 +1,7 @@
 // HÌNH CỦA SƯƠNG MÙ: làm tối chỗ phe mình không thấy, giấu người, vật, đạn, hiệu ứng của địch ở đó, đặt ảnh đại diện ở chỗ thấy lần cuối.
 // Chỉ đọc trận đấu. Lưới sáng nửa đv, mỗi giây tính lại 10–15 lần từ các con mắt của phe mình, giữa hai lần thì chuyển dần nên mép sáng trôi mượt.
 import { THREE, SW, NHE } from './toon.js';
-import { TN } from '../sim/suong.js'; import { bienThe } from './avatar.js'; import { avatarCua } from './anh.js';
+import { TN, tamChe } from '../sim/suong.js'; import { bienThe } from './avatar.js'; import { avatarCua } from './anh.js';
 const LE = 2, N = 256, K = N / (Math.PI * 2);
 const CO = 96;
 export class SuongVe {
@@ -27,7 +27,8 @@ export class SuongVe {
     const R = this.R ??= new Float32Array(N), tr = this.tran, r = e.r; R.fill(r + 1);
     const tron = c => { const x = c.x - e.x, z = c.z - e.z, k = Math.hypot(x, z); if (k > r + c.r || k < c.r) return; const a = Math.atan2(x, z), b = Math.asin(Math.min(1, c.r / k)), i0 = Math.ceil((a - b) * K), i1 = Math.floor((a + b) * K); for (let i = i0; i <= i1; i++) { const g = i / K - a, s = k * Math.cos(g) - Math.sqrt(Math.max(0, c.r * c.r - (k * Math.sin(g)) ** 2)), j = (i % N + N) % N; if (s < R[j]) R[j] = s; } };
     const thanh = w => { const X = e.x - w.x, Z = e.z - w.z; if (Math.abs(X) + Math.abs(Z) > (r + w.nua) * 1.5) return; const a = w.dx * X + w.dz * Z, b = w.dx * Z - w.dz * X, D = Math.min(w.day || 0.4, 0.5); for (let j = 0; j < N; j++) { const g = j / K, s = Math.sin(g), c = Math.cos(g), va = w.dx * s + w.dz * c, vb = w.dx * c - w.dz * s; let t0 = 0, t1 = 99; for (const [p, v, m] of [[a, va, w.nua], [b, vb, D]]) { if (Math.abs(v) < 1e-6) { if (Math.abs(p) > m) t1 = -1; continue; } let u = (-m - p) / v, q = (m - p) / v; if (u > q) [u, q] = [q, u]; if (u > t0) t0 = u; if (q < t1) t1 = q; } if (t0 <= t1 && t0 < R[j]) R[j] = t0; } };
-    for (const c of tr.san.cot) if (!c.w) tron(c); for (const w of tr.san.tuong || []) if (!w.vo && !w.thap) thanh(w); for (const v of tr.can) if (!v.het && v.can.chan && v.u % 2 !== this.phe) v.can.nua ? thanh(v.can) : tron(v.can); return R;
+    for (const c of tr.san.cot) if (!c.w) tron(c); for (const w of tr.san.tuong || []) if (!w.vo && !w.thap) thanh(w); for (const v of tr.can) if (!v.het && v.can.chan && !(v.thayQua && v.u % 2 === this.phe)) v.can.nua ? thanh(v.can) : tron(v.can);
+    for (const v of tr.suong.cacChe()) for (let j = 0; j < N; j++) { const g = j / K, q = tamChe(this.phe, e, Math.sin(g), Math.cos(g), v); if (q < R[j]) R[j] = q; } return R;
   }
   tinh(hinh) {
     const D = this.dich, w = this.w, h = this.h, tr = this.tran, S = tr.suong, ox = this.ox, oz = this.oz; D.fill(S.sang[this.phe] > tr.t ? 1 : 0); if (S.sang[this.phe] > tr.t) return;

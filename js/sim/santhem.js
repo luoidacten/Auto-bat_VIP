@@ -85,9 +85,12 @@ export const LUAT_THEM = {
   vucMuc(R, cho) {
     const tr = R.tr, S = RG.vucMuc, o = { k: 'vucMuc', r: cho.r0, r0: cho.r0, r1: cho.r1, tt: 0, t: 0, nac: 0 }; o.den = () => cho.r0 + (cho.r1 - cho.r0) * Math.min(S.nac, o.nac + 1) / S.nac;
     o.nap = () => o.tt === 0 && tr.t < S.tu - S.bao - 2 ? null : { lan: 1 + o.nac, den: o.tt === 2 ? 0 : Math.max(0, S.tu - tr.t), co: true, an: p => hyp(p.x, p.z) < (o.sap ? o.den() : o.r) - 0.7, cho: u => { const l = hyp(u.x, u.z) || 1, m = Math.min(l, o.den() - 1.4); return [{ x: u.x / l * m, z: u.z / l * m }, { x: 0, z: 0 }]; } };
-    const roi = () => { for (const u of tr.tuong) if (R.dinh(u) && hyp(u.x, u.z) > o.r) { u.bay = null; tr.rotDai(u); } for (const v of tr.vat) if (!v.dia && v.dat !== false && hyp(v.x, v.z) > o.r) { v.het = 'rot'; v.vo?.(tr, v, 'rot'); } };
+    const chim = () => {                                                         // tường, cột nằm ở mép bàn đá thì chìm luôn, để lại là có người bị kẹp giữa tường với mép
+      const ra = w => Math.max(...[-1, 1].map(s => hyp(w.x + w.dx * w.nua * s, w.z + w.dz * w.nua * s))) > o.r - 1.5; for (const w of tr.san.tuong || []) if (!w.vo && ra(w)) w.vo = w.chim = true;
+      tr.san.cot = tr.san.cot.filter(c => c.w ? !c.w.chim : hyp(c.x, c.z) < o.r - 0.6); };
+    const roi = () => { chim(); for (const u of tr.tuong) if (R.dinh(u) && hyp(u.x, u.z) > o.r) { u.bay = null; tr.rotDai(u); } for (const v of tr.vat) if (!v.dia && v.dat !== false && hyp(v.x, v.z) > o.r) { v.het = 'rot'; v.vo?.(tr, v, 'rot'); } };
     o.buoc = () => { if (tr.sanYen) return; if (o.tt === 0 && tr.t >= S.tu - S.bao) { o.tt = 1; tr.bao('rgVmBao', { giay: S.bao, r: o.r }); } if (o.tt === 1 && tr.t >= S.tu) { o.tt = 2; tr.mam = { r: o.r }; tr.san.cotDoi++; tr.bao('rgVmDang', { r: o.r }); roi(); }
-      if (o.tt !== 2 || o.nac >= S.nac) return; const moc = S.co0 + (S.co1 - S.co0) * o.nac / (S.nac - 1); if (!o.sap && tr.t >= moc - 1.5) { o.sap = true; tr.bao('rgVmSap', { r: o.den(), giay: 1.5 }); } if (tr.t >= moc) { o.sap = false; o.r = o.den(); o.nac++; tr.mam.r = o.r; tr.san.cotDoi++; tr.bao('rgVmVo', { r: o.r }); for (const u of tr.tuong) if (R.dinh(u) && !u.bay && hyp(u.x, u.z) > o.r) tr.bat(u, 2.5); } };
+      if (o.tt !== 2 || o.nac >= S.nac) return; const moc = S.co0 + (S.co1 - S.co0) * o.nac / (S.nac - 1); if (!o.sap && tr.t >= moc - 1.5) { o.sap = true; tr.bao('rgVmSap', { r: o.den(), giay: 1.5 }); } if (tr.t >= moc) { o.sap = false; o.r = o.den(); o.nac++; tr.mam.r = o.r; chim(); tr.san.cotDoi++; tr.bao('rgVmVo', { r: o.r }); for (const u of tr.tuong) if (R.dinh(u) && !u.bay && hyp(u.x, u.z) > o.r) tr.bat(u, 2.5); } };
     return o;
   },
   // ---------- Ngai: thanh kiếm giữa sân, chiếm được thì mạnh lên mọi mặt ----------

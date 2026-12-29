@@ -22,11 +22,11 @@ export class Tri {
   o(c) { return { x: this.ox + c % this.nx + 0.5, z: this.oz + Math.floor(c / this.nx) + 0.5 }; }
   /** Lưới đi được, ô nửa đv. Chỉ tính lại khi tường hoặc vật cản đổi */
   capLuoi() {
-    const tr = this.tr, dau = (tr.san.tuong || []).filter(w => w.vo).length * 100 + tr.can.filter(v => !v.het).length + (tr.san.cotDoi || 0) * 1000; if (dau === this.dauL) return; this.dauL = dau; const L = this.L ??= new Uint8Array(this.mx * this.mz), G = this.G ??= new Float32Array(this.mx * this.mz), D = this.di = new Uint8Array(this.n), W = (tr.san.tuong || []).filter(w => !w.vo && !w.thap), vuc = tr.san.vuc;
+    const tr = this.tr, dau = (tr.san.tuong || []).filter(w => w.vo).length * 100 + tr.can.reduce((a, v) => v.het ? a : a + 1 + (Math.round(v.can.x * 2) * 7 + Math.round(v.can.z * 2)) * 1e4, 0) + (tr.san.cotDoi || 0) * 1000 + tr.ho.filter(q => q.mo).length * 37 + (tr.mam ? 13 : 0); if (dau === this.dauL) return; this.dauL = dau; const L = this.L ??= new Uint8Array(this.mx * this.mz), G = this.G ??= new Float32Array(this.mx * this.mz), D = this.di = new Uint8Array(this.n), W = (tr.san.tuong || []).filter(w => !w.vo && !w.thap), vuc = tr.san.vuc;
     for (let j = 0; j < this.mz; j++) for (let i = 0; i < this.mx; i++) {
       const c = j * this.mx + i, p = { x: this.ox + (i + 0.5) / 2, z: this.oz + (j + 0.5) / 2, r: 0.5, ben: this.phe }, v = tr.chamVat(p); L[c] = v && hyp(v.x - p.x, v.z - p.z) > 0.12 ? 1 : 0; if (!L[c]) D[(j >> 1) * this.nx + (i >> 1)] = 1;
       let g = 0; for (const w of W) for (const s of [-1, 1]) { const k = hyp(p.x - w.x - w.dx * w.nua * s, p.z - w.z - w.dz * w.nua * s); if (k < 2.4) g = Math.max(g, 2.2 - k * 0.75); }                       // mở góc rộng: đi sát đầu tường thì đắt
-      if (vuc) { const l = Math.min(vuc === 'doc' ? 99 : tr.san.w / 2 - Math.abs(p.x), tr.san.h / 2 - Math.abs(p.z)); if (l < 2) g += (2 - l) * 0.8; } G[c] = Math.max(0, g);
+      if (vuc) { const l = Math.min(vuc === 'doc' ? 99 : tr.san.w / 2 - Math.abs(p.x), tr.san.h / 2 - Math.abs(p.z)); if (l < 2) g += (2 - l) * 0.8; } for (const q of tr.ho) if (q.mo) { const l = hyp(p.x - q.x, p.z - q.z) - q.r; if (l < 1.6) g += (1.6 - l) * 1.4; } G[c] = Math.max(0, g);
     }
   }
   /** Phe mình có đang nhìn rõ ô c không. Bụi thì phải ở cùng bụi, lại gần 2,2 đv hoặc có đèn soi */
@@ -131,5 +131,5 @@ export class Tri {
     const r = []; for (let c = gan; c !== s && c >= 0; c = V[c]) r.push(this.pN(c)); r.reverse(); if (gan === e && r.length) r[r.length - 1] = { x: b.x, z: b.z }; return r.length ? r : [{ x: b.x, z: b.z }];
   }
   /** Điểm xa nhất trên đường mà từ u đi thẳng tới được */
-  moc(u, D, them = null) { let i = 0; while (i < D.length - 1 && kc(u, D[i]) < 0.7) i++; let r = D[i]; for (let j = i + 1; j < D.length && kc(u, D[j]) < 6; j++) if (this.thong(u, D[j], them, 0.6)) r = D[j]; return r; }
+  moc(u, D, them = null) { let i = 0, x = kc(u, D[0]); for (let j = 1; j < D.length && j < 24; j++) { const k = kc(u, D[j]); if (k < x - 0.05 && this.thong(u, D[j], null, 99)) { x = k; i = j; } } while (i < D.length - 1 && kc(u, D[i]) < 0.7) i++;      /* đi tiếp từ chỗ gần nhất trên đường, đừng quay về điểm đầu */ let r = D[i]; for (let j = i + 1; j < D.length && kc(u, D[j]) < 6; j++) if (this.thong(u, D[j], them, 0.6)) r = D[j]; return r; }
 }

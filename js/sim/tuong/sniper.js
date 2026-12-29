@@ -80,7 +80,7 @@ export default {
     dauCongS(tr, u, g) {
       if (!hetDa(g)) return; for (const v of tr.vat) if (v.loai.startsWith('dauCong') && v.u === u.ben) v.het ??= 'tan';
       const c = g.c, d = tr.dich(u), p = diemNgam(tr, u, g, 1), h = u.g + Math.PI / 4, giay = u.n.tuongDay ? 9 : c.giay, nghi = { gai: 0, day: 0 }; tr.bao('snDung', { u: u.ben, x: p.x, z: p.z, huong: h, x0: u.x, z0: u.z });
-      const hai = [0, 1].map(i => tr.themVat({ loai: i ? 'dauCongP' : 'dauCong', u: u.ben, x: p.x, z: p.z, r: c.nua, g: h, song: giay, dat: false, can: { x: p.x, z: p.z, nua: c.nua, day: DAY, dx: 0, dz: 0, chan: true }, buoc(t, v) {
+      const hai = [0, 1].map(i => tr.themVat({ loai: i ? 'dauCongP' : 'dauCong', u: u.ben, x: p.x, z: p.z, r: c.nua, g: h, song: giay, dat: false, thayQua: true, can: { x: p.x, z: p.z, nua: c.nua, day: DAY, dx: 0, dz: 0, chan: true }, buoc(t, v) {
         if (u.n.dauCongXoay) v.g += 0.55 * DT; const C = v.can, a = v.g + i * Math.PI / 2; C.dx = Math.sin(a); C.dz = Math.cos(a);
         for (const o of t.dan) { if (o.u === u.ben || o.het || o.cung || o.xuyenCot) continue; const w = q => [(q.x - v.x) * C.dx + (q.z - v.z) * C.dz, (q.x - v.x) * C.dz - (q.z - v.z) * C.dx], A = w({ x: o.x0, z: o.z0 }), B = w(o); if (Math.min(Math.abs(A[0]), Math.abs(B[0])) < C.nua + 0.1 && (Math.abs(B[1]) < DAY + 0.05 || A[1] * B[1] < 0)) { o.het = true; t.bao('tenCam', { id: o.id, x: o.x, z: o.z, huong: o.huong, loai: o.loai }); } }
         if (d.mau <= 0 || d.vang > 0 || xaDoan(d, v.x - C.dx * C.nua, v.z - C.dz * C.nua, v.x + C.dx * C.nua, v.z + C.dz * C.nua) > d.r + DAY + 0.07) return;

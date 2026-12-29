@@ -1,5 +1,6 @@
 // MÁY TRONG SƯƠNG (AI_SUONG_MU.md mục 4–7): đang ở trạng thái nào, chọn việc lớn nào, đi đường nào, soi bụi ra sao. Chỉ hỏi `Tri` (trí nhớ), không đọc thẳng địch đang khuất.
 // Giáp mặt rồi thì máy riêng của từng tướng đánh; file này chỉ chen vào khi khuất mắt, khi rút, khi đuổi quá hạn và khi có việc đáng làm hơn đánh.
+import { phiaQuen, phatNguy, nguyDuong, vungNguy, giuDuong } from './maydia.js';
 import { DT } from './data.js';
 import { kc, goc, hyp, diem, lechGoc, xaDoan, kep, tiMau } from './toan.js';
 
@@ -38,8 +39,13 @@ const LOI_BAO = new Set(['rinh', 'rut', 'hoa']), TT = { danh: 'danh', truy: 'tru
 
 /** Đường đi có né bụi đáng ngờ. Trả về hướng đi cho bước này */
 function diToi(tran, T, u, m, q, d, p, chonHuong) {
-  if (T.tr.t - (q.duongT ?? -9) > 0.45 || !q.duongP || kc(q.duongP, p) > 1) { q.duongT = tran.t; q.duongP = { x: p.x, z: p.z }; q.phat = phatBui(tran, T, u, q, p); q.duong = T.duong(u, p, q.phat); }
-  const c = T.moc(u, q.duong, q.phat); if (kc(u, p) < 0.35) return { mx: 0, mz: 0 }; return { mx: 0, mz: 0, ...chonHuong(tran, u, d, m, { cuLy: 0, toi: c }) };
+  if (T.tr.t - (q.duongT ?? -9) > 0.45 || !q.duongP || kc(q.duongP, p) > 1) { const cu = q.duongP; q.duongT = tran.t; q.duongP = { x: p.x, z: p.z }; const kia = kc(p, d) < 4 ? phiaQuen(T, d.ben, u, p) : null, nguy = phatNguy(T, nguyDuong(tran, u, m, p)), ph = [kia, nguy, phatBui(tran, T, u, q, p)].filter(Boolean); q.phat = ph.length > 1 ? c => { let s = 0; for (const f of ph) s += f(c); return s; } : ph[0] || null; q.duong = giuDuong(T, tran, u, cu && kc(cu, p) < 2 ? q.duong : null, T.duong(u, p, q.phat), q.phat, q); }
+  const c = T.moc(u, q.duong, q.phat); if (kc(u, p) < 0.35) return { mx: 0, mz: 0 };
+  // chân vẫn bước mà 1,6 giây chưa ra khỏi vòng 1,3 đv: đang do dự giữa hai lối, thôi cân nhắc mà theo thẳng đường đã vạch một lúc
+  const o = q.cho; if (!o || kc(u, o) > 1.3 || tran.t - o.luc > 0.3) q.cho = { x: u.x, z: u.z, t: tran.t, luc: tran.t }; else o.luc = tran.t; if (tran.t - q.cho.t > 0.9 && kc(u, p) < 1.8 && tran.chamVat({ x: p.x, z: p.z, r: u.r, ben: u.ben })) return { mx: 0, mz: 0 };      // chỗ cần tới nằm trong cột: đứng cạnh là tới rồi
+  if (tran.t - q.cho.t > 1.6 && kc(u, p) > 1.8) { q.lieu = tran.t + 1.4; q.cho = null; }
+  if (q.lieu > tran.t && c && kc(u, c) > 0.2) { const e = diem(u, goc(u, c), 0.8); if (!tran.da.some(k => kc(k, e) < k.r + 0.5) && !vungNguy(tran, u, m, e, 0).some(v => (v.nguyNang ?? 1) >= 1.4)) { const h = goc(u, c); return { mx: Math.sin(h), mz: Math.cos(h) }; } }
+  return { mx: 0, mz: 0, ...chonHuong(tran, u, d, m, { cuLy: 0, toi: c, daVach: true }) };
 }
 /** Khả năng địch trong bụi i, đã trừ chỗ vừa soi */
 const nghiBui = (tran, T, i) => (T.daSoi.get(i) || -9) > tran.t - T.K.nho ? 0 : T.trongBui(i);

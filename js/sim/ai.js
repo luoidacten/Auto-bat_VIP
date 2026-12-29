@@ -1,7 +1,8 @@
 // MÁY ĐÁNH. Theo AI_CHIEN_DAU.md: chỉ biết thứ nhìn thấy được, có phản xạ trễ, có tỉ lệ bỏ lỡ.
 import { vongTuong, dungDia } from './diahinh.js';
 import { DT, LUAT } from './data.js';
-import { kc, goc, lechGoc, xaDoan, hyp, tiMau } from './toan.js';
+import { kc, goc, lechGoc, hyp, tiMau } from './toan.js';
+import { MD, kcBai, vungNguy, loiRa, reVong, thoang, diThu } from './maydia.js'; export { kcBai };
 import { LENH_RIENG } from './do.js';
 import { yeuNhat } from './domoi.js';
 import { doiNgu, doiNguKhuat } from './maydoi.js';
@@ -11,6 +12,8 @@ import { MA } from './tuong/index.js';
 export const MEP = { giu: 3, sat: 1.2, nang: 0.9, giua: 0, mayVao: 2, mayNe: 0.8, maySo: 4 };
 
 const KHO = { de: { px: [0.3, 0.42], lo: 0.5, lech: 0.16, lua: 0.7 }, vua: { px: [0.2, 0.35], lo: 0.3, lech: 0.08, lua: 0.45 }, kho: { px: [0.2, 0.26], lo: 0.15, lech: 0.04, lua: 0.2 } };      // lua: dễ bị ảo ảnh lừa cỡ nào
+/** Tướng này đang chạy ra khỏi vùng nguy từ lúc nào, có gấp không. Gắn với tướng, vì đánh nhau và việc trong sương mỗi bên một trí nhớ `m` */
+const RA = new WeakMap(), dangRa = u => { let q = RA.get(u); if (!q) RA.set(u, q = { luc: -9, tu: -9, gap: false }); return q; };
 const HUONG = Array.from({ length: 20 }, (_, i) => i / 20 * Math.PI * 2);
 
 /** Từ chỗ u, đi thẳng theo góc h thì bao xa mới chạm tường hoặc cột. */
@@ -42,6 +45,9 @@ export function taoMay(kho = 'vua') {
     m.nghi -= DT; m.giuHuong -= DT; m.cho += DT;
     if (m.nghi <= 0) { m.nghi = m.cb ? 0.04 : 0.1; m.vung = K.lo * 0.8; m.y = d.mau <= 0 ? (that.hsCho > 0 && !mat && !u.gay ? choDay(tran, u, d, m, chonHuong) : {}) : mo && !MA[u.id]?.muKhong ? {} : (MA[u.id]?.nghi || (u.gt.danh.xa ? nghiElara : nghiValerius))(tran, u, d, thay, m); if (mat && !(kin && gia)) { m.y.danh = false; if (m.y.chieu && !MA[u.id]?.muKhong?.includes(m.y.chieu)) delete m.y.chieu; } if (u.vai) { if (m.y.chieu === 'p' || m.y.chieu === 's4') delete m.y.chieu; const q = !u.gay && MA[u.idGoc].lat?.(tran, u, d); if (q) m.y.chieu = q; } if (!mat && d.mau > 0) MA[d.id]?.gap?.(tran, u, d, m, m.y, chonHuong); if (T && !gia && d.mau > 0 && !(u.x > 100) && (mo || !mat)) m.y = nghiSuong(tran, T, u, m, d, that, m.y, chonHuong); m.y = theoLenh(tran, u, d, m, m.y); if (tran.dia && !mat && !gia && d.mau > 0 && !(u.x > 100)) dungDia(tran, u, d, m.y, m, chonHuong); if (gia) { m.y.danhKhong = tran.trongTam(u, gia); m.y.ngam = goc(u, gia); } dungDo(tran, u, d, thay, m, m.y); if (!mat) m.timT = 0; else if (!kin && that.tang > 0 && MA[that.id]?.timDau && !u.gay && !m.y.chieu) { m.timT = (m.timT || 0) + 0.1; const p = MA[that.id].timDau(tran, that, m, u); if (p) Object.assign(m.y, chonHuong(tran, u, d, m, { cuLy: 0, toi: p })); } if (mat && !kin && m.matT > 1.2 && !u.gay) Object.assign(m.y, chonHuong(tran, u, d, m, { cuLy: 0, toi: m.bong })); if (tran.doi2 && d.mau > 0 && !u.khach) { const q = T?.nguoi.get(u.ben), di = q?.viec === 'rut' && !mo ? { mx: m.y.mx, mz: m.y.mz } : null; if (mo) doiNguKhuat(tran, u, d, m, m.y, chonHuong); else doiNgu(tran, u, d, m, m.y, chonHuong); if (di && u.viec !== 'cứu bạn') Object.assign(m.y, di); } if (m.y.chieu) m.lech = (rnd() + rnd() - 1) * K.lech * 2; }
     if (tran.lua !== null && tran.lua < 5 && !(u.x > 100) && tran.t - tran.trungCuoi > 4 && !u.gay && d.mau > 0 && tran.biChan(u, d, 0.2)) { const g = goc(u, d) + 1.15, di = d.nguoi || u.ben < d.ben; m.y.mx = di ? Math.sin(g) : 0; m.y.mz = di ? Math.cos(g) : 0; }      // vòng lửa khép rồi mà hai người cứ chạy vòng quanh một gốc cây: một người đứng lại, người kia đi vòng
+    if (m.y.chieu && (!u.gay || (u.gay.ten !== m.y.chieu && u.gay.pha !== 'tich')) && dangRa(u).luc > tran.t - 0.12 && !(u.khoaMau > 0.2) && d.mau > 0.12 * d.mauMax) { const c = u.gt.chieu[m.y.chieu]; if (c && !c.luotDi && !c.mienKC && ((c.tung || 0) + (c.tich || 0) * 0.6 > 0.35 || (dangRa(u).gap && tran.t - dangRa(u).tu < 1.2))) delete m.y.chieu; }      // đứng trong vùng nguy mà còn lối ra: ra đã, đừng đứng gồng
+    if (m.y.chieu && !u.gay && u.gt.chieu[m.y.chieu]?.luotDi && d.mau > 0.15 * d.mauMax && tran.vat.length && kc(u, d) > 1.5) { const b = vungNguy(tran, u, m, d).filter(v => v.nguyNang >= 1.4); if (b.some(v => kcBai(v, d) < v.nguy && kcBai(v, u) > v.nguy)) delete m.y.chieu; }      // địch đứng trong chỗ sắp nổ của chính nó: đừng lướt vào theo
+    if (m.y.danh && dangRa(u).gap && dangRa(u).luc > tran.t - 0.12 && !(u.khoaMau > 0.2) && d.mau > 0.08 * d.mauMax) m.y.danh = false;                     // sét, đá sắp rơi trúng đầu: bỏ nhịp đánh mà chạy
     // hướng ngắm phải mượt nên tính mỗi bước
     if ((u.gay && u.gay.ten !== 'danh') || m.y.chieu) m.y.ngam = m.ngamNhay && m.ngamNhay.het > tran.t && (m.y.chieu === 's3' || u.gay?.ten === 's3') ? m.ngamNhay.g : ngamDon(tran, u, d, m);
     m.y.xa = m.y.xaDat ?? kc(u, d); return m.y;
@@ -108,24 +114,26 @@ export const uoc = (tran, u, d, k) => tran.stChieu(u, k, d) * 100 / (100 + (u.gt
 /** Địch bất tử và mình đã kịp nhận ra. Trả đúng lúc 0,2 giây cuối. */
 export const neBatTu = (d, m) => m.batTu > m.px && d.khoaMau > 0.2;
 
-/** Khoảng cách từ p tới bãi nguy hiểm v: vòng tròn thì tính tới tâm, dải thẳng (v.doan = [x0, z0, x1, z1], nguy = nửa bề rộng) thì tính tới trục giữa */
-export const kcBai = (v, p) => v.tru?.(p) ? 99 : v.doan ? xaDoan(p, ...v.doan) : kc(p, v);
 const that = d => Object.getPrototypeOf(d) === Object.prototype ? d : Object.getPrototypeOf(d);      // d có khi là bóng nhớ lại của địch
 /** Chấm điểm 20 hướng đi rồi chọn hướng tốt nhất; đã chọn thì giữ ít nhất 0,4 giây. */
-export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, tranhNon = 0, toi = null, lao = false }) {
+export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, tranhNon = 0, toi = null, lao = false, daVach = false }) {
   const trong = m.loi === 'sanMep' ? 0.22 : tran.san.vuc ? MEP.giua : 0;
   const bui = tran.san.bui && kc(u, d) > 3 ? (m.loi === 'rinhRap' || u.mau < 0.4 * u.mauMax ? 0.5 : 0.12) : 0, ban = tran.bans(u), gian = tran.nao?.[u.phe]?.gianMin || 1.8, khac = ban.length || tran.doi2 ? tran.dichs(u).filter(e => e !== that(d)) : [], xaBan = u.gt.danh.xa;
   const coi = tran.cois.length ? tran.coiTai(u) : null, ox = coi ? coi.x : 0, oz = coi ? coi.z : 0, B = tran.sapVo || tran.bien, W = coi ? coi.nua : B.w, H = coi ? coi.nua : B.h, vuc = u.vq || coi ? null : tran.san.vuc, dayDuoc = vuc && ((m.hoi.s3 || 0) < tran.t + 0.5 || (m.hoi.p || 0) < tran.t + 0.5 || tran.dan.some(p => p.day)), xa = goc(d, u), k0 = kc(u, d);
   const da = tran.da.filter(o => o.t > 0.3 && kc(o, u) < 3.2), R = tran.lua === null || coi || (u.vq && !u.vq.cot) ? 999 : tran.lua - 0.9;
-  const sg = tran.song && !coi && tran.song.t > 0.3 ? tran.song : null, ds = sg ? tran.san.song.rong / 2 + 0.6 : 0, bai = tran.vat.filter(v => v.nguy && (v.u - u.ben) % 2 && (v.loai !== 'nguyDoan' || (v.t > (m.px || 0.25) && !m.bo)) && kcBai(v, u) < v.nguy + 2.5), nguyDa = da.some(o => kc(o, u) < o.r + 0.5) || bai.some(v => kcBai(v, u) < v.nguy + 0.5) || (sg && Math.abs(u.z - sg.z) < ds), nguyLua = hyp(u.x, u.z) > R;
-  if (tran.san.tuong && !u.vq && cuLy < k0 + 0.6 && !tranhDuong) { const e = toi || d, thap = !!toi || k0 > cuLy + 0.5, v = (thap || !xaBan || tran.biChan(u, d, 0.1)) && vongTuong(tran, u, e, thap); if (v) toi = v; }                     // tường dài chắn đường: vòng qua đầu tường
+  const sg = tran.song && !coi && tran.song.t > 0.3 ? tran.song : null, ds = sg ? tran.san.song.rong / 2 + 0.6 : 0, bai = vungNguy(tran, u, m), nguyDa = da.some(o => kc(o, u) < o.r + 0.5) || bai.some(v => kcBai(v, u) < v.nguy + (v.nguyNang < 0.6 ? 0.5 : 0.3)) || (sg && Math.abs(u.z - sg.z) < ds), nguyLua = hyp(u.x, u.z) > R;
+  // đang đứng trong vùng nguy thì ra bằng lối gần nhất; không thì xem đường tới chỗ muốn đến có bị chắn không
+  const T = coi || u.vq ? null : tran.tri?.[u.phe], lung = (tran.doi2 || !xaBan || u.mau > 0.35 * u.mauMax) && !lao && !tranhDuong, ra = bai.some(v => (v.nguyNang ?? 1) >= 0.6 && kcBai(v, u) < v.nguy + 0.2) || da.some(o => kc(o, u) < o.r + 0.3) ? loiRa(tran, u, bai, da, R, toi || d) : null;
+  if (ra) { toi = ra; const q = dangRa(u); if (!(q.luc > tran.t - 0.3)) q.tu = tran.t; q.luc = tran.t; q.gap = da.length > 0 || bai.some(v => v.nguyNang >= 1.4 && kcBai(v, u) < v.nguy + 0.2); }
+  else if (T && !daVach) { const e = toi || (cuLy < k0 - 0.4 || (xaBan && lung && k0 < cuLy + 4 && tran.biChan(u, d, 0.1)) ? d : null), v = e && reVong(tran, u, e, m, bai); if (v) toi = v; }
+  else if (!T && tran.san.tuong && !u.vq && cuLy < k0 + 0.6 && !tranhDuong) { const e = toi || d, thap = !!toi || k0 > cuLy + 0.5, v = (thap || !xaBan || tran.biChan(u, d, 0.1)) && vongTuong(tran, u, e, thap); if (v) toi = v; }                     // sân không sương: tường dài chắn đường thì vòng qua đầu tường
+  const chay = T && !toi && (vong || cuLy > k0 + 0.8);
   let tot = null, diem = (toi ? kc(u, toi) < 0.3 : Math.abs(k0 - cuLy) < 0.25) && !vong && !tranhDuong && !nguyDa && !nguyLua ? -0.15 : -1e9;
   for (const h0 of HUONG) {
     const h = u.ben % 2 ? h0 + Math.PI : h0;                                     // hai phe xét hướng đối xứng qua tâm sân, để điểm bằng nhau thì không bên nào được lợi
-    const p = { r: u.r, ben: u.ben, vq: u.vq || null, x: u.x + Math.sin(h) * 1.2, z: u.z + Math.cos(h) * 1.2 }, v = tran.chamVat(p);
-    let s = 0;
-    if (v) { s -= hyp(v.x - p.x, v.z - p.z) * 1.2; p.x = v.x; p.z = v.z; }
-    s -= toi ? kc(p, toi) * 1.1 : Math.abs(kc(p, d) - cuLy) * 1.1;
+    const p = { r: u.r, ben: u.ben, vq: u.vq || null, x: 0, z: 0 }; let s = -diThu(tran, u, h, p) * MD.matBuoc;
+    if (chay) s -= (MD.thoang - thoang(T, u, h)) * MD.thoangNang;                  // đang lùi hoặc thả diều: đừng lùi vào ngõ cụt
+    s -= toi ? kc(p, toi) * (ra ? 2.4 : 1.1) : Math.abs(kc(p, d) - cuLy) * 1.1;
     if (vuc) {                                                                   // giữ khoảng cách với mép lớn hơn quãng đẩy của địch, trừ khi địch hết chiêu đẩy
       const K = tran.rieng?.coKeo ? tran.rieng.keo(p) : null, px = K ? p.x + K.x * 0.8 : p.x, pz = K ? p.z + K.z * 0.8 : p.z, l = vuc === 'nua' ? Math.min(H - pz, pz > 0 ? W - Math.abs(px) : 99) : vuc === 'doc' ? H - Math.abs(pz) : Math.min(W - Math.abs(px), H - Math.abs(pz)), can = tran.lap.length && tran.trenLap({ x: p.x, z: p.z, phe: u.phe }, 0.6) ? 0 : Math.min(dayDuoc ? MEP.giu : MEP.sat, H * 0.45); if (l < can) s -= (can - l) * MEP.nang; if (l < 0.35 && can) s -= 2 + (0.35 - l) * 6;
     }
@@ -143,10 +151,10 @@ export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, t
       const a = d.g, l = Math.abs((p.x - d.x) * Math.cos(a) - (p.z - d.z) * Math.sin(a));
       if (l < 1.3 && !tran.biChan(d, p, 0)) s -= (1.3 - l) * 3;
     }
-    for (const v of bai) { const l = kcBai(v, p); if (l < v.nguy + 0.6) s -= (v.nguy + 0.6 - l) * 2.2 * (v.nguyNang || 1); }
-    for (const o of da) { const l = kc(p, o); if (l < o.r + 0.6) s -= (o.r + 0.6 - l) * 4; }
+    if (!ra) { let to = 0, tong = 0; for (const v of bai) { const l = kcBai(v, p); if (l < v.nguy + 0.6) { const q = (v.nguy + 0.6 - l) * 2.2 * (v.nguyNang || 1); tong += q; if (q > to) to = q; } } s -= to + (tong - to) * 0.25; }      // nhiều vũng chồng nhau: lấy vũng nặng nhất, cộng hết thì các vũng triệt tiêu nhau
+    if (!ra) for (const o of da) { const l = kc(p, o); if (l < o.r + 0.6) s -= (o.r + 0.6 - l) * 4; }
     if (sg) { const l = Math.abs(p.z - sg.z); if (l < ds) s -= (ds - l) * 1.6; }                              // sóng sắp quét      // đá sắp rơi
-    const ra = hyp(p.x, p.z) - R; if (ra > 0) s -= 1 + ra * 5;                                       // vòng lửa
+    const ngoaiLua = hyp(p.x, p.z) - R; if (ngoaiLua > 0) s -= 1 + ngoaiLua * 5;                                       // vòng lửa
     if (tranhNon && kc(p, d) < tranhNon) s -= (tranhNon - kc(p, d)) * 2;
     if (bui && tran.san.bui.some(q => !q.lo && kc(q, p) < q.r - 0.2)) s += bui;
     for (const q of ban) { const l = kc(p, q); if (l < gian) s -= (gian - l) * (gian > 1.8 ? 0.45 : 0.8); else if (l > 6.5 && gian > 1.8 && !toi) s -= (l - 6.5) * 0.5; }            // Võ Đài: đừng đứng chụm, cũng đừng lạc nhau
