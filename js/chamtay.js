@@ -39,7 +39,7 @@ export class ChamTay {
     this.eDanh = d; d.addEventListener('pointerdown', e => { d.setPointerCapture(e.pointerId); const r = d.getBoundingClientRect(); this.keoDanh = { x: r.left + r.width / 2, y: r.top + r.height / 2, g: null }; this.lucDanh = performance.now(); this.danh = true; d.classList.add('an'); });
     d.addEventListener('pointermove', e => { const K = this.keoDanh; if (!K) return; const x = e.clientX - K.x, y = e.clientY - K.y; K.g = Math.hypot(x, y) > d.offsetWidth * 0.62 ? Math.atan2(x, y) : null; if (K.g !== null) this.danh = false; d.classList.toggle('keo', K.g !== null); });      // kéo ra khỏi nút: thôi đánh, đang chọn người để khóa
     for (const k of ['pointerup', 'pointercancel']) d.addEventListener(k, () => { const K = this.keoDanh; if (K && K.g !== null && k === 'pointerup') { const q = this.nhamKeo(); if (q) this.khoa(q.ben); } this.keoDanh = null; this.danh = false; d.classList.remove('an', 'keo'); });
-    this.oKhoa = [0, 1].slice(0, tran?.doi2 ? 2 : 1).map(i => { const b = tao('khoa', '<canvas width="96" height="96"></canvas><i></i>', 'khoa'); b.hidden = true; b.dataset.i = i; b.style.setProperty('--day', i); const o = { b, cv: b.firstChild, mau: b.lastChild, d: null }; b.addEventListener('pointerdown', () => { if (o.d) this.khoa(this.u.nhamKhoa?.d === o.d.ben ? -1 : o.d.ben); }); return o; });
+    this.oKhoa = [0, 1].slice(0, tran?.doi2 ? 2 : 1).map(i => { const b = tao('khoa', '<canvas width="96" height="96"></canvas><i></i>', 'khoa'); b.hidden = true; b.dataset.i = i; const o = { b, cv: b.firstChild, mau: b.lastChild, d: null }; b.addEventListener('pointerdown', () => { if (o.d) this.khoa(this.u.nhamKhoa?.d === o.d.ben ? -1 : o.d.ben); }); return o; });
     for (const k in u.gt.chieu) {
       const c = u.gt.chieu[k], b = tao(k, `<b class="h">${hinhO(u.id, c.kieu)}</b><div class="hoi"></div><span></span><i class="l"></i><u></u>`, k); b.setAttribute('aria-label', c.ten);
       this.o.push({ e: b, tron: true, u, k, kieu: c.kieu, hinh: b.querySelector('.h'), hoi: b.querySelector('.hoi'), so: b.querySelector('span'), luot: b.querySelector('.l') });
@@ -66,7 +66,7 @@ export class ChamTay {
   }
   /** Đặt chỗ, cỡ, độ mờ theo tùy chỉnh của người chơi. Gọi lại khi xoay máy hoặc vừa chỉnh xong */
   xep() {
-    for (const [b, k, them] of this.cacNut || []) { const c = choNut(k); b.style.cssText = `--x:${c.x};--y:${c.y};--c:${c.co + them}`; } const c = choNut('can'), h = choNut('huy'), S = this.e.style;
+    for (const [b, k, them] of this.cacNut || []) { const c = choNut(k); b.style.cssText = `--x:${c.x};--y:${c.y};--c:${c.co + them};--day:${b.dataset.i || 0}`; } const c = choNut('can'), h = choNut('huy'), S = this.e.style;
     for (const [k, v] of [['--cx', c.x], ['--cy', c.y], ['--ck', heNut('can')], ['--hx', h.x], ['--hy', h.y], ['--hc', h.co], ['--mocan', moCan()], ['--mo', moNut()]]) S.setProperty(k, v);
   }
   buong() { this.can = null; this.keoDanh = this.giuDo = this.khoaMoi = null; this.nut.clear(); this.danh = false; this.lenh = null; this.eCan.classList.remove('dang'); this.eCan.style.left = this.eCan.style.top = ''; this.nutCan.style.transform = ''; for (const { e } of this.o || []) { e.classList.remove('an', 'keo'); e.lastChild.style.transform = ''; } this.eHuy.classList.remove('hien', 'trung'); }

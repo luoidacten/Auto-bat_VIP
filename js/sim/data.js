@@ -17,6 +17,7 @@ export const LUAT = {
   // cuối hiệp: từ giây 90, mọi sát thương +10% mỗi 3 giây
   khoaXa: 14, khoaKhuat: 2,                                                           // khóa mục tiêu: tự bỏ khi địch xa quá, khuất lâu quá
   dietTu: 90, dietMoi: 3, dietThem: 0.1, dietHoi: 0.4, tranKhien: 0.5, tranGiamHoi: 0.6, tranCuoi: 0.65, phaKhien: 0.35,      // từ giây 90 hồi máu và khiên mới còn 40%; tổng khiên trên một người tối đa nửa máu
+  lanhMat: 100, lanhMoi: 5, lanhGiay: 2,                                              // từ giây 100 sương, bụi, Hư Ảnh thôi che; mỗi 5 giây soi cả kẻ tàng hình 2 giây, không thì hai bên trốn nhau mãi
   // đá lở (tài liệu chỉ ghi "có báo trước, choáng 0,5 giây", các số còn lại tự chọn)
   // sàn vực: 5 giây đầu có rào sáng; từ giây 60 rìa vỡ từng mảng, báo trước 1,5 giây
   raoGiay: 5, voTu: 60, voMoi: 6.5, voBao: 1.5, voMau: 0.15, voCo: [[14, 10], [12, 8], [10, 7], [8, 6], [6, 5]],

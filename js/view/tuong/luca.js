@@ -5,6 +5,7 @@ import { ganMat } from '../mat.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, danKhoi, noLon, chuSan, hoaBay, sang, kh } from '../danchung.js';
 import { aoNam, mai, vatAo, theBai, mang, nam, noBuom, to, net, tron, chuO } from '../tiemmay.js';
+import { noTo } from '../phepchung.js';
 const DEN = 0x231d2b, DEND = 0x15111b, DO = 0xdb1f36, DOD = 0xa01228, HONG = 0xff3b4e, HD = 0xb8142e, TR = 0xfaf6f4, DA = 0xefc19a, TOC = 0x4e2f24, TOCD = 0x331d17, V = 0xffcf4a, TH = 0xdfe4f2, XANH = 0x3f9a5a, CANH = [HONG, 0xff6a78, 0xffa0a6, HD];
 doSang({ [TOC]: 1.4, [TH]: 1, [V]: 1, [DEN]: 0.12, [DO]: 0.4 });
 const MAT = { p: [0, 0.234, 0.012], s: [0.225, 0.247, 0.228], matW: 0.25, matH: 0.2, trong: '#8a4418', trongSang: '#ffc268', no: '#ff6a5a', mayMau: '#2a1610', may: 0.078, miengY: 0.62, miengW: 0.23, ma: 'rgba(255,90,90,.35)', tren(g) { g.fillStyle = '#2a1610'; g.beginPath(); g.arc(0.6, 0.34, 0.034, 0, 7); g.fill(); } };
@@ -42,7 +43,7 @@ function dungLuca() {
   const ben = [1, -1].map(s => { const g = new THREE.Group(); g.position.set(0.158 * s, 0.05, -0.005); g.rotation.y = -1.2 * s; k.hong.add(g); return vatAo(g, chat, [0, 0, 0], 4, 0.15, DO, { dai: 0.13, vienMau: DOD, vienDay: 0.024, cung: 50, nghi: 0.2, gio: 0.05 }); });
   const duoi = [0.082, -0.082].map((x, i) => vatAo(k.hong, chat, [x, 0.06, -0.155], 5, 0.16, DO, { dai: 0.145, xoe: 0.016, vienMau: DOD, vienDay: 0.024, cung: 42 + i * 4, nghi: 0.2 })); let t0 = 0, voK = 0; const Q = new THREE.Quaternion(), R = new THREE.Quaternion();
   return { ...K, mat: ganMat(k.dau, MAT), dai: [...duoi, ...ben], bo: BO, cao: 2.45, luonNhin: true, khoiVuKhi: kk, nhip(u, dt, h) {
-    t0 += dt; const g = u.gay; if (g?.ten === 's3' && g.c.kieu === 'laoHong' && g.pha === 'lao') h.goc.rotation.y += (g.di || 0) * 2.8; if (g?.c?.kieu === 'buocNhay' && g.pha === 'lao') h.goc.rotation.y += (g.di || 0) * 5;
+    t0 += dt; const g = u.gay; if (g?.ten === 's3' && g.c.kieu === 'laoHong' && g.pha === 'lao') h.goc.rotation.y += (g.di || 0) * 2.8;
     const nga = !!(g?.c?.kieu === 'taoDang' || h.thang && h.tThang > 0.45); mu.visible = !nga; muTay.visible = nga; c1.g.visible = !nga; dau2.visible = nga;
     const nhanh = Math.hypot(u.vx || 0, u.vz || 0) > 5 || u.bay || u.choang > 0 || g && g.ten !== 'danh' && !nga; voK += ((nhanh ? 1 : 0) - voK) * Math.min(1, dt * 9); c1.vo(t0, voK); c1.g.position.y = 0.345 + voK * 0.07; c1.g.rotation.y = 0.25 + Math.sin(t0 * 0.9) * 0.35;
     if (nga) { k.tp.getWorldQuaternion(Q).invert(); dau2.quaternion.copy(Q).multiply(h.goc.getWorldQuaternion(R)); c2.vo(t0, 0); c2.g.rotation.y = -0.5 + Math.sin(t0 * 1.4) * 0.3; }
@@ -84,7 +85,12 @@ export default {
     luTuChoi(e, u, d, C) { C.keu('cach'); C.to(u, 'KHÔNG ĐỔI ĐƯỢC!', '#c9c2e8', 0.8); },
     luDoi(e, u, d, C) { const D = C.tran.tuong[e.d]; C.keu('chuong'); C.keu('khoi'); C.khung(0.1); C.to(u, 'ĐỔI CHỖ NHÉ!', '#ffe14d', 1.15); C.san.hoReo(1.4); for (const q of [u, D]) { canhHoa(C, q.x, 1, q.z, 16, { co: 0.12, toa: 2.6 }); C.he.hinh('sao4', q === u ? HONG : V, q.x, 1.1, q.z, 2.2, { song: 0.28 }); } },
     luDay(e, u, d, C) { C.keu('chuong'); C.to(u, 'SAO SÁNG!', '#ffe14d', 1); C.he.vong(u.x, u.z, 1.6, V, { song: 0.5 }); canhHoa(C, u.x, 2, u.z, 14); },
-    luSan(e, u, d, C) { C.keu('goKhien'); C.keu('chuong'); C.he.vong(e.x, e.z, e.r, HONG, { song: 0.4 }); C.san.hoReo(1); }, luNhay(e, u, d, C) { C.keu('gio'); C.he.vet(e.x, e.z, e.huong, Math.min(e.dai, C.mep(e.x, e.z, e.huong)), 0.7, HONG, { y: 0.9, song: 0.3 }); canhHoa(C, e.x, 1, e.z, 9, { co: 0.11 }); },
+    luSan(e, u, d, C) { C.keu('goKhien'); C.keu('chuong'); C.he.vong(e.x, e.z, e.r, HONG, { song: 0.4 }); C.san.hoReo(1); },
+    /** Bước Nhảy: chỗ rời đi nổ đỏ sẫm, chỗ hiện ra nổ đỏ sáng, một bông hồng xoay nở giữa vụ nổ */
+    luNo(e, u, d, C) {
+      C.keu(e.den ? 'no' : 'khoi'); noTo(C, e.x, e.z, e.r, e.den ? HONG : HD, { loi: e.den ? V : 0xffa0a6, giay: 0.45, vom: 0.42 }); canhHoa(C, e.x, 0.9, e.z, e.den ? 16 : 11, { co: 0.13, toa: 3 }); if (e.den) C.rung(3, 0.1);
+      const m = luoi(hoa(0.5), chatVat(0xffc0c8), { bong: false }), h = e.den ? 1 : -1; m.geometry.userData.rieng = true; C.he.them(m, 0.4, p => { m.position.set(e.x, 0.55 + p * 0.9, e.z); m.rotation.set(-0.9, 0, h * p * 4); m.scale.setScalar(p < 0.35 ? 0.3 + p * 2.6 : Math.max(0.01, 1.2 * (1 - p) / 0.65)); });
+    },
     luDang(e, u, d, C) { C.toi(e.giay); C.keu('lenh'); const m = denRoi(0xfff0c0, 0.95, 0.3), s = u.nho.dang; C.he.them(m, e.giay, p => { m.visible = u.nho.dang === s; m.position.set(u.x, 0, u.z); m.userData.mo(p > 0.8 ? 0.5 + 0.5 * (Math.floor(p * 40) % 2) : 1); }); C.he.hinh('sao4', 0xffffff, u.x + 0.3, 1.9, u.z + 0.3, 1.3, { song: 0.4 }); },
     luLua(e, u, d, C) { C.keu('khoi'); C.keu('chuong'); C.khung(0.12); C.to(u, 'DIỄN ĐẤY!', '#ff8a92', 1.25); canhHoa(C, e.x, 1.1, e.z, 26, { co: 0.12, toa: 3 }); C.he.hinh('sao4', HONG, e.x, 1.1, e.z, 2.4, { song: 0.24 }); C.san.hoReo(1.2); }, luCham(e, u, d, C) { C.keu('danhNang'); C.he.no(e.x, 1.3, e.z, HONG, 1.6); canhHoa(C, e.x, 1.2, e.z, 10); C.rung(3, 0.1); },
     luLao(e, u, d, C) { C.keu('lao'); const l = Math.min(e.dai, C.mep(e.x, e.z, e.huong)); C.he.vet(e.x, e.z, e.huong, l, 0.9, HONG, { y: 0.8, song: 0.36 }); C.he.vet(e.x, e.z, e.huong, l, 0.35, 0xffffff, { y: 1.1, song: 0.26 }); for (let i = 1; i < 4; i++) canhHoa(C, e.x + Math.sin(e.huong) * l * i / 4, 0.9, e.z + Math.cos(e.huong) * l * i / 4, 5); }, luHoa(e, u, d, C) { canhHoa(C, e.x, 1, e.z, e.to ? 24 : 12); if (e.to) { C.keu('no'); C.he.no(e.x, 0.9, e.z, HONG, 2); C.he.vong(e.x, e.z, 2.2, HONG, { song: 0.35 }); } },

@@ -38,7 +38,7 @@ export const COMBO = {
   jack: [{ ds: ['s1', ['s3', lui(3.5)], 'danh', 'danh', 's2'], khi: o => o.k < 3 && o.u.bang.n >= 3 }],
   clint: [{ ds: ['s3', 'danh', 's1', 's2', 'danh'], khi: o => o.k > 3 && o.k < 6.4 && o.u.bang.n > 0 && o.mauU > 0.35 }],
   alice: [{ ds: ['s1', 's1', 'danh', 's2', 'danh'], khi: o => o.k < 6 && o.mauU > 0.5 && !o.sat }],
-  luca: [{ ds: ['s1', 'danh', 's1', 'danh', 's3', 'danh'], khi: o => o.mep < 3.8 && !o.u.vai }],
+  luca: [{ ds: ['s1', 'danh', 's1', 'danh', 's1', 'danh', 's3', 'danh'], khi: o => o.mep < 3.8 && !o.u.vai }],
   kip: [{ ds: ['s2', 's2', 'danh', 's1', 'danh'], khi: o => o.k > 1.5 && o.k < 6 && o.mauU > 0.35 }],
   bachdiep: [{ ds: ['s2', 's1', 'danh', 's1', 'danh'], khi: o => o.k < 6.2 && o.mauU > 0.4 }],
   galo: [{ ds: ['s3', 'danh', 's1', 'danh', 's2', 'danh'], khi: o => kieu(o, 's1', 'songTrao') && o.mep < 3 }, { ds: ['s1', 's2', 'danh', 'p'], khi: o => kieu(o, 's1', 'loDoc') && o.k < 5.6 }],

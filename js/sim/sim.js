@@ -74,7 +74,7 @@ export class TranDau {
     const dau = this.rnd() < 0.5 ? 0 : 1;                // ai được tính trước là ngẫu nhiên mỗi bước, để không bên nào lợi hơn
     for (const i of this.doi2 ? [dau, 1 - dau, 2 + dau, 3 - dau] : [dau, 1 - dau]) { if (this.nhieu) this.tuong[i].ngamTay = this.tuong[i].nguoi ? y[i].ngam : undefined; if (coi) this.theoCoi(this.tuong[i], () => this.capNhat(this.tuong[i], y[i])); else this.capNhat(this.tuong[i], y[i]); }
     for (let i = this.soGoc; i < y.length; i++) if (this.tuong[i].mau > 0) { if (coi) this.theoCoi(this.tuong[i], () => this.capNhat(this.tuong[i], y[i])); else this.capNhat(this.tuong[i], y[i]); }      // khách đi sau cùng
-    this.tachNhau(); if (this.hanhQuan) this.buocHQ(); this.suong?.buoc();
+    this.tachNhau(); if (this.hanhQuan) this.buocHQ(); this.lanhMat(); this.suong?.buoc();
     this.coVQ = this.tuong.some(u => u.vq && !u.vq.cot); this.capNhatDan(); if (this.vat.length) this.capNhatVat(); if (this.lap.length) this.donLap(); this.capNhatSan(); this.dia?.buoc(); this.monSan?.buoc(); this.rieng?.buoc(); this.doi?.buoc();
     if (this.cois.length) this.soatCoi();
     if (this.tuong.length > this.soGoc || this.doi2) this.buocBong();
@@ -334,6 +334,11 @@ export class TranDau {
   soi(u, t) { u.loLuc = Math.max(u.loLuc || 0, this.t + t); if (u.tang > 0) this.hienHinh(u); }
   /** Chiêu tung ra từ trong tàng hình: chỉ khi trúng tướng địch mới hiện hình, trượt thì vẫn ẩn. u.anC là các ô chiêu đang chờ trúng */
   trungAn(u, k) { if (u?.tang > 0 && u.anC && (k === undefined || u.anC[k])) { u.anC = null; this.hienHinh(u); } }
+  /** Cuối hiệp không ai trốn được nữa: ai cũng lộ, và cứ vài giây lại soi một lần kẻ tàng hình */
+  lanhMat() {
+    if (this.sanYen || !this.san.mon || this.cois.length || this.t < LUAT.lanhMat) return; if (this.lanhT === undefined) { this.lanhT = this.t; this.bao('lanhMat', {}); } const soi = this.t >= this.lanhT; if (soi) this.lanhT = this.t + LUAT.lanhMoi;
+    for (const u of this.tuong) if (u.mau > 0) { u.loRo = Math.max(u.loRo || 0, this.t + 0.2); if (soi) this.soi(u, LUAT.lanhGiay); }
+  }
   hienHinh(u) { if (u.tang > 0) { u.tang = 0; u.anC = null; u.hienLuc = this.t; this.bao('hienHinh', { u: u.ben }); this.vuaLuot(u); } }
   /** u có nhìn thấy d không: tàng hình thì phải đứng dưới 2 đv mới thấy bóng */
   /** Thấy đủ để ném bùa vào: Lan (Linh Cảm) làm hiện bóng mờ kẻ tàng hình gần mình cho cả đội, nhưng chưa đánh thường được */

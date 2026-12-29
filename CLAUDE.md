@@ -53,12 +53,18 @@
 | `js/sim/tri.js`, `triso.js` | **Trí nhớ của máy**, mỗi phe một bản ở `tr.tri[phe]`: chỗ thấy cuối, bản đồ nghi ngờ, tìm đường, `loi()` báo cho đồng đội. Số ở `triso.js` |
 | `js/sim/maysuong.js`, `mayviec.js`, `doidon.js` | Máy trong sương: chọn việc lớn (đánh, truy, dò, rút, rình, hoa, cây), soi bụi, đổi đòn |
 | `js/sim/maydia.js` | **Máy đọc địa hình**: vùng nguy (`VAT_NGUY`, `vungNguy`), lối ra gần nhất, đường vòng (`reVong`, `giuDuong`), ngõ cụt. `chonHuong` và `maysuong.js` hỏi file này |
-| `js/sim/tinhcach.js`, `maytinh.js` | **Tính cách 81 tướng**: bảy nút, sáu tâm trạng (`TINH`); `u.tc` là tính cách đang có hiệu lực |
+| `js/sim/nguyso.js`, `tools/may/nguyso.py` | Mỗi vùng chiêu đau thật bao nhiêu, đo tự động. **Thêm tướng có vùng thì chạy lại** `nguyso.py` |
+| `js/sim/maynghi.js` | **Đa nghi**: chưa thấy ai nhưng nghi có người thì ném chiêu hồi nhanh dò thử |
+| `js/sim/mayrut.js` | **Vào, rút, vào lại**: tung hết chiêu thì lùi ra chờ hồi. `VR` là mức theo vai, `RIENG_VR` là tướng riêng, lối đánh `vaoRut` |
+| `js/ngam.js`, `js/view/ngamve.js` | **Khóa mục tiêu, chiêu tự ngắm, hướng dùng phép** cho người chơi; và hình của chúng (vòng khóa, bóng chỗ đáp, vòng tầm đánh) |
+| `js/view/trangthai.js` | **Thanh trạng thái**: ai dính gì, còn mấy giây, do chiêu nào |
+| `js/ngang.js` | Điện thoại luôn nằm ngang, toàn màn hình. Phải là import đầu tiên của `main.js` |
+| `js/sim/tinhcach.js`, `maytinh.js` | **Tính cách 81 tướng**: tám nút (nút thứ tám là đa nghi), sáu tâm trạng (`TINH`); `u.tc` là tính cách đang có hiệu lực |
 | `js/sim/phanung.js`, `mayphan.js` | **Phản ứng riêng của từng tướng** trong sáu tình huống (`RIENG`), viết bằng câu ngắn, cú pháp ở đầu `phanung.js`; `mayphan.js` đọc và làm |
 | `js/sim/nhohiep.js`, `nguoiquen.js` | Máy nhớ qua các hiệp (`b.nhoTC`); người quen gặp nhau thì đổi thái độ |
 | `js/sim/nguytrang.js` | Ngụy Trang: tàng hình mà lại gần thì thấy, vòng tím dưới chân, con mắt trên đầu người bị lại gần |
 | `js/view/thanhmau.js`, `bangso.js`, `bandonho.js`, `xemtri.js` | Thanh trên đầu tướng; bảng chỉ số (giữ Tab); bản đồ nhỏ; màn hình xem máy nghĩ gì (bật ở Tạm dừng) |
-| `tools/kiem_tra_san.js`, `kiem_tra_tinh.js`, `san_cu.js` | Bài thử của sân, vật thể, sương, máy trong sương; bài thử tính cách, phản ứng, phối hợp; sân cỡ cũ chỉ dùng cho bài thử luật |
+| `tools/kiem_tra_san.js`, `kiem_tra_tinh.js`, `kiem_tra_ngam.js`, `san_cu.js` | Bài thử của sân, vật thể, sương, máy trong sương; bài thử tính cách, phản ứng, phối hợp; bài thử khóa mục tiêu, tự ngắm, thanh trạng thái (`?phan=ngam`); sân cỡ cũ chỉ dùng cho bài thử luật |
 | `tools/may/toansan.py`, `suong.py`, `bandomd.py` | Chụp toàn cảnh sân (`toansan.py ra.jpg id@giây …`); máy đấu máy trong sương, đo giây chạm mặt đầu và phần không thấy nhau; viết lại `BAN_DO.md` |
 | `tools/may/bienthe.py [id…]`, `ban_do/` | Ảnh toàn cảnh từng sân, mỗi hình đổi đúng một trục hoặc bịt một nhóm lối. Chạy từng nhóm 4–5 sân cho nhanh. **Chạy lại khi sửa sân** |
 | `tools/may/chupbien.py ra.jpg "id:trục=chọn,chan=i@giây~điều kiện/js"` | Chụp một sân ở đúng biến thể, đúng khoảnh khắc mình muốn; `D=15 CAO=13` là cận cảnh, `HUD=1` là có giao diện |
@@ -377,6 +383,42 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 
 **Tướng sửa theo lời nhắn 29/12/2026:** Percy (`DON`, `GHIM` trong `percy.js`: 10 tầng, ba mũi liên tiếp, tên ghim nổ và làm chậm); Elara S2 giữ càng lâu càng xa, 12 tới 18 đv; Raven S2 thấy người thì bám theo kẻ đó, Raven được một phát tầm xa chỉ bắn kẻ bị đánh dấu (`MANH`); Kestrel một mũi Ngắm Bắn bằng ba lần tổng ba mũi thường; Vector bắn xuyên tường; Lucy, Grimm, Zafir theo luật Ngụy Trang. **Sửa tiếp cùng ngày:** Lucy bị thấy từ đúng tầm đánh thường (có Hơi Thở Lá thì gần hơn 1,2 đv), sát thương nhẹ đi; Arthur cầm Excalibur được +12% SMVL, giáp, kháng phép, tốc đánh, tốc chạy và giáp ảo lúc nhấc kiếm (`camKiem`); Số 7 hồi máu khi Cắt Đứt, hồi chiêu ngắn lại; Cây Sức Mạnh hồi 7% máu, 12% mana, giáp ảo 6% mỗi đòn. Đều đặt bằng cảm giác, chưa đo.
 
+## Đợt A và các lời nhắn 30/12/2026: những điều phải giữ
+**Người chơi ngắm**
+- `ngam.js` chỉ đọc trận rồi trả hướng, độ xa; kết quả vào ý định trước khi gửi nên chơi mạng không lệch. Người chơi kéo tay thì không đụng tới.
+- Khóa: kéo nút đánh, chạm ảnh địch, chuột giữa hoặc phím T. Tự bỏ khi địch chết, khuất quá 2 giây, xa quá 14 đv.
+- Chiêu lướt mới: soát `QUANG` (lướt xa bao nhiêu) và `GIAT` (lướt lùi) trong `ngam.js`, không thì bóng chỗ đáp vẽ sai.
+- Phép bổ trợ ra lúc nhả nút, kéo được hướng. Xung Lực đẩy mọi địch quanh mình.
+- **Vòng tầm trên điện thoại** (học Liên Quân, Tốc Chiến): chạm nút đánh hiện vòng mờ nửa giây, giữ thì hiện tới lúc nhả, ngả cam khi có địch với tới; giữ nút chiêu thì hiện vòng tầm chiêu, đỏ khi ngón tay ở ✕. Tắt được ở Cài đặt (`tuyChon.tamd`).
+
+**Thanh trạng thái**
+- Hàng trên đầu nằm trên tên để không che mặt; hàng của mình ở giữa mép dưới. Trạng thái do chiêu gây ra thì mang **hình của chính chiêu đó** (`tr.soNg` tự nhớ). Thêm trạng thái mới: một dòng trong `doc()`, một hình trong `TT`. Đồ mới có hiệu ứng thì gọi `tr.kich(u, 'id')`.
+
+**Máy**
+- Vào vùng chiêu hay không là cân giá với lợi: giá đo ở `nguyso.js`, lợi ở `SO.loi`, `loiIch` (`maydia.js`): kết liễu, cứu bạn, giữ combo… `VUNG_CUU` (`maydoi.js`) là vùng thả để che cho bạn.
+- Tướng mới phải có số thứ tám trong `TINH`.
+
+**Hình**
+- `he.no(x, y, z, màu, cỡ)`: đảo màu với cỡ là ra quầng sáng phủ kín màn (pháo Tiếp Tế của Euclid, Livor từng bị). `hinh()` giờ chặn cỡ từ 30 trở lên.
+- Camera trong cõi riêng phải kẹp theo tâm cõi (`cam.coi`), không theo sân thật. Cảnh cõi và vỏ khiên được dựng sẵn lúc vào trận (`layCoi`, `hamTruoc`) để không khựng.
+- `BO.quay` nhận `giây` hoặc `[giây, số vòng]`; `g.mua` là tên động tác xoay cho đòn thường.
+
+**Luật nhỏ:** máu dưới 1 là chết. Cây Sức Mạnh đánh được từ mọi tầm nhưng chỉ tính đánh thường. July S4 trúng mọi địch; Elara S2 kéo đầy, Yuki S4 xuyên tường; Yuki tụ từ nửa thanh thì thành Bão Tuyết.
+
+**Cresia (đè lên `DOT_16.md`; số ở `MUA` trong `cresia.js`, đặt bằng cảm giác):**
+- Song Đao S2 chỉ phá **Ấn Nhật**: mỗi ấn bớt 1 giây hồi, đủ 2 ấn thì lướt lại ngay, né đạn lúc lướt. Ấn Nguyệt để dành cho Nhật Thực.
+- Quang Tiễn ra sau 0,36 giây (trước 0,75). Vòng Múa không khóa người: đang xoay vẫn chém, lướt, đổi điệu; bị khống chế thì đứt vòng. Nhát chém nối thẳng từ đà nhát trước.
+- Sống dai: mỗi ấn bị phá hồi 0,9% máu +4% SMPT; đổi điệu thì 0,8 giây chịu đòn nhẹ đi 30%, cầm Đao luôn nhẹ 10%; Nguyệt Luân cần 6 ấn (trước 8), cách nhau 6 giây, khiên dày hơn; hồi S3 6 xuống 3,8 giây; máu ×1,06.
+
+**Luca Skill 1 (người dùng thiết kế 30/12/2026, đè lên `THAY_DOI_1.md`; số ở `NHAY`, `BUOC` trong `luca.js`):**
+- Sân khấu 6,5 đv (trước 5; nhánh Mở Rộng 8). Trong đó Skill 1 là dịch chuyển, chỗ đi và chỗ đáp đều nổ 2 đv, hồi máu 30% sát thương gây ra, hồi 1 giây, mỗi vụ nổ trúng bớt 0,5 giây.
+- Tự chọn: nhảy xa tối đa 4,5 đv, xuyên tường, không ra khỏi sân khấu; 36→92 +20% SMPT mỗi vụ, vụ thứ hai trên cùng một người còn 50%; 15 mana (trước 25); trúng cả hai thì vẫn nghỉ 0,35 giây; +5 Náo Nhiệt mỗi lần nhảy trúng.
+- Tướng có chiêu dịch chuyển bị kẹp trong một vùng thì khai `dapToi(tr, u, c, g, xa)` để bóng chỗ đáp vẽ đúng.
+
+**Bóng của Alice và Dahlia (lời nhắn 30/12/2026, đè lên `DOT_5.md`):** bóng của Alice có máu bằng 10% máu hiện tại của Alice (`MAU_BONG`), bóng phụ không quá 4% máu tối đa. Mọi rối của Dahlia có một máu, trúng một đòn hoặc bị địch đụng vào là nổ và để lại vũng độc; chỉ vật lớn bị cướp (T-Zero, Oktava, phân thân Mirage) giữ máu của nó. Vụ nổ to, rõ tầm: `noTo(C, x, z, r, màu, {…})` trong `phepchung.js`.
+
+**Cuối hiệp hết chỗ trốn:** từ giây 100 (`LUAT.lanhMat`), sân có sương thì ai cũng lộ, mỗi 5 giây soi cả kẻ tàng hình 2 giây. Không có luật này thì hai máy trốn nhau mãi.
+
 ## Nhật ký
 ### Đợt 1 (25/12/2026): sân, chạy, đánh thường, đẩy, đập tường
 - Xong: Đấu Trường Đá 22×16 có 4 cột; Valerius (đánh thường, Khiên Chắn) và Elara (đánh thường, Kéo Căng Dây, Tên Hình Nón) bằng mẫu tạm; máy đánh; 3 chế độ (xem, chơi Valerius, chơi Elara), đối thủ đứng yên để tập, cấp 3/9/15, tạm dừng, đổi tốc độ, bảng kết quả, cài đặt.
@@ -567,5 +609,13 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - Đo trước và sau: kẹt vào vật cản 0,7–3,4% xuống 0,3–1,1% thời gian đi; đi lòng vòng một chỗ lúc không thấy địch 11,4% xuống 4,7% (17 sân, 102 trận mỗi bản). Máu mất vì sân gần như không đổi.
 - Số 7 đổi vũ khí thưa hơn một chút (khoảng 3,7 xuống 3,3 lần mỗi 20 giây) vì máy bỏ chiêu để chạy khỏi vùng nguy. Bài thử của Số 7 và Lucy được tăng số trận và nới mốc cho hợp (2,6 lần; 42%).
 - Đã kiểm: 826 bài luật; `mo.py`; Raven, Sniper đấu có hình trên 17 sân; hai Võ Đài trọn; đấu gương 70–74. `tentrong.py` báo `Int8Array` là báo nhầm.
-- **`Y_TUONG_DOT_TIEP.md`: ý tưởng năm đợt A–E, chờ người dùng duyệt. Chưa duyệt thì chưa làm.**
+- **`Y_TUONG_DOT_TIEP.md`: ý tưởng năm đợt A–E, người dùng đã duyệt cả năm (30/12/2026).** Làm lần lượt, xong đợt nào họ thử đợt đó; câu đã chốt nằm ở cuối file.
 - Bẫy: máy bận thì một lệnh đo hơn 100 trận dễ quá 90 giây, trông như treo; chia từng trận cho vài trang.
+
+### Đợt A: điều khiển và nhìn cho rõ; máy cân giá và lợi; Cresia (30/12/2026)
+- Xong đủ năm phần của Đợt A, cuộn được danh sách sân, điện thoại tự nằm ngang, vòng tầm đánh; máy cân giá và lợi, đa nghi, vào rồi rút; Euclid hết giật ở S4 và hết chói ở pháo Tiếp Tế; Cresia làm lại nhịp múa.
+- Làm thêm giữa chừng theo lời nhắn: Luca Skill 1, bóng của Alice và Dahlia (xem ba mục ngay trên Nhật ký).
+- Đã kiểm sau lần sửa cuối: mọi phần của `kiem_tra.html` không hỏng bài nào; `cham.py` cho Cresia, Luca, Alice, Dahlia (trước đó đủ 81 tướng, chỉ còn nút rút kiếm của Arthur báo nhầm); `ben.py` cho Luca, Alice, Dahlia vài trận, đủ 81 tướng trước đó; `trung.py`, `tieng.py`, `tentrong.py`; xem ảnh từng khoảnh khắc ba vụ nổ.
+- Lỗi tìm ra lúc soát, đã sửa: hai ảnh địch để khóa mục tiêu nằm chồng nhau trong Võ Đài; trận ở Đảo Quỷ kéo quá 200 giây vì hai bên cùng nấp Vùng Hư Ảnh (giờ lâu nhất 118 giây trong 160 trận Tesla – Minh).
+- Chưa kiểm: điện thoại thật (nhất là toàn màn hình và tự xoay trên iPhone), Wi-Fi thật, Edge, Firefox, nghe tiếng bằng tai, sức mạnh của Cresia.
+- Tiếp theo: Đợt B (trang bị và tiền).

@@ -4,6 +4,7 @@ import { ganMat } from '../mat.js';
 import { kho, CHAN } from '../bo.js';
 import { moNguoi, dauTran, tayChan, ganHet, chatVat, danKhoi, noLon, chuSan, mangSan, hoaBay, kh } from '../danchung.js';
 import { aoNu, vay, mai, noBuom, lonToc, vatAo, theBai, mang, nam, to, net, tron, chuO } from '../tiemmay.js';
+import { noTo } from '../phepchung.js';
 const TIM = 0x8b45d6, TIMD = 0x5a2a96, HONG = 0xff6ab8, DO = 0xe83a5e, TR = 0xfff4ea, DEN = 0x2a2238, DA = 0xffdcc6, TOC = 0xffd48a, TOCD = 0xf0a860, V = 0xffcf4a, TH = 0xd8dcf0, SOC = 0x3a2f52, GIAY = [HONG, V, 0x7ad8ff, 0xd070ff, 0xffffff];
 doSang({ [TOC]: 2, [TH]: 1, [V]: 1 });
 const MAT = { p: [0, 0.236, 0.012], s: [0.222, 0.246, 0.226], matW: 0.27, matH: 0.26, trong: '#a03cc8', trongSang: '#ffb8f0', no: '#ffe0ff', mayMau: '#d08a4a', may: 0.045, miengY: 0.6, miengW: 0.17, mi: true, nen(g) { g.fillStyle = 'rgba(255,110,140,.4)'; for (const s of [1, -1]) { g.beginPath(); g.ellipse(s * 0.56, 0.32, 0.15, 0.08, 0, 0, 7); g.fill(); } }, tren(g) { g.fillStyle = '#e83a5e'; g.beginPath(); g.moveTo(0.62, 0.34); g.bezierCurveTo(0.5, 0.22, 0.56, 0.12, 0.62, 0.19); g.bezierCurveTo(0.68, 0.12, 0.74, 0.22, 0.62, 0.34); g.fill(); } };
@@ -62,7 +63,13 @@ export default {
   xl: {
     alMoc(e, u, d, C) { if (u.nho.van > C.tran.t) return; const c = e.moc === 50 ? 0xffe14d : e.moc === 25 ? 0xff9ae8 : 0xd070ff; C.keu(e.moc === 50 ? 'chuong' : 'tapTrung'); C.he.vong(u.x, u.z, 1.3, c, { song: 0.4 }); tuyn(C, u.x, 2.1, u.z, 5 + e.moc / 5); if (e.moc === 50) C.to(u, 'NÁO NHIỆT!', '#ffe14d', 0.95); },
     alAnh(e, u, d, C) { C.he.bui(e.x, e.z, 7, { co: 0.7, toa: 0.6, y: 0.6, mau: 0xd8a0ff }); C.he.hinh('sao4', 0xff9ae8, e.x, 1.2, e.z, 1.4, { song: 0.25 }); C.keu('khoi'); },
-    alNo(e, u, d, C) { if (!e.lua) { C.keu(e.phu ? 'tach' : 'no'); C.he.no(e.x, 1, e.z, 0xff9ae8, e.phu ? 1.1 : 1.5); C.he.vong(e.x, e.z, 1.8, 0xff9ae8, { song: 0.28 }); C.he.bui(e.x, e.z, 4, { co: 0.55, toa: 0.8, mau: 0xe6a8ff }); tuyn(C, e.x, 1.1, e.z, e.phu ? 7 : 12); return; } C.keu('no'); C.he.no(e.x, 1, e.z, 0xff9ae8, 1.8); C.he.vong(e.x, e.z, 1.8, 0xd070ff, { song: 0.35 }); C.he.bui(e.x, e.z, 8, { co: 0.8, toa: 1, mau: 0xe6a8ff }); tuyn(C, e.x, 1.1, e.z, 16); chuSan(C.he, 'BỊ LỪA RỒI!', e.x, e.z + 1, 2.6, '#ff6ab8', 0.9); C.rung(3, 0.1); C.san.hoReo(0.8); },
+    /** Pháo Giấy: vòm hồng đúng bán kính 1,8, bài và pháo giấy bắn tung. Bị phá thì nổ to nhất và khán giả cười */
+    alNo(e, u, d, C) {
+      const to = !e.phu, k = e.manh ? 1.2 : 1; C.keu(to ? 'no' : 'tach'); noTo(C, e.x, e.z, 1.8, e.manh ? V : HONG, { loi: e.manh ? 0xffffff : V, giay: to ? 0.55 : 0.4, tia: to ? 14 : 8, vom: to ? 0.62 : 0.4 }); C.he.hinh('sao4', 0xffffff, e.x, 1.1, e.z, to ? 3.2 : 2, { song: 0.2 });
+      tuyn(C, e.x, 1.1, e.z, to ? 24 : 9); C.he.bui(e.x, e.z, to ? 6 : 3, { co: 0.7, toa: 1.2, mau: 0xe6a8ff });
+      for (let i = 0, n = to ? 7 : 2, a0 = kh(0, 6.3); i < n; i++) { const m = theBai('♥♠♦♣'[i % 4], i % 2 ? '#3a2f52' : '#e83a5e', 0.5), a = a0 + i / n * 6.283, x = kh(1.6, 2.5) * k; C.he.them(m, 0.75, p => { const s = 1 - (1 - p) ** 2; m.position.set(e.x + Math.sin(a) * x * s, 0.9 + 3.2 * p - 3.6 * p * p, e.z + Math.cos(a) * x * s); m.rotation.set(p * 9 + i, a, p * 7); m.scale.setScalar(0.5 * (p > 0.75 ? Math.max(0.02, (1 - p) * 4) : 1)); }); }
+      if (to) C.rung(3, 0.12); if (!e.lua) return; chuSan(C.he, 'BỊ LỪA RỒI!', e.x, e.z + 1, 2.6, '#ff6ab8', 0.9); C.san.hoReo(0.8);
+    },
     alDam(e, u, d, C) { C.he.vet(e.x - Math.sin(e.huong) * 1.4, e.z - Math.cos(e.huong) * 1.4, e.huong, 2.4, 0.3, 0xff6ab8, { y: 1, song: 0.25 }); C.keu('dam'); },
 alPhi(e, u, d, C) { C.keu('dam'); if (e.manh) { C.keu('rutKiem'); C.he.vong(u.x, u.z, 2.2, 0xff9ae8, { song: 0.32 }); C.he.vong(u.x, u.z, 1.3, 0xffe14d, { song: 0.24 }); tuyn(C, u.x, 1.3, u.z, 10); } C.he.hinh('sao4', 0xffffff, u.x + Math.sin(e.huong) * 0.7, 1.2, u.z + Math.cos(e.huong) * 0.7, e.manh ? 1.4 : 0.9, { song: 0.14 }); },
     alLuot(e, u, d, C) { C.keu('gio'); const l = Math.min(e.dai, C.mep(e.x, e.z, e.huong)); C.he.vet(e.x, e.z, e.huong, l, 0.9, 0x8b45d6, { y: 0.9, song: 0.36 }); C.he.vet(e.x, e.z, e.huong, l, 0.4, 0xff6ab8, { y: 1.2, song: 0.3 }); tuyn(C, e.x, 1, e.z, 8); },

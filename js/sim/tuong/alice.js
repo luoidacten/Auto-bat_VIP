@@ -43,9 +43,11 @@ function batChuoc(tr, u, v, d, k) {
   const trung = (t, e, h) => { const B = e.nho.alBc; if (e.mau <= 0 || e.vang > 0) return; if (!B || t.t - B.t > 1) e.nho.alBc = { t: t.t, n: 1 }; else if (++B.n > 3) return; t.satThuong(u, e, st, 'phep', { chieu: 'mon', huong: h }); }; v.chem = tr.t; v.g = goc(v, d);
   if (q === 's1') tr.banTen(u, { tu: v, loai: 'anhDao', hinh: 'daoA', huong: v.g, toc: 20, dai: 7, rong: 0.17, st: 0, stVat: st, khiTrung: (t, _, e, p) => trung(t, e, p.huong) }); else { v.lao = { h: v.g, di: 0, da: new Set(), trung }; tr.bao('alLuot', { u: u.ben, huong: v.g, x: v.x, z: v.z, dai: 4 }); } return true;
 }
+/** Máu của bóng: 10% máu hiện tại của Alice (người dùng 30/12/2026); bóng phụ còn mỏng hơn */
+const MAU_BONG = 0.1, phuMau = u => Math.max(1, Math.min(0.04 * u.mauMax, MAU_BONG * u.mau));
 function them(tr, u, o = {}) {
   const ds = cacAnh(tr, u).filter(that(u)); if (!o.phu && ds.length >= (u.n.phanThanA ? 3 : 2)) ds[0].song = ds[0].t;
-  const v = taoAnh(tr, u, { mau: 0.25 * (u.n.benBi ? 1.5 : 1), bc: 1 + 2 * tr.rnd(), vo: (t, w, vi) => vo(t, u, w, vi), tan: (t, w) => vo(t, u, w, 'tan'), buoc(t, w, d, k) { if (w.lao) return laoTheo(t, u, w); if ((w.bc -= DT) <= 0) { w.bc = 0.25; if (d.mau > 0 && !(d.vang > 0) && k < 6.8 && t.thay(u, d) && !t.biChan(w, d) && batChuoc(t, u, w, d, k)) w.bc = 3; } if (w.loanLuc && w.t >= w.loanLuc) w.kieu = 'tan'; }, chem: (t, w, d) => { if (u.n.chanThuc && !w.phu && !(d.vang > 0) && d.mau > 0) t.satThuong(u, d, 0.3 * u.cs.smvl, 'phep', { chieu: 'mon', huong: goc(w, d) }); }, ...o }); tr.bao('alAnh', { u: u.ben, x: v.x, z: v.z }); return v;
+  const v = taoAnh(tr, u, { mauMax: Math.max(1, MAU_BONG * u.mau * (u.n.benBi ? 1.5 : 1)), bc: 1 + 2 * tr.rnd(), vo: (t, w, vi) => vo(t, u, w, vi), tan: (t, w) => vo(t, u, w, 'tan'), buoc(t, w, d, k) { if (w.lao) return laoTheo(t, u, w); if ((w.bc -= DT) <= 0) { w.bc = 0.25; if (d.mau > 0 && !(d.vang > 0) && k < 6.8 && t.thay(u, d) && !t.biChan(w, d) && batChuoc(t, u, w, d, k)) w.bc = 3; } if (w.loanLuc && w.t >= w.loanLuc) w.kieu = 'tan'; }, chem: (t, w, d) => { if (u.n.chanThuc && !w.phu && !(d.vang > 0) && d.mau > 0) t.satThuong(u, d, 0.3 * u.cs.smvl, 'phep', { chieu: 'mon', huong: goc(w, d) }); }, ...o }); tr.bao('alAnh', { u: u.ben, x: v.x, z: v.z }); return v;
 }
 export default {
   id: 'alice', phai: TIET, chuPhai: ['Tiết mục Skill 4 hiệp này', 'đổi được mỗi hiệp'], chonPhai: () => 'tu',
@@ -91,13 +93,13 @@ duoc: (tr, u, k) => k !== 'p' || cacAnh(tr, u).length > 0,
     aoAnhA(tr, u, g, y, d) {
       const c = g.c, n = u.nho; if (g.pha === 'nhay') { if (truot(tr, u, g, g.h, c.dai, 0.18)) tr.thuChieu(u, g); return; } if (!hetDa(g)) return; const cho = { x: d.x, z: d.z }, cu = { x: u.x, z: u.z };
       if (n.nao >= 50 && kc(u, d) < c.tamDoi + 0.5 && tr.thay(u, d) && doiCho(tr, u, d)) {
-        const so = c.soVay[Math.max(0, u.capC.s3 - 1)]; n.nao -= 50; tr.bao('alDoi', { u: u.ben, x: cho.x, z: cho.z }); for (let i = 0; i < so; i++) them(tr, u, { ...diem(d, i * 2 * Math.PI / so + 0.6, 1.5), mau: 0.04, song: 4, phu: true, kieu: 'toi', cuLy: 1.3, loanLuc: 2, huongT: i * 2 * Math.PI / so + 0.6 });
+        const so = c.soVay[Math.max(0, u.capC.s3 - 1)]; n.nao -= 50; tr.bao('alDoi', { u: u.ben, x: cho.x, z: cho.z }); for (let i = 0; i < so; i++) them(tr, u, { ...diem(d, i * 2 * Math.PI / so + 0.6, 1.5), mauMax: phuMau(u), song: 4, phu: true, kieu: 'toi', cuLy: 1.3, loanLuc: 2, huongT: i * 2 * Math.PI / so + 0.6 });
         tr.lamCham(d, 0.3, 2); if (u.n.khoiAo) vungCham(tr, u, cu, { loai: 'khoiHong', r: 2.2, giay: 2.5, m: 0.4 }); u.g = goc(u, d); tr.anThan(u, 1.5); return tr.thuChieu(u, g);
       }
       them(tr, u, { ...diem(u, u.g + 0.5, 0.8), song: c.giay, kieu: 'toi', cuLy: 2.2 }); tr.anThan(u, 1); if (u.troi > 0) return tr.thuChieu(u, g); g.pha = 'nhay'; g.t = 0; g.h = huongLuot(u, y);
     },
     /** 🎪 Một đàn Alice túa ra từ chiếc mũ, Alice thật tàng hình. Tấn công thì hết tàng hình, tốc chạy và SMPT vẫn còn */
-    thoatHiemA(tr, u, g) { if (!hetDa(g)) return; const i4 = Math.max(0, u.capC.s4 - 1), so = g.c.so[i4]; tr.hoiMau(u, g.c.hoiM[i4] * u.mauMax); tr.bao('alTua', { u: u.ben, x: u.x, z: u.z }); for (let i = 0; i < so; i++) them(tr, u, { ...diem(u, u.g + i * 2 * Math.PI / so, 0.5), mau: 0.04, song: 4, phu: true, kieu: 'tan', huongT: u.g + i * 2 * Math.PI / so, toc: u.cs.tocChay * 1.15 }); u.nhanh.push({ m: 0.5, t: 3 }); congPT(tr, u, 5); tr.thuChieu(u, g); tr.anThan(u, 3); },
+    thoatHiemA(tr, u, g) { if (!hetDa(g)) return; const i4 = Math.max(0, u.capC.s4 - 1), so = g.c.so[i4]; tr.hoiMau(u, g.c.hoiM[i4] * u.mauMax); tr.bao('alTua', { u: u.ben, x: u.x, z: u.z }); for (let i = 0; i < so; i++) them(tr, u, { ...diem(u, u.g + i * 2 * Math.PI / so, 0.5), mauMax: phuMau(u), song: 4, phu: true, kieu: 'tan', huongT: u.g + i * 2 * Math.PI / so, toc: u.cs.tocChay * 1.15 }); u.nhanh.push({ m: 0.5, t: 3 }); congPT(tr, u, 5); tr.thuChieu(u, g); tr.anThan(u, 3); },
     /** 🎁 Dao đánh dấu người gần nhất rồi Alice chui vào hộp. Ai đánh trúng hộp thì vào thay; không ai đánh thì Alice hiện sau lưng người bị đánh dấu */
     hopAo(tr, u, g) {
       const c = g.c, i = Math.max(0, u.capC.s4 - 1), h = g.pha;

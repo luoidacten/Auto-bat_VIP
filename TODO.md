@@ -1,7 +1,22 @@
 # Việc sẽ làm
 
 ## Bạn thử giúp (bấm đúp `CHOI_GAME.bat`)
-**Mới nhất: máy đọc địa hình, khói và tường do chiêu tạo ra che mắt (29/12/2026).**
+
+**Đợt A (điều khiển, nhìn cho rõ) và lời nhắn 30/12/2026:**
+- [ ] **Khóa mục tiêu:** kéo nút đánh về phía một địch, hoặc chạm ảnh tròn của địch cạnh cụm nút. Máy tính: chuột giữa hoặc phím T. Có dễ khóa không?
+- [ ] **Chạm nhanh chiêu:** chiêu tự bay vào địch, chiêu lướt đi theo hướng đang chạy. Có lúc nào bay sai người không?
+- [ ] **Vòng tầm đánh trên điện thoại:** chạm nút đánh thì hiện nhẹ, giữ thì hiện tới lúc nhả. Đậm nhạt vừa chưa? Tắt được ở Cài đặt.
+- [ ] **Thanh trạng thái** ở giữa mép dưới, mang hình của chính chiêu gây ra. Chỗ này có vướng tay không?
+- [ ] **Điện thoại thật:** vào game có tự nằm ngang và toàn màn hình không? iPhone không cho toàn màn hình thì game tự xoay.
+- [ ] **Euclid:** Skill 4 hết giật chưa, pháo Tiếp Tế hết chói chưa?
+- [ ] **Cresia:** Song Đao Skill 2 phá Ấn Nhật để hồi chiêu, Skill 2 dạng Cung ra nhanh gấp đôi, đang xoay vẫn chém và lướt được, phá ấn thì hồi máu. Đã mượt và sống nổi chưa, hay giờ quá trâu?
+- [ ] **Luca:** Skill 1 rộng hơn, trong sân khấu thì dịch chuyển, hai chỗ cùng nổ và hồi máu, trúng thì nhảy tiếp gần như ngay. Đã sướng tay chưa, hay giờ quá mạnh?
+- [ ] **Bóng của Alice** mỏng hơn, nổ to và rõ hơn; **rối của Dahlia** một chạm là nổ và để lại vũng độc. Đúng ý chưa?
+- [ ] **Từ giây 100** không ai trốn được nữa (sương, bụi, tàng hình). Có hợp lý không?
+- [ ] **Máy khôn hơn:** cân nhắc có đáng lao vào vùng chiêu không, nghi có người thì ném chiêu dò, tung hết chiêu thì lùi ra rồi vào lại. Có tự nhiên không?
+- [ ] **Yuki** tụ Skill 4 từ nửa thanh thành Bão Tuyết; **July** Skill 4 trúng mọi địch; **Elara** Skill 2 kéo đầy bắn xuyên tường.
+
+**Máy đọc địa hình, khói và tường do chiêu tạo ra che mắt (29/12/2026).**
 - [ ] Máy còn húc tường, đứng lắc, hay đứng yên trong chiêu của địch không? Gặp thì nhắn tên tướng, tên sân.
 - [ ] Khói của Raven, Alice, Galo, khối vàng của Antony, tường của chiêu giờ che cả hai phe. Có khó chịu quá không?
 
@@ -97,10 +112,10 @@
 - [ ] Nghe tiếng: tất cả đang là tiếng máy tổng hợp, chưa ai nghe bằng tai.
 
 ## Đang chờ bạn quyết
-- [ ] **Duyệt `Y_TUONG_DOT_TIEP.md`**: đợt A điều khiển và thanh trạng thái, B trang bị, C tiến hóa ba loại, D Bản Ngọc, E Lõi thành bộ và chiến thuật. Cuối file có chín câu hỏi.
 - [ ] **Cân bằng đang tạm ngừng theo lời bạn.** Khi nào muốn làm tiếp thì nhắn, có sẵn danh sách lệch ở mục Nợ nhỏ.
 
 ## Làm tiếp ngay
+- [ ] **Đợt B: trang bị và tiền** (`Y_TUONG_DOT_TIEP.md`, đã duyệt): đồng giá, Huyền Thoại, hiệp đầu chỉ mua giày, gói chỉ số. Sau đó C tiến hóa, D Bản Ngọc, E Võ Đài.
 - [ ] Sửa theo lời bạn sau khi chơi thử mười bảy sân và các biến thể.
 - [ ] Dựng sân mới khi bạn có ý tưởng. `BAN_DO.md` mô tả mười bảy sân đang có để đưa cho AI, cuối file có đề bài mẫu.
 - [ ] Mọi việc từ đợt 14 tới nay đã commit ở nhánh `dot-14-menu-choi-mang`, chưa đẩy lên GitHub.
@@ -121,6 +136,7 @@ Các dòng về cân bằng dưới đây để đó, chỉ làm khi bạn bảo
 - [ ] Thử trên Edge, Firefox, máy yếu.
 
 ## Đã xong
+- **Đợt A:** khóa mục tiêu, chiêu tự ngắm, phép có hướng, thanh trạng thái, hiệu ứng rõ hơn; vòng tầm đánh, điện thoại luôn nằm ngang.
 - **Mỗi lần một sân khác** (`YEU_CAU_SAN_3.md`): 17 sân, mỗi sân vài trục biến thể, hai sân mới, Ngày Định Mệnh, quái, cổng, sát thương sân theo % máu.
 - **Bản đồ, sương mù, tính cách:** 15 sân mỗi sân một đặc trưng, máy nhìn và nhớ như người, tính cách và phản ứng của 81 tướng, thanh trên đầu, bảng chỉ số Tab, cảnh ngoài sân.
 - **DOT_18, `LAM_LAI.md`:** Số 7, Lucy, Grimm (**đủ 81 tướng, đủ ảnh 81/81**), sáu tướng làm lại, tám tướng chỉnh theo lời bạn, sân luân phiên, luật tàng hình mới.

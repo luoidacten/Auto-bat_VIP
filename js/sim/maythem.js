@@ -46,7 +46,7 @@ export const VIEC_THEM = [
   },
   // Vùng Hư Ảnh: yếu máu hoặc hết chiêu thì vào nấp chờ hồi, thấy địch tới sát thì thôi
   function huAnh(tran, T, u, m, q, h, them) {
-    const M = tran.rieng.m.huAnh; if (!M || h.thay && kc(u, h.o) < 7 || q.haNghi > tran.t) return; const het = ['s1', 's2', 's3'].filter(k => u.capC[k] > 0 && u.hoi[k] > 2).length; if (tiMau(u) > 0.55 && het < 2) return; let b = null, x = 11; for (const o of M.ds) { const k = kc(u, o); if (k < x) { x = k; b = o; } } if (!b) return;
+    const M = tran.rieng.m.huAnh; if (!M || tran.lanhT !== undefined || h.thay && kc(u, h.o) < 7 || q.haNghi > tran.t) return; const het = ['s1', 's2', 's3'].filter(k => u.capC[k] > 0 && u.hoi[k] > 2).length; if (tiMau(u) > 0.55 && het < 2) return; let b = null, x = 11; for (const o of M.ds) { const k = kc(u, o); if (k < x) { x = k; b = o; } } if (!b) return;
     them('huAnh', V.huAnh.goc + V.huAnh.dv * x + (tiMau(u) < 0.4 ? 14 : 0), { vatM: b, lam: (tran, T, u, m, q, d, h, y, chonHuong, diToi) => { if (h.thay && kc(u, h.o) < Math.max(u.cs.tam, 4)) return bo(q); q.toi = { x: b.x, z: b.z }; const r = { ...khongDi(u, y), mon: 'nấp hư ảnh', ...dung0 }; if (kc(u, b) > b.r - 0.8) { q.haT = null; return { ...r, ...diToi(tran, T, u, m, q, d, b, chonHuong) }; } q.haT ??= tran.t; if (tran.t - q.haT > V.huAnh.giay) { q.haT = null; q.haNghi = tran.t + 9; return bo(q); } return { ...r, danh: false, danhKhong: false, chieu: undefined }; } });
   },
 ];

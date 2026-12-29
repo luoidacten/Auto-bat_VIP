@@ -6,7 +6,7 @@ Làm lần lượt A → B → C → D → E, xong đợt nào bạn chơi thử
 
 | Đợt | Việc | Vì sao xếp ở đây |
 |---|---|---|
-| **A** | Khóa mục tiêu, tự ngắm, hướng dùng phép, thanh trạng thái, hiệu ứng rõ hơn | Trận nào cũng thấy khác ngay, không đụng cân bằng |
+| **A ✔ xong 30/12/2026** | Khóa mục tiêu, tự ngắm, hướng dùng phép, thanh trạng thái, hiệu ứng rõ hơn | Trận nào cũng thấy khác ngay, không đụng cân bằng |
 | **B** | Trang bị: đồng giá, Huyền Thoại, hiệp đầu chỉ mua giày, gói chỉ số | Các đợt sau đều dựa vào tiền và số món |
 | **C** | Tiến hóa chia ba loại: làm 8 tướng mẫu, bạn duyệt rồi làm tiếp 73 tướng | Lớn nhất, cần chốt kiểu trước |
 | **D** | Bản Ngọc | Làm sau tiến hóa để hai bên không trùng nhau |
@@ -14,7 +14,7 @@ Làm lần lượt A → B → C → D → E, xong đợt nào bạn chơi thử
 
 ---
 
-## Đợt A. Điều khiển và nhìn cho rõ
+## Đợt A. Điều khiển và nhìn cho rõ (đã làm xong, chờ bạn thử)
 
 ### A1. Khóa mục tiêu
 - **Kéo nút đánh thường** về phía một địch rồi thả: khóa địch đó. Trên máy tính: chuột giữa hoặc phím T lên địch.

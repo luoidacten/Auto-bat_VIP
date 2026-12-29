@@ -446,7 +446,7 @@ function veNgam(u, x, qd, dt) {
     const m = tuyChon.tamd ? cham.hienTam : 0, R = e => Math.hypot(e.x - u.x, e.z - u.z) - e.r; q.danh = { r: u.cs.tam, muc: m, toi: m > 0 && tran.dichs(u).some(e => e.mau > 0 && tran.thay(u, e) && R(e) <= u.cs.tam && !(u.gt.danh.xa && tran.biChan(u, e))) }; if (q.nham) q.noi = q.nham;
     if (x) { const HV = hinhVung(x.c, 0.5), r = HV.lech ? x.c.xa || 0 : qd !== null ? Math.abs(qd) : HV.kieu === 2 ? 0 : HV.dai; if (r) q.chieu = { r, huy: x.huy }; if (!x.keo && qd === null) { const e = NG.chonDich(tran, u, x.c); if (e.mau > 0 && R(e) <= NG.tamChieu(u, x.c)) q.nham ??= e; } }
   }
-  if (x && qd !== null && !x.huy) q.dap = { id: x.k, g: x.huong, dai: qd, bay: !!x.c.bay || !!x.c.vungXa };
+  if (x && qd !== null && !x.huy) { const P = MA[u.id]?.dapToi?.(tran, u, x.c, x.huong, qd); q.dap = P ? { id: x.k, g: Math.atan2(P.x - u.x, P.z - u.z), dai: Math.hypot(P.x - u.x, P.z - u.z), bay: true } : { id: x.k, g: x.huong, dai: qd, bay: !!x.c.bay || !!x.c.vungXa }; }
   let D = dungCham ? cham.xemDo(tran, u) : null; if (giuPhep && u[giuPhep.k]) { const p = diemChuot(); D = { k: giuPhep.k, P: u[giuPhep.k], huong: p ? Math.atan2(p.x - u.x, p.z - u.z) : u.g }; } if (D && u.hoi[D.k] > 0) D = null;
   if (D) {
     const P = D.P, d = tran.dich(u), gan = r => tran.dichs(u).filter(e => e.mau > 0 && tran.thay(u, e) && r(e));

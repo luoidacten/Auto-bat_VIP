@@ -74,7 +74,7 @@ export const LUAT_QUAI = {
   // ---------- Đảo Quỷ: Vùng Hư Ảnh ----------
   huAnh(R, cho) {
     const tr = R.tr, S = RG.huAnh, o = { k: 'huAnh', ds: cho.map(([x, z, r], i) => ({ i, x, z, r })), trongT: {} }; o.vung = p => o.ds.find(q => kc(q, p) < q.r && R.trong(q, -q.r)) || null;
-    o.buoc = () => { for (const u of tr.tuong) { const q = u.mau > 0 && !(u.x > 100) ? o.vung(u) : null, cu = o.trongT[u.ben]; o.trongT[u.ben] = !!q; if (!q) { if (cu && u.tang > 0) tr.bao('rgHaRa', { u: u.ben, giay: S.giu }); continue; } if (!cu) tr.bao('rgHaVao', { u: u.ben, x: u.x, z: u.z }); tr.cheMat(u, S.nhin, 0.15); if (u.loLuc > tr.t || tr.t - (u.raLuc ?? -9) < S.nghi || tr.t - (u.hienLuc ?? -9) < S.nghi) continue; if (u.tang > 0) u.tang = Math.max(u.tang, S.giu); else tr.anThan(u, S.giu); } };
+    o.buoc = () => { for (const u of tr.tuong) { const q = u.mau > 0 && !(u.x > 100) ? o.vung(u) : null, cu = o.trongT[u.ben]; o.trongT[u.ben] = !!q; if (!q) { if (cu && u.tang > 0) tr.bao('rgHaRa', { u: u.ben, giay: S.giu }); continue; } if (!cu) tr.bao('rgHaVao', { u: u.ben, x: u.x, z: u.z }); tr.cheMat(u, S.nhin, 0.15); if (u.loLuc > tr.t || tr.lanhT !== undefined || tr.t - (u.raLuc ?? -9) < S.nghi || tr.t - (u.hienLuc ?? -9) < S.nghi) continue; if (u.tang > 0) u.tang = Math.max(u.tang, S.giu); else tr.anThan(u, S.giu); } };
     return o;
   },
   // ---------- Đảo Quỷ: bão bóng đêm làm mù cả sân ----------

@@ -153,6 +153,7 @@ export const XL_MOI = {
   rgXuNhipBao(e, u, d, C) { C.keu('coKhi'); C.keu('gam'); giua(C, e.nhanh ? '⚠ BĂNG SẮP TĂNG TỐC' : 'BĂNG SẮP DỪNG', e.nhanh ? '#ff9a4a' : '#8fdcff'); },
   rgXuNhip(e, u, d, C) { C.keu(e.nhanh ? 'phunLua' : 'goKhien'); C.rung(e.nhanh ? 6 : 3, 0.35); if (e.nhanh) for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { const W = C.tran.bien.w; C.he.vet(kh(-W, W), s * kh(RG.xuong.giua, RG.xuong.ngoai), s > 0 ? -Math.PI / 2 : Math.PI / 2, kh(4, 8), 0.16, 0xffc07a, { y: 0.4, song: 0.4 }); } },
   rgXuNhipHet() {},
+  lanhMat(e, u, d, C) { C.keu('chuong'); giua(C, 'HẾT CHỖ TRỐN!', '#ffe9a8', 1.8); },
   rgThu(e, u, d, C) { const c = CHU_THU[e.ten]; if (c) giua(C, c, '#ffd27a', 1.8); },
   rgRuGiua(e, u, d, C) { C.keu('dapDat'); C.rung(6, 0.4); C.he.bui(0, 0, 12, { co: 0.9, toa: 2.2, mau: 0x9fb8bc }); giua(C, 'BỆ RUNE MỌC GIỮA SÂN', '#9ff5e0', -1.6); },
   rgRuBao(e, u, d, C) { const R = RUNE[e.loai]; C.keu('saoRoi'); tuR(C, e.x, e.z, R.ten + ' SẮP SÁNG', '#' + R.mau.toString(16).padStart(6, '0')); },

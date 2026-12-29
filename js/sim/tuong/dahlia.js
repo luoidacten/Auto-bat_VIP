@@ -22,21 +22,23 @@ const cacRoi = (tr, u) => tr.vat.filter(v => v.loai === 'roiDen' && v.u === u.be
 const cuopDuoc = (tr, u) => tr.vat.filter(v => v.mauMax && !v.dia && !v.khongCuop && (v.u - u.ben) % 2 && !v.het && kc(u, v) < u.gt.chieu.s2.tamXa + 0.5);
 /** Vật lớn hết 3 giây thì về lại chủ cũ, giữ máu còn lại */
 function traLai(tr, g, v) { const chu = tr.tuong[g.u]; if (!chu || chu.mau <= 0 || tr.vat.some(w => w.loai === g.loai && w.u === g.u && !w.het && w.so === g.so && !w.guong)) return; g.het = null; g.x = g.x0 = v.x; g.z = g.z0 = v.z; g.mau = Math.max(1, v.mau); tr.vat.push(g); tr.bao('vatMoi', { u: g.u, id: g.id, loai: g.loai, x: g.x, z: g.z, r: g.r }); tr.bao('daTra', { u: chu.ben, x: g.x, z: g.z }); }
-/** Rối Đen. cuop: vật bị cướp (lao vào đánh gần, giữ máu của nó); không có thì là rối mang hình tướng địch, có 10% chỉ số, biết giữ khoảng cách */
+/** Một chạm là nổ (người dùng 30/12/2026): địch đụng vào rối thì rối vỡ ngay, nổ và để lại vũng độc */
+function cham1(t, u, v) { if (!t.dichs(u).some(d => d.mau > 0 && !(d.vang > 0) && kc(d, v) < d.r + 0.6)) return false; v.het = 'vo'; xacRoi(t, u, v); return true; }
+/** Rối Đen: một máu, trừ vật lớn bị cướp. cuop: vật bị cướp (lao vào đánh gần, giữ máu của nó); không có thì là rối mang hình tướng địch, có 10% chỉ số, biết giữ khoảng cách */
 function themRoi(tr, u, p, song, cuop) {
   const ds = cacRoi(tr, u), d0 = tr.dich(u), phan = u.n.chuRap ? 0.18 : 0.1; if (ds.length >= (u.n.chuRap ? 3 : 2)) ds[0].song = ds[0].t; const vong = tr.rnd() < 0.5 ? 1 : -1;
-  const r = tr.themVat({ loai: 'roiDen', cua: cuop?.ao ? cuop.cua : d0.idGoc, u: u.ben, x: p.x, z: p.z, g: goc(p, d0), r: 0.45, mauMax: cuop ? cuop.mauMax : d0.mauMax * phan, giap: cuop ? cuop.giap || 0 : d0.cs.giap * phan, song, hoi: 0.4, vx: 0, vz: 0, docLuc: 0,
+  const r = tr.themVat({ loai: 'roiDen', cua: cuop?.ao ? cuop.cua : d0.idGoc, u: u.ben, x: p.x, z: p.z, g: goc(p, d0), r: 0.45, mauMax: cuop?.lon ? cuop.mauMax : 1, giap: cuop?.lon ? cuop.giap || 0 : 0, song, hoi: 0.4, vx: 0, vz: 0, docLuc: 0,
     buoc(t, v) {
-      const d = t.dich(u), k = kc(v, d); v.vx = v.vz = 0; if (d.mau <= 0) return; const h = goc(v, d); v.g = xoayToi(v.g, h, 8 * DT); if (v.lao) { if (k > d.r + 0.5) diAnh(t, v, h, 13); return; } if (v.t < 0.35) return; v.hoi -= DT; const gan = () => { if (t.t >= v.docLuc) { v.docLuc = t.t + 2; doc(t, u, d, 1); } };
+      const d = t.dich(u), k = kc(v, d); v.vx = v.vz = 0; if (d.mau <= 0) return; const h = goc(v, d); v.g = xoayToi(v.g, h, 8 * DT); if (v.lao) { if (k > d.r + 0.5) diAnh(t, v, h, 13); return; } if (v.t < 0.35) return; if (!cuop?.lon && cham1(t, u, v)) return; v.hoi -= DT; const gan = () => { if (t.t >= v.docLuc) { v.docLuc = t.t + 2; doc(t, u, d, 1); } };
       if (cuop) { if (k > 1.5) return diAnh(t, v, v.g, 3.9); if (v.hoi <= 0 && !(d.vang > 0)) { v.hoi = 0.95; v.chem = t.t; t.satThuong(u, d, 0.35 * d.cs.smvl + 0.1 * u.cs.smpt, 'phep', { chieu: 'mon', huong: v.g }); gan(); } return; }
       if (k < 3 && xaMepSan(t, v) > 0.7) diAnh(t, v, h + Math.PI, 3.4); else if (k > 4.5) diAnh(t, v, h, 3.6); else diAnh(t, v, h + 1.57 * vong, 1.4);
       if (v.hoi <= 0 && k < 5 + d.r && !(d.vang > 0) && !t.biChan(v, d)) { v.hoi = 1.1; v.chem = t.t; t.banTen(u, { tu: v, loai: 'roiD', hinh: 'canhNho', huong: h, dich: d.tang > 0 ? null : d, toc: 17, dai: 8, rong: 0.12, st: 0, khiTrung: (q, _, e, b) => { if (e.mau > 0 && q.satThuong(u, e, phan * (d0.cs.smvl + 0.6 * d0.cs.smpt), 'phep', { chieu: 'mon', huong: b.huong })) gan(); } }); }
     }, vo(t, v, vi) { if (vi !== 'rot') xacRoi(t, u, v); }, tan(t, v) { if (cuop?.lon) traLai(t, cuop, v); else xacRoi(t, u, v); } });
-  if (cuop) r.mau = Math.min(r.mauMax, Math.max(1, cuop.mau)); return r;
+  if (cuop?.lon) r.mau = Math.min(r.mauMax, Math.max(1, cuop.mau)); return r;
 }
 const LAI3 = { kieu: 'doiRoi', giuTang: true, tung: 0.02, thu: 0.03, tuThan: true, di: 1 };
 /** Rối Bản Thân: giống hệt Dahlia, chỉ thiếu cánh hoa rơi sau bước chân. Một máu, chạm là vỡ */
-const roiThan = (tr, u, o) => taoAnh(tr, u, { than: true, nhuThat: true, kieu: 'dung', song: 5, tamDanh: 6, mauMax: 1, giap: 0, vo: (t, v, vi) => { if (vi !== 'rot') xacRoi(t, u, v); }, tan: (t, v) => xacRoi(t, u, v), buoc(t, v, d, k) { if (v.lao) { v.g = goc(v, d); if (k > d.r + 0.5) diAnh(t, v, v.g, 13); } }, ...o });
+const roiThan = (tr, u, o) => taoAnh(tr, u, { than: true, nhuThat: true, kieu: 'dung', song: 5, tamDanh: 6, mauMax: 1, giap: 0, vo: (t, v, vi) => { if (vi !== 'rot') xacRoi(t, u, v); }, tan: (t, v) => xacRoi(t, u, v), buoc(t, v, d, k) { if (v.t > 0.35 && cham1(t, u, v)) return; if (v.lao) { v.g = goc(v, d); if (k > d.r + 0.5) diAnh(t, v, v.g, 13); } }, ...o });
 export default {
   id: 'dahlia',
   so: {

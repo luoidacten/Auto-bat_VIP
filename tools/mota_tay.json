@@ -25,10 +25,13 @@
   "alice": {
     "Rực Rỡ, Vui Nào!": "Ba tiết mục, mỗi lần diễn một. Nút hiện sẵn tiết mục sắp diễn; chọn trước ở tab Nhánh.<br>🎪 <b>Thoát Hiểm:</b> 6/8/10 Alice chạy tán loạn, Alice thật tàng hình 3s, +50% tốc chạy, hồi 12/16/20% máu. 🎁 <b>Hộp Mạo Hiểm:</b> chui vào hộp, ai đánh trúng hộp thì bị nhốt thay. 🃏 <b>Vạn Biến:</b> mọi chiêu hồi ngay, 6/8/10s ảo ảnh làm theo S1, S2 với 30% sát thương",
     "Hộp Mạo Hiểm": "Ném dao đánh dấu địch trong 6.5 đv rồi <b>chui vào hộp 1.5s</b>, không nhận sát thương.<br><b>Địch đánh trúng hộp:</b> đổi chỗ, nó bị nhốt thay và nhận gấp đôi đòn vừa đánh (300/450/600 tới 600/900/1200 +SMPT), đẩy 2.5 đv, choáng 1s.<br><b>Không ai đánh:</b> Alice hiện sau lưng kẻ bị đánh dấu, đâm 420/630/840 +130% SMPT, choáng 1.2s",
-    "Tẩu Thoát": "Đổi chỗ ngay với ảo ảnh đang đứng xa địch nhất. Không có ảo ảnh thì không bấm được, nên giữ lại một cái để thoát thân"
+    "Tẩu Thoát": "Đổi chỗ ngay với ảo ảnh đang đứng xa địch nhất. Không có ảo ảnh thì không bấm được, nên giữ lại một cái để thoát thân",
+    "Ảo Ảnh": "Tạo ảo ảnh chạy về phía địch 8s (<b>máu bằng 10% máu hiện tại của Alice</b>), Alice tàng hình 1s và lướt nhẹ 2 đv. Có 50 Náo Nhiệt: <b>đổi chỗ với địch</b> trong 7 đv, 4→7 ảo ảnh vây nó, chậm 30%, 2s sau chúng chạy loạn; Alice tàng hình 1.5s"
   },
   "luca": {
-    "Đổi Bộ Chiêu": "Chỉ bấm được khi đang cải trang: lật qua lại giữa bộ chiêu của Luca và bộ chiêu mượn của nạn nhân, dùng được cả hai trong cùng một lần cải trang"
+    "Đổi Bộ Chiêu": "Chỉ bấm được khi đang cải trang: lật qua lại giữa bộ chiêu của Luca và bộ chiêu mượn của nạn nhân, dùng được cả hai trong cùng một lần cải trang",
+    "Sân Khấu Mở Ra": "Dựng sân khấu 6.5 đv trong 6s. Đứng trong đó, chiêu này thành <b>Bước Nhảy</b>: dịch chuyển tối đa 4.5 đv (xuyên tường, không ra khỏi sân khấu), <b>chỗ rời đi và chỗ đáp đều nổ</b> 2 đv: 36→92 +20% SMPT mỗi vụ, vụ thứ hai trên cùng một người còn 50%. Hồi máu bằng <b>30% sát thương gây ra</b>. Hồi 1s, <b>mỗi vụ nổ trúng bớt 0.5s</b>. Mỗi lần nhảy 15 mana, trúng thì +5 Náo Nhiệt",
+    "Bước Nhảy": "Dịch chuyển trong sân khấu, chỗ rời đi và chỗ đáp đều nổ 2 đv, hồi máu 30% sát thương gây ra. Hồi 1s, mỗi vụ nổ trúng bớt 0.5s"
   },
   "mirage": {
     "Phân Thân Hoàn Hảo": "Tạo một Mirage thứ hai <b>tự chiến đấu</b> trong 10/12/14s, 85% hiệu quả, dùng được đánh thường, S1, S2, S3 với hồi chiêu riêng. Máu 60/70/80% của Mirage, nhận thêm 15% sát thương. <b>Bấm lại</b> (mỗi 3s): đổi chỗ với nó. Dao của người này đổi chỗ được vào hộp của người kia. Mirage gục thì phân thân vỡ"
@@ -285,5 +288,8 @@
   },
   "yuki": {
     "Băng Long Vọng Nguyệt": "Lướt lùi 3 đv rồi tụ tối đa 2.5s; quanh Yuki 4 đv địch chậm 40%. Bắn đường 16 đv <b>xuyên mọi tường</b>, rộng dần 1.2→2.4 đv. <b>Trúng tâm:</b> 300/400/500 +100% SMPT khi chưa tụ, tới <b>700/1000/1300 +210% SMPT</b> khi tụ đầy, <b>thêm 6% mỗi Tên Băng</b>; trúng rìa 60%.<br><b>Tụ từ 50%:</b> chạm tướng thì rồng bay vút lên tạo <b>Bão Tuyết</b>, càng tụ bão càng rộng (2.1→3.6 đv), càng lâu (2.4→4s), càng đau (thêm 20→42%), chậm 25→45%, càng về cuối càng mạnh.<br><b>Đủ 100%:</b> bão rộng 4.4 đv, 5s, chậm 55%, <b>lê theo địch</b>, cuối cùng <b>rồng bổ xuống</b>: thêm 30%, đóng băng 0.9s.<br>Bắn xong Yuki <b>Suy Yếu</b> 1–3s. Bị choáng hoặc đẩy khi đang tụ: mất phát, hoàn nửa hồi"
+  },
+  "dahlia": {
+    "Đoạt Rối": "Chọn một <b>ảo ảnh, lính, ụ, thú</b> của địch trong 7 đv: cướp thành <b>Rối Đen</b> 8s. Vật lớn như T-Zero tự hành, Oktava, phân thân S4 của Mirage: chỉ 3s, giữ máu của nó, rồi trở lại chủ cũ. <b>Không có thì kéo từ tướng địch</b> một rối mang hình nó, 8s, đánh bằng 10% chỉ số của nó. Tối đa 2 Rối Đen. <b>Rối chỉ có một máu: trúng một đòn hoặc bị địch chạm vào là nổ và để lại vũng độc</b>"
   }
 }
