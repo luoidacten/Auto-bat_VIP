@@ -66,7 +66,7 @@ export default {
       if (n.lcNhun) { const N = n.lcNhun, s = Math.min(N.con, 8.5 * DT); if (u.choang > 0 || u.bay || u.troi > 0) n.lcNhun = null; else { const v = tr.nhich(u, Math.sin(N.h) * s, Math.cos(N.h) * s); N.con -= s; if (N.con <= 1e-6 || (v && v.nx * Math.sin(N.h) + v.nz * Math.cos(N.h) < -0.7)) n.lcNhun = null; } }
       // chiêu cuối: thấy cả sân, hết giờ thì Kết Tích tự bắn
       const S = n.lcS4; if (S) {
-        for (const d of ds) { d.loRo = T + 0.05; if (d.tang > 0) tr.soi(d, 0.05); } if (S.d !== null && tr.tuong[S.d].mau <= 0) { S.d = null; S.ghi = 0; }
+        if (tr.suong) tr.suong.sang[u.phe] = T + 0.05; for (const d of ds) { d.loRo = T + 0.05; if (d.tang > 0) tr.soi(d, 0.05); } if (S.d !== null && tr.tuong[S.d].mau <= 0) { S.d = null; S.ghi = 0; }
         if (T >= S.het && g?.c?.kieu !== 'ketTichL' && !(u.choang > 0) && !u.bay && tr.daRa(u)) { const L = u.lai.s4, m = S.d !== null ? tr.tuong[S.d] : null; if (m && L) tr.batDauLai(u, 's4', L, { ngam: goc(u, m) }); else { n.lcS4 = null; delete u.lai.s4; tr.bao('lcHet', { u: u.ben }); } }
       }
       // ẩn nấp: giữ, mất, tự vào

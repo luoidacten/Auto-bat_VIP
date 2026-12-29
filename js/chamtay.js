@@ -7,6 +7,10 @@ import { choNut, heNut, moNut, moCan } from './tuychinh.js';
 const BAN_KINH = 54, NGUONG_KEO = 16;
 
 /** Giữ nút đánh mà không tự lái: tướng đánh gần tự bước tới địch đang ở ngay ngoài tầm, khỏi chém gió */
+/** Địch để tự ngắm: đang thấy thì là chính nó; khuất chưa quá 6 giây thì là chỗ thấy lần cuối; chưa thấy thì phía trước mặt */
+export function dichNgam(tr, u) {
+  const d = tr.dich(u); if (!tr.suong || tr.thay(u, d)) return d; const c = tr.suong.cuoi[u.phe].get(d.ben); return c && tr.t - c.t < 6 ? { x: c.x, z: c.z, vx: 0, vz: 0, r: d.r } : { x: u.x + Math.sin(u.g) * 5, z: u.z + Math.cos(u.g) * 5, vx: 0, vz: 0, r: d.r };
+}
 export function tuApSat(tr, u, y) {
   const d = tr.dich(u); if (!y.danh || y.mx || y.mz || u.gt.danh.xa || (u.gay && !u.gay.da) || d.mau <= 0 || d.vang > 0 || !tr.thay(u, d)) return; const k = kc(u, d) - d.r, h = goc(u, d); if (k < u.cs.tam - 0.1 || k > u.cs.tam + 3) return;
   if (y.ngam !== undefined && Math.cos(y.ngam - h) < 0) return; y.mx = Math.sin(h); y.mz = Math.cos(h); if (k > u.cs.tam) y.danhKhong = false;
@@ -61,7 +65,7 @@ export class ChamTay {
   huong(n, u, d) { return n.keo ? Math.atan2(n.dx, n.dy) : this.tuNgam(u, d, n.c); }
   /** Ý định gửi cho luật đấu */
   doc(tr, u) {
-    const d = tr.dich(u), y = { danh: this.danh, danhKhong: this.danh }, c = this.can;
+    const d = dichNgam(tr, u), y = { danh: this.danh, danhKhong: this.danh }, c = this.can;
     if (c && Math.hypot(c.dx, c.dy) > 0.18) { const l = Math.hypot(c.dx, c.dy), k = l > 0.6 ? 1 / l : 1; y.mx = c.dx * k; y.mz = c.dy * k; }
     if (this.huyBuoc) { y.huy = true; this.huyBuoc = false; }
     if (this.bamDo) { if (performance.now() > this.bamDo.het || u.hoi[this.bamDo.k] > 0) this.bamDo = null; else { y[this.bamDo.k] = true; if (this.bamDo.k === 'lk' && !(u.choang > 0)) this.bamDo = null; y.huongDo = c && Math.hypot(c.dx, c.dy) > 0.18 ? Math.atan2(c.dx, c.dy) : goc(u, d); } }
@@ -74,5 +78,5 @@ export class ChamTay {
     return y;
   }
   /** Chiêu đang giữ để xem trước vùng: {k, c, huong} hoặc null */
-  xem(tr, u) { const n = [...this.nut.values()].find(n => !n.c.giu && !n.huy); return n && !u.gay ? { k: n.k, c: n.c, huong: this.huong(n, u, tr.dich(u)), xa: n.keo ? this.xaKeo(n) : Math.min(n.c.xa || 0, kc(u, tr.dich(u))) } : null; }
+  xem(tr, u) { const n = [...this.nut.values()].find(n => !n.c.giu && !n.huy); return n && !u.gay ? { k: n.k, c: n.c, huong: this.huong(n, u, dichNgam(tr, u)), xa: n.keo ? this.xaKeo(n) : Math.min(n.c.xa || 0, kc(u, dichNgam(tr, u))) } : null; }
 }

@@ -91,7 +91,7 @@ export class NaoDoi {
   cap() {
     const tr = this.tran; if (tr.t - this.t < 0.2 && this.t >= 0) return; const buoc = this.t < 0 ? 0 : tr.t - this.t; this.t = tr.t; this.nhin(); if (this.lenh && this.lenh.het <= tr.t) this.lenh = null;
     if (!this.chetTruoc) { const x = this.ta.find(u => u.mau <= 0); if (x) this.chetTruoc = x.id; }
-    const ta = this.ta1 = this.song(this.ta), dich = this.dich1 = this.song(this.dich); if (!ta.length || !dich.length) return; if (ta.length !== this.soTa) { this.soTa = ta.length; this.viec = chiaViec(ta); }
+    const ta = this.ta1 = this.song(this.ta), T = tr.tri?.[this.phe], conD = this.song(this.dich), dich = this.dich1 = T ? conD.filter(d => T.hs.get(d.ben)?.thay) : conD; this.khuatD = conD.length - dich.length; if (!ta.length || !conD.length) return; if (!dich.length) { this.muc = null; this.gan = {}; this.bi = {}; this.keu = {}; this.doiThe(tr.doi.hon.some(h => h.phe === this.phe && !h.het) ? 'cuu' : 'cho'); return; } if (ta.length !== this.soTa) { this.soTa = ta.length; this.viec = chiaViec(ta); }
     this.bi = {}; for (const d of dich) { const g = d.gay; if (g && g !== this.nhamG?.get(d)) { (this.nhamG ??= new Map()).set(d, g); if (d.muc) (this.nham ??= new Map()).set(d, d.muc); } const x = this.nham?.get(d) || ta.slice().sort((p, q) => kc(p, d) - kc(q, d))[0]; if (x?.mau > 0 && kc(x, d) < 9) this.bi[x.ben] = (this.bi[x.ben] || 0) + 1; }      // địch đang nhắm ai: nhìn đòn nó vừa ra
     this.capKeu(ta, dich); if (tr.t - this.mucT >= 0.5 || !this.muc || !conDanh(this.muc)) { this.mucT = tr.t; this.chonMuc(ta, dich); } this.capThe(ta, dich, buoc);
   }
@@ -133,7 +133,7 @@ export class NaoDoi {
     const [a, b] = ta, st = ta.find(u => this.viec[u.ben].st) || a, mo = ta.find(u => this.viec[u.ben].mo), kia = st === a ? b : a, nguy = Math.max(this.keu[a.ben], this.keu[b.ben]), ap = dich.some(e => ta.some(u => kc(e, u) < (canChien(e) ? 3 : 4))), tong = ds => ds.reduce((s, u) => s + u.mau, 0) / ds.reduce((s, u) => s + u.mauMax, 0);
     if (nguy >= 2 && this.the !== 'vao') return this.doiThe('cuu');
     // năm dấu hiệu nên vào, đủ ba thì vào
-    const N = mo || kia; let n = 0; if (K4.some(k => k !== 's4' && this.san(N, k, 0.2) && voiThat(N, k) + 1 > kc(N, m) - m.r)) n++; if (kc(a, b) <= 6 && this.soSan(st) >= 2) n++; if (this.hetThoat(m) || this.dung.some(x => x.d === m && (x.luot || x.s4))) n++; if (dich.length < 2 || kc(dich[0], dich[1]) > 6) n++; if (tong(ta) - tong(dich) >= 0.15) n++;
+    const N = mo || kia; let n = 0; if (K4.some(k => k !== 's4' && this.san(N, k, 0.2) && voiThat(N, k) + 1 > kc(N, m) - m.r)) n++; if (kc(a, b) <= 6 && this.soSan(st) >= 2) n++; if (this.hetThoat(m) || this.dung.some(x => x.d === m && (x.luot || x.s4))) n++; if (this.khuatD ? false : dich.length < 2 || kc(dich[0], dich[1]) > 6) n++; if (tong(ta) - tong(dich) >= 0.15) n++;
     if (kc(a, m) < 8 || kc(b, m) < 8) this.choT = (this.choT || 0) + buoc; if (this.choT > 2.5) n++; if (this.choT > 5) n++; if (this.ct === 'duPhat' && this.dung.filter(x => t - x.t < 2.5).length >= 2) n += 2; if (this.ct === 'riaVao' && (phanMau(m) < 0.55 || this.hetThoat(m))) n += 2; this.dau = n;
     if (this.the === 'vao') {
       const lau = t - this.vaoLuc, het = this.soSan(a) + this.soSan(b) <= 1; if (!conDanh(m)) return this.doiThe('rut'); if ((lau > 4 && phanMau(m) > 0.5 && het && tong(ta) < tong(dich) + 0.1) || (phanMau(st) < 0.3 && nguy >= 2 && phanMau(m) > 0.35 && !this.conGo(kia))) { this.choT = 0; return this.doiThe('rut'); } return;

@@ -4,14 +4,14 @@ Bắt đầu 29/12/2026. Hết phiên giữa chừng thì đọc mục "Đang �
 Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_DAI.md`, `PHAN_UNG_TUONG.md`, `DO_HOA.md` mục 8.1.
 
 ## Đang ở đâu
-Bước 2 (sương mù).
+Bước 3 (thanh máu mới).
 
 ## Kế hoạch
 | Bước | Việc | Xong khi | Trạng thái |
 |---|---|---|---|
 | 0 | DOT_18, `LAM_LAI`, 81 tướng (việc trước đó) | 585 bài luật đạt | ✅ commit `44eda58` |
 | 1 | Cỡ sân mới, nhịp hiệp mới, camera, bản đồ nhỏ, Hành Quân, xếp lại 8 sân cũ | Mọi sân chạy được, máy không kẹt | ✅ |
-| 2 | Sương mù; màn hình xem máy nghĩ gì; máy nhớ, truy vết, sáu trạng thái, soi bụi | Bài thử 1–4 của `BAN_DO_MOI`, 1–6 của `AI_SUONG_MU` | |
+| 2 | Sương mù; màn hình xem máy nghĩ gì; máy nhớ, truy vết, sáu trạng thái, soi bụi | Bài thử 1–4 của `BAN_DO_MOI`, 1–6 của `AI_SUONG_MU` | ✅ |
 | 3 | Thanh máu địch chỉ hiện khi thấy, ảnh đại diện chỗ cuối, thanh trên đầu kiểu mới | Bài thử 5 | |
 | 4 | Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh; máy chọn việc lớn, cách đổi đòn | Bài thử 6, 7, 8, 14 | |
 | 5 | Nguy hiểm mới của 8 sân cũ, từng sân một | Bài thử 9 và bài riêng từng sân | |
@@ -25,4 +25,8 @@ Bước 2 (sương mù).
 ## Kết quả từng bước
 **Bước 1 (29/12/2026).** `js/sim/bando.js` giữ số liệu 15 sân, 8 sân cũ đã sang cỡ mới; nhịp hiệp mới (thu hẹp giây 60, Võ Đài 55, sát thương tăng từ giây 90); Võ Đài phóng 1,25 lần; camera khóa theo tướng, xa hơn 15%, cả trên máy tính; bản đồ nhỏ ở góc (`js/view/bandonho.js`); Hành Quân. Bài kiểm tra: 590 đạt, 1 bài chờ sương mù (Hành Quân cần "không thấy địch"). Đã chụp 8 sân ở máy tính, 2 sân ở 844×390.
 
+**Bước 2 (29/12/2026).** Sương mù: luật ở `js/sim/suong.js`, hình ở `js/view/suongve.js` (sân tối và bạc màu ngoài tầm nhìn, giấu người, đạn, vật, tiếng, hiệu ứng của địch). Màn hình xem máy nghĩ gì ở `js/view/xemtri.js`, bật trong màn Tạm dừng. Máy: `js/sim/tri.js` (nhớ, bản đồ nghi ngờ, tìm đường), `js/sim/maysuong.js` (trạng thái, chọn việc, đuổi, rút, soi bụi), số liệu ở `js/sim/triso.js`. Trong lúc máy nghĩ, `tran.dan`, `tran.vat`, `tran.dichs` chỉ còn thứ phe đó đang thấy (`Tri.quaMat`).
+Bài kiểm tra: 610 đạt, 0 hỏng. Máy đấu máy 8 sân (`tools/may/suong.py`): chạm mặt lần đầu 1,6–3,2 giây, Mê Cung 11,8 giây; không thấy nhau 9–28% hiệp (đích: dưới 12 giây, dưới 35%). Đã chụp ở máy tính và 844×390. Chưa đo tốc độ trên điện thoại thật.
+
 ## Cần hỏi
+- Người ngồi xem mặc định thấy theo mắt phe xanh, bấm nút con mắt để xem cả sân. Có muốn mặc định là cả sân không?

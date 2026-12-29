@@ -11,12 +11,25 @@ tong.minFilter = tong.magFilter = THREE.LinearFilter; tong.needsUpdate = true;
 const NHIEU = `float bam(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 float nhieu(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(bam(i), bam(i + vec3(1,0,0)), f.x), mix(bam(i + vec3(0,1,0)), bam(i + vec3(1,1,0)), f.x), f.y), mix(mix(bam(i + vec3(0,0,1)), bam(i + vec3(1,0,1)), f.x), mix(bam(i + vec3(0,1,1)), bam(i + vec3(1,1,1)), f.x), f.y), f.z); }
 `;
+/** Sương mù: ảnh sáng tối của sân (suongve.js ghi), mọi chất tô 2 tông đều đọc. `bat` chỉ là 1 trong lúc vẽ cảnh trận đấu */
+export const SW = { anh: { value: null }, khung: { value: new THREE.Vector4(0, 0, 1, 1) }, bat: { value: 0 } }; { const t = new THREE.DataTexture(new Uint8Array([255]), 1, 1, THREE.RedFormat); t.needsUpdate = true; SW.anh.value = t; }
+const phuSuong = s => {
+  s.uniforms.swAnh = SW.anh; s.uniforms.swKhung = SW.khung; s.uniforms.swBat = SW.bat;
+  s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vSw;\nvoid main() {').replace('#include <project_vertex>', `#include <project_vertex>
+    { vec4 q = vec4(transformed, 1.0);
+    #ifdef USE_INSTANCING
+      q = instanceMatrix * q;
+    #endif
+    vSw = (modelMatrix * q).xz; }`);
+  s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform sampler2D swAnh; uniform vec4 swKhung; uniform float swBat; varying vec2 vSw;\nvoid main() {').replace('#include <opaque_fragment>', `#include <opaque_fragment>
+    if (swBat > 0.5) { float sw = smoothstep(0.04, 0.96, texture2D(swAnh, (vSw - swKhung.xy) * swKhung.zw).r); vec3 c = gl_FragColor.rgb, x = vec3(dot(c, vec3(0.3, 0.59, 0.11))); gl_FragColor.rgb = mix(mix(x, c, 0.5) * vec3(0.19, 0.22, 0.34) + vec3(0.004, 0.006, 0.016), c, sw); }`);
+};
 export function toon({ mau = 0xffffff, theoDinh = false, map = null, vien = null, doVien = 0.55, trong = false } = {}) {
   const m = new THREE.MeshToonMaterial({ color: mau, vertexColors: theoDinh, map, gradientMap: tong, transparent: trong });
   if (vien !== null) {
     m.defines = { ...m.defines, CO_SANG: 1 };
     m.userData.vien = { value: new THREE.Color(vien) }; m.userData.xam = { value: 0 };   // xam: 1 là mất hết màu (bị ngưng thời gian)
-    m.onBeforeCompile = s => {
+    m.onBeforeCompile = s => { phuSuong(s);
       s.uniforms.mauVien = m.userData.vien; s.uniforms.xam = m.userData.xam;
       s.vertexShader = s.vertexShader.replace('void main() {', 'attribute float sang; varying float vSang; varying vec3 vP;\nvoid main() { vSang = sang; vP = position;');
       s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 mauVien; uniform float xam; varying float vSang; varying vec3 vP;\n' + NHIEU + 'void main() {')
@@ -48,8 +61,8 @@ export function toon({ mau = 0xffffff, theoDinh = false, map = null, vien = null
         outgoingLight = mix(outgoingLight, vec3(dot(outgoingLight, vec3(0.3, 0.59, 0.11))) * vec3(0.84, 0.92, 1.12), xam);
         #include <opaque_fragment>`);
     };
-    m.customProgramCacheKey = () => 'vien3' + doVien;
-  }
+    m.customProgramCacheKey = () => 'vien4' + doVien;
+  } else { m.onBeforeCompile = phuSuong; m.customProgramCacheKey = () => 'sw1'; }
   return m;
 }
 
@@ -106,7 +119,7 @@ export const hop = (x, y, z, vat = 0.12) => {
   return g;
 };
 /** Máy chạm (điện thoại): ít mặt hơn khoảng một phần ba, nhìn ở cỡ màn đó không khác */
-const NHE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches, it_ = n => NHE ? Math.max(6, Math.round(n * 0.7)) : n;
+export const NHE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches, it_ = n => NHE ? Math.max(6, Math.round(n * 0.7)) : n;
 const tronHon = (r, n, it, nh) => n < 7 ? n : r < 0.03 ? Math.max(n, it_(it)) : Math.max(n, it_(nh));
 export const tru = (r1, r2, h, n = 10) => new THREE.CylinderGeometry(r1, r2, h, tronHon(Math.max(r1, r2), n, 8, 16));
 export const cau = (r, a = 14, b = 10) => new THREE.SphereGeometry(r, a < 7 ? Math.max(a, 8) : tronHon(r, a, 10, r > 0.12 ? 22 : 14), a < 7 ? Math.max(b, 6) : Math.max(b, it_(r > 0.12 ? 15 : r > 0.05 ? 10 : 7)));

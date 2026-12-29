@@ -32,4 +32,4 @@ const TIENG = {
   xucXac() { for (const t of [0, 0.07, 0.15, 0.25]) { not(1500 - t * 900, 900, 0.04, 0.2, 'square', t); xi(2600, 1500, 0.04, 0.22, 3, 'bandpass', t); } }, tach() { xi(2600, 1900, 0.03, 0.4, 3); not(900, 700, 0.03, 0.15, 'square'); }, qua() { for (const t of [0, 0.17]) { not(880, 560, 0.13, 0.2, 'sawtooth', t); xi(1500, 1000, 0.12, 0.25, 3, 'bandpass', t); } },
   thang() { [523, 659, 784, 1046].forEach((f, i) => not(f, f, 0.4, 0.16, 'triangle', i * 0.12)); },
 };
-export function keu(ten) { if (A && amThanh.bat && A.state === 'running') TIENG[ten]?.(); }
+export function keu(ten) { if (A && !amThanh.nin && amThanh.bat && A.state === 'running') TIENG[ten]?.(); }

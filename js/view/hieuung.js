@@ -78,7 +78,7 @@ export class HieuUng {
     this._m.makeScale(0, 0, 0); for (let i = 0; i < this.NM; i++) { this.manh.setColorAt(i, M(0xffffff)); this.manh.setMatrixAt(i, this._m); }
     const cg = new THREE.CylinderGeometry(1.05, 1.05, 1.35, 20, 1, true, -1.15, 2.3); this.khien = new THREE.Mesh(cg, luoiGiac); this.khien.visible = false; this.khien.renderOrder = 6; scene.add(this.khien);
   }
-  them(o, song, ham, tre = 0) { o.renderOrder = o.renderOrder || 5; o.visible = tre <= 0; this.s.add(o); const e = { o, song, ham, t: -tre }; this.ds.push(e); ham?.(0, o, 0); return e; }
+  them(o, song, ham, tre = 0) { o.renderOrder = o.renderOrder || 5; o.visible = tre <= 0; this.s.add(o); if (this.an) o.traverse(c => c.layers.set(5)); const e = { o, song, ham, t: -tre }; this.ds.push(e); ham?.(0, o, 0); return e; }
   bo(e) { e.t = e.song = Math.min(e.song, 0.0001); }
   capNhat(dt) {
     const cu = this.ds; this.ds = [];                          // hiệu ứng có thể sinh thêm hiệu ứng khác ngay trong lúc này
@@ -98,7 +98,7 @@ export class HieuUng {
     if (!tuyChon.day) n = Math.ceil(n / 2);
     for (let i = 0; i < n; i++) { const a = kh(0, 6.28), k = kh(0.4, 1) * toa, s = new THREE.Sprite(new THREE.SpriteMaterial({ map: A.khoi, color: mau, transparent: true, depthWrite: false, rotation: kh(-.5, .5) })), c = co * kh(.7, 1.3); this.them(s, kh(.3, .55), p => { const q = 1 - (1 - p) ** 2; s.position.set(x + (Math.cos(a) * k + hx) * q, y + q * .35, z + (Math.sin(a) * k + hz) * q); const w = c * (.45 + q * .75); s.scale.set(w, w, 1); s.material.opacity = .62 * (1 - p); }); }
   }
-  vun(x, y, z, n, mau, { hx = 0, hz = 0, toa = 3, len = 4, co = .1, song = .7, dep = 1 } = {}) { if (!tuyChon.day) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { const p = this.pm[this.im]; Object.assign(p, { x, y, z, vx: hx + kh(-toa, toa), vy: kh(.3, 1) * len, vz: hz + kh(-toa, toa), s: co * kh(.6, 1.5), q: kh(0, 6), w: kh(-16, 16), l: song * kh(.7, 1.2), v: 1, dep }); this.manh.setColorAt(this.im, M(Array.isArray(mau) ? mau[i % mau.length] : mau)); this.im = (this.im + 1) % this.NM; } this.manh.instanceColor.needsUpdate = true; }
+  vun(x, y, z, n, mau, { hx = 0, hz = 0, toa = 3, len = 4, co = .1, song = .7, dep = 1 } = {}) { if (this.an) return; if (!tuyChon.day) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { const p = this.pm[this.im]; Object.assign(p, { x, y, z, vx: hx + kh(-toa, toa), vy: kh(.3, 1) * len, vz: hz + kh(-toa, toa), s: co * kh(.6, 1.5), q: kh(0, 6), w: kh(-16, 16), l: song * kh(.7, 1.2), v: 1, dep }); this.manh.setColorAt(this.im, M(Array.isArray(mau) ? mau[i % mau.length] : mau)); this.im = (this.im + 1) % this.NM; } this.manh.instanceColor.needsUpdate = true; }
   /** cung chém quét từ góc a0 tới a1 quanh hướng g, mép ngoài đúng bằng tầm */
   chem(x, z, g, tam, a0, a1, mau, { y = 1, day = .75, song = .26, nghieng = 0, vuong = 1, mo = 1 } = {}) {
     const m = new THREE.Mesh(HN, netCo()), u = m.material.uniforms, G = new THREE.Group(); m.rotation.z = nghieng; G.add(m); G.position.set(x, y, z); G.rotation.y = g; m.frustumCulled = false; m.renderOrder = 6;

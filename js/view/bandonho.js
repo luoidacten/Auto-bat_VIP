@@ -23,6 +23,10 @@ export class BanDoNho {
     const g = this.g, k = this.k; g.clearRect(0, 0, this.W, this.H); g.drawImage(this.nen, 0, 0); g.lineCap = 'round';
     for (const w of tran.san.tuong || []) if (w.xoay && !w.vo) { g.strokeStyle = '#c3b2ff'; g.lineWidth = 0.8 * k; g.beginPath(); g.moveTo(this.X(w.x - w.dx * w.nua), this.Z(w.z - w.dz * w.nua)); g.lineTo(this.X(w.x + w.dx * w.nua), this.Z(w.z + w.dz * w.nua)); g.stroke(); }
     if (tran.lua !== null) { g.save(); g.fillStyle = 'rgba(255,110,40,.42)'; g.beginPath(); g.rect(0, 0, this.W, this.H); g.arc(this.X(0), this.Z(0), Math.max(0, tran.lua) * k, 0, 7, true); g.fill('evenodd'); g.restore(); }
+    const S = tran.suong, p = this.sw?.nhin ?? null; if (S && p !== null) {
+      g.save(); g.fillStyle = 'rgba(8,10,24,.42)'; g.beginPath(); g.rect(0, 0, this.W, this.H); g.fill(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(150,170,210,.16)'; for (const e of S.mat(p)) { g.beginPath(); g.arc(this.X(e.x), this.Z(e.z), e.r * k, 0, 7); g.fill(); } g.restore();
+      for (const [i, c] of S.cuoi[p]) { const lau = tran.t - c.t; if (lau < 0.12 || lau > 6 || (!c.ao && this.sw.thayU(tran.tuong[i]))) continue; this.tron(g, c.x, c.z, c.ao ? tran.vat.find(v => 'v' + v.id === i)?.u : i, 1.1 * k, '#ff3b3b', Math.min(0.75, (6 - lau) / 4)); }
+    }
     this.them?.(g, tran, dt);
     const R = 1.35 * k; tran.tuong.forEach((u, i) => { if (u.guc || u.trong || i >= tran.soGoc || !thay(u)) return; this.tron(g, u.x, u.z, i, R, laDich(i) ? '#ff3b3b' : u.nguoi || coCam === i ? '#7dff6a' : '#6fb4ff'); });
   }

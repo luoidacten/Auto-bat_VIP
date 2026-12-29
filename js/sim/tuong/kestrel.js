@@ -26,7 +26,7 @@ function demTrung(tr, u, d, ngam) {
 /** Diều hâu lao dọc đường 12 đv từ (x, z) theo hướng h */
 function boNhao(tr, u, h) {
   const n = u.nho, H = { x: u.x, z: u.z, g: h, dai: 12, rong: 1 }, st = tr.stChieu(u, 's4'); n.kdUng = 0; delete u.lai.s4; nguyDoan(tr, u, [H.x, H.z, H.x + Math.sin(h) * 12, H.z + Math.cos(h) * 12], 1, 0.8, 2.4); tr.bao('kdBao', { u: u.ben, x: H.x, z: H.z, huong: h, giay: 0.8 });
-  hen(tr, u, 0.8, t => { if (u.mau <= 0) return; t.bao('kdBo', { u: u.ben, x: H.x, z: H.z, huong: h }); for (const d of t.quetTrung(u, H, st, { quaCot: true }) || []) if (t.satThuong(u, d, st, 'vl', { chieu: 's4', huong: h, cuoi: true })) t.day(d, h, 2.5, u); n.kdSan = Math.min(n.kdSan, t.t); });
+  hen(tr, u, 0.8, t => { if (u.mau <= 0) return; t.bao('kdBo', { u: u.ben, x: H.x, z: H.z, huong: h }); for (const l of t.suong ? [0, 6, 12] : []) t.suong.thapDen(u.phe, H.x + Math.sin(h) * l, H.z + Math.cos(h) * l, 7, 1.2); for (const d of t.quetTrung(u, H, st, { quaCot: true }) || []) if (t.satThuong(u, d, st, 'vl', { chieu: 's4', huong: h, cuoi: true })) t.day(d, h, 2.5, u); n.kdSan = Math.min(n.kdSan, t.t); });
 }
 
 export default {

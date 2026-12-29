@@ -60,7 +60,7 @@ export function doiNgu(tran, u, d, m, y, chonHuong) {
   if (the === 'vao' && !thu.tre && v.st && !v.mo && !xa && tran.t - n.vaoLuc < 0.35 && u.gt.chieu[y.chieu]?.luotDi && !kl) delete y.chieu;                                    // người gây sát thương vào sau một nhịp
   if (!thu.kep && !xa && !b.gt.danh.xa && (ct === 'kep' || ct === 'donMot') && n.muc === d && kc(b, d) < 4 && k < 3.6 && k >= kc(b, d) - 0.1) { const a = goc(d, u), z = goc(d, b), l = lechGoc(a, z); if (Math.abs(l) < 1.5 && !y.chieu) { const t = z + Math.sign(l || 1) * 2.2; return di(diem(d, a + Math.max(-0.9, Math.min(0.9, lechGoc(t, a))), Math.max(1.5, u.cs.tam))); } }
   if (!thu.bk && v.bk && (ct === 'baoKe' || keuB === 1)) {                                                          // người bảo kê đứng giữa bạn và kẻ nguy hiểm nhất, lệch một bên để không chắn đường đạn
-    const e = n.gan[b.ben] || ds.slice().sort((p, q) => kc(p, b) - kc(q, b))[0], l = kc(e, b); if (e && kc(u, b) > 6) return di(b);
+    const e = n.gan[b.ben] || ds.slice().sort((p, q) => kc(p, b) - kc(q, b))[0]; if (!e) return; const l = kc(e, b); if (kc(u, b) > 6) return di(b);
     if (xa || u.id === 'olivia') { if (l > 2.6 && k > 2.6 && !y.chieu) return di(diem(b, goc(b, e) + (lechGoc(goc(b, u), goc(b, e)) < 0 ? -1.7 : 1.7), 2.6)); } else if (l > 4.4 && l < 9 && !y.chieu && k > u.cs.tam + 1) return di(diem(diem(b, goc(b, e), Math.min(2.6, l * 0.5)), goc(b, e) + 1.57, 0.7));
   }
 }
@@ -103,6 +103,11 @@ function choDung(u, h, ds, che) {
   const gan = che ? ds.filter(e => kc(e, h) < 6) : []; if (!gan.length) return kc(u, h) < h.r * 0.5 ? { x: u.x, z: u.z } : h;
   let x = 0, z = 0; for (const e of gan) { const g = goc(h, e), w = 1 / Math.max(0.6, kc(e, u)) * (e.gt.danh.xa ? 0.35 : 1); x += Math.sin(g) * w; z += Math.cos(g) * w; }
   const p = diem(h, Math.atan2(x, z), h.r - 0.35); return kc(u, p) < 0.25 ? { x: u.x, z: u.z } : p;
+}
+/** Không thấy địch nào: vẫn cứu bạn, hái hoa, giữ Ấn; còn lại thì đi tìm cùng nhau, không tách quá 7 đv */
+export function doiNguKhuat(tran, u, d, m, y, chonHuong) {
+  const n = layNao(tran, u.phe), [b] = tran.bans(u); if (n) { n.cap(); if (m.hoiD !== n.hoiD) { m.hoiD = n.hoiD; m.hoi = n.hoiCua(d); } } if (viecChung(tran, u, d, m, y, chonHuong, n)) return;
+  if (b && !y.chieu && kc(u, b) > 7) Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: b }));
 }
 /** Vòng hồn, hoa, Ấn: việc ai cũng làm, có bộ não thì biết nhường nhau. Trả về true nếu đã lo xong đường đi */
 function viecChung(tran, u, d, m, y, chonHuong, n = null) {

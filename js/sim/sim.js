@@ -11,6 +11,7 @@ import { MA } from './tuong/index.js';                 // luật riêng của t�
 import { BONG } from './bong.js';                      // khách: tướng thứ ba, thứ tư đứng dậy giữa trận (chiêu cuối của Lazarus)
 import { COI } from './coi.js';                        // đấu trường riêng nằm xa sân thật (Thiên Lao của Euclid)
 import { gayKC } from './naodoi.js';                   // chiêu nào có khống chế: Elara không né được
+import { Suong } from './suong.js'; import { Tri } from './tri.js';                    // sương mù ở sân kiểu mới
 import { SanDoi, LUAT_DOI } from './sandoi.js';       // chuyện riêng của trận 2 đấu 2: vòng hồn, hoa hồi máu, Ấn
 export { kc, goc, lechGoc };
 
@@ -27,14 +28,18 @@ export class TranDau {
     this.san = san; this.hanhQuan = !!san.mon; this.t = 0; this.doi2 = this.nhieu = ben.length > 2; this.soGoc = ben.length; this.L = this.doi2 ? LUAT_DOI : LUAT; if (san.luat) this.L = { ...this.L, ...san.luat }; this.tam = null; this.bien = { w: san.w / 2, h: san.h / 2 }; this.sapVo = null; this.nacVo = 0; this.may = (san.may || []).map(m => ({ ...m, hoi: 0 })); this.rnd = ngauNhien(hat);
     this.dan = []; this.vungMua = []; this.da = []; this.lua = null; this.choDa = san.hai?.tu ?? 0; this.song = null; this.soSong = 0; this.trungCuoi = 0; this.lap = []; this.vat = []; this.choHoa = null; this.suKien = []; this.xong = null; this.dieuKhien = dieuKhien; this.soDan = 0; this.can = []; this.cois = []; this.sanThat = null;
     this.tuong = ben.map((b, i) => taoTuong({ ...b, phai: MA[b.id]?.phai ? b.phai ?? MA[b.id].chonPhai(ben[i ^ 1]?.id, this.rnd()) : null }, i, san));
-    this.doi = this.doi2 ? new SanDoi(this) : null; this.dia = san.tuong || san.thung || san.cong || san.phu ? new DiaHinh(this, san) : null;
+    this.suong = san.mon ? new Suong(this) : null; this.doi = this.doi2 ? new SanDoi(this) : null; this.dia = san.tuong || san.thung || san.cong || san.phu ? new DiaHinh(this, san) : null;
     if (this.doi2) for (const u of this.tuong) this.chonMuc(u);                        // chọn sẵn ngay từ đầu: phần hình có hỏi trước bước đầu tiên thì cũng không làm trận khác đi
   }
   bao(k, d) { this.suKien.push({ t: this.t, ...d, k }); }
   /** Địch mà u đang nhắm. 1 đấu 1 thì luôn là người kia. Vật đang chạy bước của nó (this.tam) thì lấy địch gần vật nhất */
   dich(u) { if (u.kk) return u.kk.tu; if (!this.nhieu) return this.tuong[u.ben & 1 ^ 1]; const v = this.tam; return v && v.u === u.ben ? this.ganNhat(u, v) : u.muc || this.chonMuc(u); }
   /** Mọi địch còn sống của u, người đang bị nhắm đứng đầu */
-  dichs(u) { if (!this.nhieu) { const d = this.tuong[u.ben & 1 ^ 1]; return d.mau > 0 ? [d] : []; } const m = this.dich(u), goc = this.cois.length && (this.tam && this.tam.u === u.ben ? this.tam : u), ds = this.tuong.filter(d => (d.ben - u.ben) % 2 && d.mau > 0 && (!goc || this.cungCoi(goc, d))); return ds.length > 2 && ds.indexOf(m) > 0 ? [m, ...ds.filter(d => d !== m)] : ds.length > 1 && ds[1] === m ? ds.reverse() : ds; }
+  /** Trí nhớ trong sương của một phe; máy nào hỏi trước thì dựng */
+  triCua(phe, kho) { return this.suong ? (this.tri ??= [null, null])[phe] ??= new Tri(this, phe, kho) : null; }
+  /** Địch của u. Trong lúc máy đang nghĩ (`loc`) thì chỉ còn những địch phe mình đang thấy */
+  dichs(u) { if (this.loc === u.phe && this.suong) { const h = this.tri[u.phe].hs; return this.dichs0(u).filter(d => h.get(d.ben)?.thay ?? true); } return this.dichs0(u); }
+  dichs0(u) { if (!this.nhieu) { const d = this.tuong[u.ben & 1 ^ 1]; return d.mau > 0 ? [d] : []; } const m = this.dich(u), goc = this.cois.length && (this.tam && this.tam.u === u.ben ? this.tam : u), ds = this.tuong.filter(d => (d.ben - u.ben) % 2 && d.mau > 0 && (!goc || this.cungCoi(goc, d))); return ds.length > 2 && ds.indexOf(m) > 0 ? [m, ...ds.filter(d => d !== m)] : ds.length > 1 && ds[1] === m ? ds.reverse() : ds; }
   /** Đồng đội còn sống của u, không kể u */
   bans(u) { return this.nhieu ? this.tuong.filter(d => d !== u && !((d.ben - u.ben) % 2) && d.mau > 0 && this.cungCoi(u, d)) : []; }
   /** Địch còn sống gần điểm p nhất */
@@ -42,7 +47,7 @@ export class TranDau {
   /** Chọn người để nhắm: gần, yếu máu, thấy được. Đang giữa chiêu thì không đổi; đổi mục tiêu phải hơn hẳn mới đổi */
   chonMuc(u) {
     const cu = u.muc; let ds = this.tuong.filter(d => (d.ben - u.ben) % 2 && d.mau > 0); if (this.cois.length) { const g = ds.filter(d => this.cungCoi(u, d)); if (g.length) ds = g; } if (!ds.length) return u.muc ??= this.tuong[u.ben & 1 ^ 1];
-    if (cu?.mau > 0 && ds.includes(cu) && (u.gay || u.mucLuc > this.t || ds.length === 1)) return cu; if (ds.length === 1) return u.muc = ds[0];
+    if (cu?.mau > 0 && ds.includes(cu) && (u.gay || u.mucLuc > this.t || ds.length === 1)) return cu; if (ds.length === 1) return u.muc = ds[0]; if (this.suong) { const th = ds.filter(d => this.thay(u, d)); if (th.length) ds = th; if (th.length === 1) return u.muc = th[0]; }      // không khóa được kẻ không thấy
     const nao = !u.nguoi && this.nao?.[u.phe]?.chon(u); if (nao && ds.includes(nao)) { u.mucLuc = this.t + 0.1; return u.muc = nao; }
     let r = null, x = 1e9; for (const d of ds) {
       const k = u.ngamTay !== undefined && u.ngamTay !== null ? Math.abs(lechGoc(goc(u, d), u.ngamTay)) * 4 + kc(u, d) * 0.15
@@ -61,7 +66,7 @@ export class TranDau {
     const dau = this.rnd() < 0.5 ? 0 : 1;                // ai được tính trước là ngẫu nhiên mỗi bước, để không bên nào lợi hơn
     for (const i of this.doi2 ? [dau, 1 - dau, 2 + dau, 3 - dau] : [dau, 1 - dau]) { if (this.nhieu) this.tuong[i].ngamTay = this.tuong[i].nguoi ? y[i].ngam : undefined; if (coi) this.theoCoi(this.tuong[i], () => this.capNhat(this.tuong[i], y[i])); else this.capNhat(this.tuong[i], y[i]); }
     for (let i = this.soGoc; i < y.length; i++) if (this.tuong[i].mau > 0) { if (coi) this.theoCoi(this.tuong[i], () => this.capNhat(this.tuong[i], y[i])); else this.capNhat(this.tuong[i], y[i]); }      // khách đi sau cùng
-    this.tachNhau(); if (this.hanhQuan) this.buocHQ();
+    this.tachNhau(); if (this.hanhQuan) this.buocHQ(); this.suong?.buoc();
     this.coVQ = this.tuong.some(u => u.vq && !u.vq.cot); this.capNhatDan(); if (this.vat.length) this.capNhatVat(); if (this.lap.length) this.donLap(); this.capNhatSan(); this.dia?.buoc(); this.doi?.buoc();
     if (this.cois.length) this.soatCoi();
     if (this.tuong.length > this.soGoc || this.doi2) this.buocBong();
@@ -307,10 +312,10 @@ export class TranDau {
   /** u có nhìn thấy d không: tàng hình thì phải đứng dưới 2 đv mới thấy bóng */
   /** Thấy đủ để ném bùa vào: Lan (Linh Cảm) làm hiện bóng mờ kẻ tàng hình gần mình cho cả đội, nhưng chưa đánh thường được */
   thayMo(u, d) { return this.thay(u, d) || (d.tang > 0 && [u, ...this.bans(u)].some(b => b.mau > 0 && MA[b.id]?.linhCam?.(this, b, d))); }
-  thay(u, d) { if (this.cois.length && !this.cungCoi(u, d)) return false; const k = kc(u, d); return !(u.toiMat?.t > 0 && k > u.toiMat.k) && (!(d.tang > 0) || k < (d.tangGan || 2)) && !(this.san.bui && this.nup(u, d)); }
+  thay(u, d) { if (this.cois.length && !this.cungCoi(u, d)) return false; const k = kc(u, d), S = this.suong; return !(u.toiMat?.t > 0 && k > u.toiMat.k) && (!(d.tang > 0) || k < (d.tangGan || 2) || (!!S && !!d.tangGan && S.soi(u.phe, d))) && !(this.san.bui && this.nup(u, d)) && (!S || S.ro(u, d)); }
   /** d đang nấp trong bụi mà phe u không ai thấy: đứng cùng bụi, tới gần 2,2 đv, hoặc d vừa đánh, vừa trúng đòn trong 1 giây thì lộ */
   nup(u, d) {
-    if (d.ben === undefined || d.loRo > this.t || this.t - Math.max(d.raLuc ?? -9, d.biDanhLuc ?? -9) < 1) return false; const b = this.trongBui(d); if (!b) return false;
+    if (d.ben === undefined || d.loRo > this.t || this.t - Math.max(d.raLuc ?? -9, d.biDanhLuc ?? -9) < 1) return false; const b = this.trongBui(d); if (!b || (this.suong && this.suong.soi(u.phe ?? (u.u ?? 0) % 2, d))) return false;
     const thay = q => kc(q, d) < 2.2 || kc(q, b) < b.r; return !thay(u) && !(u.ben !== undefined && this.bans(u).some(thay));
   }
   trongBui(d) { return this.san.bui?.find(b => kc(b, d) < b.r) || null; }
@@ -465,7 +470,7 @@ export class TranDau {
       let cong = (tu.troLucs ? this.troLucCua(tu) : 0) + (tu.congTQ || 0); for (const m of tu.mon) if (m.congST) cong += m.congST(this, tu, u, { loai, chieu, huong, phu }); if (cong) luong *= 1 + cong;         // các phần tăng theo % cộng với nhau rồi nhân một lần
       if (tu.suy?.het > this.t && !boSuy) luong *= 1 - LUAT.suyDanh;                       // boSuy: đòn đã rời tay trước khi tự chịu Suy Yếu
       if (u.cheCho?.het > this.t) luong *= 1 - u.cheCho.m; if (u.phanXu > this.t) luong *= 1.08; if (u.deVo?.het > this.t) luong *= 1 + u.deVo.m; if (tu.yeu?.het > this.t) luong *= 1 - tu.yeu.m; if (tu.anT > 0) luong *= 1.15; if (this.doi2) { if (this.t - tu.dongLong < 0.05) luong *= 1.12; if (tu.tangST?.het > this.t) luong *= 1 + tu.tangST.m; for (const b of this.bans(u)) if (b.n.hoVe && kc(b, u) <= 3 && Math.abs(lechGoc(goc(b, u), b.g + Math.PI)) < Math.PI / 2) luong *= 0.85; } if (tu.kiet > 0) luong *= 0.65; if (tu.n.dauSi) luong *= 1.15; if (chieu === 'danh') luong *= 1 - u.cs.giamDanh;
-      if (!phu) u.biDanhLuc = this.t; if (laChieu) tu.trungLuc = this.t;
+      if (!phu) { u.biDanhLuc = this.t; if (this.suong && tu.phe !== u.phe && !this.suong.thayTuong(u.phe, tu)) this.suong.loRa(tu); } if (laChieu) tu.trungLuc = this.t;
       if (tu.nham && !phu && this.dangNham(tu, u)) luong *= 1 + tu.gt.noiTai.nham.them[Math.max(1, tu.capC.s1) - 1];
       if (tu.khoaMau > 0 && tu.gt.chieu.s4.tra) luong *= 1 + tu.gt.chieu.s4.them[tu.capC.s4 - 1];
       if (u.gt.noiTai.giam && loai !== 'chuan') luong *= 1 - u.gt.noiTai.giam;
@@ -484,7 +489,7 @@ export class TranDau {
     if (tu && thu > 0) thu = Math.max(0, thu * (1 - boGiap) * (1 - (loai === 'vl' ? tu.cs.xuyenGiap : tu.cs.xuyenPhep)) - (loai === 'vl' ? tu.cs.xuyenGiapSo : tu.cs.xuyenPhepSo));
     let ca = Math.min(luong * 100 / (100 + thu), toiDa ?? Infinity); for (const m of u.mon) if (m.chot) ca = m.chot(this, u, tu, ca, { loai, chieu });
     if (this.doi2 && tu && chieu !== 'chia') for (const b of this.bans(u)) { const p = (b.n.dayDongTam ? 0.12 : 0) + (MA[b.id]?.ganhHo?.(this, b, u) || 0); if (!p) continue; const v = Math.min(p * ca, b.mau - 1); if (v > 0) { ca -= v; this.satThuong(null, b, v, 'chuan', { chieu: 'chia' }); } }      // gánh sát thương thay đồng đội, không tự chết vì gánh
-    if (tu?.gt.noiTai.nham && tu.capC.s1 > 0 && (chieu === 'danh' || laChieu) && ca > 0 && this.t >= (tu.nham?.hoi || 0)) { const N = tu.gt.noiTai.nham; tu.nham = { d: u.ben, het: this.t + N.giay, hoi: this.t + N.giay + N.hoi }; this.bao('nhamChuan', { u: tu.ben, d: u.ben, giay: N.giay }); }
+    if (tu?.gt.noiTai.nham && tu.capC.s1 > 0 && (chieu === 'danh' || laChieu) && ca > 0 && this.t >= (tu.nham?.hoi || 0)) { const N = tu.gt.noiTai.nham; tu.nham = { d: u.ben, het: this.t + N.giay, hoi: this.t + N.giay + N.hoi }; if (this.suong) this.suong.rieng[tu.phe][u.ben] = this.t + N.giay; this.bao('nhamChuan', { u: tu.ben, d: u.ben, giay: N.giay }); }
     if (u.ghiNo !== null && u.khoaMau > 0) { u.ghiNo += ca; if (tu) { tu.trungD = u.ben; tu.trungT = this.t; } this.bao('trung', { u: u.ben, tu: tu ? tu.ben : null, st: ca, loai, chieu, chan, huong, khoa: true }); return ca; }      // Chiến Thần Bất Tử của Valerius: không mất giọt máu nào, chỉ ghi nợ
     let st = u.noMau?.yen() ? 0 : ca; const xe = u.phaK > this.t ? khienHe * (1 + LUAT.phaKhien) : khienHe, mau0 = u.mau;                              // xe: đánh vào khiên đau gấp mấy lần
     for (const k of boKhien ? [] : u.khien) { if (k.loai && k.loai !== loai) continue; const h = Math.min(k.v, st * xe); k.v -= h; st -= h / xe; if (k.v < 1e-6) k.v = 0; if (h > 0) k.chan = (k.chan || 0) + h / xe; if (h > 0 && k.v <= 0) this.bao('voKhien', { u: u.ben, loai: k.loai }); }        // khiên có `loai` chỉ chặn đúng một loại sát thương
@@ -591,7 +596,7 @@ export class TranDau {
   ketVan(u, ten) { if (!(u.vanRui > this.t)) return false; u.vanRui = 0; if (ten === 's4') return false; this.bao('ketVan', { u: u.ben, ten }); return true; }
   batDauChieu(u, ten, c, y) {
     if (u.vanRui > this.t && this.ketVan(u, ten)) { u.hoi[ten] = Math.max(u.hoi[ten], 3); return; }
-    const L = u.luot[ten]; u.mana -= c.mana; if (L) { if (L.n === L.max) L.t = this.hoiCua(u, ten); L.n--; L.nghi = c.cach || 0.2; u.hoi[ten] = L.n > 0 ? L.nghi : L.t; } else u.hoi[ten] = this.hoiCua(u, ten); u.chieuCuoi = ten; u.nghi = 0; if (!c.giuTang && u.tang > 0) (u.anC ??= {})[ten] = 1; u.raLuc = this.t; u.soChieu++; if (ten === 's4') u.soCuoi++; for (const m of u.mon) m.dungChieu?.(this, u, ten); napDonKe(this, u, ten); if (c.luotDi) this.vuaLuot(u);
+    const L = u.luot[ten]; u.mana -= c.mana; if (L) { if (L.n === L.max) L.t = this.hoiCua(u, ten); L.n--; L.nghi = c.cach || 0.2; u.hoi[ten] = L.n > 0 ? L.nghi : L.t; } else u.hoi[ten] = this.hoiCua(u, ten); u.chieuCuoi = ten; u.nghi = 0; if (!c.giuTang && u.tang > 0) (u.anC ??= {})[ten] = 1; u.raLuc = this.t; u.soChieu++; if (ten === 's4') { u.soCuoi++; this.suong?.loRa(u); } for (const m of u.mon) m.dungChieu?.(this, u, ten); napDonKe(this, u, ten); if (c.luotDi) this.vuaLuot(u);
     if (ten === 's3' && u.n.thuanPhong) u.hoi.s1 = 0;
     if (y.ngam !== undefined) u.g = y.ngam;
     u.gay = { ten, c, t: 0, pha: c.kieu === 'khien' ? 'gio' : c.tich ? 'tich' : 'tung', xa: Math.min(c.xa || 99, y.xa ?? kc(u, this.dich(u))), nham: y.nham, coKeo: !!y.keo };
