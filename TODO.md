@@ -1,6 +1,16 @@
 # Việc sẽ làm
 
 ## Bạn thử giúp (bấm đúp `CHOI_GAME.bat`)
+**Mới nhất: bản đồ, sương mù, tính cách (29/12/2026):**
+- [ ] **Mười lăm sân, mỗi sân một đặc trưng.** Sân nào vẫn nhạt, rối hoặc khó hiểu luật? Đọc nhanh từng sân ở `BAN_DO.md` mục 4.
+- [ ] **Xưởng Cơ Khí:** băng chuyền ngược nhau, lúc nhanh gấp đôi lúc dừng, thùng rơi, hai lối đứng yên trên dưới. **Gvant:** thật nhiều cỏ, cháy một lần rồi mọc lại. Đúng ý chưa? Gvant có giật trên điện thoại không?
+- [ ] **Sương mù:** tầm nhìn 9 đv có hẹp quá không? Ảnh địch ở chỗ thấy cuối có dễ hiểu không?
+- [ ] **Tính cách:** thử xem Valerius, Zafir, Koda, Mochi đấu nhau. Có thấy mỗi tướng một kiểu không? Biểu tượng tâm trạng cạnh tên có rối không?
+- [ ] **Võ Đài:** bấm lệnh "Cùng rút", "Bảo vệ" xem đồng đội nghe ngay chưa.
+- [ ] **Percy, Elara, Raven, Kestrel, Vector, Lucy, Grimm, Zafir** đã sửa theo lời bạn. Ai quá mạnh hay quá yếu thì nhắn tên.
+- [ ] **Bảng chỉ số:** giữ Tab, hoặc bấm nút bảng trên điện thoại.
+- [ ] Trả lời mục "Cần hỏi" ở cuối `TIEN_DO.md` khi rảnh.
+
 **Mới ở DOT_18 và đợt làm lại (29/12/2026):**
 - [ ] **Số 7** (lấy tinh thần sát thủ lưỡi kéo A Thất): Kéo thì ngự kéo từ xa, giả làm chậu cây, tách đôi kẹp lại; Ma Đao thì chém xích, gió tanh, bầy én thép; đầy Giải Phóng thì vạn mảnh đao vây địch. Đã ra chất bạn muốn chưa?
 - [ ] **Lucy, Grimm:** dáng, mặt, chiêu, ảnh vẽ có đúng ý không? Grimm làm địch hoảng sợ bỏ chạy có khó chịu quá không?
@@ -36,7 +46,7 @@
 **Từ các đợt trước:**
 - [ ] **Màn mở đầu:** logo, nút Chơi, nút Cài đặt; bấm Chơi mới ra các chế độ. Bố cục đúng ý chưa? Muốn thêm mục nào vào menu thì nhắn.
 - [ ] **Tự chỉnh nút** (Cài đặt → Nút chạm → Sắp xếp nút, hoặc từ màn Tạm dừng): kéo nút, chỉnh cỡ, độ rõ; cầm ngang và cầm dọc lưu riêng. **Phím bấm** đổi được ở tab bên cạnh. Có nút nào muốn chỉnh mà chưa chỉnh được không?
-- [ ] **HUD mới:** máu của bạn màu xanh lá, đồng đội xanh dương, địch đỏ; chiêu thiếu mana ngả xanh; có dòng báo vòng lửa, rìa sân vỡ. Còn chỗ nào khó đọc?
+- [ ] **HUD mới:** máu phe bạn màu xanh lá, địch đỏ; chiêu thiếu mana ngả xanh; có dòng báo vòng lửa, rìa sân vỡ. Còn chỗ nào khó đọc?
 - [ ] **Icon vẽ cho trang bị, phép, Lõi, mệnh lệnh** thay emoji. Hình nào nhìn không ra món gì?
 - [ ] **Đấu Tập** (sảnh, chọn kiểu Đấu Tập): bảng 🎯 bên trái có nút hóa phù thủy, dạng ⭐, Viêm Hình của Khan, các dạng khác, nạp đầy Nộ hay Ô Uế, ép tung chiêu cuối; đổi cấp, nhánh, đồ của cả hai bên. Tướng nào còn thiếu nút thì nhắn tên.
 - [ ] **Chơi mạng** (`CHOI_VOI_BAN.bat`, rồi bấm "Chơi mạng" ở sảnh): tạo phòng, đưa mã 4 số hoặc đường dẫn cho bạn bè cùng Wi-Fi. Solo 2 người, Võ Đài tới 8 người, tự đánh hoặc làm huấn luyện viên. Chưa thử trên hai máy thật: có giật, có lệch không?
@@ -70,7 +80,6 @@
 - [ ] **Trang bị mới:** 54 món, tab "⭐ Hợp vai" ở màn chuẩn bị gợi ý đồ theo vai trò. Có dễ chọn không, món nào thấy vô dụng?
 - [ ] **Đòn Phép:** tướng phép đánh thường có thêm số tím. Seren, Vector, Death, Dracula, Galo giờ mua đồ phép.
 - [ ] Tám điều bạn chê lần trước đã sửa, xem đã ưng chưa: Phong (con gái, hết mất hình), Florian Kiếm Vũ, Aria Nốt Âm, Kazuki 3 lần tích, Raven hai khẩu súng, phù thủy và Hạt Thanh Tẩy, nối chiêu mượt, máy biết combo.
-- [ ] Sân mới: **Mê Cung Nguyệt Thạch**. Các sân cũ có thêm tường dài, tường nứt đập vỡ được, thùng nổ, cổng dịch chuyển, ngọc phù. Có rối mắt hay vướng chân không?
 - [ ] **Võ Đài** (đợt 13): 4 đội 2 tướng, chọn Lõi, cứu đồng đội, giành Ấn. Trận có dài quá không?
 - [ ] Điện thoại thật: máy có nóng hay giật không?
 - [ ] Nghe tiếng: tất cả đang là tiếng máy tổng hợp, chưa ai nghe bằng tai.
@@ -79,9 +88,9 @@
 - [ ] **Cân bằng đang tạm ngừng theo lời bạn.** Khi nào muốn làm tiếp thì nhắn, có sẵn danh sách lệch ở mục Nợ nhỏ.
 
 ## Làm tiếp ngay
-- [ ] Cập nhật lớn đang làm: sân mới, sương mù, máy khôn hơn, tính cách từng tướng. Tiến độ ở `TIEN_DO.md`.
-- [ ] Dựng sân mới khi bạn có ý tưởng. `BAN_DO.md` là file mô tả tám sân đang có để đưa cho AI, cuối file có đề bài mẫu.
-- [ ] Đợt 14, 16, DOT_17 đã commit ở nhánh `dot-14-menu-choi-mang`, chưa đẩy lên GitHub.
+- [ ] Sửa theo lời bạn sau khi chơi thử mười lăm sân, sương mù, tính cách.
+- [ ] Dựng sân mới khi bạn có ý tưởng. `BAN_DO.md` mô tả mười lăm sân đang có để đưa cho AI, cuối file có đề bài mẫu.
+- [ ] Mọi việc từ đợt 14 tới nay đã commit ở nhánh `dot-14-menu-choi-mang`, chưa đẩy lên GitHub.
 
 ## Các đợt sau
 | Đợt | Việc | Game thử được gì |
@@ -99,6 +108,7 @@ Các dòng về cân bằng dưới đây để đó, chỉ làm khi bạn bảo
 - [ ] Thử trên Edge, Firefox, máy yếu.
 
 ## Đã xong
+- **Bản đồ, sương mù, tính cách:** 15 sân mỗi sân một đặc trưng, máy nhìn và nhớ như người, tính cách và phản ứng của 81 tướng, thanh trên đầu, bảng chỉ số Tab, cảnh ngoài sân.
 - **DOT_18, `LAM_LAI.md`:** Số 7, Lucy, Grimm (**đủ 81 tướng, đủ ảnh 81/81**), sáu tướng làm lại, tám tướng chỉnh theo lời bạn, sân luân phiên, luật tàng hình mới.
 - **DOT_17:** Lazarus, Arthur, Belphegor (**đủ 78 tướng**), cầu giáo trơn và 12 giáo quay của Antony; **đủ ảnh 78/78 tướng** (splash, avatar, ô chiêu).
 - **Đợt 16:** dựng lại toàn bộ mẫu 3D và cách cầm vũ khí, chín tướng mới (**đủ 75 tướng**), Aurelion tách khỏi Antony, cõi riêng của Euclid, vai trò SP DPS, hai món đồ mới, Hạt Thanh Tẩy có giá trị, mô tả chiêu đủ cho mọi tướng, lời thoại khi gặp nhau.

@@ -4,7 +4,7 @@ Bắt đầu 29/12/2026. Hết phiên giữa chừng thì đọc mục "Đang �
 Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_DAI.md`, `PHAN_UNG_TUONG.md`, `DO_HOA.md` mục 8.1.
 
 ## Đang ở đâu
-**Bản đồ làm lại theo lời người dùng (29/12/2026), đè lên `BAN_DO_MOI.md`:** mỗi sân một đặc trưng, bố cục cố định, ngẫu nhiên chỉ là lối này hiệp này mở, hiệp sau bịt (`chan` trong `bando.js`). Tám sân cũ đã làm lại xong; đang dựng bảy sân mới ở `js/sim/sanmoi.js`, `js/view/sanmoi.js`, `js/sim/maymoi.js`, rồi tới bước 7.
+**Đã làm hết kế hoạch (29/12/2026).** Mười lăm sân, sương mù, máy nhìn và nhớ, bốn vật thể, thanh trên đầu, tính cách và phản ứng của 81 tướng, phối hợp hai người trong sương. Còn lại là phần người dùng chơi thử, và mục "Chưa chạy", "Cần hỏi" ở cuối file.
 
 ## Kế hoạch
 | Bước | Việc | Xong khi | Trạng thái |
@@ -24,7 +24,7 @@ Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_
 | 6e | Người dùng nhắn: tường chỉ tập trung quanh giữa sân, rìa ngoài và bên ngoài sân trống quá | Bài sân, máy đấu máy, chụp | ✅ |
 | 6f | Người dùng nhắn: Gvant nhiều cỏ hơn nữa, cháy mỗi hiệp một lần rồi mọc lại thật nhiều; Đồi Gió thêm cối xay gió và chướng ngại vật | Bài sân, máy đấu máy, chụp | ✅ |
 | 6g | Người dùng nhắn: Percy (10 tầng, ba mũi liên tiếp, tên ghim nổ); Elara S2 giữ càng lâu càng xa, tối đa gấp 1,5 | Bài tướng, chụp | ✅ |
-| 7 | Tính cách và phản ứng 81 tướng | Bài thử của `PHAN_UNG_TUONG` | |
+| 7 | Tính cách và phản ứng 81 tướng; tâm trạng, người quen, nhớ qua hiệp; phối hợp hai người trong sương | Bài thử của `PHAN_UNG_TUONG`, trừ bài 4 và 7 (phải đo tỉ lệ thắng) | ✅ |
 
 ## Cách dựng (để lần sau không phải tìm lại)
 - Số liệu sân nằm ở `js/sim/bando.js`, chép đúng bảng "Vị trí". `data.js` chỉ lấy ra dùng.
@@ -65,7 +65,18 @@ Chưa thử: Võ Đài trên bảy sân mới, điện thoại thật.
 
 **Bước 6g (29/12/2026).** Percy: Dồn Dập 10 tầng, mỗi tầng +5,5% sát thương (trước là 8 tầng × 7%, tổng gần như nhau); đủ tầng thì +60% tốc đánh và mỗi lần bắn ra ba mũi nối đuôi, mũi sau 45%, cả ở Trận Địa Nỏ, cộng được với Liên Châu. Nội tại S1 Tên Ghim: 10 mũi thì nổ 25→85 +40% SMVL, lan 1,6 đv một nửa, chậm 35% trong 1,2 giây, hai lần nổ cách nhau ít nhất 0,6 giây; tên phụ của Liên Châu tính nửa mũi. Số ở `DON`, `GHIM` trong `percy.js`, đều tự chọn. Elara S2: tầm 12 → 18 đv theo thời gian giữ. Bài luật 505 đạt, 0 hỏng; `cham.py`, `tap.py`, `ben.py` cho hai tướng không lỗi. Sức mạnh chưa đo.
 
+**Bước 7 (29/12/2026).** Tính cách: bảy nút và sáu tâm trạng của 81 tướng ở `js/sim/tinhcach.js`, cách áp vào việc ở `maytinh.js`; phản ứng riêng trong sáu tình huống ở `phanung.js`, máy đọc và làm ở `mayphan.js`; nhớ qua các hiệp ở `nhohiep.js`; người quen ở `nguoiquen.js`. Nhìn thấy được bằng biểu tượng tâm trạng cạnh tên, nét mặt, giật mình, dáng nghiêng trước khi vào hoặc lùi; huấn luyện viên chỉnh hai nút. Võ Đài trong sương: một người đuổi một người chặn đầu, đứng chắn phía kẻ khuất, giữ khống chế lớn khi bạn ở xa, nhường cây, báo cho nhau bằng biểu tượng.
+Lỗi đã sửa: lệnh đội "Cùng rút", "Bảo vệ" bị hướng đi cũ của tướng đè nên chỉ được nghe khoảng một nửa thời gian (giờ 30/30 lần đo đều chạy về bên bạn), và bị bỏ qua khi không thấy địch; Vương Quốc của Aurelion không đóng khi chủ gục giữa chừng làm trận Võ Đài kẹt mãi (đã soát chiêu của cả 81 tướng, không ai khác bị).
+Kiểm cuối: bài luật chạy đủ mọi phần, không bài nào hỏng; 81 tướng đấu trọn trận có hình trên đủ 15 sân, không lỗi; 6 Võ Đài trọn (97 trận) không lỗi, không kẹt; bấm đủ nút chạm của 81 tướng ở 844×390 (chỉ còn nút rút kiếm của Arthur báo nhầm vì phải đứng cạnh đá) và 194 nút biến hình; hai trình duyệt chơi mạng không lệch; đổi trận liên tục trên 15 sân không rò bộ nhớ.
+
+## Chưa chạy hoặc chưa đạt
+- **Chưa chạy vì đang ngừng đo cân bằng:** bài 4 (số đo theo từng tướng) và bài 7 (tính cách không làm lệch quá 5% tỉ lệ thắng) của `PHAN_UNG_TUONG`; bài 15 của `AI_SUONG_MU`.
+- **Chưa đủ số để kết luận:** bài 8 của `AI_SUONG_MU` (giây 30 máy ở gần hoa, đích 80%): đo được 8/15 ở bước 4, chưa đo lại sau khi sân đổi.
+- **Chưa thử được từ đây:** điện thoại thật, Wi-Fi thật, Edge, Firefox, nghe tiếng bằng tai, tốc độ khung hình trên máy yếu (Gvant có 40 bụi cỏ là sân nặng nhất).
+
 ## Cần hỏi
+- `AI_VO_DAI` đo thấy đợi rồi mới cứu người ngã thì gần như không cứu được, nên máy vẫn chạy thẳng tới cứu chứ không đợi 3 giây như tài liệu mới. Giữ vậy được không?
+- Tính cách có làm tướng nào "ngu đi" khó chịu không (ví dụ tướng quá gan lao vào chết)? Muốn nhẹ tay hơn thì giảm chung một chỗ được.
 - Con mắt đặt trên đầu người đang bị lại gần, cả hai bên đều thấy. Tàng hình thật (không lộ khi lại gần) thì không có viền, không có mắt. Đúng ý không?
 - Vector bắn xuyên tường ở mọi lúc, không chỉ khi bật Radar.
 - Kestrel: một mũi Ngắm Bắn = 3 lần tổng ba mũi thường (324→360% SMVL).
