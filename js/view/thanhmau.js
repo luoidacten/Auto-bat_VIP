@@ -17,7 +17,7 @@ const HANG = {
   aurelion: u => u.nho.vk ? [dang(HINH_VK[u.nho.vk], '#ffd23a'), hat(Math.floor(u.nho.tang), u.nho.vq ? 15 : 10, '#ffd23a')] : [],
   belphegor: u => [dang(u.dang === 'trang' ? 'trang' : 'den', '#c8b8ff'), hat(Math.floor(u.nho.iB || 0), 5, u.dang === 'trang' ? '#f0ebe0' : '#8a7fd0')],
   cassia: (u, t) => u.nho.quy ? [] : null,
-  cresia: u => u.nho.crAn ? [dang(u.nho.crD === 'dao' ? 'dao' : 'cung', '#bcd0f2'), hat(Math.min(8, u.nho.crPha), 8, '#bcd0f2')] : [],
+  cresia: u => u.nho.crAn ? [dang(u.nho.crD === 'dao' ? 'dao' : 'cung', '#bcd0f2'), hat(Math.min(6, u.nho.crPha), 6, '#bcd0f2')] : [],
   euclid: (u, t) => { const v = u.nho.euVK, r = MA.euclid.tn(u).map(q => so('khoi', q.chu, q.mau)); return v ? [dang('khoi', '#6feee8'), bat(v.t / 6, '#6feee8'), ...r] : r; },
   grimm: (u, t) => u.nho.grKM === undefined ? [] : [dang('matNa', u.nho.grSan && (u.tang > 0 || t < u.nho.grDK) ? '#ff4a60' : '#4a3a44')],
   kestrel: (u, t) => u.nho.kdTT === undefined ? [] : u.nho.kdMo && u.nho.kdSan > t ? [bat((u.nho.kdSan - t) / 5, '#fff0b0')] : [hat(u.nho.kdTT, 5, '#ffab4a')],

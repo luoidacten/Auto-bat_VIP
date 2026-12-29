@@ -66,7 +66,7 @@ export const CAN = {
   yuki: [0.912, 0.9],
   minh: [0.965, 0.959],
   aurelion: [0.726, 0.696],
-  antony: [1.05, 0.88], augustus: [0.8, 0.76], livor: [0.97, 0.9], yamada: [1.2, 1.2], pactum: [1.16, 1.12], euclid: [1.35, 1.75], cresia: [1, 0.95], kestrel: [0.93, 0.9], zafir: [1.12, 1.18],
+  antony: [1.05, 0.88], augustus: [0.8, 0.76], livor: [0.97, 0.9], yamada: [1.2, 1.2], pactum: [1.16, 1.12], euclid: [1.35, 1.75], cresia: [1.06, 1], kestrel: [0.93, 0.9], zafir: [1.12, 1.18],
   so7: [1.1, 1.08], lucy: [0.9, 0.79], grimm: [1.06, 1.02],
   lazarus: [1, 1], arthur: [1, 1], belphegor: [1.1, 1.18],
   cassia: [0.706, 0.659],
