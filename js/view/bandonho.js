@@ -8,15 +8,17 @@ export class BanDoNho {
   X(x) { return (x + this.san.w / 2) * this.k; } Z(z) { return (z + this.san.h / 2) * this.k; }
   veNen(tran) {
     const S = tran.san, k = this.k, c = this.nen = document.createElement('canvas'), g = c.getContext('2d'), X = x => this.X(x), Z = z => this.Z(z); c.width = this.W; c.height = this.H; this.dauNen = this.khoa(tran);
-    if (S.vuc) { g.fillStyle = '#1a2036'; g.fillRect(0, 0, c.width, c.height); } const B = tran.bien; g.fillStyle = MAU_NEN[S.id] || '#5b6472'; g.fillRect(X(-B.w), Z(-B.h), 2 * B.w * k, 2 * B.h * k); if (tran.ho) { g.fillStyle = '#1a2036'; g.beginPath(); g.arc(X(0), Z(0), tran.ho.r * k, 0, 7); g.fill(); }
+    if (S.vuc) { g.fillStyle = '#1a2036'; g.fillRect(0, 0, c.width, c.height); } const B = tran.bien; g.fillStyle = MAU_NEN[S.id] || '#5b6472'; g.fillRect(X(-B.w), Z(-B.h), 2 * B.w * k, 2 * B.h * k);
     g.lineCap = 'round'; for (const b of S.bui || []) { g.fillStyle = '#2f4a2c'; g.beginPath(); g.arc(X(b.x), Z(b.z), b.r * k, 0, 7); g.fill(); }
-    for (const w of S.tuong || []) { if (w.vo || w.xoay) continue; g.strokeStyle = w.thap ? 'rgba(20,22,34,.5)' : w.nut ? '#8a5a4a' : '#1b1d2c'; g.lineWidth = (w.thap ? 0.5 : 0.8) * k; g.beginPath(); g.moveTo(X(w.x - w.dx * w.nua), Z(w.z - w.dz * w.nua)); g.lineTo(X(w.x + w.dx * w.nua), Z(w.z + w.dz * w.nua)); g.stroke(); }
+    const loang = (ds, m) => { for (const q of ds || []) { g.fillStyle = m; g.beginPath(); g.arc(X(q.x), Z(q.z), q.r * k, 0, 7); g.fill(); } }, vach = (ds, m, day, net) => { g.setLineDash(net.map(v => v * k)); for (const w of ds || []) { g.strokeStyle = m; g.lineWidth = day * k; g.beginPath(); g.moveTo(X(w.x - w.dx * w.nua), Z(w.z - w.dz * w.nua)); g.lineTo(X(w.x + w.dx * w.nua), Z(w.z + w.dz * w.nua)); g.stroke(); } g.setLineDash([]); };
+    loang(S.lay, 'rgba(120,84,44,.75)'); loang(S.tron, 'rgba(170,220,255,.6)'); vach(S.dong, 'rgba(224,176,74,.6)', 1.6, [0.7, 0.5]); vach(S.gai, '#d0603c', 0.8, [0.45, 0.35]);      // vũng lầy, sàn trơn, băng tải, hàng gai
+    for (const w of S.tuong || []) { if (w.vo || w.xoay) continue; g.strokeStyle = w.cua ? '#b98a45' : w.thap ? 'rgba(20,22,34,.5)' : w.nut ? '#8a5a4a' : '#1b1d2c'; g.lineWidth = (w.thap ? 0.5 : 0.8) * k; g.beginPath(); g.moveTo(X(w.x - w.dx * w.nua), Z(w.z - w.dz * w.nua)); g.lineTo(X(w.x + w.dx * w.nua), Z(w.z + w.dz * w.nua)); g.stroke(); }
     g.fillStyle = '#1b1d2c'; for (const q of S.cot) if (!q.w && !q.do) { g.beginPath(); g.arc(X(q.x), Z(q.z), q.r * k, 0, 7); g.fill(); }
     for (const m of tran.may || []) { g.strokeStyle = '#8fd8ff'; g.lineWidth = 0.3 * k; g.beginPath(); g.arc(X(m.x), Z(m.z), 0.7 * k, 0, 7); g.stroke(); }
     g.strokeStyle = '#0d1020'; g.lineWidth = 0.6 * k; g.strokeRect(X(-B.w), Z(-B.h), 2 * B.w * k, 2 * B.h * k);
   }
   /** Nền phải vẽ lại khi rìa vỡ, tường vỡ, cây đổ */
-  khoa(tran) { return `${tran.bien.w},${tran.bien.h},${tran.ho?.r || 0},${(tran.san.tuong || []).filter(w => w.vo).length},${tran.san.cot.length},${tran.san.tuong?.length || 0},${tran.san.bui?.length || 0}`; }
+  khoa(tran) { return `${tran.bien.w},${tran.bien.h},${tran.san.cotDoi || 0},${(tran.san.tuong || []).filter(w => w.vo).length},${tran.san.cot.length},${tran.san.tuong?.length || 0},${tran.san.bui?.length || 0}`; }
   tron(g, x, z, i, r, vien, mo = 1) { g.save(); g.globalAlpha = mo; g.translate(this.X(x), this.Z(z)); g.beginPath(); g.arc(0, 0, r + this.k * 0.28, 0, 7); g.fillStyle = vien; g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.clip(); const a = this.avs[i]; if (a) g.drawImage(a, -r, -r, 2 * r, 2 * r); g.restore(); }
   capNhat(tran, hinh, dt, thay, coCam) {
     this.cv.hidden = !!tran.xong || !!tran.cois?.length; if ((this.nhip -= dt) > 0 || this.cv.hidden) return; this.nhip = 0.066; if (!this.nen || this.dauNen !== this.khoa(tran)) this.veNen(tran);

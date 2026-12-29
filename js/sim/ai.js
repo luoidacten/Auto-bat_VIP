@@ -108,7 +108,7 @@ export const uoc = (tran, u, d, k) => tran.stChieu(u, k, d) * 100 / (100 + (u.gt
 export const neBatTu = (d, m) => m.batTu > m.px && d.khoaMau > 0.2;
 
 /** Khoảng cách từ p tới bãi nguy hiểm v: vòng tròn thì tính tới tâm, dải thẳng (v.doan = [x0, z0, x1, z1], nguy = nửa bề rộng) thì tính tới trục giữa */
-export const kcBai = (v, p) => v.doan ? xaDoan(p, ...v.doan) : kc(p, v);
+export const kcBai = (v, p) => v.tru?.(p) ? 99 : v.doan ? xaDoan(p, ...v.doan) : kc(p, v);
 const that = d => Object.getPrototypeOf(d) === Object.prototype ? d : Object.getPrototypeOf(d);      // d có khi là bóng nhớ lại của địch
 /** Chấm điểm 20 hướng đi rồi chọn hướng tốt nhất; đã chọn thì giữ ít nhất 0,4 giây. */
 export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, tranhNon = 0, toi = null, lao = false }) {
@@ -129,6 +129,7 @@ export function chonHuong(tran, u, d, m, { cuLy, vong = 0, tranhDuong = false, t
       const l = vuc === 'nua' ? Math.min(H - p.z, p.z > 0 ? W - Math.abs(p.x) : 99) : Math.min(W - Math.abs(p.x), H - Math.abs(p.z)), can = tran.lap.length && tran.trenLap({ x: p.x, z: p.z, phe: u.phe }, 0.6) ? 0 : Math.min(dayDuoc ? MEP.giu : MEP.sat, H * 0.45); if (l < can) s -= (can - l) * MEP.nang; if (l < 0.35 && can) s -= 2 + (0.35 - l) * 6;
       for (const q of tran.may) if (!q.hoi && kc(p, q) < 1.3) s -= vong && kc(u, d) < MEP.maySo ? -MEP.mayVao : MEP.mayNe;        // bệ mây: bị dí thì nhảy vào, không thì tránh
     }
+    if (tran.ho.length && !u.vq && !coi) for (const q of tran.ho) if (q.mo) { const l = kc(p, q) - q.r, can = dayDuoc ? MEP.giu : MEP.sat; if (l < can) s -= (can - l) * MEP.nang; if (l < 0.4) s -= 2 + (0.4 - l) * 6; }                       // lỗ thủng trên sàn cũng là vực
     if (vong) {
       const mx = Math.max(0, 2.6 - (W - Math.abs(p.x - ox))), mz = Math.max(0, 2.6 - (H - Math.abs(p.z - oz)));
       s -= mx * 0.5 + mz * 0.5 + mx * mz * 0.9;                                  // tránh tường, càng tránh góc

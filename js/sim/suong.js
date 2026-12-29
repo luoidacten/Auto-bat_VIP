@@ -15,7 +15,7 @@ export class Suong {
   /** Phe này có thấy điểm p không: trong tầm mắt và không bị vật cản che, hoặc chỗ đó đang được soi sáng */
   thayDiem(phe, p) {
     if (this.sang[phe] > this.tr.t) return true; for (const d of this.den) if (d.phe === phe && kc(d, p) < d.r) return true;
-    for (const e of this.mat(phe)) { const k = kc(e, p); if (k <= e.r && (k < 0.6 || !this.tr.biChan(e, p, 0))) return true; } return false;
+    for (const e of this.mat(phe)) { const k = kc(e, p); if (k <= e.r && (k < 0.6 || this.tr.nhinXuyen > this.tr.t || !this.tr.biChan(e, p, 0))) return true; } return false;
   }
   /** Sương có che tướng d khỏi mắt phe này không (chưa xét bụi, tàng hình) */
   thayTuong(phe, d) {

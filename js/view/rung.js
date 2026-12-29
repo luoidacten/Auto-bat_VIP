@@ -51,7 +51,7 @@ export function dungRung(scene, san) {
   for (let i = 0; i < 26; i++) { const x = kh(-a - 9, a + 9), z = -b - kh(3, 9); than(x, z, kh(0.5, 0.9), kh(4, 6), 0.55); tan(x, kh(4.5, 6), z, kh(1.6, 2.6), 0.55); }
   for (const s of [-1, 1]) for (let i = 0; i < 12; i++) { const x = s * (a + kh(2.6, 8)), z = kh(-b - 2, b + 4); than(x, z, kh(0.5, 0.8), kh(2, 3.6), 0.5); tan(x, kh(3, 4), z, kh(1.4, 2.2), 0.5); }
   g.add(luoi(D, chat));
-  const cot = san.cot.filter(c => !c.w).map(c => { const m = toon({ theoDinh: true }), lon = c.r > 0.85, o = luoi(gocCay(c.r, lon ? 1.75 : kh(1.45, 1.7), lon), m); o.rotation.y = kh(0, 6); o.position.set(c.x, 0, c.z); g.add(o); return { o, m, c, mo: 1 }; });
+  const cot = san.cot.filter(c => !c.w && !c.coThu).map(c => { const m = toon({ theoDinh: true }), lon = c.r > 0.85, o = luoi(gocCay(c.r, lon ? 1.75 : kh(1.45, 1.7), lon), m); o.rotation.y = kh(0, 6); o.position.set(c.x, 0, c.z); g.add(o); return { o, m, c, mo: 1 }; });
   const bui = (san.bui || []).map(c => { const m = toon({ theoDinh: true }), o = luoi(buiRam(c.r), m); o.position.set(c.x, 0, c.z); g.add(o); return { o, m, c, mo: 1, rung: 0, trong: 0 }; });
   // ---- vệt nắng xiên và đom đóm ----
   const nang = new THREE.MeshBasicMaterial({ color: 0xf6eec0, transparent: true, opacity: 0.075, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), tia = [-7, -1.5, 5.5].map((x, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6 + i * 0.5, 13), nang); m.position.set(x * W / 22, 3.2, -1.5 + i); m.rotation.set(-0.5, 0, -0.42); m.renderOrder = 6; g.add(m); return m; });

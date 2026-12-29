@@ -5,6 +5,8 @@ import { kc, hyp } from './toan.js';
 import { MS } from './monso.js';
 import { viecMon } from './mayviec.js';
 const HINH = { song: 'cayMS', sang: 'daMS', suc: 'cayMMS' }, SUC_MANH = { nhan: (tr, u) => 1 + MS.song.them * (u.nhoTran?.sucManh || 0) };
+/** Đang đứng yên, không bị khống chế, không vừa trúng đòn: đủ điều kiện ăn hoa hoặc bấm món của sân */
+export const yenTay = (tr, u) => songM(u) && !u.gay && hyp(u.vx, u.vz) < 0.3 && !(u.choang > 0 || u.troi > 0 || u.cam > 0 || u.mu > 0 || u.hoangS || u.kk || u.tung > 0) && !((u.biDanhLuc ?? -9) > tr.t - DT * 1.5);
 const songM = u => u.mau > 0 && !u.khach && !u.bay && !u.bat && !(u.vang > 0) && !(u.cao > 0.4);
 
 export class MonSan {
@@ -40,7 +42,7 @@ export class MonSan {
     const tr = this.tr, t = tr.t, H = this.hoa, S = MS.hoa; if (H.tt === 'het') return; if (Math.abs(H.x) > tr.bien.w - 0.3 || Math.abs(H.z) > tr.bien.h - 0.3) { H.tt = 'het'; return; }
     if (H.tt === 'cho') { if (t >= S.nu) { H.tt = 'nu'; tr.bao('msNu', { x: H.x, z: H.z }); } return; } if (H.tt === 'nu') { if (t >= H.luc) { H.tt = 'no'; tr.bao('msNo', { x: H.x, z: H.z, r: S.r }); } return; }
     const xong = []; for (const u of tr.tuong) {
-      const yen = songM(u) && kc(u, H) < S.r && !u.gay && hyp(u.vx, u.vz) < 0.3 && !(u.choang > 0 || u.troi > 0 || u.cam > 0 || u.mu > 0 || u.hoangS || u.kk || u.tung > 0) && !((u.biDanhLuc ?? -9) > t - DT * 1.5), cu = H.an[u.ben] || 0;
+      const yen = kc(u, H) < S.r && yenTay(tr, u), cu = H.an[u.ben] || 0;
       if (!yen) { if (cu > 0) { H.an[u.ben] = 0; u.anHoa = 0; if (cu > 0.4) tr.bao('msDut', { u: u.ben, x: H.x, z: H.z }); } continue; }
       if (!cu) tr.bao('msAn', { u: u.ben, x: H.x, z: H.z, giay: S.an }); tr.hienHinh(u); tr.suong?.loRa(u, 0.15); u.anHoa = H.an[u.ben] = cu + DT; if (u.anHoa >= S.an) xong.push(u);
     }

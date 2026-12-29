@@ -50,7 +50,7 @@ export class DiaHinhVe {
   xoa() { for (const o of [...this.tuong.map(q => q.g), ...this.cong.map(q => q.g), ...this.phu.values()]) { this.s.remove(o); thaHinh(o); } this.tuong = []; this.cong = []; this.phu.clear(); }
   dung(tran) {
     this.xoa(); const S = this.S = SAC[tran.san.id] || SAC.dau_truong_da;
-    this.tuong = (tran.san.tuong || []).map(w => { const m = toon({ theoDinh: true }), g = new THREE.Group(), o = luoi(khoiTuong(w, S), m); g.add(o); const q = { w, g, o, m, mo: 1, con: w.con, rung: 0, nut: null }; if (w.nut) { q.nut = luoi(vetNut(w, 0), m, { vien: false, bong: false }); g.add(q.nut); } g.position.set(w.x, 0, w.z); this.s.add(g); return q; });
+    this.tuong = (tran.san.tuong || []).filter(w => !w.cua).map(w => { const m = toon({ theoDinh: true }), g = new THREE.Group(), o = luoi(khoiTuong(w, S), m); g.add(o); const q = { w, g, o, m, mo: 1, con: w.con, rung: 0, nut: null }; if (w.nut) { q.nut = luoi(vetNut(w, 0), m, { vien: false, bong: false }); g.add(q.nut); } g.position.set(w.x, 0, w.z); this.s.add(g); return q; });
     this.cong = (tran.dia?.cong || []).map((c, i) => { const mau = i ? 0xff8ae0 : 0x5ad8ff, g = new THREE.Group(), s = xoay(mau), d = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), s), dung = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.3), s), D = []; d.rotation.x = -Math.PI / 2; d.position.y = 0.05; dung.position.set(0, 1.25, -0.15); for (let j = 0; j < 14; j++) { const a = j / 14 * 6.283; D.push([hop(0.27, 0.34, 0.22, 0.1), j % 2 ? S.mat : S.than, { p: [Math.cos(a) * 0.95, 1.25 + Math.sin(a) * 1.25, -0.15], r: [0, 0, a] }]); } D.push([cau(0.13, 10, 8), mau, { p: [0, 2.62, -0.15] }]); g.add(d, dung, luoi(D, toon({ theoDinh: true }))); g.position.set(c.x, 0, c.z); this.s.add(g); return { g, s, c }; });
   }
   capNhat(tran, hinh, dt) {
@@ -59,7 +59,7 @@ export class DiaHinhVe {
       const w = q.w; q.g.rotation.y = -Math.atan2(w.dz, w.dx); if (w.vo) { q.g.visible = false; continue; }
       if (w.nut && q.con !== w.con) { q.con = w.con; q.rung = 0.25; q.g.remove(q.nut); thaHinh(q.nut); q.nut = luoi(vetNut(w, w.nut - w.con), q.m, { vien: false, bong: false }); q.g.add(q.nut); }
       q.rung = Math.max(0, q.rung - dt); q.g.position.x = w.x + (q.rung ? Math.sin(t * 70) * 0.05 : 0);
-      if (w.thap) continue; const che = hinh.some(u => { const s = Math.max(-w.nua, Math.min(w.nua, (u.x - w.x) * w.dx + (u.z - w.z) * w.dz)), z = w.z + w.dz * s; return z > u.z && z - u.z < 2 && Math.abs(w.x + w.dx * s - u.x) < 0.7; });
+      if (w.thap) continue; const che = tran.nhinXuyen > tran.t || hinh.some(u => { const s = Math.max(-w.nua, Math.min(w.nua, (u.x - w.x) * w.dx + (u.z - w.z) * w.dz)), z = w.z + w.dz * s; return z > u.z && z - u.z < 2 && Math.abs(w.x + w.dx * s - u.x) < 0.7; });
       q.mo += ((che ? 0.34 : 1) - q.mo) * (1 - Math.exp(-10 * dt)); const trong = q.mo < 0.98; if (q.m.transparent !== trong) { q.m.transparent = trong; q.m.needsUpdate = true; q.o.children[0].visible = !trong; } q.m.opacity = trong ? q.mo : 1;
     }
     for (const q of this.cong) { q.s.uniforms.t.value = t; const ngoai = Math.abs(q.c.x) > tran.bien.w || Math.abs(q.c.z) > tran.bien.h; q.g.visible = !ngoai; if (!ngoai && Math.random() < dt * 5) this.he.hinh('sao4', q.s.uniforms.m.value.getHex(), q.c.x + kh(-0.7, 0.7), kh(0.3, 2.2), q.c.z, 0.4, { song: 0.5, no: 0.5 }); }

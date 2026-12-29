@@ -7,9 +7,9 @@ import { MS } from '../sim/monso.js';
 const XANH = 0x7ff08a, VANG = 0xffcf5a, LA = [0x4f9a4a, 0x66b257, 0x86c968], mauPhe = p => (p % 2 ? DICH : BAN);
 export const NHO = new Map();                                                                      // món nào phe mình thấy lần cuối ra sao: { co, con }
 const TEN = { song: ['🌳 Cây Sự Sống', 'Đánh một đòn để rụng quả'], sang: ['💎 Đá Tỏa Sáng', 'Đánh một đòn để soi sáng'], suc: ['💪 Cây Sức Mạnh', 'Đánh thường: hồi chiêu nhanh'], hoa: ['🌺 Hoa Sinh Mệnh', 'Đứng yên 3 giây để ăn'] };
-const vongSan = (r0, r1, mau, mo = 1) => { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: mau, transparent: true, opacity: mo, depthWrite: false })); m.position.y = 0.035; m.renderOrder = 2; return m; };
+export const vongSan = (r0, r1, mau, mo = 1) => { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: mau, transparent: true, opacity: mo, depthWrite: false })); m.position.y = 0.035; m.renderOrder = 2; return m; };
 /** Bảng tên nhỏ hiện khi mình lại gần */
-function bangTen([a, b]) {
+export function bangTen([a, b]) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 132; const g = c.getContext('2d'); g.textAlign = 'center'; g.lineJoin = 'round'; for (const [s, y, f, m] of [[a, 46, '900 42px', '#fff3c9'], [b, 100, '700 30px', '#ffffff']]) { g.font = f + ' "Segoe UI",Roboto,sans-serif'; g.lineWidth = 10; g.strokeStyle = '#14121f'; g.strokeText(s, 256, y); g.fillStyle = m; g.fillText(s, 256, y); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData = { rieng: true }; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false, opacity: 0 })); s.scale.set(3.4, 0.88, 1); s.renderOrder = 9; return s;
 }

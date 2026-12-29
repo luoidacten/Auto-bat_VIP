@@ -13,18 +13,18 @@ const be = ds => cot(0.75, ds), goc4 = (x, z) => [[-x, -z], [-x, z], [x, z], [x,
 
 /** Bốn món chung ở mọi sân: sang = Đá Tỏa Sáng, song = Cây Sự Sống, suc = Cây Sức Mạnh, hoa = Hoa Sinh Mệnh (nhiều chỗ thì mỗi hiệp bốc một) */
 export const SAN_GOC = [
-  { id: 'dau_truong_da', ten: 'Đấu Trường Đá', y: 'Tường có chông bật lên', w: 32, h: 24, vongLua: true,
+  { id: 'dau_truong_da', ten: 'Đấu Trường Đá', y: 'Tường có chông bật lên', w: 32, h: 24, vongLua: true, daNam: true,
     hai: { loai: 'da', tu: 12, moi: 9, bao: 1.2, r: 1.25, lech: 1.8, choang: 0.5 },
     cot: cot(0.9, goc4(7.5, 4.8)), tuong: doi(tg(0, 5.6, NGANG, 2.5, nut)), phu: hai([0, 8.6]),
     mon: { chong: hai([-3.6, 9]), sang: hai([-4, 0]), song: hai([-12.5, 8.5]), hoa: [[0, 0]], suc: hai([5.5, 9]) },
     xuatPhat: hai([-11, 0]) },
-  { id: 'rung_co_thu', ten: 'Rừng Cổ Thụ', y: 'Cây lớn giữa sân đánh đổ được', w: 32, h: 24, vongLua: true,
+  { id: 'rung_co_thu', ten: 'Rừng Cổ Thụ', y: 'Cây lớn giữa sân đánh đổ được', w: 32, h: 24, vongLua: true, coThu: true,
     cot: [{ x: 0, z: 0, r: 1.3, coThu: true }, ...cot(0.9, hai([-7.2, -4.8], [-11, 7.2])), ...cot(0.8, hai([-3, 6.8]))],
     tuong: doi(tg(2, 4.2, 16, 1.8, thap), tg(-10.5, -3.4, 80, 1.7, thap)),
     bui: [...cot(1.8, hai([-7, 2.6])), ...cot(1.7, hai([3.6, 9.2], [-13, -8.6]))],
     mon: { hoaNuot: hai([-3.6, -3.4]), sang: hai([-13, 2.8]), song: hai([-7.5, -9]), hoa: hai([0, 9.2]), suc: hai([8, -5.6]) },
     xuatPhat: hai([-11, 0]) },
-  { id: 'me_cung_nguyet', ten: 'Mê Cung Nguyệt Thạch', y: 'Ba cổng đá xoay, công tắc đóng mở', w: 32, h: 24, vongLua: true, cot: [],
+  { id: 'me_cung_nguyet', ten: 'Mê Cung Nguyệt Thạch', y: 'Ba cổng đá xoay, công tắc đóng mở', w: 32, h: 24, vongLua: true, trangTron: true, cot: [],
     tuong: [tg(0, 0, DOC, 2.75, { xoay: VONG / 15 }), ...doi(tg(-4.6, 5.6, NGANG, 2, { xoay: VONG / 15 }), tg(-7, -5.4, NGANG, 3), tg(-9.4, 4.6, DOC, 2.5), tg(-6.4, -0.9, NGANG, 1.7, thap), tg(-2.2, -9, DOC, 1.8, nut))],
     cong: hai([-13.6, 9.4]), phu: hai([-13, -8.6]),
     mon: { trang: hai([-13.6, -3.2]), sang: hai([-4, -2.9]), song: hai([-6.6, 9.6]), hoa: hai([0, 6.4]), suc: hai([3.4, -2.6]) },
@@ -33,17 +33,17 @@ export const SAN_GOC = [
     cot: cot(0.9, hai([-5, -6])), tuong: doi(tg(-5.6, 4.2, NGANG, 2.2)), cong: hai([-9.2, -7.4]), may: be(goc4(14, 9.4)),
     mon: { mong: hai([-2.6, -2.6], [1.2, -9], [-9.6, -3.6]), sang: hai([0, -6.4]), song: hai([-10, 7.6]), hoa: [[0, 0]], suc: hai([6, -0.8]) },
     xuatPhat: hai([-11, 0]) },
-  { id: 'den_sam_set', ten: 'Đền Sấm Sét', y: 'Cột tích sét, phóng điện nối nhau', w: 32, h: 24, vongLua: true,
+  { id: 'den_sam_set', ten: 'Đền Sấm Sét', y: 'Cột tích sét, phóng điện nối nhau', w: 32, h: 24, vongLua: true, thuLoi: true,
     hai: { loai: 'set', tu: 10, moi: 7, bao: 1, r: 1.3, lech: 1.6, st: 70, stCap: 6 },
     cot: cot(0.9, [[0, -7], [-9, 0], [0, 7], [9, 0]], { thuLoi: true }), tuong: doi(tg(5.4, 4.7, 45, 2.3), tg(5.4, -4.7, -45, 1.8, thap)), phu: hai([-4.2, -9.4]),
     mon: { sang: hai([-12.6, 6.6]), song: hai([-12.5, -8.6]), hoa: [[0, 0]], suc: hai([-4, 0]) },
     xuatPhat: hai([-13, 0]) },
-  { id: 'mieng_hoa_son', ten: 'Miệng Hỏa Sơn', y: 'Sông dung nham chẻ đôi sân, ném Lõi Lửa', w: 26, h: 18, vuc: true, voCo: [[11, 7.5], [9, 6], [7, 5]],
+  { id: 'mieng_hoa_son', ten: 'Miệng Hỏa Sơn', y: 'Sông dung nham chẻ đôi sân, ném Lõi Lửa', w: 26, h: 18, vuc: true, songNham: true, voCo: [[11, 7.5], [9, 6], [7, 5]],
     hai: { loai: 'dungNham', tu: 8, moi: 8, bao: 1.2, r: 1.4, lech: 2.2, them: 2, st: 80, stCap: 7 },
     cot: cot(0.9, hai([0, -5.6])), tuong: doi(tg(-5.6, -3.8, 25, 1.8, thap)), thung: hai([-5.8, 3.6]), may: be(goc4(11.2, 6.8)),
     mon: { loi: hai([-2.6, 6.6]), sang: hai([-3.4, 0]), song: hai([-8.4, 6.2]), hoa: hai([0, 2.2]), suc: hai([-6.2, 0]) },
     xuatPhat: hai([-9.5, 0]) },
-  { id: 'ben_cang_bao_to', ten: 'Bến Cảng Bão Tố', y: 'Đại triều đẩy, cần cẩu thả hàng', w: 32, h: 24, vuc: true, voCo: [[14, 10], [12, 8], [10, 7], [8, 6], [6, 5]],
+  { id: 'ben_cang_bao_to', ten: 'Bến Cảng Bão Tố', y: 'Đại triều đẩy, cần cẩu thả hàng', w: 32, h: 24, vuc: true, daiTrieu: true, voCo: [[14, 10], [12, 8], [10, 7], [8, 6], [6, 5]],
     song: { tu: 12, moi: 11, bao: 1.5, rong: 5, toc: 16, st: 60, cham: 0.4, giay: 1.5 },
     cot: cot(0.9, goc4(7.4, 4.6)), tuong: doi(tg(0, 6, NGANG, 2.5)), thung: hai([-3.8, 2.6], [-10.8, -7]), may: be([[-14, 8.6], [14, -8.6], [-14, -9], [14, 9]]),
     mon: { cau: hai([-4.4, -9.4]), sang: hai([-4, 0]), song: hai([-10.6, 8.2]), hoa: [[0, 0]], suc: hai([1, -9.4]) },
@@ -96,5 +96,5 @@ export const SAN_THEM = [
     mon: { sang: hai([0, -9.8]), song: hai([-12.4, 3.2]), hoa: hai([0, -7.4]), suc: hai([-9.4, -9.4]) },
     xuatPhat: hai([-12.6, 0]) },
 ];
-/** Phóng sân Solo cho Võ Đài: vị trí nhân PHONG, tường dài ra, còn cột, bụi, vật thể, vùng nguy hiểm giữ nguyên cỡ (BAN_DO_MOI mục 1.1) */
-export const PHONG = 1.25;
+/** Phóng sân Solo cho Võ Đài: vị trí nhân PHONG, tường dài ra, còn cột, bụi, vật thể, vùng nguy hiểm giữ nguyên cỡ (BAN_DO_MOI mục 1.1 ghi 1,25; sân Solo đã nới thêm 1,25 lần nên ở đây còn 1,15) */
+export const PHONG = 1.15;

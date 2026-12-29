@@ -4,7 +4,7 @@ Bắt đầu 29/12/2026. Hết phiên giữa chừng thì đọc mục "Đang �
 Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_DAI.md`, `PHAN_UNG_TUONG.md`, `DO_HOA.md` mục 8.1.
 
 ## Đang ở đâu
-Bước 5 (nguy hiểm mới của 8 sân cũ).
+Bước 5 xong. Đang làm các việc người dùng nhắn thêm (mục dưới), rồi tới bước 6.
 
 ## Kế hoạch
 | Bước | Việc | Xong khi | Trạng thái |
@@ -14,7 +14,8 @@ Bước 5 (nguy hiểm mới của 8 sân cũ).
 | 2 | Sương mù; màn hình xem máy nghĩ gì; máy nhớ, truy vết, sáu trạng thái, soi bụi | Bài thử 1–4 của `BAN_DO_MOI`, 1–6 của `AI_SUONG_MU` | ✅ |
 | 3 | Thanh máu địch chỉ hiện khi thấy, ảnh đại diện chỗ cuối, thanh trên đầu kiểu mới | Bài thử 5 | ✅ |
 | 4 | Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh; máy chọn việc lớn, cách đổi đòn | Bài thử 6, 7, 8, 14 | ✅ |
-| 5 | Nguy hiểm mới của 8 sân cũ, từng sân một | Bài thử 9 và bài riêng từng sân | |
+| 5 | Nguy hiểm mới của 8 sân cũ, từng sân một | Bài thử 9 và bài riêng từng sân | ✅ |
+| 5b | Người dùng nhắn thêm: sân rộng hơn, địa hình khó, một loại cây ✅; Ngụy Trang; sửa Elara, Lucy, Grimm, Zafir, Kestrel, Raven, Vector | Bài riêng cho từng món | |
 | 6 | Bảy sân mới: Đồi Gió, Đảo Rune, Đồng Cỏ Gvant, Con Tàu Lucas, Xưởng Cơ Khí, Học Viện, Đảo Latter | Bài thử 10–13, 15–17 | |
 | 7 | Tính cách và phản ứng 81 tướng | Bài thử của `PHAN_UNG_TUONG` | |
 
@@ -33,8 +34,15 @@ Bài kiểm tra: 610 đạt, 0 hỏng. Máy đấu máy 8 sân (`tools/may/suong
 **Bước 4 (29/12/2026).** Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh: số ở `js/sim/monso.js`, luật ở `js/sim/monsan.js`, hình ở `js/view/monsan.js`. Máy chọn việc lớn ở `js/sim/mayviec.js`, cách đổi đòn (vào sau chiêu hụt, đếm lượt lướt, dụ chiêu, giữ chiêu cuối khi địch còn Hồi Sinh) ở `js/sim/doidon.js`. Roxie bánh răng 2,3 giây, Elara S4 choáng tối đa ở 16 đv (mục 9).
 Bài kiểm tra: 635 bài, tất cả đạt (bài thử 6, 7, 8, 14 của `BAN_DO_MOI`; 14 của `AI_SUONG_MU`). 20 tướng đấu trọn trận có hình trên 8 sân cũ. Máy đấu máy: 6 trận mỗi sân, dùng đủ bốn vật thể, không lỗi, không đứng kẹt. Đã chụp ở máy tính và 844×390.
 Lỗi đã sửa: máy đi thẳng vào Đá, Cây rồi kẹt (vật cản không thuộc phe nào bị coi như đi xuyên được); đánh vào cây vừa hết lượt thì hỏng trận; máy đứng quá xa cây khi đánh nên đứng yên tới 5 giây.
-Chưa đạt: giây 30 máy ở trong 8 đv quanh hoa (bài 8 của `AI_SUONG_MU`, đích 80%): mới đo được 14 lượt, 9 lượt đạt. Phần lớn hiệp giây 30 đang đánh nhau nên ít số để đo.
+Chưa đạt: giây 30 máy ở trong 8 đv quanh hoa (bài 8 của `AI_SUONG_MU`, đích 80%): mới đo được 15 lượt, 8 lượt đạt (Đấu Trường 3/4, Mê Cung 5/11). Phần lớn hiệp giây 30 đang đánh nhau nên ít số để đo.
+
+**Bước 5 (29/12/2026).** Nguy hiểm riêng của tám sân: chông tường, đá lở nằm lại, Cổ Thụ đổ, Hoa Nuốt, công tắc trăng, Trăng Tròn, cột thu lôi, sàn mây mỏng, sông dung nham, Lõi Lửa, Đại Triều, cần cẩu, tượng Võ Thần. Số ở `js/sim/riengso.js`, luật ở `js/sim/sanrieng.js`, máy ở `js/sim/mayrieng.js`, hình ở `js/view/sanrieng.js`. Hai chục bài thử mới đều đạt.
+Lỗi đã sửa: ai chọn Sniper ở Miệng Hỏa Sơn thì hỏng trận (hai sự kiện trùng tên `snChay`, `trung.py` giờ bắt được loại lỗi này); máy đang thấy địch mà đi làm việc phụ thì đi lạc, vì hướng của máy đánh giành mất.
+
+**Bước 5b, phần sân (29/12/2026).** Sân nới 1,25 lần (32 × 24 thành 40 × 30; Võ Đài 46 × 34,5), Hành Quân tăng từ 20% lên 30% cho đỡ lâu. `js/sim/bandokho.js` nới sân và thêm địa hình, `bando.js` giữ nguyên số tài liệu nên quay lại được. Bỏ Cây Sự Sống, chỉ còn Cây Sức Mạnh. Địa hình mới: cửa sập (mở 7 giây, đóng 5 giây, đứng giữa thì bị kẹp), hàng gai, vũng lầy, sàn trơn, băng tải, thêm khoảng 70 bức tường. Máy đấu máy 8 sân: chạm mặt lần đầu 2,7–6,9 giây, không thấy nhau 12–20% hiệp, không kẹt.
 
 ## Cần hỏi
+- Cần cẩu ở Bến Cảng thả vào địch đang thấy trong 9 đv; không thấy ai thì thả theo chỗ người chơi đang ngắm. Có đúng ý không?
+- Tượng Võ Thần ở Ngai chém dài 20 đv (tài liệu 14), vì 14 đv không với tới chỗ đặt Ấn.
 - Người ngồi xem mặc định thấy theo mắt phe xanh, bấm nút con mắt để xem cả sân. Có muốn mặc định là cả sân không?
 - `DO_HOA.md` ghi Arthur có thanh Vương Nộ thay mana, nhưng Arthur trong game (theo `DOT_17.md`) dùng mana và Xứng Đáng. Tôi giữ mana, đưa Xứng Đáng xuống hàng nội tại. Có cần đổi không?
