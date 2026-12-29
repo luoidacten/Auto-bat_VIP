@@ -20,9 +20,9 @@ function nhoMon(tran, T) {
 /** Đi tới rồi đánh thường vào cây hoặc đá */
 function danhMon(o, ten) {
   return (tran, T, u, m, q, d, h, y, chonHuong, diToi) => {
-    if (!o.co && T.S.thayDiem(T.phe, o)) { q.nghiT = -9; return null; } const v = o.v, tam = Math.min(u.cs.tam, o.k === 'suc' ? MS.suc.gan - v.r - 0.1 : 99), k = kc(u, v) - v.r; q.toi = { x: v.x, z: v.z }; const r = { ...y, mon: ten, vatDanh: v };
+    if (!o.co && T.S.thayDiem(T.phe, o)) { q.nghiT = -9; return null; } const v = o.v, tam = u.cs.tam, k = kc(u, v) - v.r; q.toi = { x: v.x, z: v.z }; const r = { ...y, mon: ten, vatDanh: v };
     if (k <= tam - 0.08 && (!u.gt.danh.xa || !tran.biChan(u, v))) return { ...r, ...dung0, danh: true, danhKhong: true, ngam: goc(u, v), chieu: undefined }; if (r.chieu && !h.thay) delete r.chieu;
-    return { ...r, danh: false, danhKhong: false, ...diToi(tran, T, u, m, q, d, diem(v, goc(v, u), Math.max(v.r + u.r + 0.12, Math.min(v.r + tam - 0.5, 4))), chonHuong) };
+    return { ...r, danh: false, danhKhong: false, ...diToi(tran, T, u, m, q, d, diem(v, goc(v, u), Math.max(v.r + u.r + 0.12, Math.min(v.r + tam - 0.5, o.k === 'suc' ? 7 : 4))), chonHuong) };
   };
 }
 const nhatQua = f => (tran, T, u, m, q, d, h, y, chonHuong, diToi) => { if (f.lay || f.het < tran.t) { q.nghiT = -9; return null; } q.toi = { x: f.x, z: f.z }; const r = { ...y, mon: 'nhặt quả' }; if (u.gt.chieu[r.chieu]?.luotDi) delete r.chieu; return { ...r, ...dung0, ...diToi(tran, T, u, m, q, d, f, chonHuong) }; };

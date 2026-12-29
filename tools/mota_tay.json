@@ -93,7 +93,8 @@
     "Định Thân Thuật": "Chỉ vào mục tiêu trong 5 đv đang có <b>2 Khí Ấn</b>: hóa đá 1.3s, tiêu hết ấn. Chưa đủ ấn thì không bấm được"
   },
   "july": {
-    "Cưỡi Đầu Đàn": "Nhảy lên lưng con đầu đàn, lao 6 đv theo hướng chọn, <b>không thể bị cản phá</b>. Dùng để vào giao tranh hoặc thoát khỏi vòng vây"
+    "Cưỡi Đầu Đàn": "Nhảy lên lưng con đầu đàn, lao 6 đv theo hướng chọn, <b>không thể bị cản phá</b>. Dùng để vào giao tranh hoặc thoát khỏi vòng vây",
+    "Đại Di Cư": "Chọn một hướng, báo 1.2s: cả đàn <b>phóng qua mọi bức tường</b>, quét dải rộng 6 đv qua toàn sân trong 2s, trúng mọi địch: tổng 480/720/960 +155% SMPT, <b>đẩy 3.5 đv</b> theo hướng chạy"
   },
   "classic": {
     "Đấm Thẳng": "Đấm một cú 3 đv: 70→200 +70% SMVL. Trúng thì tính 2 tầng nội tại thay vì 1"
@@ -269,7 +270,7 @@
     "Trận Địa Nỏ": "Đứng yên tối đa 4→6s: mỗi 0.2s bắn một tên vào địch trong 7 đv, 14→22% SMVL +4→10; tốc đánh càng cao bắn càng nhanh. Di chuyển là dừng. <b>Nội tại — Tên Ghim</b>: đánh thường, Trận Địa và Liên Châu trúng địch thì ghim tên lên người nó 5s. <b>Đủ 10 mũi thì nổ</b>: 25/40/55/70/85 +40% SMVL, kẻ đứng trong 1.6 đv chịu 50%, chậm 35% trong 1.2s"
   },
   "elara": {
-    "Kéo Căng Dây": "Giữ tối đa 1.5s (chậm 40%), <b>giữ càng lâu bắn càng xa: 12 → 18 đv</b>, xuyên thấu: 50→100% của 70/110/150/190/230 +100% SMVL. Tích đầy: <b>đẩy 2 đv</b>",
+    "Kéo Căng Dây": "Giữ tối đa 1.5s (chậm 40%), <b>giữ càng lâu bắn càng xa: 12 → 18 đv</b>, xuyên thấu: 50→100% của 70/110/150/190/230 +100% SMVL. Tích đầy: <b>xuyên mọi tường, đẩy 2 đv</b>",
     "Liên Xạ": "3 mũi liên tiếp, mỗi mũi 15/22/30/37/45 +40% SMVL. <b>Nội tại — Nhắm Chuẩn</b> (hồi 5s): tướng bị Elara đánh trúng dính Nhắm Chuẩn 4s: <b>lộ diện suốt 4s</b> dù nấp sau sương, trong bụi hay tàng hình, chịu thêm 8/10/12/14/16% sát thương từ Elara, và Elara <b>đánh thường tới nó ở bất kỳ khoảng cách nào</b>"
   },
   "vector": {
@@ -279,5 +280,8 @@
   },
   "sniper": {
     "Hòa Vào Tường": "Ở cách tường, cột, Dấu Cộng hoặc bụi cây dưới 1 đv trong 0.4s thì <b>Ngụy Trang</b>, đi dọc theo tường vẫn giữ. Bắn, dùng chiêu, trúng đòn hoặc rời tường quá 1s thì hiện ra, bắt đầu hồi 6s. Địch vào 2.5 đv thì thấy; tia ngắm vẫn thấy được"
+  },
+  "yuki": {
+    "Băng Long Vọng Nguyệt": "Lướt lùi 3 đv rồi tụ tối đa 2.5s; quanh Yuki 4 đv địch chậm 40%. Bắn đường 16 đv <b>xuyên mọi tường</b>, rộng dần 1.2→2.4 đv. <b>Trúng tâm:</b> 300/400/500 +100% SMPT khi chưa tụ, tới <b>700/1000/1300 +210% SMPT</b> khi tụ đầy, <b>thêm 6% mỗi Tên Băng</b>; trúng rìa 60%.<br><b>Tụ từ 50%:</b> chạm tướng thì rồng bay vút lên tạo <b>Bão Tuyết</b>, càng tụ bão càng rộng (2.1→3.6 đv), càng lâu (2.4→4s), càng đau (thêm 20→42%), chậm 25→45%, càng về cuối càng mạnh.<br><b>Đủ 100%:</b> bão rộng 4.4 đv, 5s, chậm 55%, <b>lê theo địch</b>, cuối cùng <b>rồng bổ xuống</b>: thêm 30%, đóng băng 0.9s.<br>Bắn xong Yuki <b>Suy Yếu</b> 1–3s. Bị choáng hoặc đẩy khi đang tụ: mất phát, hoàn nửa hồi"
   }
 }

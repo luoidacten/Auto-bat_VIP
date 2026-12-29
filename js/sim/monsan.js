@@ -21,7 +21,7 @@ export class MonSan {
   trung(o, u, danh) {
     const tr = this.tr, t = tr.t; if (!o.co || !u?.cs) return false;
     if (o.k === 'suc') {
-      if (!danh || tr.trieu || u.khach || kc(u, o) > o.S.gan + 0.1) return false; const nhip = 0.7 / Math.min(u.tranTD || 3, u.cs.tocDanh * tr.heDanh(u)); if (o.ai === u.ben && t - o.anT < nhip) return false;      // một lần đánh nhiều viên cũng chỉ ăn một lượt
+      if (!danh || tr.trieu || u.khach) return false; const nhip = 0.7 / Math.min(u.tranTD || 3, u.cs.tocDanh * tr.heDanh(u)); if (o.ai === u.ben && t - o.anT < nhip) return false;      // một lần đánh nhiều viên cũng chỉ ăn một lượt
       o.ai = u.ben; o.anT = t; o.con--; for (const k in u.hoi) if (k in u.gt.chieu) { u.hoi[k] *= 1 - o.S.bot; const L = u.luot[k]; if (L && L.n < L.max) L.t *= 1 - o.S.bot; } tr.hoiMau(u, o.S.hoi * u.mauMax); tr.taoKhien(u, o.S.khien * u.mauMax, o.S.giay); if (u.manaMax && !u.gt.nl) u.mana = Math.min(u.manaMax, u.mana + o.S.mana * u.manaMax);
       const b = u.sucCay?.het > t ? u.sucCay : u.sucCay = { n: 0, o: null }; b.n = Math.min(o.S.chong, b.n + 1); b.het = t + o.S.giay; tr.congThu(u, 'sucCay', o.S.giap * b.n, o.S.giay); if (!b.o || !u.nhanh.includes(b.o)) u.nhanh.push(b.o = { m: 0, t: 0 }); b.o.m = o.S.toc * b.n; b.o.t = o.S.giay;
       tr.bao('msSuc', { u: u.ben, i: o.i, x: o.x, z: o.z, con: o.con }); if (o.con <= 0) this.tat(o); return true;

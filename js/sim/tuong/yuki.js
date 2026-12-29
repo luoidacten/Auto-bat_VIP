@@ -4,11 +4,29 @@ import { goc, kc, kep, diem, xoayToi, xaDoan } from '../toan.js';
 import { hetDa, bac, noTron, hen, trongSan, truot, khuat, huongLuot } from '../chieuchung.js';
 import { nghiChung, huongThoat, huongTruotY, dangRaChieu, xaTuong } from '../maychung.js';
 const TOI_DA = 5, CAU = 1.05;
+/** Bão Tuyết của Băng Long: tụ từ nửa thanh trở lên mới có, mỗi con số đi từ [vừa đủ nửa thanh] tới [gần đầy]; `day` là khi tụ đủ 100% */
+export const BAO = { tu: 0.5, r: [2.1, 3.6], giay: [2.4, 4], st: [0.2, 0.42], cham: [0.25, 0.45], nhip: 0.4, day: { r: 4.4, giay: 5, st: 0.6, cham: 0.55, theo: 0.9, bo: 0.3, rBo: 2.4, dong: 0.9 } };
 /** Số Tên Băng đang cắm trên d */
 export const soTen = (tr, d) => d.nho?.tenBang?.het > tr.t ? d.nho.tenBang.n : 0;
 function gamTen(tr, u, d, n = 1) {
   if (d.mau <= 0 || !d.nho || d.vang > 0 || d.chanLuc === tr.t) return; const k = Math.min(TOI_DA, soTen(tr, d) + n); d.nho.tenBang = { n: k, het: tr.t + (u.n.tenNhon ? 6 : 4), tu: u.ben }; tr.bao('yuTen', { u: u.ben, d: d.ben, so: k });
   if (k >= TOI_DA && u.n.dongBangY && tr.t >= (d.nho.yuDong || 0) && !tr.mien(d)) { d.nho.yuDong = tr.t + 8; tr.troiChan(d, 0.7); tr.bao('yuDong', { u: u.ben, x: d.x, z: d.z, giay: 0.7 }); }
+}
+/** Mũi tên chạm tướng: con rồng rời tên bay vút lên, cuộn thành cơn bão. Bão lớn dần và đau dần tới lúc tan; tụ đủ 100% thì bão lê theo địch, cuối cùng rồng bổ xuống đóng băng */
+function baoTuyet(tr, u, d, q, st, ma) {
+  const day = q >= 1, k = Math.min(1, Math.max(0, (q - BAO.tu) / (1 - BAO.tu))), D = BAO.day, lay = ([a, b]) => a + (b - a) * k, R = day ? D.r : lay(BAO.r), giay = day ? D.giay : lay(BAO.giay), cham = day ? D.cham : lay(BAO.cham), tong = st * (day ? D.st : lay(BAO.st)), n = Math.round(giay / BAO.nhip);
+  tr.bao('yuBaoLen', { u: u.ben, x: d.x, z: d.z, q, R, giay, day });
+  tr.themVat({ loai: 'baoTuyetY', u: u.ben, x: d.x, z: d.z, r: R * 0.5, R, q, k, day, nguy: R * 0.5, nguyNang: 0.8 + 0.6 * k, song: giay, dat: false, moc: BAO.nhip, lan: 0, trongT: {}, buoc(t, v) {
+    const p = Math.min(1, v.t / v.song); v.r = R * (0.5 + 0.5 * Math.min(1, p * 1.35)); v.nguy = v.r + 0.2; if (day && p > 0.72) v.nguyNang = 2;
+    if (day) { const e = t.dichs(u).filter(e => !(e.vang > 0) && !(e.tang > 0) && kc(e, v) < R + 2.5).sort((a, b) => kc(a, v) - kc(b, v))[0], l = e ? kc(e, v) : 0; if (l > 0.3) { v.x += (e.x - v.x) / l * D.theo * DT; v.z += (e.z - v.z) / l * D.theo * DT; } }
+    const trong = t.dichs(u).filter(e => !(e.vang > 0) && kc(e, v) < v.r + e.r * 0.4); for (const e of trong) if (!t.mien(e)) e.cham.push({ m: cham, t: 0.05 });
+    if (v.t < v.moc || v.lan >= n) return; v.moc += BAO.nhip; const he = 0.6 + 0.8 * (v.lan++ + 0.5) / n;                                     // nhịp cuối đau hơn nhịp đầu hơn hai lần, cộng lại vẫn đúng phần đã chia
+    for (const e of trong) { t.satThuong(u, e, tong / n * he, 'phep', { chieu: 's4', huong: goc(v, e), ma, boSuy: true }); t.bao('yuRet', { u: u.ben, x: e.x, z: e.z }); v.trongT[e.ben] = (v.trongT[e.ben] || 0) + 1; if (v.trongT[e.ben] % 3 === 0) gamTen(t, u, e); }
+    for (const w of t.vat) if (w.mauMax && (w.u - u.ben) % 2 && !w.het && !w.chiDanh && kc(w, v) < v.r + w.r) t.danhVat(w, tong / n * he, u);
+  }, tan(t, v) {
+    t.bao('yuBaoTan', { u: u.ben, x: v.x, z: v.z, r: v.r, day }); if (!day) return; t.bao('yuBo', { u: u.ben, x: v.x, z: v.z, r: D.rBo });
+    noTron(t, u, v.x, v.z, D.rBo, st * D.bo, { chieu: 's4', cuoi: true, sau: e => { t.choang(e, D.dong); t.bao('yuKhoi', { u: u.ben, x: e.x, z: e.z, d: e.ben, giay: D.dong }); gamTen(t, u, e); } });
+  } });
 }
 /** Bắn một mũi vào địch gần nhất lúc đang ở trên trời */
 function banXuong(tr, u, lech) {
@@ -97,8 +115,8 @@ export default {
       if (y.ngam !== undefined) u.g = xoayToi(u.g, y.ngam, Math.PI / 3 * DT); for (const d of tr.dichs(u)) if (!(d.vang > 0 || tr.mien(d)) && kc(u, d) - d.r <= c.bao) d.cham.push({ m: 0.4, t: 0.05 });
       const q = Math.min(1, g.t / c.tich); if (q >= 1 && !g.day) { g.day = true; tr.bao('tichDay', { u: u.ben }); } if (y.huy) { u.gay = null; return; } if (y.giu && q < 1) return;
       const i = Math.max(0, u.capC.s4 - 1), nua = c.rong0 + (c.rong1 - c.rong0) * q, st = c.st[i] + (c.stDay[i] - c.st[i]) * q + (c.smpt + (c.smptDay - c.smpt) * q) * u.cs.smpt, ma = u.soChieu; n.tuS4 = null; u.no = 0.8;
-      const ban = (tu, huong, dai, he, ve) => tr.banTen(u, { tu, loai: 's4', hinh: 'rongTuyet', q, nua, ve, huong, toc: c.tocDan, dai, rong: nua, xuyen: true, st: 0, stVat: st * he, loaiST: 'phep', khiTrung(t, _, d, p) {
-        const lech = Math.abs((d.x - p.x) * Math.cos(p.huong) - (d.z - p.z) * Math.sin(p.huong)), tam = lech <= nua * 0.5 + d.r * 0.35, dau = 1 + c.moiTen * soTen(t, d); t.bao('yuRong', { u: u.ben, x: d.x, z: d.z, huong: p.huong, tam, q }); t.satThuong(u, d, st * he * dau * (tam ? 1 : 0.6), 'phep', { chieu: 's4', huong: p.huong, ma, boSuy: true }); gamTen(t, u, d);
+      let daBao = q < BAO.tu; const ban = (tu, huong, dai, he, ve) => tr.banTen(u, { tu, loai: 's4', hinh: 'rongTuyet', q, nua, ve, xuyenCot: true, huong, toc: c.tocDan, dai, rong: nua, xuyen: true, st: 0, stVat: st * he, loaiST: 'phep', khiTrung(t, _, d, p) {
+        const lech = Math.abs((d.x - p.x) * Math.cos(p.huong) - (d.z - p.z) * Math.sin(p.huong)), tam = lech <= nua * 0.5 + d.r * 0.35, dau = 1 + c.moiTen * soTen(t, d); t.bao('yuRong', { u: u.ben, x: d.x, z: d.z, huong: p.huong, tam, q }); t.satThuong(u, d, st * he * dau * (tam ? 1 : 0.6), 'phep', { chieu: 's4', huong: p.huong, ma, boSuy: true }); gamTen(t, u, d); if (!daBao && !ve) { daBao = p.rongLen = true; baoTuyet(t, u, d, q, st, ma); }                  // tên bay tiếp, còn rồng thì ở lại làm bão
       }, khiHet(t, _, d, p) { t.bao('yuTan', { u: u.ben, x: p.x, z: p.z }); if (u.n.rongQuay && !ve && u.mau > 0) { const x = p.x, z = p.z, l = p.di; hen(t, u, 0.12, () => ban({ x, z }, huong + Math.PI, l, he * 0.5, true)); } } });
       tr.bao('yuBan', { u: u.ben, x: u.x, z: u.z, huong: u.g, q, nua, dai: c.dai }); ban({ x: u.x, z: u.z }, u.g, c.dai, 1, false); tr.suyYeu(u, 1 + 2 * q, true); tr.thuChieu(u, g);
     },
@@ -118,7 +136,7 @@ export default {
     giu: (o, k) => k === 's3' ? !!o.m.yuTru : k === 's4',
     tha(o) {                                                                       // đang gồng: S3 giữ cho tới hết 0,25 giây; S4 thả khi đủ lực hoặc sắp bị cắt
       const g = o.u.gay, c = g.c; if (g.ten === 's3') return !o.m.yuTru || g.t >= c.tich; const dan = o.tran.dan.some(p => (p.u - o.u.ben) % 2 && !p.het && (p.choang || p.day) && kc(p, o.u) < 2.2), gap = dan || (o.sat && o.k < 2.7) || (dangRaChieu(o) && o.k < 4.5);
-      const lech = Math.abs(Math.atan2(Math.sin(o.h - o.u.g), Math.cos(o.h - o.u.g))); if (!o.nhin && g.t < 2.2) return false; return (gap && g.t > 0.12) || (g.t >= (o.m.yuDay ? c.tich - 0.04 : 0.95) && lech < 0.09) || g.t >= c.tich - 0.03;
+      const lech = Math.abs(Math.atan2(Math.sin(o.h - o.u.g), Math.cos(o.h - o.u.g))); return (gap && g.t > 0.12) || (g.t >= (o.m.yuDay ? c.tich : c.tich * BAO.tu + 0.05) && lech < 0.09) || g.t >= c.tich;
     },
     giua(o) { const g = o.u.gay; if (g.c?.kieu !== 'tuyetRoi') return {}; const h = huongThoat(o.tran, o.u, o.d, 3); return { mx: Math.sin(h), mz: Math.cos(h), ngamDat: h }; },
     chon(o) {
@@ -130,7 +148,7 @@ export default {
       }
       if (co('s2') && o.nhin && k < 8.2 && !o.rinh && (n >= 1 || k < 5 || d.gay || o.chamD || o.so < 0.05)) { o.y.ngamDat = huongTruotY(o); return 's2'; }
       if (co('s1') && mep < u.cs.tam + 0.2 && o.nhin && !o.rinh) return 's1';
-      if (co('s4') && !o.rinh && k < 13 && k > 1.6 && (vuc ? o.lui > 3.6 : true)) { const day = (d.choang > 0.55 && k > 3) || (n >= 4 && k > 4.5) || (k > 7 && ['s2', 's3', 'p'].every(t => o.hoiD(t) > 1)), vua = (n >= 3 || cc || mauD < 0.45 || mauU < 0.4) && (!o.sat || k > 3.4); if (o.nhin && (day || vua)) { m.yuDay = day; return 's4'; } }
+      if (co('s4') && !o.rinh && k < 13 && k > 1.6 && (vuc ? o.lui > 3.6 : true)) { const day = (d.choang > 0.55 && k > 3) || (n >= 4 && k > 4.5) || (k > 7 && ['s2', 's3', 'p'].every(t => o.hoiD(t) > 1)), vua = (n >= 3 || cc || mauD < 0.45 || mauU < 0.4) && (!o.sat || k > 3.4); if (day || vua) { m.yuDay = day; return 's4'; } }
       return null;
     },
   }),

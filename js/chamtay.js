@@ -12,6 +12,9 @@ export function dichNgam(tr, u) {
   const d = tr.dich(u); if (!tr.suong || tr.thay(u, d)) return d; const c = tr.suong.cuoi[u.phe].get(d.ben); return c && tr.t - c.t < 6 ? { x: c.x, z: c.z, vx: 0, vz: 0, r: d.r } : { x: u.x + Math.sin(u.g) * 5, z: u.z + Math.cos(u.g) * 5, vx: 0, vz: 0, r: d.r };
 }
 export function tuApSat(tr, u, y) {
+  if (y.danh && !y.mx && !y.mz && tr.monSan && (!u.gay || u.gay.da)) {                                       // không có địch gần: giữ nút đánh thì tự bước tới Cây Sức Mạnh đang ở ngay ngoài tầm
+    const e = tr.dich(u); if (e.mau <= 0 || !tr.thay(u, e) || kc(u, e) - e.r > u.cs.tam + 3) { let o = null, x = u.cs.tam + 2.6; for (const q of tr.monSan.ds) { const l = kc(u, q) - q.v.r; if (q.co && l < x && (!tr.suong || tr.suong.thayDiem(u.phe, q))) { x = l; o = q; } } if (o && x > u.cs.tam - 0.05 && !(y.ngam !== undefined && Math.cos(y.ngam - goc(u, o)) < 0)) { const h = goc(u, o); y.mx = Math.sin(h); y.mz = Math.cos(h); y.danhKhong = false; return; } }
+  }
   const d = tr.dich(u); if (!y.danh || y.mx || y.mz || u.gt.danh.xa || (u.gay && !u.gay.da) || d.mau <= 0 || d.vang > 0 || !tr.thay(u, d)) return; const k = kc(u, d) - d.r, h = goc(u, d); if (k < u.cs.tam - 0.1 || k > u.cs.tam + 3) return;
   if (y.ngam !== undefined && Math.cos(y.ngam - h) < 0) return; y.mx = Math.sin(h); y.mz = Math.cos(h); if (k > u.cs.tam) y.danhKhong = false;
 }

@@ -67,11 +67,11 @@ export default {
     },
   }),
 };
-/** Cả đàn quét một dải rộng 6 đv qua toàn sân trong 2 giây: chạm lần đầu 50% và bị cuốn theo, còn lại chia theo nhịp khi còn đứng trong đàn */
+/** Cả đàn quét một dải rộng 6 đv qua toàn sân trong 2 giây: xuyên mọi tường; chạm lần đầu 50% và bị cuốn theo, còn lại chia theo nhịp khi còn đứng trong đàn */
 function quetDan(tr, u, D, h, c, st, ma, bao) {
   const L = Math.hypot(D[2] - D[0], D[3] - D[1]), A = { x: D[0], z: D[1], g: h }, dan = 9, toc = (L + dan) / 2; tr.bao('juDon', { u: u.ben, ds: D, nua: c.nua, giay: bao }); nguyDoan(tr, u, D, c.nua, bao + 1.2, 1.3);
-  hen(tr, u, bao, t => { t.bao('juRam', { u: u.ben }); t.themVat({ loai: 'danDiCu', u: u.ben, x: D[0], z: D[1], g: h, dai: L, nua: c.nua, toc, dan, song: 2, dat: false, lan: 0, moc: 0, daVat: new Set(), buoc(q, v) {
+  hen(tr, u, bao, t => { t.bao('juRam', { u: u.ben }); t.themVat({ loai: 'danDiCu', u: u.ben, x: D[0], z: D[1], g: h, dai: L, nua: c.nua, toc, dan, song: 2, dat: false, lan: new Map(), moc: new Map(), daVat: new Set(), buoc(q, v) {
     const s = Math.sin(h), k = Math.cos(h), dau = toc * v.t, trong = p => { const dx = p.x - A.x, dz = p.z - A.z, a = dx * s + dz * k; return Math.abs(dx * k - dz * s) < c.nua + p.r * 0.5 && a < dau && a > dau - dan; }; for (const w of q.vat) if (w.mauMax && (w.u - u.ben) % 2 && !w.het && !v.daVat.has(w.id) && trong(w)) { v.daVat.add(w.id); q.danhVat(w, st, u); }
-    const d = q.dich(u); v.moc -= DT; if (d.mau <= 0 || d.vang > 0 || v.moc > 0 || v.lan > 6 || !trong(d)) return; v.moc = 0.2; const dauTien = !v.lan++; q.bao('juHuc', { u: u.ben, x: d.x, z: d.z, huong: h, dan: !dauTien, to: dauTien }); if (q.satThuong(u, d, st * (dauTien ? 0.5 : 0.5 / 6), 'phep', { chieu: 's4', huong: h, ma }) && dauTien) { u.nho.deDay = q.t; q.day(d, h, c.day, u); }
+    for (const d of q.dichs(u)) { const l = v.lan.get(d) || 0; if (d.mau <= 0 || d.vang > 0 || q.t < (v.moc.get(d) || 0) - 1e-9 || l > 6 || !trong(d)) continue; v.moc.set(d, q.t + 0.2); v.lan.set(d, l + 1); const dauTien = !l; q.bao('juHuc', { u: u.ben, x: d.x, z: d.z, huong: h, dan: !dauTien, to: dauTien }); if (q.satThuong(u, d, st * (dauTien ? 0.5 : 0.5 / 6), 'phep', { chieu: 's4', huong: h, ma }) && dauTien) { u.nho.deDay = q.t; q.day(d, h, c.day, u); } }
   } }); });
 }
