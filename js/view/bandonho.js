@@ -1,6 +1,6 @@
 // BẢN ĐỒ NHỎ ở góc màn: sân nhìn từ trên xuống, mình, đồng đội, địch đang thấy. Lớp nền vẽ một lần rồi giữ lại. Không đụng luật đấu.
 import { laDich } from './hieuung.js';
-const MAU_NEN = { dau_truong_da: '#5b6472', den_sam_set: '#565a86', me_cung_nguyet: '#4d5688', rung_co_thu: '#4f5e47', dao_thien_khong: '#a9a6bd', mieng_hoa_son: '#5e4a52', ben_cang_bao_to: '#8a7159', ngai_vo_than: '#5a5872', doi_gio: '#7f9a5a', dao_rune: '#5d6a78', dong_co_gvant: '#8d8a4a', tau_lucas: '#8a6a4a', hoc_vien: '#8b93ad', xuong_co_khi: '#5d6068', dao_latter: '#7c8a94' };
+const MAU_NEN = { dau_truong_da: '#5b6472', den_sam_set: '#565a86', me_cung_nguyet: '#4d5688', rung_co_thu: '#4f5e47', dao_thien_khong: '#a9a6bd', mieng_hoa_son: '#5e4a52', ben_cang_bao_to: '#8a7159', ngai_vo_than: '#5a5872', doi_gio: '#7f9a5a', dao_rune: '#5d6a78', dong_co_gvant: '#8d8a4a', tau_lucas: '#8a6a4a', hoc_vien: '#8b93ad', xuong_co_khi: '#5d6068', dao_latter: '#7c8a94', vien_cong_nghe: '#4f5d76', dao_quy: '#4a4160' };
 export class BanDoNho {
   constructor(cha) { this.cv = document.createElement('canvas'); this.cv.id = 'bdn'; this.g = this.cv.getContext('2d'); this.cha = cha; this.nhip = 0; }
   /** Đầu trận: gắn vào HUD, vẽ lại lớp nền theo sân */

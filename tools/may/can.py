@@ -3,7 +3,7 @@ import json,subprocess,sys,os,time,random,re
 os.chdir(os.path.dirname(os.path.abspath(__file__))); a=sys.argv; lap,n=int(a[1]),int(a[2]); caps=[int(x) for x in a[3].split(',')]; co='true' if a[4]=='do' else 'false'
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','js','sim',''); s=open(R+'canbang.js',encoding='utf8').read(); CAN={k:[float(x),float(y)] for k,x,y in re.findall(r'(\w+): \[([\d.]+), ([\d.]+)\]',s)}
 tat=['valerius','elara']+[x.strip() for m in re.findall(r'^khai\((.*?)\);',open(R+'tuong/index.js',encoding='utf8').read(),re.M|re.S) for x in m.split(',')]
-ds=tat if a[5]=='tat' else a[5].split(','); chi=ds if len(a)<7 or a[6]=='tat' else a[6].split(','); dt=int(a[7]) if len(a)>7 else 99; P=int(os.environ.get('P',5)); SAN=os.environ.get('SAN','dau_truong_da,me_cung_nguyet,rung_co_thu,den_sam_set,ngai_vo_than,dao_thien_khong,mieng_hoa_son,ben_cang_bao_to,xuong_co_khi,doi_gio,tau_lucas,dao_rune,hoc_vien,dong_co_gvant,dao_latter').split(',')
+ds=tat if a[5]=='tat' else a[5].split(','); chi=ds if len(a)<7 or a[6]=='tat' else a[6].split(','); dt=int(a[7]) if len(a)>7 else 99; P=int(os.environ.get('P',5)); SAN=os.environ.get('SAN','dau_truong_da,me_cung_nguyet,rung_co_thu,den_sam_set,ngai_vo_than,dao_thien_khong,mieng_hoa_son,ben_cang_bao_to,xuong_co_khi,doi_gio,tau_lucas,dao_rune,hoc_vien,dong_co_gvant,dao_latter,vien_cong_nghe,dao_quy').split(',')
 def chay(cap,can,hat,cau):
     ps=[]
     for i in range(P):

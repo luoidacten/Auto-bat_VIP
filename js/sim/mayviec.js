@@ -7,7 +7,7 @@ import { xaTuong } from './ai.js';
 import { themRinh } from './maytinh.js';
 const K4 = ['s1', 's2', 's3', 's4'], K5 = [...K4, 'p'];
 const dung0 = { mx: 0, mz: 0 }, trongLua = (tran, p) => tran.lua !== null && hyp(p.x, p.z) > tran.lua - 0.8;
-const ngoaiSan = (tran, p) => Math.abs(p.x) > tran.bien.w - 0.6 || Math.abs(p.z) > tran.bien.h - 0.6;
+const ngoaiSan = (tran, p) => (tran.mam && p.x * p.x + p.z * p.z > (tran.mam.r - 0.9) * (tran.mam.r - 0.9)) || Math.abs(p.x) > tran.bien.w - 0.6 || Math.abs(p.z) > tran.bien.h - 0.6;
 
 /** Điều phe mình biết về từng cây, từng đá */
 function nhoMon(tran, T) {

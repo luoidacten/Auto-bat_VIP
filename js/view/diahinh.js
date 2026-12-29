@@ -9,6 +9,7 @@ const SAC = {
   mieng_hoa_son: { than: 0x3a2f3c, mat: 0x5c4a54, vet: 0xff7a2a, kieu: 'da' }, ben_cang_bao_to: { than: 0x9a6a44, mat: 0xc08a58, vet: 0x3f6f8f, kieu: 'thung' }, rung_co_thu: { than: 0x6b4c36, mat: 0xd8b07a, vet: 0x6f9a5c, kieu: 'go' },
   xuong_co_khi: { than: 0x3f434f, mat: 0x7c8797, vet: 0xcd8f2b, kieu: 'thep' }, doi_gio: { than: 0x7d7a68, mat: 0xb4b49c, vet: 0x6f9a4e, kieu: 'da' }, tau_lucas: { than: 0x8a5f3c, mat: 0xc79a5a, vet: 0x4a6f86, kieu: 'thung' },
   dao_rune: { than: 0x4f6470, mat: 0x9fb8bc, vet: 0x7ff0d8, kieu: 'da' }, hoc_vien: { than: 0x6a4638, mat: 0xd9b27a, vet: 0x9a6cff, kieu: 'sach' }, dong_co_gvant: { than: 0x9a7a4a, mat: 0xd8b878, vet: 0xc8a04a, kieu: 'ro' }, dao_latter: { than: 0x8296a8, mat: 0xe2ecf0, vet: 0xe9c46a, kieu: 'da' },
+  vien_cong_nghe: { than: 0x46546e, mat: 0x93a6c2, vet: 0x5fe2ff, kieu: 'thep' }, dao_quy: { than: 0x43385c, mat: 0x7a6a98, vet: 0xb06cff, kieu: 'da' },
   ngai_vo_than: { than: 0x4a4560, mat: 0x8a82a8, vet: 0xe0b04a, kieu: 'da' }, me_cung_nguyet: { than: 0x6272a8, mat: 0xa9b8e6, vet: 0x8ff0ff, kieu: 'trang' },
 };
 const mu = (m, k) => new THREE.Color(m).multiplyScalar(k), doi = m => mu(m, 0.92 + Math.random() * 0.16);
@@ -95,7 +96,7 @@ export class DiaHinhVe {
     for (const q of this.tuong) {
       const w = q.w; q.g.rotation.y = -Math.atan2(w.dz, w.dx); if (w.an !== undefined) { q.len = (q.len ?? 1) + ((w.vo ? 0 : 1) - (q.len ?? 1)) * (1 - Math.exp(-9 * dt)); q.g.visible = q.len > 0.03; q.g.scale.y = Math.max(0.02, q.len); q.g.position.set(w.x, 0, w.z); if (w.vo || q.len < 0.98) continue; q.g.scale.y = 1; } else if (w.vo) { q.g.visible = false; continue; }
       if (w.nut && q.con !== w.con) { q.con = w.con; q.rung = 0.25; q.g.remove(q.nut); thaHinh(q.nut); q.nut = luoi(vetNut(w, w.nut - w.con), q.m, { vien: false, bong: false }); q.g.add(q.nut); }
-      const xa = tran.san.vuc && tran.nacVo && (Math.abs(w.x) > tran.bien.w + 0.6 || Math.abs(w.z) > tran.bien.h + 0.6); q.roi = xa ? Math.min(3, (q.roi || 0) + dt) : 0; q.g.visible = q.roi < 3; q.g.position.y = -7 * q.roi * q.roi;                   // sàn dưới chân đã vỡ thì tường rơi theo
+      const xa = tran.mam ? Math.hypot(w.x, w.z) > tran.mam.r + 0.4 : tran.san.vuc && tran.nacVo && (Math.abs(w.x) > tran.bien.w + 0.6 || Math.abs(w.z) > tran.bien.h + 0.6); q.roi = xa ? Math.min(3, (q.roi || 0) + dt) : 0; q.g.visible = q.roi < 3; q.g.position.y = -7 * q.roi * q.roi;                   // sàn dưới chân đã vỡ thì tường rơi theo
       q.rung = Math.max(0, q.rung - dt); q.g.position.x = w.x + (q.rung ? Math.sin(t * 70) * 0.05 : 0); q.g.position.z = w.z;
       if (w.thap) continue; const che = hinh.some(u => { const s = Math.max(-w.nua, Math.min(w.nua, (u.x - w.x) * w.dx + (u.z - w.z) * w.dz)), z = w.z + w.dz * s; return z > u.z && z - u.z < 2 && Math.abs(w.x + w.dx * s - u.x) < 0.7; });
       q.mo += ((che ? 0.34 : 1) - q.mo) * (1 - Math.exp(-10 * dt)); const trong = q.mo < 0.98; if (q.m.transparent !== trong) { q.m.transparent = trong; q.m.needsUpdate = true; q.o.children[0].visible = !trong; } q.m.opacity = trong ? q.mo : 1;

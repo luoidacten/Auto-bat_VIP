@@ -17,7 +17,7 @@ export function loHo(ds, { da = [0xcfccdc, 0x8b87a4, 0x5d587a], troi = 0x6f8cc9,
 }
 /** Biển mây lấp kín các ô tròn: nhiều cụm mây chồng nhau, mỗi ô tự rung, tự tan thành từng cụm rồi rơi xuống vực, tự dâng lên lại.
  *  ds: [{x, z, r}]. dat(i, căng 0…1, rơi): rơi 0 là lành, 0…1 là đang rơi, 2 là mất hẳn, -1…0 là đang dâng lên */
-export function bienMay(ds, { sang = 0xffffff, vua = 0xdde7fb, toi = 0x9db0e2, cang = 0x7d6fae } = {}) {
+export function bienMay(ds, { sang = 0xffffff, vua = 0xd3dff8, toi = 0x93a6e0, cang = 0x7d6fae } = {}) {
   const A = [], B = [], G = new THREE.InstancedBufferGeometry(), k = new THREE.IcosahedronGeometry(1, NHE ? 2 : 3); G.setAttribute('position', k.attributes.position); G.setAttribute('normal', k.attributes.normal); if (k.index) G.setIndex(k.index);
   let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647, dat = (i, x, z, y, r, det) => { A.push(x, z, y, r); B.push(rnd(), i, det); };
   ds.forEach((q, i) => { const n = Math.round(q.r * q.r * (NHE ? 3.4 : 5.2)); dat(i, 0, 0, -0.42, q.r * 0.97, 0.14); for (let j = 0; j < n; j++) { const a = j * 2.39996 + i, l = q.r * 0.93 * Math.sqrt((j + 0.5) / n), r = 0.42 + rnd() * 0.36, m = l > q.r * 0.72; dat(i, Math.cos(a) * l, Math.sin(a) * l, (m ? -0.2 : -0.36) + rnd() * 0.12, r, 0.56 + rnd() * 0.16); } });
@@ -29,11 +29,11 @@ export function bienMay(ds, { sang = 0xffffff, vua = 0xdde7fb, toi = 0x9db0e2, c
       if(C.w>0.){ q=clamp(C.w*1.7-s*.7,0.,1.); y-=13.*q*q+.4*q; g+=normalize(a.xy+vec2(.01))*q*1.9; k=(1.-.72*q)*step(q,.995); } else if(C.w<0.){ float e=clamp((1.+C.w)*1.6-s*.6,0.,1.); e=e*e*(3.-2.*e); k=max(.001,e*(1.+.18*sin(e*3.14))); y-=(1.-e)*1.6; }
       vec3 p=position; p*=1.+.07*sin(p.x*5.+s*30.)*sin(p.z*6.+s*17.); p*=a.w*k; p.y*=b.z; n=normalize(normal*vec3(1.,1./b.z,1.)); vec3 w=vec3(g.x,y,g.y)+p; v=w; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`,
     fragmentShader: `uniform vec3 m0,m1,m2,m3; uniform float t; varying vec3 n, v; varying float cg, q; ${NHIEU}
-    void main(){ float l=dot(normalize(n),normalize(vec3(-.5,.78,.36)))*.5+.5; l+=(ns(v.xz*1.7+t*.05)-.5)*.16+clamp(v.y,-1.,.3)*.22; vec3 c=mix(m2,m1,smoothstep(.5,.6,l)); c=mix(c,m0,smoothstep(.8,.88,l)); c=mix(c,m3*(.75+.6*l),cg*.62); c=mix(c,m2,q*.6); gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}` });
+    void main(){ float l=dot(normalize(n),normalize(vec3(-.5,.78,.36)))*.5+.5; l+=(ns(v.xz*1.7+t*.05)-.5)*.16+clamp(v.y,-1.,.3)*.22; vec3 c=mix(m2,m1,smoothstep(.5,.6,l)); c=mix(c,m0,smoothstep(.87,.94,l)); c=mix(c,m3*(.75+.6*l),cg*.62); c=mix(c,m2,q*.25); gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}` });
   const g = new THREE.Mesh(G, m); g.frustumCulled = false; return Object.assign(g, { dat(i, cang, roi) { c[i].z = cang; c[i].w = roi; }, gio(t) { u.t.value = t; } });
 }
 /** Mặt dung nham chảy, lớn bằng cả vùng ngoài sân */
 export function matNham(w, h) {
-  const u = { t: { value: 0 }, nong: { value: 0 } }, m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: 'varying vec2 p; void main(){ p=(modelMatrix*vec4(position,1.)).xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: `uniform float t,nong; varying vec2 p; ${NHIEU} void main(){ vec2 q=p*.42+vec2(ns(p*.35+t*.08),ns(p*.35-t*.07+9.))*2.2; float n=ns(q+t*.12)*.62+ns(q*2.6-t*.2)*.38; vec3 c = n>.68?vec3(1.,.93,.55): n>.55?vec3(1.,.66,.18): n>.36?vec3(.93,.33,.09): vec3(.42,.09,.08); gl_FragColor=vec4(c*(1.+nong),1.);\n#include <colorspace_fragment>\n}` });
-  return Object.assign(new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(-Math.PI / 2), m), { gio(t, n = 0) { u.t.value = t; u.nong.value = n; } });
+  const u = { t: { value: 0 }, nong: { value: 0 }, mo: { value: 1 } }, m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: 'varying vec2 p; void main(){ p=(modelMatrix*vec4(position,1.)).xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: `uniform float t,nong,mo; varying vec2 p; ${NHIEU} void main(){ float b=mo*1.12-(ns(p*.5)*.72+ns(p*1.9+t*.4)*.28); if(b<0.) discard; vec2 q=p*.42+vec2(ns(p*.35+t*.08),ns(p*.35-t*.07+9.))*2.2; float n=ns(q+t*.12)*.62+ns(q*2.6-t*.2)*.38; vec3 c = n>.76?vec3(1.,.82,.36): n>.62?vec3(1.,.5,.1): n>.38?vec3(.85,.22,.05): vec3(.36,.06,.05); if(mo<1.&&b<.05) c=vec3(1.,.8,.4); gl_FragColor=vec4(c*(1.+nong),1.);\n#include <colorspace_fragment>\n}` });
+  return Object.assign(new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(-Math.PI / 2), m), { gio(t, n = 0, mo = 1) { u.t.value = t; u.nong.value = n; u.mo.value = mo; } });
 }

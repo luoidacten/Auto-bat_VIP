@@ -53,6 +53,7 @@ export class MonSan {
   buoc() {
     const tr = this.tr, t = tr.t, L = tr.L;
     for (const o of this.ds) if (!o.co && !o.het && t >= o.luc) { o.co = true; o.con = o.S.luot || 1; o.v.mauMax = 1; tr.bao('msChin', { not: o.k, i: o.i, x: o.x, z: o.z }); }
+    if (tr.mam) { const R = tr.mam.r - 0.4; for (const o of this.ds) if (!o.het && o.x * o.x + o.z * o.z > R * R) { this.tat(o); o.het = true; o.v.het = 'rot'; } if (this.hoa.tt !== 'het' && this.hoa.x * this.hoa.x + this.hoa.z * this.hoa.z > R * R) { this.hoa.tt = 'het'; for (const u of tr.tuong) u.anHoa = 0; } }       // Hỏa Sơn vực mực: món nằm ngoài bàn đá thì chìm
     if (!this.daThu && !tr.sanYen && t >= Math.min(L.luaTu, L.voTu)) { this.daThu = true; for (const o of this.ds) if (o.k === 'sang' && !o.het) { o.phe = null; o.het1 = t + o.S.giay; for (const p of [0, 1]) tr.suong?.thapDen(p, o.x, o.z, o.S.r, o.S.giay, true); tr.bao('msDa', { i: o.i, x: o.x, z: o.z, phe: null, r: o.S.r, giay: o.S.giay }); } }      // sân bắt đầu thu hẹp: mọi đá sáng cho cả hai bên
     if (this.qua.length) { for (const q of this.qua) { if (t < q.tu) continue; const ds = tr.tuong.filter(u => songM(u) && kc(u, q) < MS.song.nhat + u.r); if (!ds.length) continue; ds.sort((a, b) => kc(a, q) - kc(b, q)); this.nhat(q, ds.length > 1 && Math.abs(kc(ds[0], q) - kc(ds[1], q)) < 0.03 && tr.rnd() < 0.5 ? ds[1] : ds[0]); } this.qua = this.qua.filter(q => !q.lay && t < q.het && Math.abs(q.x) < tr.bien.w && Math.abs(q.z) < tr.bien.h); }
     this.buocHoa();
