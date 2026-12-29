@@ -24,6 +24,8 @@ export class ChamTay {
   khoa(v) { this.khoaMoi = { v, het: performance.now() + 250 }; navigator.vibrate?.(12); }
   /** Địch sẽ bị khóa nếu thả tay lúc đang kéo nút đánh */
   nhamKeo() { const K = this.keoDanh; return K && K.g !== null && this.tr ? khoaTheoHuong(this.tr, this.u, K.g) : null; }
+  /** Vòng tầm đánh: 0 là tắt, 1 là vừa chạm (hiện nhẹ nửa giây rồi mờ đi), 2 là đang giữ (hiện tới khi buông) */
+  get hienTam() { const l = performance.now() - (this.lucDanh ?? -1e9); return this.keoDanh && l > 220 ? 2 : this.keoDanh || l < 500 ? 1 : 0; }
   /** Ảnh địch cạnh cụm nút: hiện khi địch trong 12 đv, đang khóa thì hiện mãi. anh(d) trả về ảnh đại diện */
   veKhoa(tr, u, anh) {
     const K = u.nhamKhoa?.d, ds = u.mau > 0 && !tr.xong ? khoaDuoc(tr, u, 12) : []; if (K !== undefined && !ds.some(d => d.ben === K)) ds.push(tr.tuong[K]); ds.sort((a, b) => a.ben - b.ben);
@@ -34,7 +36,7 @@ export class ChamTay {
     this.nut.clear(); this.lenh = null; this.danh = false; this.cum.innerHTML = ''; this.o = []; this.u = u; if (u) this.cum.style.setProperty('--m', '#' + (u.gt.mau || 0x4a4668).toString(16).padStart(6, '0')); this.e.hidden = !u; this.eHuy.classList.remove('hien', 'trung'); if (!u) return;
     this.cacNut = []; const tao = (lop, html, k, them = 0) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'nc ' + lop; b.innerHTML = html; this.cacNut.push([b, k, them]); this.cum.append(b); return b; };
     const d = tao('danh', HINH_DANH[u.gt.danh.xa ? 'xa' : 'gan'], 'danh'); d.setAttribute('aria-label', 'Đánh thường');
-    this.eDanh = d; d.addEventListener('pointerdown', e => { d.setPointerCapture(e.pointerId); const r = d.getBoundingClientRect(); this.keoDanh = { x: r.left + r.width / 2, y: r.top + r.height / 2, g: null }; this.danh = true; d.classList.add('an'); });
+    this.eDanh = d; d.addEventListener('pointerdown', e => { d.setPointerCapture(e.pointerId); const r = d.getBoundingClientRect(); this.keoDanh = { x: r.left + r.width / 2, y: r.top + r.height / 2, g: null }; this.lucDanh = performance.now(); this.danh = true; d.classList.add('an'); });
     d.addEventListener('pointermove', e => { const K = this.keoDanh; if (!K) return; const x = e.clientX - K.x, y = e.clientY - K.y; K.g = Math.hypot(x, y) > d.offsetWidth * 0.62 ? Math.atan2(x, y) : null; if (K.g !== null) this.danh = false; d.classList.toggle('keo', K.g !== null); });      // kéo ra khỏi nút: thôi đánh, đang chọn người để khóa
     for (const k of ['pointerup', 'pointercancel']) d.addEventListener(k, () => { const K = this.keoDanh; if (K && K.g !== null && k === 'pointerup') { const q = this.nhamKeo(); if (q) this.khoa(q.ben); } this.keoDanh = null; this.danh = false; d.classList.remove('an', 'keo'); });
     this.oKhoa = [0, 1].slice(0, tran?.doi2 ? 2 : 1).map(i => { const b = tao('khoa', '<canvas width="96" height="96"></canvas><i></i>', 'khoa'); b.hidden = true; b.dataset.i = i; b.style.setProperty('--day', i); const o = { b, cv: b.firstChild, mau: b.lastChild, d: null }; b.addEventListener('pointerdown', () => { if (o.d) this.khoa(this.u.nhamKhoa?.d === o.d.ben ? -1 : o.d.ben); }); return o; });
@@ -88,7 +90,7 @@ export class ChamTay {
   }
   huongPhep(tr, u, P) { return huongPhep(tr, u, P, this.huongCan); }
   /** Chiêu đang giữ để xem trước vùng: {k, c, huong, xa} hoặc null */
-  xem(tr, u) { const n = [...this.nut.values()].find(n => !n.c.giu && !n.huy); if (!n || u.gay) return null; if (n.keo) return { k: n.k, c: n.c, huong: Math.atan2(n.dx, n.dy), xa: this.xaKeo(n) ?? undefined }; const t = tuNgam(tr, u, n.c, this.huongCan); return { k: n.k, c: n.c, huong: t.g, xa: Math.min(n.c.xa || 0, t.xa) || undefined }; }
+  xem(tr, u) { const n = [...this.nut.values()].find(n => !n.c.giu); if (!n || u.gay) return null; if (n.keo) return { k: n.k, c: n.c, keo: true, huy: n.huy, huong: Math.atan2(n.dx, n.dy), xa: this.xaKeo(n) ?? undefined }; const t = tuNgam(tr, u, n.c, this.huongCan); return { k: n.k, c: n.c, huong: t.g, xa: Math.min(n.c.xa || 0, t.xa) || undefined }; }
   /** Phép đang giữ: {k, P, huong} hoặc null */
   xemDo(tr, u) { const n = this.giuDo; return n && !n.huy ? { k: n.k, P: u[n.k], huong: n.keo ? Math.atan2(n.dx, n.dy) : this.huongPhep(tr, u, u[n.k]) } : null; }
 }

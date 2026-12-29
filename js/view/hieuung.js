@@ -1,7 +1,7 @@
 // Hiệu ứng 2D đặt trong cảnh 3D: vùng báo, vệt chính, điểm trúng, mảnh vụn, dấu còn lại.
 import { THREE } from './toon.js';
 import { DANG_KHIEN } from './valerius.js';
-export const tuyChon = { rung: true, chop: true, day: true };
+export const tuyChon = { rung: true, chop: true, day: true, tamd: true };
 export let BAN = 0x3fa7ff, DICH = 0xff4d4d, PHE = 0;                                   // màu của phe 0 và phe 1. PHE: phe của người đang ngồi trước máy
 /** Chơi mạng mà mình ở phe 1 thì đổi hai màu cho nhau, để phe mình luôn xanh */
 export function datPhe(p) { PHE = p; [BAN, DICH] = p ? [0xff4d4d, 0x3fa7ff] : [0x3fa7ff, 0xff4d4d]; }
@@ -90,6 +90,7 @@ export class HieuUng {
   xoa() { for (const e of this.ds) { this.s.remove(e.o); thaHinh(e.o); } this.ds = []; for (const o of this.ten.values()) this.s.remove(o.g); this.ten.clear(); this.pm.forEach(p => p.l = 0); this.khien.visible = false; for (const m of this.vb || []) this.s.remove(m); this.vb = new Set(); }
 
   hinh(ten, mau, x, y, z, co, { song = 0.13, no = 1.5, quay = kh(0, 6), mo = 1, bam = 0.35, tre = 0, thuong = false } = {}) {
+    if (!(co < 30)) { console.warn('hiệu ứng quá to, chắc truyền nhầm chỗ màu và cỡ:', ten, co); co = 1; }      // từng làm pháo của Euclid chớp trắng cả màn hình
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: A[ten], color: mau, transparent: true, depthWrite: false, depthTest: !thuong, rotation: quay })); s.position.set(x, y, z); s.renderOrder = 8;
     return this.them(s, song, (p, o) => { const k = co * (bam + (1 - bam) * Math.min(1, p * 3)) * (1 + (no - 1) * p); o.scale.set(k, k, 1); o.material.opacity = mo * (p < 0.5 ? 1 : 2 - 2 * p); }, tre);
   }

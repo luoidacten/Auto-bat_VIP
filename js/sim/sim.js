@@ -174,7 +174,7 @@ export class TranDau {
   }
 
   /** Khóa mục tiêu của người chơi: v là số bên của địch, -1 là bỏ khóa. Gửi lại nhiều lần cũng không sao */
-  datKhoa(u, v) { const d = this.tuong[v]; if (v >= 0 ? !d || !((v - u.ben) % 2) || d.mau <= 0 || u.nhamKhoa?.d === v : !u.nhamKhoa) return; u.nhamKhoa = v >= 0 ? { d: v, khuat: 0 } : null; this.bao('khoaDich', { u: u.ben, d: v }); }
+  datKhoa(u, v) { const d = this.tuong[v]; if (v >= 0 ? !d || !((v - u.ben) % 2) || d.mau <= 0 || u.nhamKhoa?.d === v : !u.nhamKhoa) return; u.nhamKhoa = v >= 0 ? { d: v, khuat: 0 } : null; if (this.nhieu) this.chonMuc(u); this.bao('khoaDich', { u: u.ben, d: v }); }
   /** Tự bỏ khóa khi địch chết, khuất quá 2 giây hoặc xa quá 14 đv; máy cầm lại tướng thì cũng bỏ */
   soatKhoa(u) { const K = u.nhamKhoa, d = this.tuong[K.d]; K.khuat = this.thay(u, d) ? 0 : K.khuat + DT; if (!u.nguoi || d.mau <= 0 || d.trong || K.khuat > LUAT.khoaKhuat || kc(u, d) > LUAT.khoaXa) this.datKhoa(u, -1); }
   /** Địch đang bị khóa mà vẫn thấy được, không thì null */

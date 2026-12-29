@@ -4,7 +4,7 @@ import { thuKet } from '../js/sim/thuket.js';
 import { thuMang } from './kiem_tra_mang.js';
 import { thuTap } from './kiem_tra_tap.js';
 import { thuDot17 } from './kiem_tra_17.js';
-import { thuDot18 } from './kiem_tra_18.js'; import { thuSan } from './kiem_tra_san.js'; import { thuTinh } from './kiem_tra_tinh.js';
+import { thuDot18 } from './kiem_tra_18.js'; import { thuSan } from './kiem_tra_san.js'; import { thuTinh } from './kiem_tra_tinh.js'; import { thuNgam } from './kiem_tra_ngam.js';
 import { TranDau as TD, kc } from '../js/sim/sim.js';
 import { KHO_VK, chiSoA } from '../js/sim/tuong/aurelion.js';
 import { MA } from '../js/sim/tuong/index.js';
@@ -630,6 +630,7 @@ if (co('moi')) {
 }
 
 if (co('san')) { nhom = 'san'; let so = 0; const L = /^san(\d+)\.(\d+)$/.exec(PHAN || ''); thuSan(bai, () => !L || so++ % +L[2] + 1 === +L[1]); }
+if (co('ngam')) { nhom = 'ngam'; thuNgam(bai); }                                                    // Đợt A: khóa mục tiêu, tự ngắm, thanh trạng thái
 if (co('tinh')) { nhom = 'tinh'; let so = 0; const L = /^tinh(\d+)\.(\d+)$/.exec(PHAN || ''); thuTinh(bai, () => !L || so++ % +L[2] + 1 === +L[1]); }
 if (co('mang')) { nhom = 'mang'; let so = 0; const L = /^mang(\d+)\.(\d+)$/.exec(PHAN || ''); thuMang(bai, () => !L || so++ % +L[2] + 1 === +L[1]); }
 if (co('tap')) { nhom = 'tap'; thuTap(bai); }
