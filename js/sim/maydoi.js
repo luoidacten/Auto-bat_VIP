@@ -1,6 +1,6 @@
 // MÁY ĐÁNH THEO CẶP (Võ Đài, 2 đấu 2). Chạy sau khi máy của từng tướng đã nghĩ xong: sửa lại đường đi và chiêu cho hợp với đồng đội.
 import { kc, goc, diem, lechGoc } from './toan.js';
-import { layNao, phanMau, cung, laKC, laDay, gayKC, coGo, voiThat, conDanh } from './naodoi.js';
+import { layNao, phanMau, cung, laKC, laDay, gayKC, coGo, voiThat, conDanh, kcLon } from './naodoi.js';
 import { uoc, xaTuong } from './ai.js';
 import { nut } from './maytinh.js';
 import { TC } from './tinhcach.js';
@@ -52,6 +52,10 @@ export function doiNgu(tran, u, d, m, y, chonHuong) {
       if (u.gt.chieu[y.chieu]?.luotDi && Math.cos(lechGoc(goc(u, d), goc(u, b))) < 0.5) delete y.chieu; if (f) return di(f); if (kc(u, e0) < xaDu) return di(diem(b, goc(e0, b), 5)); return xaDich(Math.max(6.5, u.cs.tam), m.vong);
     }
   }
+  // 3c. Búa và Đe: địch quay lưng chạy cả hai thì người gần đuổi, người xa chạy ra chặn đầu
+  { const s = Math.hypot(d.vx, d.vz), lung = w => s > 1.5 && (d.vx * (d.x - w.x) + d.vz * (d.z - w.z)) / (s * (kc(w, d) || 1)) > 0.35, ku = kc(u, d), kb = kc(b, d); if (!thu.deBua && b.muc === d && the !== 'rut' && pU > 0.3 && ku > kb + 0.2 && ku < 11 && !(xa && ku - d.r < u.cs.tam) && lung(u) && lung(b)) { const t = Math.max(0.8, Math.min(2, ku / (u.cs.tocChay || 3) * 0.7)), e = lechGoc(goc(d, u), Math.atan2(-d.vx, -d.vz)) < 0 ? -1 : 1, B = tran.bien, kep = (x, m) => Math.max(-m, Math.min(m, x)); u.viec = 'chặn đầu'; return di({ x: kep(d.x + d.vx * t + d.vz / s * e * 1.2, B.w - 1), z: kep(d.z + d.vz * t - d.vx / s * e * 1.2, B.h - 1) }); } }
+  // 3d. chỉ thấy một địch: người bảo kê đứng về phía ô nghi nhất của kẻ còn lại
+  if (!thu.chanKhuat && n.khuatD === 1 && v.bk && the !== 'vao' && !kl) { const T = tran.tri?.[u.phe], h = T && [...T.hs.values()].find(h => !h.chet && !h.thay && h.gap), P = h && T.diem(h); if (P && kc(P, b) < 12 && kc(P, b) > 1) { u.viec = 'chắn kẻ rình'; return di(diem(b, goc(b, P), 2.3)); } }
   n.hung[u.ben] = !thu.hung && biU === 0 && pU > 0.3 && the !== 'rut' && kc(u, b) < 8;                              // không ai nhắm mình: bỏ rình rập, vào đánh hết sức
   // 4. theo lệnh và thế của đội
   if (L && lamLenh(tran, u, d, b, n, m, y, v, L, di, xaDich)) return;
@@ -81,6 +85,8 @@ function loc(tran, u, d, b, n, y, v, ds) {
   if (b && kc2 && !giet && b.muc === d) {                                                                         // bạn đang tung khống chế: nối sau, đừng cùng lúc
     const g = b.gay; if ((g?.c && g.ten !== 'danh' && g.pha !== 'thu' && gayKC(b, g.ten, 1)) || tran.dan.some(p => p.u === b.ben && gayKC(b, p.loai, 1)) || (b.nho.kcLuc > tran.t - 0.35 && !(cung(d) > 0))) { delete y.chieu; return; }
   }
+  if (b && kc2 && !giet && kc(b, d) > 7 && kcLon(u, q) && (n.keu[u.ben] || 0) < 2 && phanMau(u) > 0.3) { delete y.chieu; return; }                                                              // bạn không nối được: giữ khống chế lớn, trừ khi để tự cứu
+  if (b && n.khuatD && c.luotDi && !giet && (v.bk || v.mo) && kc(u, d) > 4) { delete y.chieu; return; }                                                                                          // còn một địch chưa biết ở đâu: chưa xả chiêu lướt
   if (b && c.luotDi && !giet && kc(u, d) > 3 && kc(u, b) > 6.8 && kc(d, b) > kc(u, b) - 1) { delete y.chieu; return; }                                                                            // bạn còn ở xa: không lao vào một mình
   if (!b) return; const g = b.gay, bs4 = g && g.ten === 's4' && b.muc === d && g.pha !== 'thu';
   if (q === 's4' && !c.tuThan && !giet && d.mau < 0.1 * d.mauMax && uocNhanh(tran, u, d) > d.mau) { delete y.chieu; y.danh = true; return; }                                                   // còn chút máu thì đánh thường, đừng ném chiêu cuối

@@ -33,13 +33,15 @@ export class Tri {
   nhinO(c) {
     const p = this.o(c); if (!this.S.thayDiem(this.phe, p)) return false; const i = this.bui[c]; if (i < 0) return true; const b = this.tr.san.bui[i]; if (!b.r) return true; return this.S.soi(this.phe, p) || this.tr.tuong.some(u => u.phe === this.phe && u.mau > 0 && (kc(u, p) < 2.2 || kc(u, b) < b.r));
   }
+  /** Lời báo cho đồng đội (AI_SUONG_MU.md mục 8), chỉ khi 2 đấu 2, mỗi loại cách nhau 4 giây. ky: mat, thay, nham, rinh, rut, hoa */
+  loi(ky, u, p) { const tr = this.tr, L = this.loiL ??= {}; if (!tr.doi2 || !u || (L[ky] ?? -9) > tr.t - 4) return; L[ky] = tr.t; tr.bao('loiBao', { u: u.ben, ky, x: p.x, z: p.z }); }
   /** Mỗi 0,1 giây nhìn và nhớ; mỗi 0,25 giây bản đồ nghi ngờ lan ra. Máy nào nghĩ trước thì máy đó làm */
   buoc() {
     const tr = this.tr, T = tr.t; if (T - this.t < 0.095 && this.t >= 0) return; this.t = T; const lan = T - this.tLan >= LAN.nhip - 0.01; if (lan) { this.tLan = T; this.capLuoi(); }
     const ta = this.ta = tr.tuong.filter(u => u.phe === this.phe && u.mau > 0);
     for (const h of this.hs.values()) {
       const d = h.o; if (d.mau <= 0) { h.chet = true; h.thay = false; continue; } if (h.chet) { h.chet = false; this.dat(h, d.x, d.z); }
-      const thay = !(d.vang > 0) && ta.some(u => tr.thay(u, d)); h.truoc = h.thay; h.thay = thay; if (thay && !h.truoc && h.gap) this.ghiQuen(h, false); else if (!thay && h.truoc) this.ghiQuen(h, true);
+      const thay = !(d.vang > 0) && ta.some(u => tr.thay(u, d)); h.truoc = h.thay; h.thay = thay; if (thay && !h.truoc && h.gap) { this.ghiQuen(h, false); this.loi('thay', ta[0], d); } else if (!thay && h.truoc) { this.ghiQuen(h, true); this.loi('mat', ta[0], h); }
       if (thay) { h.t = T; h.gap = true; h.x = d.x; h.z = d.z; h.vx = d.vx; h.vz = d.vz; h.g = d.g; h.mau = d.mau; h.mana = d.mana; h.toc = d.cs.tocChay; h.an = 0; h.lanDau ??= T; if (d.gay !== h.gay) { h.gay = d.gay; const g = d.gay; if (g?.c?.hoi && g.ten !== 'danh') { h.raK = g.ten; h.raT = T; const H = (g.c.hoi[Math.min(g.c.hoi.length, d.capC[g.ten] || 1) - 1] || 8) * (0.9 + tr.rnd() * 0.2); if (g.c.luot > 1) { const L = (h.luotN ??= {})[g.ten] ??= { n: g.c.luot, t: T }; while (L.n < g.c.luot && T - L.t >= H) { L.n++; L.t += H; } if (L.n >= g.c.luot) L.t = T; L.n = Math.max(0, L.n - 1); h.hoi[g.ten] = L.n > 0 ? T : L.t + H; } else h.hoi[g.ten] = T + H; } } h.sach = true; continue; }
       if (h.truoc) { h.G.fill(0); h.G[this.cua(h.x, h.z)] = 1; h.gay = null; h.an = d.tang > 0 ? T + 6 : 0; h.sach = false; if (!h.an && this.nhinO(this.cua(h.x, h.z))) this.vut(h); }                    // đúng lúc biến mất thì thấy nó tàng hình hay là phóng ra khỏi tầm mắt
       else if (h.sach) { h.G.fill(0); h.G[this.cua(h.x, h.z)] = 1; h.sach = false; }

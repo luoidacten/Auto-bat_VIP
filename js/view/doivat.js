@@ -1,6 +1,6 @@
 // Vật chung của trận 2 đấu 2: vòng hồn của người gục, hoa hồi máu, Ấn Võ Thần, dấu sức mạnh trên người giữ Ấn. Luật ở sim/sandoi.js.
 import { THREE, toon, luoi, tam, tien, cau } from './toon.js';
-import { BAN, DICH, ANH, thaHinh } from './hieuung.js';
+import { BAN, DICH, ANH, thaHinh, laDich } from './hieuung.js';
 import { LENH_DOI } from '../sim/naodoi.js';
 import { DOI } from '../sim/sandoi.js';
 import { keu } from './am.js';
@@ -39,8 +39,10 @@ export class DoiVat {
   }
 }
 /** Hình và tiếng của các sự kiện hai đấu hai và Lõi nâng cấp */
+const HINH_LOI = { mat: '❓', thay: '❗', nham: '🎯', rinh: '🌫️', rut: '🏃', hoa: '🌺' };
 const HINH_THE = { cho: '👀', vao: '⚔️', giu: '✊', rut: '🏃', cuu: '💚' };
 export const XL_DOI = {
+  loiBao(e, u, d, C) { if (laDich(e.u)) return; const h = HINH_LOI[e.ky]; C.gd.themSo(e.x, 2.9, e.z, h, '#ffffff', 1.1); (C.gd.bdn.loi ??= []).push({ x: e.x, z: e.z, h, luc: C.tran.t }); },             // lời báo của đồng đội: trên sân và trên bản đồ nhỏ
   theDoi(e, u, d, C) { if (e.the !== 'giu') C.gd.themSo(u.x, 2.75, u.z, HINH_THE[e.the], '#ffffff', 1.25); },                          // hai tướng đang bàn gì
   lenhDoi(e, u, d, C) { C.keu('lenh'); const p = LENH_DOI[e.lenh], q = e.d !== undefined ? C.tran.tuong[e.d] : null; for (const b of C.tran.tuong) if (b.phe === u.phe && b.mau > 0) C.gd.themSo(b.x, 2.6, b.z, `${p.hinh} ${p.ten.toUpperCase()}`, '#ffcf5a', 0.95); if (q) { C.he.vong(q.x, q.z, 0.8, 0xff5a4d, { song: 0.6, r0: 2.6 }); C.gd.themSo(q.x, 2.4, q.z, '🎯', '#ffffff', 1.4); } },
   khangKC(e, u, d, C) { C.gd.themSo(u.x, 2.4, u.z, 'KHÁNG KHỐNG CHẾ', '#ffe08a', 0.85); C.he.vong(u.x, u.z, 1.4, 0xffe08a, { song: 0.4 }); C.keu('tapTrung'); },

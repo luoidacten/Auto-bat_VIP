@@ -4,7 +4,7 @@ const MAU_NEN = { dau_truong_da: '#5b6472', den_sam_set: '#565a86', me_cung_nguy
 export class BanDoNho {
   constructor(cha) { this.cv = document.createElement('canvas'); this.cv.id = 'bdn'; this.g = this.cv.getContext('2d'); this.cha = cha; this.nhip = 0; }
   /** Đầu trận: gắn vào HUD, vẽ lại lớp nền theo sân */
-  dung(tran, avs) { this.cha.append(this.cv); this.avs = avs; const S = tran.san, k = Math.min(2, devicePixelRatio || 1) * 1.5; this.W = Math.round(S.w * 5 * k); this.H = Math.round(S.h * 5 * k); this.k = 5 * k; this.cv.width = this.W; this.cv.height = this.H; this.cv.style.setProperty('--tl', S.w / S.h); this.nen = null; this.san = S; this.nhip = 0; }
+  dung(tran, avs) { this.loi = []; this.cha.append(this.cv); this.avs = avs; const S = tran.san, k = Math.min(2, devicePixelRatio || 1) * 1.5; this.W = Math.round(S.w * 5 * k); this.H = Math.round(S.h * 5 * k); this.k = 5 * k; this.cv.width = this.W; this.cv.height = this.H; this.cv.style.setProperty('--tl', S.w / S.h); this.nen = null; this.san = S; this.nhip = 0; }
   X(x) { return (x + this.san.w / 2) * this.k; } Z(z) { return (z + this.san.h / 2) * this.k; }
   veNen(tran) {
     const S = tran.san, k = this.k, c = this.nen = document.createElement('canvas'), g = c.getContext('2d'), X = x => this.X(x), Z = z => this.Z(z); c.width = this.W; c.height = this.H; this.dauNen = this.khoa(tran);
@@ -29,5 +29,6 @@ export class BanDoNho {
     }
     this.them?.(g, tran, dt);
     const R = 1.35 * k; tran.tuong.forEach((u, i) => { if (u.guc || u.trong || i >= tran.soGoc || !thay(u)) return; this.tron(g, u.x, u.z, i, R, laDich(i) ? '#ff3b3b' : u.nguoi || coCam === i ? '#7dff6a' : '#6fb4ff'); });
+    if (this.loi.length) { this.loi = this.loi.filter(o => tran.t - o.luc < 1.8 && tran.t >= o.luc); g.textAlign = 'center'; g.textBaseline = 'middle'; for (const o of this.loi) { const p = (tran.t - o.luc) / 1.8; g.globalAlpha = Math.min(1, (1 - p) * 3); g.font = `${(2.6 + 1.6 * Math.max(0, 1 - p * 6)) * k}px "Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.fillStyle = '#fff'; g.fillText(o.h, this.X(o.x), this.Z(o.z) - 1.4 * k); } g.globalAlpha = 1; }
   }
 }

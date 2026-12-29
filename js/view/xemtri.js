@@ -22,6 +22,7 @@ export class XemTri {
       if (u.tc) chu += `  ${NUT.map(k => `${TEN_NUT[k]} ${Math.round(u.tc.n[k])}`).join(' ')}${u.tc.tam ? ' · ' + TAM[u.tc.tam.k].ten : ''}${u.tc.pu ? ` · phản ứng ${u.tc.pu.k}` : ''}\n`;
     }
     for (const h of T.hs.values()) { const d = h.o; if (h.chet) continue; g.strokeStyle = '#fff'; g.beginPath(); g.arc(X(d.x), Z(d.z), 5, 0, 7); g.stroke(); const p = T.diem(h); g.strokeStyle = '#ff3b3b'; g.beginPath(); g.moveTo(X(p.x) - 5, Z(p.z) - 5); g.lineTo(X(p.x) + 5, Z(p.z) + 5); g.moveTo(X(p.x) + 5, Z(p.z) - 5); g.lineTo(X(p.x) - 5, Z(p.z) + 5); g.stroke(); chu += `→ ${ten(d)}: ${h.thay ? 'đang thấy' : `khuất ${(tran.t - h.t).toFixed(1)}s, vùng ${T.rong(h).toFixed(1)} đv`} · tin ${Math.round(T.mauTin(h))} máu (thật ${Math.round(d.mau)})\n`; }
+    const nd = tran.nao?.[this.phe]; if (nd?.cau) chu += `Cả đội: ${nd.cau} (${nd.ct}), thế ${nd.the}\n`;
     this.chu.textContent = chu + 'Chấm xanh: mình · vòng trắng: địch thật · ✕ đỏ: chỗ máy đoán';
   }
 }

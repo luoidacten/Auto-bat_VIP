@@ -27,6 +27,12 @@ export const LUOT_DOI = 5, CACH_DOI = 5;
 const K4 = ['s1', 's2', 's3', 's4', 'p'], soCap = (v, u, k) => Array.isArray(v) ? v[Math.max(0, (u.capC[k] || 1) - 1)] ?? v.at(-1) : v || 0;
 export const phanMau = tiMau, conDanh = d => d.mau > 0 && !(d.khoaMau > 0.35) && !(d.vang > 0) && !(d.hoaVang > 0) && !d.trongBung;
 export const cung = d => Math.max(d.choang, d.troi, d.bay ? 0.2 : 0);
+/** Oẳn tù tì ba kiểu đội (AI_SUONG_MU.md mục 7.1): lao vào thắng cấu rỉa, cấu rỉa thắng giữ thế, giữ thế thắng lao vào */
+export const KIEU_DOI = { donMot: 'lao', kep: 'lao', chiaCat: 'lao', riaVao: 'ria', duPhat: 'giu', baoKe: 'giu' }, KEO = { lao: 'ria', ria: 'giu', giu: 'lao' };
+/** Câu thắng của đội: mỗi 5 giây xét việc đang làm có phục vụ câu đó không. lech: thua đi bấy nhiêu phần máu trong 5 giây thì đổi cách đánh */
+export const CAU = { baoKe: 'giữ người bắn sống', donMot: 'giết nhanh một người', kep: 'giết nhanh một người', chiaCat: 'giết nhanh một người', riaVao: 'rỉa rồi vào', duPhat: 'sống lâu hơn, để vòng lửa làm việc' }, XET_CAU = { nhip: 5, lech: 0.18 };
+/** Chiêu k của u có phải khống chế lớn không: chiêu cuối có khống chế, hoặc choáng, hất từ 0,9 giây */
+export const kcLon = (u, k) => { const c = u.gt.chieu[k]; return !!c && gayKC(u, k) && (k === 's4' || Math.max(soCap(c.choang, u, k), soCap(c.hat, u, k)) >= 0.9); };
 /** Tầm với thật của chiêu k, tính từ mép người bị đánh */
 export const voiThat = (u, k) => { const c = u.gt.chieu[k]; return c.tam ? c.tam : c.dai ? c.dai : c.xa ? c.xa + (c.vungXa || 0) * 0.5 : c.vungR || c.vungBan || c.tamXa || 2.4; };
 export const laKC = c => 'choang' in c || 'troi' in c || 'hat' in c, laDay = c => c.day > 0 || Array.isArray(c.day);
@@ -64,7 +70,12 @@ export class NaoDoi {
     this.sat = this.dich.filter(d => loai(d) === 'sat').length; this.vungTo = this.dich.some(d => K4.some(k => { const c = d.gt.chieu[k]; return c && Math.max(c.vungXa || 0, c.vungR || 0, c.r || 0) >= 2.6; })); this.gianMin = this.sat ? 2 : this.vungTo ? 3.4 : 2.4;
   }
   /** AI tự chọn chiến thuật: hợp vai mình, khắc cách đối thủ hay đánh, trừ cách đã thua đội này */
-  bocCT(nh = {}) { const A = diemCT(this.ta), B = diemCT(this.dich), doan = Object.keys(B).sort((x, y) => B[y] - B[x])[0]; let r = 'donMot', x = -9; for (const k in A) { const s = A[k] - (CHIEN_THUAT[k].bi.includes(doan) ? 0.35 : 0) + (CHIEN_THUAT[doan].bi.includes(k) ? 0.35 : 0) - 0.8 * (nh.thua?.[k] || 0) + this.tran.rnd() * 0.35; if (s > x) { x = s; r = k; } } return r; }
+  bocCT(nh = {}) { const A = diemCT(this.ta), B = diemCT(this.dich), doan = Object.keys(B).sort((x, y) => B[y] - B[x])[0]; let r = 'donMot', x = -9; for (const k in A) { const s = A[k] - (CHIEN_THUAT[k].bi.includes(doan) ? 0.35 : 0) + (CHIEN_THUAT[doan].bi.includes(k) ? 0.35 : 0) + (KEO[KIEU_DOI[k]] === KIEU_DOI[doan] ? 0.3 : 0) - (this.boCT?.has(k) ? 3 : 0) - 0.8 * (nh.thua?.[k] || 0) + this.tran.rnd() * 0.35; if (s > x) { x = s; r = k; } } return r; }
+  /** Câu thắng của đội: năm giây một lần, đang thua đi rõ mà vẫn một cách đánh thì đổi cách. Người chơi đã chọn chiến thuật thì không đụng */
+  xetCau() {
+    const t = this.tran.t, phan = ds => ds.reduce((s, u) => s + Math.max(0, u.mau) / u.mauMax, 0) / ds.length, l = phan(this.ta) - phan(this.dich); this.cau = CAU[this.ct]; if (!this.cauX) { this.cauX = { t, l }; return; } if (t - this.cauX.t < XET_CAU.nhip) return;
+    const xau = l - this.cauX.l < -XET_CAU.lech; this.cauX = { t, l }; if (xau && !this.chon0 && this.ta1?.length > 1) { (this.boCT ??= new Set()).add(this.ct); if (this.boCT.size > 3) this.boCT.clear(); this.ct = this.bocCT(this.nhoD); this.ctLuc = t; this.cau = CAU[this.ct]; }
+  }
   /** Sức chịu đòn còn lại */
   song1(u) { return (u.mau + u.khien.reduce((q, k) => q + k.v, 0)) * (1 + (u.cs.giap + u.cs.khang) / 200); }
   /** Sát thương bạn mình sắp gây thêm cho d trong 1 giây: để tính đúng lúc kết liễu chung */
@@ -89,7 +100,7 @@ export class NaoDoi {
 
   /** Mỗi 0,2 giây cập nhật cả bảng một lần, máy nào nghĩ trước thì máy đó làm */
   cap() {
-    const tr = this.tran; if (tr.t - this.t < 0.2 && this.t >= 0) return; const buoc = this.t < 0 ? 0 : tr.t - this.t; this.t = tr.t; this.nhin(); if (this.lenh && this.lenh.het <= tr.t) this.lenh = null;
+    const tr = this.tran; if (tr.t - this.t < 0.2 && this.t >= 0) return; const buoc = this.t < 0 ? 0 : tr.t - this.t; this.t = tr.t; this.nhin(); this.xetCau(); if (this.lenh && this.lenh.het <= tr.t) this.lenh = null;
     if (!this.chetTruoc) { const x = this.ta.find(u => u.mau <= 0); if (x) this.chetTruoc = x.id; }
     const ta = this.ta1 = this.song(this.ta), T = tr.tri?.[this.phe], conD = this.song(this.dich), dich = this.dich1 = T ? conD.filter(d => T.hs.get(d.ben)?.thay) : conD; this.khuatD = conD.length - dich.length; if (!ta.length || !conD.length) return; if (!dich.length) { this.muc = null; this.gan = {}; this.bi = {}; this.keu = {}; this.doiThe(tr.doi.hon.some(h => h.phe === this.phe && !h.het) ? 'cuu' : 'cho'); return; } if (ta.length !== this.soTa) { this.soTa = ta.length; this.viec = chiaViec(ta); }
     this.bi = {}; for (const d of dich) { const g = d.gay; if (g && g !== this.nhamG?.get(d)) { (this.nhamG ??= new Map()).set(d, g); if (d.muc) (this.nham ??= new Map()).set(d, d.muc); } const x = this.nham?.get(d) || ta.slice().sort((p, q) => kc(p, d) - kc(q, d))[0]; if (x?.mau > 0 && kc(x, d) < 9) this.bi[x.ben] = (this.bi[x.ben] || 0) + 1; }      // địch đang nhắm ai: nhìn đòn nó vừa ra
@@ -116,7 +127,7 @@ export class NaoDoi {
   }
   chonMuc(ta, dich) {
     const L = this.co('danhNo'); if (L && conDanh(L.d)) { this.muc = L.d; return; } const nguoi = ta.find(u => u.nguoi && u.muc);
-    let r = null, x = -1e9; for (const d of dich) { const s = this.diemMuc(d, ta, dich) + (d === this.muc ? 15 : 0) + (nguoi?.muc === d ? 25 : 0); if (s > x) { x = s; r = d; } } if (r !== this.muc) { this.muc = r; this.mauVao = r ? phanMau(r) : 0; if (this.the === 'vao') this.vaoLuc = this.tran.t; } if (x < -500) this.muc = null;
+    let r = null, x = -1e9; for (const d of dich) { const s = this.diemMuc(d, ta, dich) + (d === this.muc ? 15 : 0) + (nguoi?.muc === d ? 25 : 0); if (s > x) { x = s; r = d; } } if (r !== this.muc) { this.muc = r; if (r) this.tran.tri?.[this.phe]?.loi('nham', ta[0], r); this.mauVao = r ? phanMau(r) : 0; if (this.the === 'vao') this.vaoLuc = this.tran.t; } if (x < -500) this.muc = null;
   }
   /** Người mà máy u nên nhắm lúc này; null thì để máy tự chọn */
   chon(u) {

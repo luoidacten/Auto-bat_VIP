@@ -11,6 +11,7 @@ import { Solo } from '../js/sim/solo.js';
 import { VoDai } from '../js/sim/vodai.js';
 import { goi, moGoi } from '../js/sim/goi.js';
 import { Tri } from '../js/sim/tri.js';
+import { kcLon } from '../js/sim/naodoi.js';
 const DS_TUONG = Object.keys(TUONG), im = () => ({}), gan = (a, b, s = 0.02) => Math.abs(a - b) <= s;
 const trong = (s, o = {}) => ({ ...s, cot: [], tuong: [], bui: undefined, thung: [], cong: [], phu: [], may: [], hai: null, song: null, chong: false, coThu: false, vong: null, thuLoi: false, dungNham: null, daiTrieu: false, chan: null, xuong: false, gio: false, laser: false, ho: undefined, mon: {}, ...o });
 const BAI = trong(SAN.dau_truong_da), NEP = { ...BAI, cot: [{ x: -4, z: 5, r: 1.2 }, { x: 4, z: -5, r: 1.2 }, { x: -4, z: -5, r: 1.2 }, { x: 4, z: 5, r: 1.2 }], tuong: [{ x: -8, z: 0, nua: 2.5, day: 0.4, dx: 0, dz: 1 }, { x: 8, z: 0, nua: 2.5, day: 0.4, dx: 0, dz: 1 }] };
@@ -91,6 +92,32 @@ thu('Chặn hướng quen', () => {
   // địch khuất sau bức tường dài, hai đầu tường đều ra được; hai hiệp trước nó luôn ra một đầu
   let n = 0; const o = []; for (let i = 0; i < 10; i++) { const p = i % 2 ? 1 : -1, th = { boi: 0, san: 'x', phia: p, nup: [] }, t = new TranDau({ ben: [{ id: 'borg', cap: 9, khongCan: true, tinhDau: { trung: true } }, { id: 'elara', cap: 9, khongCan: true, thoi: [th, th] }], dieuKhien: [taoMay('kho'), im], san: { ...BAI, tuong: [{ x: 1, z: 0, nua: 3.2, day: 0.5, dx: 0, dz: 1 }] }, hat: 30 + i }), [u, d] = t.tuong; t.t = 9; dat(u, -5, 0); dat(d, -1.5, 0); chay(t, 0.15); dat(d, 3, 0); chay(t, 2.6); if (u.z * -p > 0.8) n++; o.push((u.z * -p).toFixed(1)); }
   bai('Địch hai hiệp liền thoát một phía: hiệp ba máy Khó ra chặn đúng phía đó (10 lần, cần 6)', n >= 6, o.join(' '));
+});
+// Hai người trong sương (AI_SUONG_MU.md mục 8, bài thử 10–13). Tính cách đặt về 5 để chỉ đo luật chung
+const M2 = taoMay('vua');
+const dung2 = (bon, san, hat, dk) => { const t = new TranDau({ ben: bon.map(id => ({ id, cap: 9, khongCan: true, tinhDau: { trung: true } })), dieuKhien: [M2, dk || im, taoMay('vua'), im], san, hat, doi2: true }); t.t = 9; return t; };
+thu('Võ Đài: chặn đầu', () => {
+  // địch bỏ chạy thẳng ra xa cả hai người: phải có một người ở phía trước mặt nó, không phải cả hai theo sau lưng
+  let n = 0; const o = []; for (let i = 0; i < 10; i++) { const t = dung2(['ryoma', 'elara', 'borg', 'percy'], BAI, 50 + i, () => ({ mx: 1, mz: 0 })), [a, d, b, e] = t.tuong; dat(a, -5, 0.4); dat(b, -7, i % 2 ? 2 : -2); dat(d, -2.5, 0); dat(e, 11, 7); d.mau = 0.45 * d.mauMax; let ok = false; chay(t, 2.6, () => { const w = [a, b].map(u => t.tuong[u.ben]); if (w.some(u => u.viec === 'chặn đầu')) ok = true; return ok; }); if (ok) n++; o.push(ok ? 1 : 0); }
+  bai('Võ Đài, địch chạy: một người đuổi, một người chặn đầu (10 lần, cần 7)', n >= 7, o.join(' '));
+});
+thu('Võ Đài: thiếu một địch', () => {
+  // chỉ thấy một địch, kẻ kia khuất sau tường phía z dương: người bảo kê đứng lệch về phía đó
+  const san = { ...BAI, tuong: [{ x: 0, z: 3.4, nua: 5, day: 0.5, dx: 1, dz: 0 }] }, L = []; for (let i = 0; i < 10; i++) { const t = dung2(['valerius', 'borg', 'elara', 'percy'], san, 80 + i), [v, d, x, p] = t.tuong; dat(v, -4, -0.5); dat(x, -5, 0.5); dat(d, 3.5, -3); dat(p, 0, 1.6); chay(t, 0.25); dat(p, 1, 6); chay(t, 1.6); L.push(+(t.tuong[0].viec === 'chắn kẻ rình' || t.tuong[0].z - t.tuong[2].z > 0.3)); }
+  bai('Võ Đài, chỉ thấy một địch: người bảo kê đứng về phía ô nghi của kẻ còn lại (10 lần, cần 7)', L.reduce((a, b) => a + b) >= 7, L.join(' '));
+});
+thu('Võ Đài: kẻ lao vào một mình', () => {
+  // A lao vào giữa hai người, B đứng xa sau lưng A: cả hai đánh A
+  let n = 0; const o = []; for (let i = 0; i < 10; i++) { const t = dung2(['ryoma', 'borg', 'zero', 'elara'], BAI, 20 + i), [a, A, b, B] = t.tuong; dat(a, -3, 1.2); dat(b, -4.5, -1.5); dat(A, -1, 0); dat(B, 6.5, 0); let qua = 0, dem = 0; chay(t, 2, () => { if (A.mau <= 0) return true; dem++; if (a.muc === B || b.muc === B) qua++; }); const ok = qua < 0.2 * dem && A.mau < A.mauMax * 0.9; if (ok) n++; o.push((qua / dem).toFixed(1)); }
+  bai('Võ Đài, một địch lao vào một mình: cả hai đánh kẻ đó, không chạy qua nó để tới kẻ đứng xa (10 lần, cần 8)', n >= 8, o.join(' '));
+});
+thu('Võ Đài: giữ khống chế lớn', () => {
+  // có khống chế lớn mà bạn cách trên 7 đv thì không tung; bạn đứng gần thì tung
+  const thuK = xa => { let n = 0; for (let i = 0; i < 6; i++) { const t = dung2(['lyra', 'borg', 'zero', 'elara'], BAI, 60 + i), [g, d, b, e] = t.tuong; let c = 0; for (const k in g.hoi) g.hoi[k] = 0; chay(t, 4, () => { g.mau = g.mauMax; b.mau = b.mauMax; dat(b, xa ? -10.5 : -2, xa ? -6 : 1.5); dat(d, 2, 0); dat(e, 11, 7); d.mau = 0.5 * d.mauMax; if (g.gay && g.gay.ten !== 'danh' && kcLon(g, g.gay.ten)) c++; }); if (c) n++; } return n; };
+  const a = thuK(true), b = thuK(false); bai('Võ Đài, bạn cách trên 7 đv thì không phí khống chế lớn; bạn ở gần thì tung', a <= 1 && b >= 4, `xa ${a}/6, gần ${b}/6`);
+});
+thu('Võ Đài: oẳn tù tì và lời báo', () => {
+  const V = SAN.dau_truong_da, t = dung2(['ryoma', 'elara', 'valerius', 'zero'], V, 5, taoMay('vua')); const s = chay(t, 14), L = new Set(s.filter(e => e.k === 'loiBao').map(e => e.ky)); bai('Lời báo cho đồng đội có ít nhất ba loại trong 14 giây đầu; đội có câu thắng', L.size >= 3 && !!t.nao[0].cau, [...L].join(' ') + ' | ' + t.nao[0]?.cau);
 });
 //<<THÊM TÍNH>>
 }

@@ -44,7 +44,9 @@ const pha = H => (tran, T, u, m, q, d, h, y, chonHuong, diToi) => { const e = tr
 
 export function viecMon(tran, T, u, m, q, h, them) {
   const X = tran.monSan, V = VIEC, t = tran.t, pU = tiMau(u), pM = u.manaMax && !u.gt.nl ? u.mana / u.manaMax : 1, M = nhoMon(tran, T), H = X.hoa, thay = [...T.hs.values()].some(x => x.thay && !x.chet), hs = [...T.hs.values()].filter(x => !x.chet), vang = hs.length ? Math.min(...hs.map(x => t - x.t)) : 9, ban = tran.bans(u).filter(b => b.mau > 0), qB = ban.map(b => T.nguoi.get(b.ben)).filter(Boolean);
-  const chung = (k, o) => qB.some(z => z.o?.k === k && z.o.vatM === o), ganDich = p => Math.min(99, ...hs.map(x => kc(x.thay ? x.o : T.diem(x), p))), hopLe = o => !ngoaiSan(tran, o) && !trongLua(tran, o) && !chung(o.k, o);
+  // chia cây: Sự Sống cho người ít máu hơn, Sức Mạnh cho người có chiêu cuối đang hồi lâu hơn
+  const [bC] = tran.doi2 ? tran.bans(u) : [], nhuong = o => !!bC && kc(bC, o) < 7 && (o.k === 'song' ? tiMau(bC) < pU - 0.1 : o.k === 'suc' && bC.capC.s4 > 0 && bC.hoi.s4 > (u.capC.s4 > 0 ? u.hoi.s4 : 0) + 4);
+  const chung = (k, o) => qB.some(z => z.o?.k === k && z.o.vatM === o), ganDich = p => Math.min(99, ...hs.map(x => kc(x.thay ? x.o : T.diem(x), p))), hopLe = o => !ngoaiSan(tran, o) && !trongLua(tran, o) && !chung(o.k, o) && !nhuong(o);
   // hoa: phá địch đang ăn, hoặc tự ăn
   const an = tran.dichs(u).find(e => e.anHoa > 0); if (an) { const xa = Math.max(0, kc(u, an) - Math.max(u.cs.tam, 3)) / u.cs.tocChay; them('pha', V.pha.goc + (xa > MS.hoa.an - an.anHoa ? V.pha.tre : 0), { lam: pha(H) }); }
   const conHoa = H.tt === 'no' || (H.tt === 'nu' && H.luc - t < 7.5), daCo = u.hoaHS || ngoaiSan(tran, H) || trongLua(tran, H); if (conHoa && !daCo && !an && !(q.boHoa > t) && !chung('hoa', H) && !(ban.length && ban.some(b => b.anHoa > 0))) {
