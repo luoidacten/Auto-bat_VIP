@@ -24,7 +24,7 @@ export class TranDau {
    *  Hai tướng là 1 đấu 1. Bốn tướng là 2 đấu 2: số chẵn (0, 2) một phe, số lẻ (1, 3) phe kia; `u.ben` là số thứ tự, `u.phe` là phe. */
   constructor({ ben, dieuKhien, hat = 1, san = SAN_DA, phoiHop = null, chienThuat = null, nhoDoi = null, lenhDoi = null }) {
     this.phoiHop = phoiHop; this.chienThuat = chienThuat; this.nhoDoi = nhoDoi; this.lenhDoi = [0, 1].map(i => ({ luot: 5, sau: 0, ds: lenhDoi?.[i] || [] })); this.nao = null;      // Võ Đài: bộ não đội (naodoi.js), chiến thuật và lệnh mỗi phe mang vào
-    this.san = san; this.t = 0; this.doi2 = this.nhieu = ben.length > 2; this.soGoc = ben.length; this.L = this.doi2 ? LUAT_DOI : LUAT; this.tam = null; this.bien = { w: san.w / 2, h: san.h / 2 }; this.sapVo = null; this.nacVo = 0; this.may = (san.may || []).map(m => ({ ...m, hoi: 0 })); this.rnd = ngauNhien(hat);
+    this.san = san; this.hanhQuan = !!san.mon; this.t = 0; this.doi2 = this.nhieu = ben.length > 2; this.soGoc = ben.length; this.L = this.doi2 ? LUAT_DOI : LUAT; if (san.luat) this.L = { ...this.L, ...san.luat }; this.tam = null; this.bien = { w: san.w / 2, h: san.h / 2 }; this.sapVo = null; this.nacVo = 0; this.may = (san.may || []).map(m => ({ ...m, hoi: 0 })); this.rnd = ngauNhien(hat);
     this.dan = []; this.vungMua = []; this.da = []; this.lua = null; this.choDa = san.hai?.tu ?? 0; this.song = null; this.soSong = 0; this.trungCuoi = 0; this.lap = []; this.vat = []; this.choHoa = null; this.suKien = []; this.xong = null; this.dieuKhien = dieuKhien; this.soDan = 0; this.can = []; this.cois = []; this.sanThat = null;
     this.tuong = ben.map((b, i) => taoTuong({ ...b, phai: MA[b.id]?.phai ? b.phai ?? MA[b.id].chonPhai(ben[i ^ 1]?.id, this.rnd()) : null }, i, san));
     this.doi = this.doi2 ? new SanDoi(this) : null; this.dia = san.tuong || san.thung || san.cong || san.phu ? new DiaHinh(this, san) : null;
@@ -61,7 +61,7 @@ export class TranDau {
     const dau = this.rnd() < 0.5 ? 0 : 1;                // ai được tính trước là ngẫu nhiên mỗi bước, để không bên nào lợi hơn
     for (const i of this.doi2 ? [dau, 1 - dau, 2 + dau, 3 - dau] : [dau, 1 - dau]) { if (this.nhieu) this.tuong[i].ngamTay = this.tuong[i].nguoi ? y[i].ngam : undefined; if (coi) this.theoCoi(this.tuong[i], () => this.capNhat(this.tuong[i], y[i])); else this.capNhat(this.tuong[i], y[i]); }
     for (let i = this.soGoc; i < y.length; i++) if (this.tuong[i].mau > 0) { if (coi) this.theoCoi(this.tuong[i], () => this.capNhat(this.tuong[i], y[i])); else this.capNhat(this.tuong[i], y[i]); }      // khách đi sau cùng
-    this.tachNhau();
+    this.tachNhau(); if (this.hanhQuan) this.buocHQ();
     this.coVQ = this.tuong.some(u => u.vq && !u.vq.cot); this.capNhatDan(); if (this.vat.length) this.capNhatVat(); if (this.lap.length) this.donLap(); this.capNhatSan(); this.dia?.buoc(); this.doi?.buoc();
     if (this.cois.length) this.soatCoi();
     if (this.tuong.length > this.soGoc || this.doi2) this.buocBong();
@@ -70,11 +70,15 @@ export class TranDau {
     if (this.choHoa !== null && (this.choHoa -= DT) <= 0) { const a = this.hetNguoi(0), b = this.hetNguoi(1); this.xong = { thang: a && b ? null : a ? 1 : 0 }; }      // thang: phe thắng
   }
 
+  /** Hành Quân (BAN_DO_MOI mục 1.1): 3 giây không giao tranh và không thấy địch thì chạy nhanh thêm 20%; thấy địch là hết sau 0,5 giây */
+  buocHQ() {
+    for (const u of this.tuong) { if (u.mau <= 0 || u.khach) continue; const thay = this.dichs(u).some(d => this.thay(u, d)); if (thay || this.t - Math.max(u.raLuc ?? -9, u.biDanhLuc ?? -9, u.trungLuc ?? -9) < 0.05) { u.hqNghi = this.t; continue; } if (this.t - (u.hqNghi || 0) >= LUAT.hqSau) { if (!(u.hanhQuan > this.t)) this.bao('hanhQuan', { u: u.ben }); u.hanhQuan = this.t + LUAT.hqHet; } }
+  }
   hetNguoi(phe) { return this.tuong.every(u => u.phe !== phe || u.guc || u.khach); }
 
   // ---------- sân: vòng lửa, đá lở ----------
   capNhatSan() {
-    this.chu = null; const L = this.L, R0 = this.san.luaR0 || L.luaR0;
+    this.chu = null; const L = this.L, R0 = L.luaR0 || hyp(this.san.w, this.san.h) / 2;
     for (const v of this.vungMua) { v.t -= DT; for (const d of this.dichs(this.tuong[v.u])) if (kc(v, d) < v.r + d.r && !d.cham.some(o => o.mua)) { this.lamCham(d, v.cham, 0.3); if (d.cham.length) d.cham.at(-1).mua = true; } }
     if (this.vungMua.length) this.vungMua = this.vungMua.filter(v => v.t > 0);
     if (this.sanYen) this.lua = null;                                                                    // Đấu Tập, bật Sân yên: không vòng lửa, đá lở, sóng, rìa vỡ, không tính giây 75
@@ -201,6 +205,7 @@ export class TranDau {
     let k = 1; for (const o of u.nhanh) if (!(u.banTron > this.t) || o.m < 0) k += o.m;                  // đứng trong Bàn Tròn của Arthur: mọi phần tăng tốc tạm thời không có tác dụng
     if (u.gt.noiTai.nhanhLui && (mx || mz)) { const d = this.dich(u), l = hyp(mx, mz) * (kc(u, d) || 1); k += (mx * (u.x - d.x) + mz * (u.z - d.z)) / l > 0.3 ? u.gt.noiTai.nhanhLui : u.gt.noiTai.nhanh || 0; }   // chạy ra xa địch
     if (u.n.xungKich && (mx || mz)) { const d = this.dich(u); if ((mx * (d.x - u.x) + mz * (d.z - u.z)) / (hyp(mx, mz) * (kc(u, d) || 1)) > 0.3) k += 0.2; }
+    if (u.hanhQuan > this.t) k += LUAT.hqNhanh;                                                      // Hành Quân: lâu không giao tranh, không thấy địch
     return u.cs.tocChay * k * (1 - Math.max(u.suy?.het > this.t ? LUAT.suyCham : 0, ...u.cham.map(o => o.m)) * (1 - (u.gt.noiTai.giamCham || 0)));                             // nhiều làm chậm thì lấy cái mạnh nhất
   }
   lamCham(u, m, t) { if (u.mau <= 0 || this.mien(u) || (u.noiGhe && t <= 0.35)) return;               // noiGhe: ghế của Belphegor bay trên sàn, vùng nằm dưới đất (rải chậm từng nhịp ngắn) không làm chậm được
@@ -236,7 +241,7 @@ export class TranDau {
   }
   tongKhien(u) { let s = 0; for (const k of u.khien) if (k.t > 0) s += k.v; return s; }
   /** Khiên thật nhận được sau Phá Khiên, luật giây 75 và trần nửa máu */
-  heKhien(u, v) { return Math.max(0, Math.min(v * (1 - this.catKhien(u)) * (this.t > LUAT.dietTu && !this.sanYen ? LUAT.dietHoi : 1), LUAT.tranKhien * u.mauMax - this.tongKhien(u))); }
+  heKhien(u, v) { return Math.max(0, Math.min(v * (1 - this.catKhien(u)) * (this.t > this.L.dietTu && !this.sanYen ? LUAT.dietHoi : 1), LUAT.tranKhien * u.mauMax - this.tongKhien(u))); }
   /** Khiên góp dần dưới một cái tên (hút máu dư, hồi máu dư), không quá `tran` */
   gopKhien(u, ten, v, tran, giay, them) {
     if (u.camKhien > this.t || !(v > 0)) return null; let k = u.khien.find(k => k.ten === ten); if (!k) { k = { v: 0, t: giay, ten, ...them }; u.khien.push(k); this.bao('khien', { u: u.ben, v }); }
@@ -257,7 +262,7 @@ export class TranDau {
   /** im: true = tự hồi, hút máu, không kích đồ hỗ trợ; 'chieu' = chiêu hồi từng nhịp, có kích đồ nhưng không hiện số. Trả về phần dư */
   hoiMau(u, v, im = false, mon = false) {
     if (u.mau <= 0 || u.tanHon) return 0; const s = this.nguonHo(u), chieu = !im || im === 'chieu'; if (chieu) { this.lu(u, s); if (s.n.chenThanh) v *= 1.18; if (!mon) v += this.banMai(s, u); }
-    v *= (1 + u.cs.nhanHoi) * (u.heHoi ?? 1) * (this.t > LUAT.dietTu && !this.sanYen ? LUAT.dietHoi : 1); const mat = v * this.catHoi(u); v -= mat;
+    v *= (1 + u.cs.nhanHoi) * (u.heHoi ?? 1) * (this.t > this.L.dietTu && !this.sanYen ? LUAT.dietHoi : 1); const mat = v * this.catHoi(u); v -= mat;
     const khoa = this.khoaMax(u), h = Math.max(0, Math.min(v, u.mauMax * (1 - khoa) - u.mau)); if (khoa) v = h; u.mau += h; if (!im && h >= 1) this.bao('hoi', { u: u.ben, v: h });
     if (mat > 0 && !this.dangHut) { const H = u.hutMach; if (H?.het > this.t && H.tu.mau > 0) { this.dangHut = true; this.hoiMau(H.tu, 0.3 * mat, true); this.dangHut = false; } if (u.dichHach?.het > this.t) u.dichHach.no += 0.25 * h; }      // Răng Hút Mạch, Đèn Dịch Hạch
     if (chieu && !mon && h > 0) this.tichGuong(s, h); if (v > h) for (const m of s.mon) m.hoiThua?.(this, s, u, v - h, chieu); return v - h;
@@ -310,7 +315,9 @@ export class TranDau {
   }
   trongBui(d) { return this.san.bui?.find(b => kc(b, d) < b.r) || null; }
   /** Mép sân ở phía điểm p là tường (true) hay vực (false) */
-  coTuong(p) { const v = this.san.vuc; return !v || (v === 'nua' && p.z < 0); }
+  coTuong(p) { const v = this.san.vuc; return !v || (v === 'nua' ? p.z < 0 : v === 'doc' && this.tuongDau() && this.bien.w - Math.abs(p.x) < this.bien.h - Math.abs(p.z)); }
+  /** Sân 'doc': hai đầu trái phải còn là tường không (Con Tàu: nước tràn vào hai đầu rồi thì đầu tàu cũng là vực) */
+  tuongDau() { return this.bien.w >= this.san.w / 2 - 0.01; }
   /** Che mắt: trong t giây chỉ thấy địch trong vòng k đv */
   cheMat(u, k, t) { if (this.mien(u)) return; const cu = u.toiMat; u.toiMat = { k: cu?.t > 0 ? Math.min(cu.k, k) : k, t: Math.max(cu?.t > 0 ? cu.t : 0, t) }; }
   /** Hoảng sợ: bỏ chạy ra xa u trong t giây, dừng ở mép vực. Là khống chế cứng. Trả về true nếu dính */
@@ -334,7 +341,7 @@ export class TranDau {
   chamVat(u) {
     if (u.x > 100 && this.cois.length) { const V = this.coiTai(u); if (V) return this.chamCoi(u, V); }
     if (u.vq && !u.vq.cot) { const V = u.vq, k = kc(u, V), m = V.r - u.r; if (k <= m) return null; const nx = (V.x - u.x) / k, nz = (V.z - u.z) / k; return { x: V.x - nx * m, z: V.z - nz * m, nx, nz, vat: 'tuong', w: null }; }      // trong Vương Quốc của Antony: viền là tường, cột và vực biến mất
-    const vuc = this.san.vuc, R = u.r, T = this.coTuong(u), W = this.bien.w - R * (T ? 1 : 0.6), H = this.bien.h - R * (T ? 1 : 0.6), VAT = T ? 'tuong' : 'mep';
+    const vuc = this.san.vuc, R = u.r, doc = vuc === 'doc', T = doc ? false : this.coTuong(u), TW = doc ? this.tuongDau() : T, W = this.bien.w - R * (TW ? 1 : 0.6), H = this.bien.h - R * (T ? 1 : 0.6), VAT = T ? 'tuong' : 'mep', VW = TW ? 'tuong' : 'mep';
     let { x, z } = u, nx = 0, nz = 0, vat = null, w = null;
     for (const c of u.bayLa ? [] : this.san.cot) {                         // bayLa: bay là là trên sàn, đi xuyên cột và tường (Mira dạng ⭐)
       if (c.w) continue;
@@ -355,8 +362,9 @@ export class TranDau {
     }
     if (u.vq) { const V = u.vq, k = hyp(V.x - x, V.z - z), m = V.r - R; if (k > m) { nx = (V.x - x) / k; nz = (V.z - z) / k; x = V.x - nx * m; z = V.z - nz * m; vat = 'tuong'; w = null; } if (vuc && !T) return vat && { x, z, nx, nz, vat, w }; }      // cot: Đấu Trường của Borg, dây là tường, cột vẫn còn, vực bên trong được che
     if (this.lap.length && vuc && !T && (Math.abs(x) > W || Math.abs(z) > H)) { if (this.trenLap({ x, z, phe: u.phe })) return vat && { x, z, nx, nz, vat, w }; if (!u.quaMep) { const q = this.mepLap(x, z, W, H, u.phe), k = hyp(q.x - x, q.z - z) || 1; return { x: q.x, z: q.z, nx: (q.x - x) / k, nz: (q.z - z) / k, vat: 'mep', w: null }; } }
+    if (u.quaMep && doc && TW) { if (x < -W) { x = -W; nx = 1; nz = 0; vat = 'tuong'; w = null; } else if (x > W) { x = W; nx = -1; nz = 0; vat = 'tuong'; w = null; } }
     if (u.quaMep && (!T || Math.abs(x) > W + 0.3 || z < -H - 0.3)) return vat && { x, z, nx, nz, vat, w };      // đang bay ra ngoài vực. Sân nửa tường: phía có tường vẫn chặn, trừ khi đã ở ngoài mép
-    if (x < -W) { x = -W; nx = 1; nz = 0; vat = VAT; } else if (x > W) { x = W; nx = -1; nz = 0; vat = VAT; }
+    if (x < -W) { x = -W; nx = 1; nz = 0; vat = VW; } else if (x > W) { x = W; nx = -1; nz = 0; vat = VW; }
     if (z < -H) { z = -H; nx = 0; nz = 1; vat = VAT; } else if (z > H) { z = H; nx = 0; nz = -1; vat = VAT; }
     return vat && { x, z, nx, nz, vat, w };
   }
@@ -465,7 +473,7 @@ export class TranDau {
     }
     for (const m of u.mon) if (m.giam) luong *= m.giam(this, u, tu, { loai, chieu, huong });
     if (u.vo) return this.trungVo(u, tu, luong, loai, chieu, huong, laChieu);
-    if (this.t > LUAT.dietTu && !this.sanYen) luong *= 1 + LUAT.dietThem * Math.floor((this.t - LUAT.dietTu) / LUAT.dietMoi + 1);
+    if (this.t > this.L.dietTu && !this.sanYen) luong *= 1 + LUAT.dietThem * Math.floor((this.t - this.L.dietTu) / LUAT.dietMoi + 1);
     const g = u.gay; let chan = false;
     if (!xuyenKhien && g?.pha === 'gio' && huong !== undefined && Math.abs(lechGoc(huong + Math.PI, u.g)) < g.c.gocDo * Math.PI / 360) {
       const c = luong * g.c.giam; luong -= c; chan = true; g.do = (g.do || 0) + 1; g.daChan = (g.daChan || 0) + c;

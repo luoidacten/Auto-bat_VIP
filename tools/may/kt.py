@@ -5,7 +5,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__))); t0=time.time(); P=int(os.e
 def chay(p):
     t=time.time(); f=f'kt_{p}_{os.getpid()}.json'; json.dump([{"mo":f"http://127.0.0.1:8771/tools/kiem_tra.html?phan={p}"},{"js":CHO},{"js":CHO},{"js":CHO}],open(f,'w'))
     o=subprocess.run([sys.executable,'lai.py',f],stdout=subprocess.PIPE,stderr=subprocess.STDOUT).stdout.decode('utf8','replace'); os.remove(f); return p,o,time.time()-t
-ps=list(ThreadPoolExecutor(P).map(chay,sys.argv[1:] or ['cap1','cap2','dao','solo','moi','mang','tap']+[f'luat{i}.6' for i in range(1,7)]))
+ps=list(ThreadPoolExecutor(P).map(chay,sys.argv[1:] or ['cap1','cap2','dao','solo','moi','mang','tap']+[f'san{i}.4' for i in range(1,5)]+[f'luat{i}.6' for i in range(1,7)]))
 dat=0;hong=[];tk=[' '.join(f'{p} {g:.0f}s' for p,_,g in ps)];gop={'thieu':{},'uCuoi':{}}
 for p,o,_ in ps:
     r=next((json.loads(l) for l in o.splitlines() if l.startswith('{"dat"') or l.startswith('{"thieu"')),None)

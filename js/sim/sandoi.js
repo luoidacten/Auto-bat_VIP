@@ -1,7 +1,7 @@
 // CHUYỆN RIÊNG CỦA TRẬN 2 ĐẤU 2 (Võ Đài): vòng hồn để cứu đồng đội, hoa hồi máu, Ấn Võ Thần. Số lấy từ THIET_KE_TONG.md mục 8 và 9.
 import { DT, LUAT } from './data.js';
 import { kc } from './toan.js';
-export const LUAT_DOI = { ...LUAT, luaTu: 40, voTu: 40, luaR0: 18.6 };
+export const LUAT_DOI = { ...LUAT, luaTu: 55, voTu: 55 };
 export const DOI = {
   honTut: 1.5, kcTran: 3, kcTrong: 5, kcMien: 2,                                        // rời vòng thì tiến độ tụt dần; bị khống chế cộng lại 3 giây trong 5 giây thì 2 giây kế miễn khống chế
   honGiay: 10, honCuu: 3, honR: 1.5, honMau: 0.3,                                     // vòng hồn nằm 10 giây, đồng đội đứng trong đủ 3 giây thì dậy với 30% máu

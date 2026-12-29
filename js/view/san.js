@@ -28,7 +28,7 @@ const SAC = { me_cung_nguyet: { nhuom: 0xb8c8ff, co: 0x4f46a8, troi: 0x12142c },
 export function dungSan(scene, san) {
   const SC = SAC[san.id] || { nhuom: 0xffffff, co: CO, troi: 0x23253a };
   const W = san.w, H = san.h, g = new THREE.Group(); scene.add(g);
-  const sanMat = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.4, H + 0.4), toon({ map: anhSan(W, H, 80) })); sanMat.rotation.x = -Math.PI / 2; sanMat.receiveShadow = true; g.add(sanMat);
+  const sanMat = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.4, H + 0.4), toon({ map: anhSan(W, H, Math.min(80, Math.floor((matchMedia('(pointer: coarse)').matches ? 1536 : 2560) / W))) })); sanMat.rotation.x = -Math.PI / 2; sanMat.receiveShadow = true; g.add(sanMat);
   const chat = toon({ theoDinh: true }); chat.color.setHex(SC.nhuom); sanMat.material.color.setHex(SC.nhuom); const gach = [], bien = (a, b) => { const k = 0.93 + rnd() * 0.14; return new THREE.Color(a).multiplyScalar(b * k); };
   // tường: thân tối, mặt trên sáng. Tường gần camera thấp để không che tướng.
   const day = 0.9, canh = (x0, z0, x1, z1, cao, doc) => {
@@ -42,14 +42,14 @@ export function dungSan(scene, san) {
   // khán đài và mặt đất ngoài sân
   for (let i = 0; i < 3; i++) { const y = 0.7 + i * 0.7, d = 1.6; gach.push([hop(W + 6 + i * 3, y, d, 0.03), bien(0x353b4b, 1 - i * 0.12), { p: [0, y / 2, -b - 1.4 - i * d] }]); for (const s of [-1, 1]) gach.push([hop(d, y, H + 4 + i * 2, 0.03), bien(0x353b4b, 0.95 - i * 0.12), { p: [s * (a + 1.4 + i * d), y / 2, -0.6 - i * 0.6] }]); }
   g.add(luoi(gach, chat));
-  const dat = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshBasicMaterial({ color: SC.troi })); dat.rotation.x = -Math.PI / 2; dat.position.y = -0.03; g.add(dat);
+  const dat = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), new THREE.MeshBasicMaterial({ color: SC.troi })); dat.rotation.x = -Math.PI / 2; dat.position.y = -0.03; g.add(dat);
   // khán giả: bóng mờ, ít màu, chỉ nhấp nhô nhẹ
-  const kg = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.2, 0.26, 2, 6), new THREE.MeshBasicMaterial(), 220), M = new THREE.Matrix4(), cho = [];
+  const KG = Math.round(6 * (W + H)), kg = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.2, 0.26, 2, 6), new THREE.MeshBasicMaterial(), KG), M = new THREE.Matrix4(), cho = [];
   const mk = [0x2b3042, 0x343a50, 0x3c3548, 0x2f3b4a, 0x453a4a];
-  for (let i = 0; i < 220; i++) { const b3 = Math.floor(rnd() * 3), y = 0.7 + b3 * 0.7 + 0.3; let x, z; if (rnd() < 0.62) { x = (rnd() - 0.5) * (W + 5 + b3 * 3); z = -b - 1.4 - b3 * 1.6; } else { x = (rnd() < 0.5 ? -1 : 1) * (a + 1.4 + b3 * 1.6); z = (rnd() - 0.55) * (H + 2); } cho.push([x, y, z, rnd() * 7]); kg.setColorAt(i, new THREE.Color(mk[Math.floor(rnd() * mk.length)])); }
+  for (let i = 0; i < KG; i++) { const b3 = Math.floor(rnd() * 3), y = 0.7 + b3 * 0.7 + 0.3; let x, z; if (rnd() < 0.62) { x = (rnd() - 0.5) * (W + 5 + b3 * 3); z = -b - 1.4 - b3 * 1.6; } else { x = (rnd() < 0.5 ? -1 : 1) * (a + 1.4 + b3 * 1.6); z = (rnd() - 0.55) * (H + 2); } cho.push([x, y, z, rnd() * 7]); kg.setColorAt(i, new THREE.Color(mk[Math.floor(rnd() * mk.length)])); }
   g.add(kg);
   // cờ vải đỏ rượu ở tường sau
-  const co = []; for (const x of [-8.2, -2.8, 2.8, 8.2]) { const p = new THREE.PlaneGeometry(1.15, 1.7, 4, 6); p.translate(0, -0.85, 0); const m = new THREE.Mesh(p, toon({ mau: SC.co })); m.material.side = THREE.DoubleSide; m.position.set(x, 1.62, -H / 2 - 0.02 + 0.1); g.add(m); co.push({ p, g0: p.attributes.position.array.slice(), x }); g.add(luoi([[tru(0.05, 0.05, 1.4, 6), 0x3b2f33, { p: [x, 1.64, -H / 2 + 0.08], r: [0, 0, Math.PI / 2] }], [tam([[-0.2, 0.1], [0, 0.3], [0.2, 0.1], [0, -0.35]], 0.02, 0), 0xa8926a, { p: [x, 0.85, -H / 2 + 0.16] }]], chat, { vien: false })); }
+  const co = []; for (const x of [-0.41, -0.25, -0.085, 0.085, 0.25, 0.41].map(q => q * W)) { const p = new THREE.PlaneGeometry(1.15, 1.7, 4, 6); p.translate(0, -0.85, 0); const m = new THREE.Mesh(p, toon({ mau: SC.co })); m.material.side = THREE.DoubleSide; m.position.set(x, 1.62, -H / 2 - 0.02 + 0.1); g.add(m); co.push({ p, g0: p.attributes.position.array.slice(), x }); g.add(luoi([[tru(0.05, 0.05, 1.4, 6), 0x3b2f33, { p: [x, 1.64, -H / 2 + 0.08], r: [0, 0, Math.PI / 2] }], [tam([[-0.2, 0.1], [0, 0.3], [0.2, 0.1], [0, -0.35]], 0.02, 0), 0xa8926a, { p: [x, 0.85, -H / 2 + 0.16] }]], chat, { vien: false })); }
   // cột: mỗi cột một chất riêng để làm mờ được
   const cot = san.cot.filter(c => !c.w).map(c => { const m = toon({ theoDinh: true }); m.color.setHex(SC.nhuom); const o = luoi([[tien([[0, 0], [1.02, 0], [1.02, 0.18], [0.9, 0.3], [0, 0.3]].map(([r, y]) => [r * c.r / 0.9, y]), 10), 0x656f80, { phang: true }], [tru(c.r * 0.84, c.r * 0.9, 1.75, 10), 0x5b6472, { p: [0, 1.15, 0], phang: true }], [tru(c.r * 0.93, c.r * 0.93, 0.13, 10), 0x4a5262, { p: [0, 1.05, 0], phang: true }], [tien([[0, 2.34], [0.86, 2.34], [0.98, 2.24], [0.98, 2.06], [0.82, 1.94], [0, 1.94]].map(([r, y]) => [r * c.r / 0.9, y]), 10), SANG, { phang: true }]], m); o.position.set(c.x, 0, c.z); g.add(o); return { o, m, c, mo: 1 }; });
   let vui = 0;

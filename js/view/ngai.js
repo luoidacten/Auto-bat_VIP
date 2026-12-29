@@ -25,7 +25,7 @@ export function dungNgai(scene, san) {
   const nen = new THREE.Mesh(new THREE.PlaneGeometry(W, H), toon({ map: anhNen(W, H, san.an) })); nen.rotation.x = -Math.PI / 2; nen.receiveShadow = true; g.add(nen);
   // ---- tường nửa sau, vỡ thấp dần về giữa ----
   const khoi = (x, z, w, h, d) => D.push([hop(w, h, d, 0.06), bien(TOI, 1.05), { p: [x, h / 2, z] }], [hop(w + 0.06, 0.17, d + 0.12, 0.2), bien(SANG, 1), { p: [x, h + 0.06, z] }]);
-  for (let x = -a + 0.75; x < a; x += 1.5) khoi(x, -b - 0.5, 1.46, 1.7 + kh(-0.04, 0.04), 1); for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { const z = -b + 0.8 + i * 1.5, h = 1.25 * (i < 5 ? 1 : i < 6 ? 0.62 : 0.3); khoi(s * (a + 0.5), z, 1, h, 1.46); }
+  for (let x = -a + 0.75; x < a; x += 1.5) khoi(x, -b - 0.5, 1.46, 1.7 + kh(-0.04, 0.04), 1); for (const s of [-1, 1]) for (let i = 0, n = Math.round(b / 1.5); i < n; i++) { const z = -b + 0.8 + i * 1.5, h = 1.25 * (i < n - 2 ? 1 : i < n - 1 ? 0.62 : 0.3); khoi(s * (a + 0.5), z, 1, h, 1.46); }
   for (const s of [-1, 1]) { D.push([hop(1.7, 3.2, 1.7, 0.08), TOI, { p: [s * (a + 0.5), 1.6, -b - 0.5] }], [hop(2, 0.26, 2, 0.2), SANG, { p: [s * (a + 0.5), 3.3, -b - 0.5] }], [tien([[0, 0], [0.42, 0], [0.62, 0.34], [0.5, 0.4]], 9), 0x33303f, { p: [s * (a + 0.5), 3.42, -b - 0.5] }]); }
   // ---- bệ và ngai: lưng ngai là chùm lưỡi kiếm xòe quạt ----
   const nz = -b - 2.6; for (let i = 0; i < 4; i++) D.push([hop(11 - i * 2, 0.5, 4.2 - i * 0.7, 0.05), bien(i % 2 ? DA : TOI, 1), { p: [0, 1.75 + i * 0.5, nz - 0.4 - i * 0.2] }]);

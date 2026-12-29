@@ -1,6 +1,6 @@
 // Bài thử của ba tướng DOT_17 (mục 4 của tài liệu). Gọi từ kiem_tra.js, chạy trong phần `luat`.
 import { TranDau } from '../js/sim/sim.js';
-import { DT, SAN } from '../js/sim/data.js';
+import { DT } from '../js/sim/data.js'; import { SAN } from './san_cu.js';
 import { MA } from '../js/sim/tuong/index.js';
 import { taoMay } from '../js/sim/ai.js';
 import { kc, goc } from '../js/sim/toan.js';

@@ -1,7 +1,7 @@
 // Bài thử của đợt LAM_LAI.md + DOT_18.md và các chỉnh sửa kèm theo. Gọi từ kiem_tra.js, chạy trong phần `luat`.
 import { datAn, phaAn } from '../js/sim/tuong/florian.js';
 import { TranDau } from '../js/sim/sim.js';
-import { DT, SAN, xepSan } from '../js/sim/data.js';
+import { DT, xepSan } from '../js/sim/data.js'; import { SAN } from './san_cu.js';
 import { Solo } from '../js/sim/solo.js';
 import { VoDai } from '../js/sim/vodai.js';
 import { goi, moGoi } from '../js/sim/goi.js';

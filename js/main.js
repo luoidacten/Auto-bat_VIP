@@ -112,10 +112,10 @@ function doiCoi() {
   const k = tran.san.w / 22, tx = V ? V.x : 0, tz = V ? V.z : 0; nang.target.position.set(tx, 0, tz); nang.position.set(tx - 9 * k, 16 * k, tz + 6 * k); nang.target.updateMatrixWorld(); canh.background.setHex(V ? 0x0b0920 : tran.san.troi ?? san.troi); lua.g && (lua.g.visible = !V);
 }
 /** Camera điện thoại: khóa vào tướng của mình, độ xa cố định theo cài đặt, chỉ ngả một phần về phía địch. Trả về false nếu lúc này không dùng tới */
-const KHUNG = { gan: 14.4, vua: 16.4, xa: 18.8 };
+const KHUNG = { gan: 16.6, vua: 18.9, xa: 21.6 }, KHUNG_MAY = { gan: 21, vua: 24, xa: 27 };      // xa hơn bản cũ 15% (BAN_DO_MOI mục 1.1); màn máy tính, màn dọc thì lùi thêm
 function camKhoa(dt, ngay, th) {
   const u0 = tran.tuong[nguoi], u = u0.mau > 0 ? u0 : tran.bans(u0).find(b => b.mau > 0) || u0, h = hinh[u.ben], d = tran.dich(u), hd = hinh[d.ben], thay = d.mau > 0 && hd?.goc.visible && (hd.moCu ?? 1) > 0.02, B = tran.bien, kep = (v, m) => Math.max(-m, Math.min(m, v));
-  let vx = thay ? hd.x - h.x : 0, vz = thay ? hd.z - h.z : 0; const l = Math.hypot(vx, vz) || 1, f = Math.min(l * (vx > 0 ? 0.5 : 0.42), vx > 0 ? 4.4 : 3.6) / l, tx = kep(h.x + vx * f, Math.max(0, B.w - 4.5)), tz = kep(h.z + vz * f, Math.max(0, B.h - 3.2)), lon = tran.doi2 ? 1.1 : 1, goc = (KHUNG[tuyChon.goc] || KHUNG.vua) * lon;
+  let vx = thay ? hd.x - h.x : 0, vz = thay ? hd.z - h.z : 0; const l = Math.hypot(vx, vz) || 1, f = Math.min(l * (vx > 0 ? 0.5 : 0.42), vx > 0 ? 4.4 : 3.6) / l, tx = kep(h.x + vx * f, Math.max(0, B.w - 4.5)), tz = kep(h.z + vz * f, Math.max(0, B.h - 3.2)), lon = (tran.doi2 ? 1.1 : 1) * (mat.aspect < 1 ? 1.9 : 1), goc = ((dungCham ? KHUNG : KHUNG_MAY)[tuyChon.goc] || KHUNG.vua) * lon;
   const ox = thay ? Math.abs(hd.x - tx) : 0, oz = thay ? Math.abs(hd.z - tz) : 0, can = Math.max((ox + 1.2) / (0.86 * th * mat.aspect), (oz + 1.6) * Math.sin(NGHIENG) / (0.9 * th)), xa = Math.max(goc, Math.min(goc * 1.2, can));
   const nx = h.x - (cam.hx ?? h.x), nz = h.z - (cam.hz ?? h.z); if (!ngay && cam.lx !== undefined && cam.ai === u.ben && nx * nx + nz * nz > 0.8) { cam.lx -= nx; cam.lz -= nz; } cam.hx = h.x; cam.hz = h.z;       // tướng vừa dịch chuyển: camera lướt theo chứ không nhảy theo
   if (ngay || cam.lx === undefined || cam.ai !== u.ben) { if (ngay || cam.lx === undefined) { cam.lx = tx - h.x; cam.lz = tz - h.z; } else { cam.lx = cam.x - h.x; cam.lz = cam.z - h.z; } cam.ai = u.ben; }
@@ -123,9 +123,9 @@ function camKhoa(dt, ngay, th) {
 }
 function capNhatCam(dt, ngay = false) {
   if (tran.cois.length || cam.coi) doiCoi();
-  const nutChe = dungCham && nguoi !== null && !tran.xong && innerWidth > innerHeight, ds = xa0(), xa = tran.xong && hinh.find(h => h.thang), X0 = Math.min(...ds.map(h => h.x)), X1 = Math.max(...ds.map(h => h.x)), Z0 = Math.min(...ds.map(h => h.z)), Z1 = Math.max(...ds.map(h => h.z)), dx = xa ? 3 + hinh.filter(h => h.thang).length : X1 - X0, dz = xa ? 2 : Z1 - Z0, th = Math.tan(mat.fov * Math.PI / 360);
-  const d = Math.max(14, Math.min(mat.aspect < 1 ? 80 : tran.doi2 ? 40 : 34, Math.max((dx + 4.6) / (2 * th * mat.aspect * (nutChe ? 0.72 : 1)), (dz * Math.sin(NGHIENG) + 5.2) / (2 * th) + dz * 0.3))), sat = xa ? 0 : Math.max(...ds.map(h => { vA.set(h.x, 1, h.z).project(mat); return Math.max(Math.abs(vA.x), Math.abs(vA.y)); })), k = ngay ? 1 : 1 - Math.exp(-(3.2 + 8 * Math.max(0, Math.min(1, (sat - 0.6) / 0.3))) * dt);   // ai sắp ra khỏi khung thì đuổi nhanh hơn
-  gd.mep = nutChe; if (nutChe) camKhoa(dt, ngay, th); else { cam.lx = undefined; cam.x += ((xa ? xa.x : (X0 + X1) / 2) - cam.x) * k; cam.z += ((xa ? xa.z : (Z0 + Z1) / 2) - cam.z) * k; cam.d += (d - cam.d) * k * (d > cam.d ? 1 : 0.6); }
+  const nutChe = dungCham && nguoi !== null && !tran.xong && innerWidth > innerHeight, khoa = nguoi !== null && !tran.xong, ds = xa0(), xa = tran.xong && hinh.find(h => h.thang), X0 = Math.min(...ds.map(h => h.x)), X1 = Math.max(...ds.map(h => h.x)), Z0 = Math.min(...ds.map(h => h.z)), Z1 = Math.max(...ds.map(h => h.z)), dx = xa ? 3 + hinh.filter(h => h.thang).length : X1 - X0, dz = xa ? 2 : Z1 - Z0, th = Math.tan(mat.fov * Math.PI / 360);
+  const d = Math.max(khoa || xa ? 14 : 23, Math.min(mat.aspect < 1 ? 80 : tran.doi2 ? 48 : 40, Math.max((dx + 4.6) / (2 * th * mat.aspect * (nutChe ? 0.72 : 1)), (dz * Math.sin(NGHIENG) + 5.2) / (2 * th) + dz * 0.3))), sat = xa ? 0 : Math.max(...ds.map(h => { vA.set(h.x, 1, h.z).project(mat); return Math.max(Math.abs(vA.x), Math.abs(vA.y)); })), k = ngay ? 1 : 1 - Math.exp(-(3.2 + 8 * Math.max(0, Math.min(1, (sat - 0.6) / 0.3))) * dt);   // ai sắp ra khỏi khung thì đuổi nhanh hơn
+  gd.mep = khoa; if (khoa) camKhoa(dt, ngay, th); else { cam.lx = undefined; cam.x += ((xa ? xa.x : (X0 + X1) / 2) - cam.x) * k; cam.z += ((xa ? xa.z : (Z0 + Z1) / 2) - cam.z) * k; cam.d += (d - cam.d) * k * (d > cam.d ? 1 : 0.6); }
   mat.position.set(cam.x, Math.sin(NGHIENG) * cam.d + 0.6, cam.z + Math.cos(NGHIENG) * cam.d); mat.lookAt(cam.x, 0.6, cam.z);
   if (innerHeight < 500) mat.translateY(cam.d * 0.035);
   if (nutChe) mat.translateX(2 * th * cam.d * mat.aspect * 0.04);                // đẩy hai tướng sang trái, khỏi bị cụm nút che
@@ -409,6 +409,8 @@ function chayPhu(ms) { const T = phu?.tran; if (!T) return; const h = performanc
 
 // ---------- vòng lặp ----------
 let truoc = performance.now(), fps = 60;
+/** Bụi cuốn dưới chân người đang Hành Quân */
+let hqDem = 0; function buiHQ(dt) { if ((hqDem -= dt) > 0) return; hqDem = 0.13; for (const u of tran.tuong) { const h = hinh[u.ben]; if (!(u.hanhQuan > tran.t) || !h?.goc.visible || Math.hypot(u.vx, u.vz) < 1) continue; const g = Math.atan2(u.vx, u.vz); he.bui(h.x - Math.sin(g) * 0.5, h.z - Math.cos(g) * 0.5, 1, { co: 0.34, toa: 0.3 }); he.vet(h.x - Math.sin(g) * 0.7 + (Math.random() - 0.5) * 0.7, h.z - Math.cos(g) * 0.7, g, 0.9, 0.05, 0xffffff, { song: 0.2 }); } }
 function buocHinh(dtThat, that = dtThat) {
   let dt = dung ? 0 : dtThat * (van ? 1 : tocDo), leMang = 1; if (van) { van.ngam(4); if (!tran?.xong) khung = quayCham = 0; } if (tran?.doi2 && !tran.xong) quayCham = 0; if (quayCham > 0) { quayCham -= dtThat; dt *= 0.3; }
   if (toiT > 0 || toiMuc > 0.01) { toiT -= dtThat; toiMuc += ((toiT > 0 ? 1 : 0) - toiMuc) * (1 - Math.exp(-9 * dtThat)); denTroi.intensity = 2 - 1.35 * toiMuc; nang.intensity = 3.3 - 2.3 * toiMuc; }
@@ -425,7 +427,7 @@ function buocHinh(dtThat, that = dtThat) {
     const x = dungCham && nguoi !== null && !tran.xong && !dung ? cham.xem(tran, tran.tuong[nguoi]) : null;
     if (xemTruoc && xemTruoc.k !== x?.k) { xemTruoc.tat(); xemTruoc = null; }
     if (x) { const HV = hinhVung(x.c, 0.5), L = HV.lech ? x.xa : 0; xemTruoc ??= Object.assign(he.vungBao({ ...HV, mau: ta ? DICH : BAN }), { k: x.k }); xemTruoc.dat(hinh[nguoi].x + Math.sin(x.huong) * L, hinh[nguoi].z + Math.cos(x.huong) * L, x.huong, 1, HV.kieu === 2 ? HV.dai : Math.min(HV.dai, xaMep(tran.san, hinh[nguoi].x, hinh[nguoi].z, x.huong))); }
-    if (dtTuong) capMua(dtTuong); if (hlv !== null || lenhVD()) capLenh(); lua.dat(tran.lua, tran.t); dv.capNhat(tran, hinh, dtTuong); gap.cap(dtTuong, C); dhv.capNhat(tran, hinh, dtTuong); da.capNhat(dtTuong); song.capNhat(tran, dtTuong); for (const u of tran.tuong) if (u.dangBatTu && u.khoaMau <= 0) { u.dangBatTu = false; keu('vo'); he.vun(u.x, 1.6, u.z, 20, [0xffcf5a, 0xfff3c9, 0xc98a1c], { toa: 2.6, len: 4, co: 0.09, song: 0.9 }); }   // bóng kỵ sĩ vỡ thành tro vàng
+    if (dtTuong) capMua(dtTuong); if (hlv !== null || lenhVD()) capLenh(); lua.dat(tran.lua, tran.t); dv.capNhat(tran, hinh, dtTuong); gap.cap(dtTuong, C); dhv.capNhat(tran, hinh, dtTuong); buiHQ(dtTuong); da.capNhat(dtTuong); song.capNhat(tran, dtTuong); for (const u of tran.tuong) if (u.dangBatTu && u.khoaMau <= 0) { u.dangBatTu = false; keu('vo'); he.vun(u.x, 1.6, u.z, 20, [0xffcf5a, 0xfff3c9, 0xc98a1c], { toa: 2.6, len: 4, co: 0.09, song: 0.9 }); }   // bóng kỵ sĩ vỡ thành tro vàng
     veDem(dt); san.capNhat(dt, performance.now() / 1000, hinh, tran, thayTrongBui); he.capNhat(dt); capNhatCam(dung ? 0 : dtThat); gd.capNhat(tran, hinh, chieu, dt, nguoi !== null ? cham.o : []); bangTap.cap(dtThat);
   }
 }

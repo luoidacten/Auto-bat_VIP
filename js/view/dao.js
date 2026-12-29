@@ -19,7 +19,7 @@ export function dungDao(scene, san) {
     for (let i = 0; i < w; i += 2) for (let j = 0; j < h; j += 2) { const a = Math.min(2, w - i), b = Math.min(2, h - j); ds.push([hop(a - 0.07, 0.14, b - 0.07, 0.05), doi(DA, 0.9 + rnd() * 0.12), { p: [x0 + i + a / 2 - cx, -0.07, z0 + j + b / 2 - cz] }]); }
   };
   const [lw, lh] = nac[nac.length - 1]; o1(-lw, -lh, 2 * lw, 2 * lh, loi);
-  loi.push([new THREE.ConeGeometry(4.6, 6, 9).rotateX(Math.PI), DAT, { p: [0, -3.5, 0], s: [1.15, 1, 0.85], phang: true }]);
+  loi.push([new THREE.ConeGeometry(4.6, 6, 9).rotateX(Math.PI), DAT, { p: [0, -3.5, 0], s: [lw / 4.6 * 0.95, 1, lh / 4.6 * 0.95], phang: true }]);
   tron(luoi(loi, chat, { vien: false })).receiveShadow = true;
   for (let n = 0; n < nac.length - 1; n++) {
     const [W, H] = nac[n], [w, h] = nac[n + 1], them = (x, z, a, b) => { if (a < 0.1 || b < 0.1) return; const ds = [], cx = x + a / 2, cz = z + b / 2; o1(x, z, a, b, ds, cx, cz);
@@ -46,8 +46,8 @@ export function dungDao(scene, san) {
   const may = (san.may || []).map(c => { const m = toon({ theoDinh: true }), o = san.id !== 'dao_thien_khong' ? luoi([[tien([[0, 0], [0.75, 0], [0.5, 0.32], [0.36, 0.32], [0.3, 0.2], [0, 0.2]], 9), 0x4c434f, { phang: true }], [new THREE.CircleGeometry(0.34, 9).rotateX(-Math.PI / 2), san.id === 'mieng_hoa_son' ? 0xffb04a : 0x9fe0ff, { p: [0, 0.24, 0] }]], m) : luoi([[cau(0.42), 0xffffff, { p: [0, 0.08, 0], s: [1.2, 0.5, 1.2] }], ...[0, 1, 2, 3, 4].map(i => [cau(0.3), 0xe8f2ff, { p: [Math.cos(i * 1.257) * 0.48, 0.06, Math.sin(i * 1.257) * 0.48], s: [1, 0.6, 1] }])], m); o.position.set(c.x, 0, c.z); g.add(o); const v = new THREE.Mesh(new THREE.RingGeometry(c.r - 0.08, c.r, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: san.id === 'mieng_hoa_son' ? 0xffa04d : 0x8fd8ff, transparent: true })); v.position.set(c.x, 0.02, c.z); g.add(v); return { o, v, nay: 0 }; });
   // ---- trời: biển mây dưới sâu và vài đảo nhỏ trôi ----
   const mMay = SC.may.map(c => new THREE.MeshBasicMaterial({ color: c })), bien = [], gc = new THREE.IcosahedronGeometry(1, 2);
-  for (let i = 0; i < 60; i++) { const m = new THREE.Mesh(gc, mMay[i % 3]), lop = i % 3; m.position.set((rnd() - 0.5) * 80, -17 + lop * 1.3 + rnd(), (rnd() - 0.6) * 62); m.scale.set(3 + rnd() * 5, 0.9 + rnd() * 0.8, 2 + rnd() * 2.6); g.add(m); bien.push({ m, v: 0.25 + lop * 0.2 }); }
-  const nho = [[-17, -3.5, -9, 1.5], [17.5, -4.5, -7, 1.9], [-15.5, -6, 8, 1.1], [15, -2.5, -15, 1.2]].map(([x, y, z, k]) => { const o = luoi([[new THREE.CylinderGeometry(1.5, 1.2, 0.4, 8), DA, { phang: true }], [new THREE.ConeGeometry(1.3, 2.4, 7).rotateX(Math.PI), DAT, { p: [0, -1.3, 0], phang: true }], [new THREE.IcosahedronGeometry(0.6, 0), SC.la[0], { p: [0.4, 0.5, -0.2], phang: true }], [new THREE.IcosahedronGeometry(0.4, 0), SC.la[1], { p: [-0.5, 0.35, 0.3], phang: true }]], chat, { vien: false }); o.position.set(x, y, z); o.scale.setScalar(k); g.add(o); return { o, y }; });
+  for (let i = 0; i < 60; i++) { const m = new THREE.Mesh(gc, mMay[i % 3]), lop = i % 3; m.position.set((rnd() - 0.5) * (58 + san.w), -17 + lop * 1.3 + rnd(), (rnd() - 0.6) * (46 + san.h)); m.scale.set(3 + rnd() * 5, 0.9 + rnd() * 0.8, 2 + rnd() * 2.6); g.add(m); bien.push({ m, v: 0.25 + lop * 0.2 }); }
+  const nho = [[-17, -3.5, -9, 1.5], [17.5, -4.5, -7, 1.9], [-15.5, -6, 8, 1.1], [15, -2.5, -15, 1.2]].map(([x, y, z, k]) => { x += Math.sign(x) * (san.w / 2 - 10.5); z += Math.sign(z) * (san.h / 2 - 8); const o = luoi([[new THREE.CylinderGeometry(1.5, 1.2, 0.4, 8), DA, { phang: true }], [new THREE.ConeGeometry(1.3, 2.4, 7).rotateX(Math.PI), DAT, { p: [0, -1.3, 0], phang: true }], [new THREE.IcosahedronGeometry(0.6, 0), SC.la[0], { p: [0.4, 0.5, -0.2], phang: true }], [new THREE.IcosahedronGeometry(0.4, 0), SC.la[1], { p: [-0.5, 0.35, 0.3], phang: true }]], chat, { vien: false }); o.position.set(x, y, z); o.scale.setScalar(k); g.add(o); return { o, y }; });
 
   let cuW = 0, cuH = 0;
   return { cot,
@@ -55,7 +55,7 @@ export function dungDao(scene, san) {
     /** Mây bị giẫm thì lún xuống rồi nảy lên */
     nay(x, z) { may.forEach((m, i) => { if (Math.hypot(san.may[i].x - x, san.may[i].z - z) < 1.6) m.nay = 1; }); },
     capNhat(dt, t, tuong, tran) {
-      for (const b of bien) { b.m.position.x += b.v * dt; if (b.m.position.x > 42) b.m.position.x = -42; } nho.forEach((n, i) => { n.o.position.y = n.y + Math.sin(t * 0.6 + i * 2) * 0.3; });
+      for (const b of bien) { b.m.position.x += b.v * dt; if (b.m.position.x > 30 + san.w / 2) b.m.position.x = -30 - san.w / 2; } nho.forEach((n, i) => { n.o.position.y = n.y + Math.sin(t * 0.6 + i * 2) * 0.3; });
       if (!tran) return; const { w, h } = tran.bien, S = tran.sapVo;
       if (w !== cuW || h !== cuH) { cuW = w; cuH = h; datKhung(dai, w, h, 0.09, 0.02); [[0, -h, 2 * w], [0, h, 2 * w], [-w, 0, 2 * h], [w, 0, 2 * h]].forEach(([x, z, l], i) => { rao[i].position.set(x, 0, z); rao[i].scale.x = l; }); }
       const a = Math.max(0, Math.min(1, (LUAT.raoGiay - tran.t) / 0.6)); mRao.uniforms.a.value = a; mRao.uniforms.t.value = t; rao.forEach(r => { r.visible = a > 0; });

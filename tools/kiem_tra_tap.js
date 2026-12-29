@@ -1,6 +1,6 @@
 // Bài thử ĐẤU TẬP: ?phan=tap. Bấm mọi nút của mọi tướng, rồi đấu tiếp vài giây xem có lỗi, có số hỏng, có nút nào bấm mà không ra gì không.
 import { TranDau } from '../js/sim/sim.js';
-import { DT, TUONG, SAN, SAN_DA } from '../js/sim/data.js';
+import { DT, TUONG } from '../js/sim/data.js'; import { SAN, SAN_DA } from './san_cu.js';
 import { taoMay } from '../js/sim/ai.js';
 import { NHANH } from '../js/sim/do.js';
 import { MA } from '../js/sim/tuong/index.js';

@@ -1,0 +1,28 @@
+# TIẾN ĐỘ: bản đồ mới, sương mù, máy biết nhìn và nhớ, tính cách 81 tướng
+
+Bắt đầu 29/12/2026. Hết phiên giữa chừng thì đọc mục "Đang ở đâu" rồi làm tiếp.
+Tài liệu gốc: `BAN_DO_MOI.md`, `AI_SUONG_MU.md`, `AI_CHIEN_DAU.md`, `AI_VO_DAI.md`, `PHAN_UNG_TUONG.md`, `DO_HOA.md` mục 8.1.
+
+## Đang ở đâu
+Bước 2 (sương mù).
+
+## Kế hoạch
+| Bước | Việc | Xong khi | Trạng thái |
+|---|---|---|---|
+| 0 | DOT_18, `LAM_LAI`, 81 tướng (việc trước đó) | 585 bài luật đạt | ✅ commit `44eda58` |
+| 1 | Cỡ sân mới, nhịp hiệp mới, camera, bản đồ nhỏ, Hành Quân, xếp lại 8 sân cũ | Mọi sân chạy được, máy không kẹt | ✅ |
+| 2 | Sương mù; màn hình xem máy nghĩ gì; máy nhớ, truy vết, sáu trạng thái, soi bụi | Bài thử 1–4 của `BAN_DO_MOI`, 1–6 của `AI_SUONG_MU` | |
+| 3 | Thanh máu địch chỉ hiện khi thấy, ảnh đại diện chỗ cuối, thanh trên đầu kiểu mới | Bài thử 5 | |
+| 4 | Cây Sự Sống, Cây Sức Mạnh, Đá Tỏa Sáng, Hoa Sinh Mệnh; máy chọn việc lớn, cách đổi đòn | Bài thử 6, 7, 8, 14 | |
+| 5 | Nguy hiểm mới của 8 sân cũ, từng sân một | Bài thử 9 và bài riêng từng sân | |
+| 6 | Bảy sân mới: Đồi Gió, Đảo Rune, Đồng Cỏ Gvant, Con Tàu Lucas, Xưởng Cơ Khí, Học Viện, Đảo Latter | Bài thử 10–13, 15–17 | |
+| 7 | Tính cách và phản ứng 81 tướng | Bài thử của `PHAN_UNG_TUONG` | |
+
+## Cách dựng (để lần sau không phải tìm lại)
+- Số liệu sân nằm ở `js/sim/bando.js`, chép đúng bảng "Vị trí". `data.js` chỉ lấy ra dùng.
+- Sân cỡ cũ giữ ở `tools/san_cu.js`, chỉ dùng cho bài kiểm tra luật (nhiều bài đo theo tọa độ của sân cũ).
+
+## Kết quả từng bước
+**Bước 1 (29/12/2026).** `js/sim/bando.js` giữ số liệu 15 sân, 8 sân cũ đã sang cỡ mới; nhịp hiệp mới (thu hẹp giây 60, Võ Đài 55, sát thương tăng từ giây 90); Võ Đài phóng 1,25 lần; camera khóa theo tướng, xa hơn 15%, cả trên máy tính; bản đồ nhỏ ở góc (`js/view/bandonho.js`); Hành Quân. Bài kiểm tra: 590 đạt, 1 bài chờ sương mù (Hành Quân cần "không thấy địch"). Đã chụp 8 sân ở máy tính, 2 sân ở 844×390.
+
+## Cần hỏi

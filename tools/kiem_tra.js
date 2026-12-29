@@ -3,7 +3,7 @@ import { thuKet } from '../js/sim/thuket.js';
 import { thuMang } from './kiem_tra_mang.js';
 import { thuTap } from './kiem_tra_tap.js';
 import { thuDot17 } from './kiem_tra_17.js';
-import { thuDot18 } from './kiem_tra_18.js';
+import { thuDot18 } from './kiem_tra_18.js'; import { thuSan } from './kiem_tra_san.js';
 import { TranDau as TD, kc } from '../js/sim/sim.js';
 import { KHO_VK, chiSoA } from '../js/sim/tuong/aurelion.js';
 import { MA } from '../js/sim/tuong/index.js';
@@ -14,7 +14,7 @@ import { taoMay as mayDoi } from '../js/sim/ai.js';
 import { LOI_NC } from '../js/sim/loinc.js';
 import { DOI, SanDoi } from '../js/sim/sandoi.js';
 import { taoMay } from '../js/sim/ai.js';
-import { DT, TUONG, SAN, sanVoDai, xepSan, SAN_DA, SAN_DAO, SAN_DEN, SAN_LUA, SAN_CANG, LUAT } from '../js/sim/data.js';
+import { DT, TUONG, sanVoDai, xepSan, LUAT } from '../js/sim/data.js'; import { SAN, SAN_DA, SAN_DAO, SAN_DEN, SAN_LUA, SAN_CANG } from './san_cu.js';
 import { MON, PHEP, NHANH, DO_MAY, LOI_DANH, conCho } from '../js/sim/do.js';
 import { Solo, raLenh } from '../js/sim/solo.js';
 import { VAI, VAI_TUONG } from '../js/sim/vaitro.js';
@@ -30,13 +30,13 @@ import { latLa as LAT_LA, raLa as RA_LA } from '../js/sim/tuong/joker.js';
 const DS_TUONG = Object.keys(TUONG);
 
 // ?phan=luat|moi|solo|dao|cap1|cap2|mang|tap để chạy riêng từng phần (mở nhiều trang song song cho nhanh). Không ghi thì chạy hết.
-const PHAN = new URLSearchParams(location.search).get('phan'), co = p => !PHAN || PHAN === p || (p === 'luat' && /^luat\d/.test(PHAN));
+const PHAN = new URLSearchParams(location.search).get('phan'), co = p => !PHAN || PHAN === p || (p === 'luat' && /^luat\d/.test(PHAN)) || (p === 'san' && /^san\d/.test(PHAN));
 /** Phần luật chia ba cho nhanh: ?phan=luat1|luat2|luat3. Không ghi số thì chạy cả */
 let khoiSo = 0; const LP = /^luat(\d+)(?:\.(\d+))?$/.exec(PHAN || ''), luat = () => { const i = khoiSo++ % (+LP?.[2] || 3) + 1; return !PHAN || PHAN === 'luat' || +LP?.[1] === i; };      // luat2 là phần 2 trong 3, luat2.6 là phần 2 trong 6
 const kq = []; let nhom = 'luat', gioBai = performance.now(); const bai = (ten, dat, them = '') => { const g = performance.now(); if (co(nhom)) kq.push({ ten, dat: !!dat, them, ms: Math.round(g - gioBai) }); gioBai = g; };
 const im = () => ({});
 /** Bài đo công thức chạy trên sân trống: bỏ tường dài, thùng, cổng, ngọc phù. Muốn có thì ghi `dia: true` */
-class TranDau extends TD { constructor(o) { const s = o.san || SAN_DA; super(o.dia || nhom !== 'luat' ? o : { ...o, san: { ...s, cot: s.cot.filter(c => !c.w), tuong: null, thung: null, cong: null, phu: null } }); } }
+class TranDau extends TD { constructor(o) { const s = o.san || SAN_DA; super(o.dia || nhom !== 'luat' ? { ...o, san: s } : { ...o, san: { ...s, cot: s.cot.filter(c => !c.w), tuong: null, thung: null, cong: null, phu: null } }); } }
 const moi = (a = 'valerius', b = 'elara', dk = [im, im], cap = 9) => { const t = new TranDau({ ben: [{ id: a, cap, khongCan: true }, { id: b, cap, khongCan: true }], dieuKhien: dk, san: { ...SAN_DA, daLo: false } }); for (const u of t.tuong) { u.hoi.s4 = 0; u.gt = { ...u.gt }; } return t; };
 const chay = (t, giay) => { const sk = []; for (let i = 0; i < giay / DT && !t.xong; i++) { t.suKien = []; t.buoc(); sk.push(...t.suKien); } return sk; };
 const gan = (a, b, s = 0.02) => Math.abs(a - b) <= s;
@@ -609,6 +609,7 @@ if (co('moi')) {
   { const v = new VoDai([['valerius', 'elara'], ['borg', 'zero'], ['ryoma', 'vesper'], ['theron', 'percy']], Math.random, null, { tay: false }); v.doi[3].hp = 0; v.doi[3].hang = 4; v.ghepCap(); const m = v.cap2.find(c => c.ma); bai('Võ Đài: còn 3 đội thì đội lẻ đánh Bóng Ma, Bóng Ma không mất máu đội', v.cap2.length === 2 && m && (v.ghi(m, { xong: { thang: 0 }, tuong: [0, 1, 2, 3].map(() => ({ hoi: { phep: 0 } })) }), m.mat.join() === '0,0') && (v.ghi(m, { xong: { thang: 1 }, tuong: [0, 1, 2, 3].map(() => ({ hoi: { phep: 0 } })) }), m.mat[0] === 15 && !m.mat[1])); }
 }
 
+if (co('san')) { nhom = 'san'; let so = 0; const L = /^san(\d+)\.(\d+)$/.exec(PHAN || ''); thuSan(bai, () => !L || so++ % +L[2] + 1 === +L[1]); }
 if (co('mang')) { nhom = 'mang'; thuMang(bai); }
 if (co('tap')) { nhom = 'tap'; thuTap(bai); }
 
