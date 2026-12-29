@@ -52,6 +52,7 @@
 | `js/sim/suong.js`, `js/view/suongve.js` | **Sương mù**: phe này có thấy chỗ kia không (`tr.suong`, tầm 9 đv); hình sân tối, giấu người, đạn, hiệu ứng |
 | `js/sim/tri.js`, `triso.js` | **Trí nhớ của máy**, mỗi phe một bản ở `tr.tri[phe]`: chỗ thấy cuối, bản đồ nghi ngờ, tìm đường, `loi()` báo cho đồng đội. Số ở `triso.js` |
 | `js/sim/maysuong.js`, `mayviec.js`, `doidon.js` | Máy trong sương: chọn việc lớn (đánh, truy, dò, rút, rình, hoa, cây), soi bụi, đổi đòn |
+| `js/sim/maydia.js` | **Máy đọc địa hình**: vùng nguy (`VAT_NGUY`, `vungNguy`), lối ra gần nhất, đường vòng (`reVong`, `giuDuong`), ngõ cụt. `chonHuong` và `maysuong.js` hỏi file này |
 | `js/sim/tinhcach.js`, `maytinh.js` | **Tính cách 81 tướng**: bảy nút, sáu tâm trạng (`TINH`); `u.tc` là tính cách đang có hiệu lực |
 | `js/sim/phanung.js`, `mayphan.js` | **Phản ứng riêng của từng tướng** trong sáu tình huống (`RIENG`), viết bằng câu ngắn, cú pháp ở đầu `phanung.js`; `mayphan.js` đọc và làm |
 | `js/sim/nhohiep.js`, `nguoiquen.js` | Máy nhớ qua các hiệp (`b.nhoTC`); người quen gặp nhau thì đổi thái độ |
@@ -361,6 +362,9 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - **Hướng đi phải có trí nhớ riêng cho từng người lái.** `chonHuong` giữ hướng 0,4 giây trong `m`; việc phụ dùng chung `m` với máy đánh thì bị đè. Việc trong sương dùng `mD`, luật đội dùng `m.mT` (`huongDoi` trong `maydoi.js`). Lệnh đội từng chỉ được nghe một nửa thời gian vì lỗi này.
 - Thứ tự trong `ai.js`: `nghi` của tướng, `gap` của đối thủ, `nghiSuong`, lệnh huấn luyện viên, địa hình, đồ, rồi luật đội. Lệnh "Cùng rút", "Bảo vệ" đứng trên mọi việc vặt.
 - Tướng có chiêu dò thì khai `suongTim`. `u.loRo` là lộ ra cho cả phe kia. Đòn trượt không lộ mình.
+- **Chiêu mới đặt vật xuống sàn:** vật gây hại thì khai `nguy` (bán kính), `nguyNang` trong vật, hoặc thêm dòng ở `VAT_NGUY` (`maydia.js`), không thì máy đứng yên trong đó. Khói, vòm tối thì thêm vào `CHE` (`suong.js`). Tường có `can.chan` tự che mắt **cả phe dựng ra nó**, trừ khi vật có `thayQua` (Dấu Cộng của Sniper).
+- **Luật khói:** không ai nhìn xuyên; đứng sát 2,2 đv thì thấy; người thả thấy kẻ trong khói nhưng không thấy phía sau. Vòm Đêm Không Sáng: trong thấy trong, ngoài thấy ngoài.
+- **Hai chỗ cùng vạch đường thì phải biết cùng một thứ.** Phần đi tìm từng vạch đường xuyên bẫy, phần chọn bước thì né bẫy, thành ra tướng đứng lắc 14 giây. Giờ `diToi` tính cả vùng nguy, truyền `daVach` để không vạch lại; `Tri.moc` đi tiếp từ điểm gần nhất trên đường; `giuDuong` không cho quay ngược khi hai lối ngang nhau.
 - **`tan` của vật chỉ chạy khi hết `song`.** Đặt `v.het` trong `buoc` thì phải tự gọi phần dọn. Vương Quốc của Aurelion từng quên chỗ này: chủ gục giữa chừng thì người bên trong mù và đứng im tới hết trận Võ Đài.
 
 **Tính cách**
@@ -557,3 +561,11 @@ Luồng: điều khiển (người hoặc máy) trả ý định `{mx, mz, ngam,
 - Lỗi tìm ra lúc soát, đã sửa: bảng Đấu Tập đè lên bản đồ nhỏ ở điện thoại; nhãn báo biến thể chạm bản đồ nhỏ (màn ngang) và đè chữ "Hiệp" (màn dọc); máy hai bên lạc nhau khi sân thêm tường.
 - `cham.py` giờ chia mỗi trang bốn khúc vì một lệnh quá 90 giây là `lai.py` cắt.
 - Chưa kiểm: điện thoại thật, Wi-Fi thật, Edge, Firefox, nghe tiếng bằng tai, sức mạnh các tướng vừa sửa, tốc độ khung hình của Ngày Định Mệnh trên máy yếu.
+
+### Máy đọc địa hình, địa hình do chiêu tạo ra che mắt, ý tưởng các đợt tiếp (29/12/2026)
+- Xong: `maydia.js`; máy ra khỏi vùng nguy trước rồi mới đánh, không lướt theo vào chỗ sắp nổ, không lùi vào ngõ cụt; khói, khối, tường do chiêu dựng che tầm nhìn cả luật lẫn hình; tường mép Hỏa Sơn chìm khi Vực Mực dâng (trước kẹp người, kể cả người chơi).
+- Đo trước và sau: kẹt vào vật cản 0,7–3,4% xuống 0,3–1,1% thời gian đi; đi lòng vòng một chỗ lúc không thấy địch 11,4% xuống 4,7% (17 sân, 102 trận mỗi bản). Máu mất vì sân gần như không đổi.
+- Số 7 đổi vũ khí thưa hơn một chút (khoảng 3,7 xuống 3,3 lần mỗi 20 giây) vì máy bỏ chiêu để chạy khỏi vùng nguy. Bài thử của Số 7 và Lucy được tăng số trận và nới mốc cho hợp (2,6 lần; 42%).
+- Đã kiểm: 826 bài luật; `mo.py`; Raven, Sniper đấu có hình trên 17 sân; hai Võ Đài trọn; đấu gương 70–74. `tentrong.py` báo `Int8Array` là báo nhầm.
+- **`Y_TUONG_DOT_TIEP.md`: ý tưởng năm đợt A–E, chờ người dùng duyệt. Chưa duyệt thì chưa làm.**
+- Bẫy: máy bận thì một lệnh đo hơn 100 trận dễ quá 90 giây, trông như treo; chia từng trận cho vài trang.

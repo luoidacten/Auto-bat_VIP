@@ -1,7 +1,11 @@
 # Việc sẽ làm
 
 ## Bạn thử giúp (bấm đúp `CHOI_GAME.bat`)
-**Mới nhất: mỗi lần một sân khác, thêm hai sân (29/12/2026).** Xem nhanh mọi kiểu ở thư mục `ban_do/`, chỗ mình tự chọn ghi cuối `YEU_CAU_SAN_3.md`.
+**Mới nhất: máy đọc địa hình, khói và tường do chiêu tạo ra che mắt (29/12/2026).**
+- [ ] Máy còn húc tường, đứng lắc, hay đứng yên trong chiêu của địch không? Gặp thì nhắn tên tướng, tên sân.
+- [ ] Khói của Raven, Alice, Galo, khối vàng của Antony, tường của chiêu giờ che cả hai phe. Có khó chịu quá không?
+
+**Mỗi lần một sân khác, thêm hai sân (29/12/2026).** Xem nhanh mọi kiểu ở thư mục `ban_do/`, chỗ mình tự chọn ghi cuối `YEU_CAU_SAN_3.md`.
 - [ ] **Đảo Thiên Không:** mây sụp đã đẹp và đáng sợ chưa? Mây dày làm bụi nấp, và kiểu mây che kín chỗ sàn lở có đúng ý không?
 - [ ] **Ngày Định Mệnh ở Gvant** (hiệp hiếm): Ác Quỷ giây 20 có quá trâu hay quá đau không? Phần thưởng đã đáng tranh chưa?
 - [ ] **Miệng Hỏa Sơn, Vực Mực:** giây 20 dung nham dâng luôn, chỉ còn sàn giữa. Có bị dồn quá nhanh không?
@@ -93,6 +97,7 @@
 - [ ] Nghe tiếng: tất cả đang là tiếng máy tổng hợp, chưa ai nghe bằng tai.
 
 ## Đang chờ bạn quyết
+- [ ] **Duyệt `Y_TUONG_DOT_TIEP.md`**: đợt A điều khiển và thanh trạng thái, B trang bị, C tiến hóa ba loại, D Bản Ngọc, E Lõi thành bộ và chiến thuật. Cuối file có chín câu hỏi.
 - [ ] **Cân bằng đang tạm ngừng theo lời bạn.** Khi nào muốn làm tiếp thì nhắn, có sẵn danh sách lệch ở mục Nợ nhỏ.
 
 ## Làm tiếp ngay
