@@ -53,6 +53,6 @@ export class SanDoi {
     const trong = tr.tuong.filter(u => dung(u) && kc(u, A) < A.r + u.r * 0.4), ph = trong.length && trong.every(u => u.phe === trong[0].phe) ? trong[0].phe : null;      // hai phe cùng đứng thì không ai lấy được
     const V = tr.rieng?.m.tuongVo, giu = V && ph !== null ? V.giu(ph) : DOI.anGiu; A.can = giu;
     if (ph === null) { if (!trong.length) A.giu = Math.max(0, A.giu - DT); return; } if (A.phe !== ph) { A.phe = ph; A.giu = 0; tr.bao('anGiu', { u: trong[0].ben }); }
-    if ((A.giu += DT) >= giu) { for (const u of trong) { u.anT = DOI.anGiay; tr.bao('anXong', { u: u.ben, x: A.x, z: A.z }); } A.giu = 0; A.phe = null; A.mo = tr.t + (V ? V.S.lai * V.thu() : DOI.anHoi); V?.goi(ph); }
+    if ((A.giu += DT) >= giu) { for (const u of trong) { u.anT = DOI.anGiay; tr.rieng?.m.kiemAn?.thuong(u); tr.bao('anXong', { u: u.ben, x: A.x, z: A.z }); } A.giu = 0; A.phe = null; A.mo = tr.t + (V ? V.S.lai * V.thu() : DOI.anHoi); V?.goi(ph); }
   }
 }

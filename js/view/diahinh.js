@@ -93,7 +93,7 @@ export class DiaHinhVe {
   capNhat(tran, hinh, dt) {
     const D = tran.dia; if (!D) return; this.t += dt; const t = this.t;
     for (const q of this.tuong) {
-      const w = q.w; q.g.rotation.y = -Math.atan2(w.dz, w.dx); if (w.vo) { q.g.visible = false; continue; }
+      const w = q.w; q.g.rotation.y = -Math.atan2(w.dz, w.dx); if (w.an !== undefined) { q.len = (q.len ?? 1) + ((w.vo ? 0 : 1) - (q.len ?? 1)) * (1 - Math.exp(-9 * dt)); q.g.visible = q.len > 0.03; q.g.scale.y = Math.max(0.02, q.len); q.g.position.set(w.x, 0, w.z); if (w.vo || q.len < 0.98) continue; q.g.scale.y = 1; } else if (w.vo) { q.g.visible = false; continue; }
       if (w.nut && q.con !== w.con) { q.con = w.con; q.rung = 0.25; q.g.remove(q.nut); thaHinh(q.nut); q.nut = luoi(vetNut(w, w.nut - w.con), q.m, { vien: false, bong: false }); q.g.add(q.nut); }
       const xa = tran.san.vuc && tran.nacVo && (Math.abs(w.x) > tran.bien.w + 0.6 || Math.abs(w.z) > tran.bien.h + 0.6); q.roi = xa ? Math.min(3, (q.roi || 0) + dt) : 0; q.g.visible = q.roi < 3; q.g.position.y = -7 * q.roi * q.roi;                   // sàn dưới chân đã vỡ thì tường rơi theo
       q.rung = Math.max(0, q.rung - dt); q.g.position.x = w.x + (q.rung ? Math.sin(t * 70) * 0.05 : 0); q.g.position.z = w.z;

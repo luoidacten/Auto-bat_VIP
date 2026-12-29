@@ -40,11 +40,11 @@ export function dungDao(scene, san) {
     loi.push([tien([[R + 0.02, -0.1], [R + 0.5, -2.6], [R + 1.8, -5], [R + 3.4, -3], [R + 4, -0.4]], 26), DAT, { phang: true }]);
   } else { o1(-lw, -lh, 2 * lw, 2 * lh, loi);
   loi.push([new THREE.ConeGeometry(4.6, 6, 9).rotateX(Math.PI), DAT, { p: [0, -3.5, 0], s: [lw / 4.6 * 0.95, 1, lh / 4.6 * 0.95], phang: true }]); }
-  tron(luoi(loi, chat, { vien: false })).receiveShadow = true;
+  const sanG = tron(luoi(loi, chat, { vien: false })); sanG.receiveShadow = true; sanG.traverse(m => { m.renderOrder = -10; });
   for (let n = 0; n < nac.length - 1; n++) {
     const [W, H] = nac[n], [w, h] = nac[n + 1], them = (x, z, a, b) => { if (a < 0.1 || b < 0.1) return; const ds = [], cx = x + a / 2, cz = z + b / 2; o1(x, z, a, b, ds, cx, cz); if (x <= -san.w / 2 + 0.01) khucTuong(ds, -1, z, z + b, cx, cz); if (x + a >= san.w / 2 - 0.01) khucTuong(ds, 1, z, z + b, cx, cz);
       for (let i = 0; i < Math.max(a, b) / 1.6; i++) { const r = 0.35 + rnd() * 0.4, cao = 0.8 + rnd() * 1.6; ds.push([new THREE.ConeGeometry(r, cao, 6).rotateX(Math.PI), doi(DAT, 0.85 + rnd() * 0.25), { p: [(rnd() - 0.5) * Math.max(0, a - 0.8), -0.5 - cao / 2, (rnd() - 0.5) * Math.max(0, b - 0.8)], phang: true }]); }
-      const m = luoi(ds, chat, { vien: false }); m.receiveShadow = true; m.position.set(cx, 0, cz); g.add(m); manh.push({ m, n, cx, cz, roi: 0, q: rnd() * 6, tre: rnd() * 0.3 }); };
+      const m = luoi(ds, chat, { vien: false }); m.receiveShadow = true; m.traverse(q => { q.renderOrder = -10; }); m.position.set(cx, 0, cz); g.add(m); manh.push({ m, n, cx, cz, roi: 0, q: rnd() * 6, tre: rnd() * 0.3 }); };
     const doan = (tu, den, f) => { const c = (tu + den) / 2; f(tu, c - tu); f(c, den - c); };        // chẻ đôi cho mỗi cạnh rơi thành hai mảng
     if (W > w) for (const s of [-1, 1]) doan(-H, H, (z, d) => them(s < 0 ? -W : w, z, W - w, d));
     if (H > h) for (const s of [-1, 1]) doan(-w, w, (x, d) => them(x, s < 0 ? -H : h, d, H - h));

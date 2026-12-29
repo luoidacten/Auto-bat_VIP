@@ -24,6 +24,7 @@ import { VanMang } from './dongbo.js';
 import { Mang, khungTre } from './mang.js';
 import { SanhPhong } from './view/phong.js';
 import { HieuUng, thaHinh, tuyChon, BAN, DICH, datPhe } from './view/hieuung.js';
+import { noLon } from './view/danchung.js';
 import { ChamTay, tuApSat } from './chamtay.js';
 import { MAT_AVATAR, CO } from './view/avatar.js';
 import { BO_ANH } from './view/boanh.js';
@@ -341,6 +342,7 @@ const XL = {
   songToi() { keu('song'); rung(3, 0.5); },
   daRoi(e) {
     if (e.loai === 'set') { da.roi(e.id); keu('set'); rung(4, 0.16); let x = e.x + 0.8, y = 9; for (let i = 0; i < 6; i++) { const X = i === 5 ? e.x : e.x + (Math.random() - 0.5) * 1.6, Y = 9 - (i + 1) * 1.5; he.tiaSet(x, y, X, Y, e.z, i); x = X; y = Y; } he.no(e.x, 0.6, e.z, 0xd9c2ff, 2); he.vong(e.x, e.z, 1.7, 0xc9a2ff, { song: 0.35 }); he.vun(e.x, 0.3, e.z, 8, [0xffffff, 0xd9c2ff], { toa: 2.6, len: 4, co: 0.07, song: 0.5 }); return; }
+    if (e.loai === 'phao') { da.roi(e.id); keu('phao'); noLon(C, e.x, e.z, 1.9, { mau: 0xff8a3a, khoi: 0x4a4048, vun: [0xa9794e, 0x5a3b28, 0xffb04a] }); he.vun(e.x, 0.4, e.z, 12, [0xa9794e, 0x5a3b28, 0xffb04a], { toa: 3.4, len: 5, co: 0.14, song: 0.8 }); he.nutSan(e.x, e.z, 2.8); rung(7, 0.25); return; }
     if (e.loai === 'dungNham') { da.roi(e.id); keu('chay'); keu('daRoi'); rung(3, 0.14); for (let i = 0; i < 3; i++) he.hinh('sao4', [0xffe08a, 0xff9a3d, 0xff5a2a][i], e.x, 0.5 + i * 0.7, e.z, 2.2 - i * 0.4, { song: 0.4, no: 1 }); he.vong(e.x, e.z, 1.8, 0xff7a3a, { song: 0.4 }); he.vun(e.x, 0.3, e.z, 16, [0xffe08a, 0xff9a3d, 0xff5a2a, 0x3f3440], { toa: 2.2, len: 8, co: 0.14, song: 1 }); return; }
  da.roi(e.id); keu('daRoi'); rung(3, 0.14); he.nutSan(e.x, e.z, 2.6); he.vun(e.x, 0.4, e.z, 14, [0x8d97a8, 0x5b6472, 0x3d4452], { toa: 3, len: 5, co: 0.15, song: 0.8 }); he.bui(e.x, e.z, 8, { co: 0.75, toa: 1.5, mau: 0xb4bccb }); },
   huc(e, u) { keu('huc'); he.bui(u.x - Math.sin(e.huong) * 0.4, u.z - Math.cos(e.huong) * 0.4, 7, { co: 0.6, hx: -Math.sin(e.huong) * 0.8, hz: -Math.cos(e.huong) * 0.8 }); he.vet(u.x, u.z, e.huong, 2.7, 1.1, u.gt.mau, { y: 0.55, song: 0.32 }); },

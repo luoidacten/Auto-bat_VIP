@@ -7,10 +7,12 @@ import { RG } from './riengso.js';
 import { datVong } from './bando.js';
 import { viecRieng } from './mayrieng.js';
 import { LUAT_MOI } from './sanmoi.js';
+import { LUAT_THEM } from './santhem.js';
+import { LUAT_QUAI } from './sanquai.js';
 
 export class SanRieng {
   constructor(tr) {
-    this.tr = tr; this.m = {}; this.ds = []; tr.san = { ...tr.san, cot: [...tr.san.cot] }; tr.san.cotDoi ??= 0; const S = tr.san, L = { ...LUAT_RIENG, ...LUAT_MOI };
+    this.tr = tr; this.m = {}; this.ds = []; tr.san = { ...tr.san, cot: [...tr.san.cot] }; tr.san.cotDoi ??= 0; const S = tr.san, L = { ...LUAT_RIENG, ...LUAT_MOI, ...LUAT_THEM, ...LUAT_QUAI };
     for (const k in L) { const cho = S.mon[k] || S[k]; if (!cho) continue; const o = L[k](this, cho, S); if (o) { this.m[k] = o; this.ds.push(o); } }
     this.coKeo = this.ds.some(o => o.keo); if (this.ds.length) (tr.viecSan ??= []).push(viecRieng);
   }
@@ -21,7 +23,8 @@ export class SanRieng {
   /** Bo đã khép mấy phần: 0 là chưa, 1 là hết cỡ. Đặc trưng nào cũng đọc số này để mạnh dần lên */
   get gat() { const tr = this.tr; if (tr.sanYen) return 0; return Math.max(tr.nacVo ? tr.nacVo / (tr.san.voCo || tr.L.voCo).length : 0, tr.san.vongLua && tr.lua !== null ? Math.min(1, (tr.t - tr.L.luaTu) / tr.L.luaGiay) : 0); }
   trong(p, le = 0.3) { const B = this.tr.bien; return Math.abs(p.x) < B.w - le && Math.abs(p.z) < B.h - le; }
-  danh(u, [a, b], ten, huong) { return this.tr.satThuong(null, u, (a + b * u.cap) * (1 + RG.thu.dau * this.gat), 'phep', { chieu: ten, huong }); }
+  /** Sân gây sát thương: `st` là phần máu tối đa (0.12 = 12%), bo thu thì đau thêm, một lần không quá RG.tran */
+  danh(u, st, ten, huong, loai = 'phep') { return this.tr.satThuong(null, u, Math.min(RG.tran, st * (1 + RG.thu.dau * this.gat)) * u.mauMax, loai, { chieu: ten, huong }); }
   /** Dải sắp nguy hiểm trong `giay` giây, chỉ để máy né */
   bao(doan, nua, giay, o = {}) { return this.tr.themVat({ loai: 'nguyRieng', u: 0.5, dia: true, x: (doan[0] + doan[2]) / 2, z: (doan[1] + doan[3]) / 2, dat: false, doan, nguy: nua, nguyNang: 1.5, song: giay, ...o }); }
   baoTron(x, z, r, giay, o = {}) { return this.tr.themVat({ loai: 'nguyRieng', u: 0.5, dia: true, x, z, dat: false, nguy: r, nguyNang: 1.5, song: giay, ...o }); }
@@ -31,7 +34,7 @@ export class SanRieng {
   /** Tường cao mọc giữa hiệp (thân cây đổ) */
   themTuong(w) { const S = this.tr.san; S.tuong = [...(S.tuong || []), w]; S.cot.push(...raiTuong([w])); S.cotDoi++; for (const u of this.tr.tuong) if (u.mau > 0 && !u.bay && !u.bat) this.tr.nhich(u, 0, 0); return w; }
   buoc() {
-    const tr = this.tr; if (!this.daBao) { this.daBao = true; const c = tr.san.bt; if (c) tr.bao('rgChan', { ten: c.ten, ds: c.ds ? c.ds.map(w => [w.x, w.z]) : c.chim.map(i => [tr.san.dungNham[i].x, tr.san.dungNham[i].z]) }); }
+    const tr = this.tr; if (!this.daBao) { this.daBao = true; const c = tr.san.bt, bv = Object.entries(tr.san.bv || {}).filter(([, o]) => o.ten); if (bv.length) tr.bao('rgBien', { ds: bv.map(([truc, o]) => ({ truc, id: o.id, ten: o.ten })) }); if (c && (c.ds || tr.san.dungNham)) tr.bao('rgChan', { ten: c.ten, ds: c.ds ? c.ds.map(w => [w.x, w.z]) : c.chim.map(i => [tr.san.dungNham[i].x, tr.san.dungNham[i].z]) }); }
     if (!this.daThu && this.gat > 0 && this.ds.length) { this.daThu = true; tr.bao('rgThu', { ten: this.ds[0].k }); }
     for (const o of this.ds) o.buoc?.();
     if (this.coKeo) for (const u of tr.tuong) if (this.datChan(u) && !u.neoCung && !(u.neo > 0)) { const k = this.keo(u); if (k && (k.x || k.z)) tr.nhich(u, k.x * DT, k.z * DT); }
@@ -42,7 +45,7 @@ export class SanRieng {
   lech(d, dan) { const k = this.keo(d); if (dan) for (const o of this.ds) { const g = o.dan?.(); if (g) { k.x -= g.x; k.z -= g.z; } } return k; }
   // ---------- các chỗ luật chung gọi vào ----------
   /** Đập người vào tường: tường đang mọc chông thì đau gấp mấy lần */
-  heDap(u, v) { return this.m.chong?.dap(v) || 1; }
+  heDap(u, v) { this.m.chong?.dap(u, v); return 1; }
   /** Quãng đẩy nhân mấy (gió, sàn nghiêng) */
   heDay(u, huong) { let k = 1; for (const o of this.ds) if (o.heDay) k *= o.heDay(u, huong); return k; }
 }
@@ -57,15 +60,18 @@ export function nhip(tr, o, S) {
 export const haiDau = (w, le = 0) => [w.x - w.dx * (w.nua + le), w.z - w.dz * (w.nua + le), w.x + w.dx * (w.nua + le), w.z + w.dz * (w.nua + le)];
 
 const LUAT_RIENG = {
-  // ---------- Đấu Trường Đá: hai cặp tường thay phiên mọc chông ----------
+  // ---------- Đấu Trường Đá: tường nào cũng giấu chông, lại gần là bật ----------
   chong(R) {
-    const tr = R.tr, S = { ...RG.chong, giay: RG.chong.dung }, W = tr.san.tuong.filter(w => w.chong !== undefined), dau = tr.rnd() < 0.5 ? 0 : 1, o = { k: 'chong', W, tt: 0, t: 0, lan: 0, da: new Set() }, xa = w => w.day + S.ra;
-    /** Cặp đang (hoặc sắp) mọc chông */
-    o.cap = () => (o.lan - 1 + dau) % 2; o.dang = w => w?.chong !== undefined && o.tt === 2 && w.chong === o.cap(); o.dap = v => o.dang(v.w) ? S.dap : 1; o.trong = p => W.some(w => w.chong === o.cap() && xaDoan(p, ...haiDau(w)) < xa(w) + (p.r || 0) * 0.4);
-    o.buoc = () => {
-      const q = nhip(tr, o, S); if (q === 1) { const D = W.filter(w => w.chong === o.cap()); for (const w of D) R.bao(haiDau(w), xa(w) + 0.35, S.bao + S.dung, { nguyNang: 1.2 }); tr.bao('rgChongBao', { cap: o.cap(), giay: S.bao }); } else if (q === 2) { o.da = new Set(); tr.bao('rgChongLen', { cap: o.cap() }); } else if (q === 0) tr.bao('rgChongXuong', { cap: o.cap() });
-      if (o.tt !== 2) return; tr.chu = null; for (const u of tr.tuong) { if (o.da.has(u.ben) || !R.dinh(u) || u.cao > 0.8) continue; const w = W.find(w => o.dang(w) && xaDoan(u, ...haiDau(w)) < xa(w) + u.r * 0.4); if (!w) continue; o.da.add(u.ben); tr.bao('rgChongTrung', { u: u.ben, x: u.x, z: u.z }); R.danh(u, S.st, 'chong', goc(w, u)); tr.troiChan(u, S.troi); }
-    };
+    const tr = R.tr, S = RG.chong, o = { k: 'chong', ds: [...tr.san.tuong.filter(w => !w.thap), ...(tr.san.vien || []).map(w => ({ ...w, day: 0.3, vien: true }))].map((w, i) => ({ i, w, D: haiDau(w), tt: 0, t: 0, da: new Set() })) }, xa = q => q.w.day + S.ra, gan = (q, u) => xaDoan(u, ...q.D) - q.w.day;
+    for (const q of o.ds) R.bao(q.D, q.w.day + S.gan + 0.35, 1e9, { nguyNang: 1 });                         // máy ngại đứng sát tường, chứ không cấm
+    const dam = (q, u, manh) => { q.da.add(u.ben); tr.bao('rgChongTrung', { u: u.ben, i: q.i, x: u.x, z: u.z, manh }); tr.chu = null; R.danh(u, manh ? S.dap : S.st, 'chong', goc(q.w, u), S.loai); tr.troiChan(u, S.troi); }, bat = q => { q.tt = 2; q.t = 0; q.da.clear(); tr.bao('rgChongLen', { i: q.i, x: q.w.x, z: q.w.z }); };
+    /** Bị đẩy vào tường: chông bật ngay và đâm sâu */
+    o.dap = (u, v) => { if (tr.sanYen) return; const q = v.w ? o.ds.find(q => q.w === v.w) : o.ds.find(q => q.w.vien && gan(q, u) < 1); if (!q || q.tt === 3 || q.da.has(u.ben) && q.tt === 2) return; if (q.tt !== 2) bat(q); dam(q, u, true); };
+    o.trong = p => o.ds.some(q => (q.tt === 1 || q.tt === 2) && xaDoan(p, ...q.D) < xa(q) + (p.r || 0) * 0.4);
+    o.buoc = () => { for (const q of o.ds) {
+      q.t += DT; if (q.tt === 0) { if (tr.sanYen) continue; if (!tr.tuong.some(u => R.dinh(u) && !(u.cao > 0.8) && gan(q, u) < S.gan + u.r * 0.5)) continue; q.tt = 1; q.t = 0; R.bao(q.D, xa(q) + 0.35, S.bao + S.dung, { nguyNang: 1.6 }); tr.bao('rgChongBao', { i: q.i, x: q.w.x, z: q.w.z, giay: S.bao }); }
+      else if (q.tt === 1) { if (q.t >= S.bao) bat(q); } else if (q.tt === 2) { for (const u of tr.tuong) if (!q.da.has(u.ben) && R.dinh(u) && !(u.cao > 0.8) && xaDoan(u, ...q.D) < xa(q) + u.r * 0.35) dam(q, u, false); if (q.t >= S.dung) { q.tt = 3; q.t = 0; tr.bao('rgChongXuong', { i: q.i }); } } else if (q.t >= S.nghi * (1 - RG.thu.nhanh * R.gat)) { q.tt = 0; q.t = 0; }
+    } };
     return o;
   },
   // ---------- Rừng Cổ Thụ: cây khổng lồ đánh đổ được ----------
@@ -75,10 +81,10 @@ const LUAT_RIENG = {
       const o = { k: 'coThu', i: O.ds.length, c, x: c.x, z: c.z, r: c.r, dem: 0, ma: {}, tt: 0, t: 0, g: 0, dai: 0 }; O.ds.push(o); bia(R, o, { loai: 'coThuNghieng' });
       /** Dải cây sẽ đè nếu đổ về hướng g */
       o.dai1 = g => { let l = 0; const d = [Math.sin(g), Math.cos(g)], p = s => ({ x: o.x + d[0] * (o.r + s), z: o.z + d[1] * (o.r + s) }); while (l < S.dai && R.trong(p(l + 0.25))) l += 0.25; const a = p(-0.2), b = p(l); return { l, doan: [a.x, a.z, b.x, b.z], d }; };
-      o.trung = (u, danh) => { if (danh || tr.trieu || o.tt || o.ma[u.ben] === u.soChieu) return; o.ma[u.ben] = u.soChieu; o.dem++; tr.bao('rgCtTrung', { u: u.ben, i: o.i, x: o.x, z: o.z, n: o.dem, nut: o.dem >= O.can() - 1, g: goc(u, o) }); if (o.dem < O.can()) return; o.tt = 1; o.t = 0; o.g = goc(u, o); const D = o.D = o.dai1(o.g); o.dai = D.l; R.bao(D.doan, S.rong / 2 + 0.3, S.bao, { nguyNang: 2.4 }); tr.bao('rgCtDo', { u: u.ben, i: o.i, x: o.x, z: o.z, g: o.g, dai: D.l, r: o.r, rong: S.rong, giay: S.bao }); };
+      o.trung = (u, danh) => { if (tr.trieu || o.tt) return; if (danh) o.dem += S.danh; else { if (o.ma[u.ben] === u.soChieu) return; o.ma[u.ben] = u.soChieu; o.dem++; } tr.bao('rgCtTrung', { u: u.ben, i: o.i, x: o.x, z: o.z, n: o.dem, nut: o.dem >= O.can() - 1, g: goc(u, o) }); if (o.dem < O.can()) return; o.tt = 1; o.t = 0; o.g = goc(u, o); const D = o.D = o.dai1(o.g); o.dai = D.l; R.bao(D.doan, S.rong / 2 + 0.3, S.bao, { nguyNang: 2.4 }); tr.bao('rgCtDo', { u: u.ben, i: o.i, x: o.x, z: o.z, g: o.g, dai: D.l, r: o.r, rong: S.rong, giay: S.bao }); };
       o.trong = (p, g) => xaDoan(p, ...o.dai1(g).doan) < S.rong / 2 + 0.3;
-      o.buoc = () => { if (o.tt !== 1 || (o.t += DT) < S.bao) return; o.tt = 2; o.v.mauMax = 0; const D = o.D; tr.chu = null; tr.bao('rgCtDe', { i: o.i, x: o.x, z: o.z, g: o.g, dai: D.l, r: o.r }); for (const u of tr.tuong) if (R.dinh(u) && xaDoan(u, ...D.doan) < S.rong / 2 + u.r * 0.5) { tr.satThuong(null, u, S.mau * u.mauMax, 'phep', { chieu: 'coThu', huong: o.g }); tr.choang(u, S.choang); }
-        let L = D.l; const X = tr.monSan; for (const q of [...X.ds, X.hoa]) { const s = (q.x - o.x) * D.d[0] + (q.z - o.z) * D.d[1], n = Math.abs((q.x - o.x) * D.d[1] - (q.z - o.z) * D.d[0]); if (s > 0 && n < 1.7) L = Math.min(L, s - o.r - 1.7); } if (L > 1.2) { const m = o.r + L / 2; o.w = R.themTuong({ x: o.x + D.d[0] * m, z: o.z + D.d[1] * m, dx: D.d[0], dz: D.d[1], nua: L / 2, day: S.day, thanCay: true }); } };
+      o.buoc = () => { if (o.tt !== 1 || (o.t += DT) < S.bao) return; o.tt = 2; o.v.mauMax = 0; const D = o.D; tr.chu = null; tr.bao('rgCtDe', { i: o.i, x: o.x, z: o.z, g: o.g, dai: D.l, r: o.r }); for (const u of tr.tuong) if (R.dinh(u) && xaDoan(u, ...D.doan) < S.rong / 2 + u.r * 0.5) { R.danh(u, S.mau, 'coThu', o.g, 'vl'); tr.choang(u, S.choang); }
+        let L = D.l; const X = tr.monSan; for (const q of [...X.ds, X.hoa]) { const s = (q.x - o.x) * D.d[0] + (q.z - o.z) * D.d[1], n = Math.abs((q.x - o.x) * D.d[1] - (q.z - o.z) * D.d[0]); if (s > 0 && n < 1.7) L = Math.min(L, s - o.r - 1.7); } if (L > 1.2) { const m = o.r + L / 2; o.w = R.themTuong({ x: o.x + D.d[0] * m, z: o.z + D.d[1] * m, dx: D.d[0], dz: D.d[1], nua: L / 2, day: S.day, thanCay: true, nut: 3, con: 3 }); } };
     }
     O.buoc = () => { for (const o of O.ds) o.buoc(); }; return O;
   },
@@ -99,8 +105,8 @@ const LUAT_RIENG = {
     const tr = R.tr, S = RG.mong, o = { k: 'mong', ds: cho.map(([x, z], i) => ({ i, x, z, r: S.r, tt: 0, t: 0, dung: 0 })) }, trungRoi = q => { for (const u of tr.tuong) if (R.datChan(u) && kc(u, q) < S.r - 0.05) tr.rotDai(u); };
     o.buoc = () => { for (const q of o.ds) {
       if (!R.trong(q, -0.4)) { if (q.h) q.h.mo = false; q.tt = 9; continue; } if (q.tt === 0) { if (tr.sanYen) continue; if (tr.tuong.some(u => R.datChan(u) && kc(u, q) < S.r)) q.dung += DT; else if (q.dung > 0) q.dung = Math.max(0, q.dung - DT * 0.15); if (q.dung >= S.dung * (1 - S.thu * R.gat)) { q.tt = 1; q.t = 0; R.baoTron(q.x, q.z, S.r + 0.35, S.rung, { nguyNang: 3 }); tr.bao('rgMoRung', { i: q.i, x: q.x, z: q.z, giay: S.rung }); } }
-      else if (q.tt === 1) { if ((q.t += DT) >= S.rung) { q.tt = 2; q.t = 0; q.h ??= (tr.ho.push(q.h = { x: q.x, z: q.z, r: S.r, mo: false }), q.h); q.h.mo = true; tr.san.cotDoi++; tr.bao('rgMoTan', { i: q.i, x: q.x, z: q.z, giay: S.tan }); trungRoi(q); } }
-      else if (q.tt === 2 && (q.t += DT) >= S.tan * (1 + S.thu * R.gat)) { q.tt = 0; q.t = q.dung = 0; q.h.mo = false; tr.san.cotDoi++; tr.bao('rgMoHien', { i: q.i, x: q.x, z: q.z }); } } };
+      else if (q.tt === 1) { if ((q.t += DT) >= S.rung) { q.tt = 2; q.t = 0; q.h ??= (tr.ho.push(q.h = { x: q.x, z: q.z, r: S.r, mo: false }), q.h); q.h.mo = true; tr.san.cotDoi++; tr.bao('rgMoTan', { i: q.i, x: q.x, z: q.z, giay: S.tan }); trungRoi(q); if (!q.lan) for (const p of o.ds) if (p !== q && p.tt === 0 && kc(p, q) < S.ke) { p.dung = 99; p.lan = true; } } }
+      else if (q.tt === 2 && (q.t += DT) >= S.tan * (1 + S.thu * R.gat)) { q.tt = 0; q.t = q.dung = 0; q.lan = false; q.h.mo = false; tr.san.cotDoi++; tr.bao('rgMoHien', { i: q.i, x: q.x, z: q.z }); } } };
     return o;
   },
   // ---------- Đền Sấm Sét: rào điện nối bốn cột ----------
@@ -116,10 +122,14 @@ const LUAT_RIENG = {
   },
   // ---------- Miệng Hỏa Sơn: dung nham ngập sân, chỉ mặt đá là khô ----------
   dungNham(R, cho) {
-    const tr = R.tr, S = RG.dungNham, da = cho.filter(d => !d.chim), o = { k: 'dungNham', da, chim: cho.filter(d => d.chim), tt: 0, t: 0, lan: 0, nhip: {} }; o.an = p => da.some(d => kc(d, p) < d.r && R.trong(d, 0)); o.trong = p => !o.an(p);
-    o.nap = () => o.tt === 0 && tr.t < (o.luc ?? S.tu) - S.bao - 1 ? null : { lan: o.tt === 0 ? o.lan + 1 : o.lan, den: o.tt === 1 ? S.bao - o.t : o.tt === 0 ? S.bao + 1 : 0, co: true, an: p => da.some(d => kc(d, p) < d.r - 0.35 && R.trong(d, 0)), cho: u => da.filter(d => R.trong(d, 0)).map(d => { const k = kc(u, d), l = Math.max(0, Math.min(k, d.r - 0.8)); return { x: d.x + (u.x - d.x) / (k || 1) * l, z: d.z + (u.z - d.z) / (k || 1) * l, da: d }; }) };
+    const tr = R.tr, S = RG.dungNham, da = cho.filter(d => !d.chim), o = { k: 'dungNham', da, chim: cho.filter(d => d.chim), tt: 0, t: 0, lan: 0, nhip: {} }; const CA = tr.san.cauAn, G = cho.filter(d => d.x || d.z).sort((a, b) => Math.atan2(a.z, a.x) - Math.atan2(b.z, b.x)), T = cho.find(d => !d.x && !d.z);
+    /** Cầu đá chỉ hiện lúc dung nham dâng: hình chữ nhật nối bốn tảng đá góc và hai đường chéo qua tảng giữa */
+    o.cau = CA && G.length === 4 ? [...G.map((d, i) => [d.x, d.z, G[(i + 1) % 4].x, G[(i + 1) % 4].z]), ...G.map(d => [d.x, d.z, T.x, T.z])] : []; o.vat = []; const tren = (p, le) => o.tt === 2 && o.cau.some(c => xaDoan(p, ...c) < RG.cauAn.rong / 2 - le);
+    const datVat = () => { if (!CA?.vat) return; for (const c of o.cau.slice(4)) o.vat.push(R.themCot(c[0] * 0.56 + c[2] * 0.44, c[1] * 0.56 + c[3] * 0.44, 0.55, { vatCau: true })); for (const c of o.cau.slice(0, 4)) { const g = Math.atan2(c[2] - c[0], c[3] - c[1]); o.vat.push(R.themCot((c[0] + c[2]) / 2 + Math.cos(g) * 0.5, (c[1] + c[3]) / 2 - Math.sin(g) * 0.5, 0.5, { vatCau: true })); } }, goVat = () => { for (const c of o.vat) R.boCot(c); o.vat = []; };
+    o.an = p => da.some(d => kc(d, p) < d.r && R.trong(d, 0)) || tren(p, 0); o.trong = p => !o.an(p);
+    o.nap = () => o.tt === 0 && tr.t < (o.luc ?? S.tu) - S.bao - 1 ? null : { lan: o.tt === 0 ? o.lan + 1 : o.lan, den: o.tt === 1 ? S.bao - o.t : o.tt === 0 ? S.bao + 1 : 0, co: true, an: p => da.some(d => kc(d, p) < d.r - 0.35 && R.trong(d, 0)) || tren(p, 0.3), cho: u => da.filter(d => R.trong(d, 0)).map(d => { const k = kc(u, d), l = Math.max(0, Math.min(k, d.r - 0.8)); return { x: d.x + (u.x - d.x) / (k || 1) * l, z: d.z + (u.z - d.z) / (k || 1) * l, da: d }; }) };
     o.buoc = () => {
-      const q = nhip(tr, o, S); if (q === 1) tr.bao('rgDnBao', { giay: S.bao }); else if (q === 2) { o.nhip = {}; tr.bao('rgDnDang', { giay: S.giay }); } else if (q === 0) tr.bao('rgDnRut', {});
+      const q = nhip(tr, o, S); if (q === 1) tr.bao('rgDnBao', { giay: S.bao }); else if (q === 2) { o.nhip = {}; datVat(); tr.bao('rgDnDang', { giay: S.giay }); } else if (q === 0) { goVat(); tr.bao('rgDnRut', {}); }
       if (o.tt !== 2) return; tr.chu = null; for (const u of tr.tuong) { const n = o.nhip[u.ben] = Math.max(0, (o.nhip[u.ben] || 0) - DT); if (n > 0 || !R.datChan(u) || o.an(u)) continue; o.nhip[u.ben] = S.nhip; tr.bao('rgDnBong', { u: u.ben, x: u.x, z: u.z }); R.danh(u, S.st, 'dungNham'); }
     };
     return o;
@@ -140,7 +150,7 @@ const LUAT_RIENG = {
     /** Phe này cần đứng mấy giây mới chiếm được Ấn */
     o.giu = phe => { const n = p => tr.tuong.filter(u => u.phe === p && u.mau > 0 && !u.khach).length; return n(phe) < n(1 - phe) ? S.itNguoi : S.giu; };
     o.goi = phe => { const ds = tr.tuong.filter(d => d.phe !== phe && d.mau > 0 && tr.tuong.some(u => u.phe === phe && u.mau > 0 && tr.thay(u, d))).sort((a, b) => kc(a, A) - kc(b, A)), d = ds[0]; if (!d) return false; const q = [...o.ds].sort((a, b) => kc(a, d) - kc(b, d))[0], g = goc(q, d); q.t = 0; q.g = g; q.doan = [q.x, q.z, q.x + Math.sin(g) * S.dai, q.z + Math.cos(g) * S.dai]; q.phe = phe; R.bao(q.doan, S.rong / 2 + 0.3, S.bao, { nguyNang: 2.4 }); tr.bao('rgTvBao', { i: q.i, x: q.x, z: q.z, g, dai: S.dai, rong: S.rong, giay: S.bao, phe }); return true; };
-    o.buoc = () => { for (const q of o.ds) { if (q.t < 0 || (q.t += DT) < S.bao) continue; q.t = -1; tr.chu = null; tr.bao('rgTvChem', { i: q.i, x: q.x, z: q.z, g: q.g, dai: S.dai }); for (const u of tr.tuong) if (R.dinh(u) && xaDoan(u, ...q.doan) < S.rong / 2 + u.r * 0.5) { R.danh(u, S.st, 'tuongVo', q.g); tr.day(u, q.g, S.day); } } };
+    o.buoc = () => { for (const q of o.ds) { if (q.t < 0 || (q.t += DT) < S.bao) continue; q.t = -1; tr.chu = null; tr.bao('rgTvChem', { i: q.i, x: q.x, z: q.z, g: q.g, dai: S.dai }); for (const u of tr.tuong) if (R.dinh(u) && xaDoan(u, ...q.doan) < S.rong / 2 + u.r * 0.5) { R.danh(u, S.st, 'tuongVo', q.g, S.loai); tr.day(u, q.g, S.day); } } };
     return o;
   },
 };
