@@ -90,7 +90,7 @@ const PHAN = 0.1;
 function moVuongQuoc(tr, u) {
   const n = u.nho, R = 6, giay = [12, 14, 16][Math.max(0, u.capC.s4 - 1)], W = Math.max(0, tr.bien.w - R), H = Math.max(0, tr.bien.h - R), tam = { x: Math.max(-W, Math.min(W, u.x)), z: Math.max(-H, Math.min(H, u.z)) }, ds = tr.tuong.filter(q => q.mau > 0 && !q.rot && (q === u || kc(q, u) - q.r <= 5));
   const V = tr.themVat({ loai: 'vuongQuoc', u: u.ben, x: tam.x, z: tam.z, r: R, song: giay, dat: false, ds, xet: 0, buoc(t, v) {
-    if (u.mau <= 0 || !v.ds.some(q => q.phe !== u.phe && q.mau > 0)) return void (v.het = 'xong');
+    if (u.mau <= 0 || !v.ds.some(q => q.phe !== u.phe && q.mau > 0)) { v.het = 'xong'; return dongVQ(t, u, v); }            // `tan` chỉ chạy khi hết giờ, nên chủ gục thì phải tự đóng, không thì người bên trong mù tới hết trận
     if ((v.xet += DT) < 0.1) return; v.xet = 0;
     for (const q of v.ds) {
       if (q.mau <= 0 || q.phanQ || q.batTu || q.khoaMau > 0 || q.mienST > 0 || q.hopKin || q.hoaVang > 0) continue; if (q !== u && q.phe === u.phe) continue; const muc = q === u ? (u.n.ngaiVang ? 0 : 0.05) : u.n.ngaiVang ? 0.07 : PHAN;

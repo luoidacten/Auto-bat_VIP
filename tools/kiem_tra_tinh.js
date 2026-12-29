@@ -113,11 +113,16 @@ thu('Võ Đài: kẻ lao vào một mình', () => {
 });
 thu('Võ Đài: giữ khống chế lớn', () => {
   // có khống chế lớn mà bạn cách trên 7 đv thì không tung; bạn đứng gần thì tung
-  const thuK = xa => { let n = 0; for (let i = 0; i < 6; i++) { const t = dung2(['lyra', 'borg', 'zero', 'elara'], BAI, 60 + i), [g, d, b, e] = t.tuong; let c = 0; for (const k in g.hoi) g.hoi[k] = 0; chay(t, 4, () => { g.mau = g.mauMax; b.mau = b.mauMax; dat(b, xa ? -10.5 : -2, xa ? -6 : 1.5); dat(d, 2, 0); dat(e, 11, 7); d.mau = 0.5 * d.mauMax; if (g.gay && g.gay.ten !== 'danh' && kcLon(g, g.gay.ten)) c++; }); if (c) n++; } return n; };
+  const thuK = xa => { let n = 0; for (let i = 0; i < 6; i++) { const t = dung2(['lyra', 'borg', 'zero', 'elara'], BAI, 60 + i), [g, d, b, e] = t.tuong; let c = 0; for (const k in g.hoi) g.hoi[k] = 0; chay(t, 4, () => { g.mau = g.mauMax; b.mau = b.mauMax; if (!g.gay) dat(g, -2, -1); dat(b, xa ? -10.5 : -2, xa ? -6 : 1.5); dat(d, 2, 0); dat(e, 11, 7); d.mau = 0.5 * d.mauMax; if (g.gay && g.gay.ten !== 'danh' && kcLon(g, g.gay.ten)) c++; }); if (c) n++; } return n; };
   const a = thuK(true), b = thuK(false); bai('Võ Đài, bạn cách trên 7 đv thì không phí khống chế lớn; bạn ở gần thì tung', a <= 1 && b >= 4, `xa ${a}/6, gần ${b}/6`);
 });
 thu('Võ Đài: oẳn tù tì và lời báo', () => {
   const V = SAN.dau_truong_da, t = dung2(['ryoma', 'elara', 'valerius', 'zero'], V, 5, taoMay('vua')); const s = chay(t, 14), L = new Set(s.filter(e => e.k === 'loiBao').map(e => e.ky)); bai('Lời báo cho đồng đội có ít nhất ba loại trong 14 giây đầu; đội có câu thắng', L.size >= 3 && !!t.nao[0].cau, [...L].join(' ') + ' | ' + t.nao[0]?.cau);
+});
+thu('Võ Đài: Vương Quốc đóng khi chủ gục', () => {
+  // lỗi cũ: chủ gục thì vùng mất mà người bên trong vẫn bị coi là đang ở trong, mù và đứng im tới hết trận
+  const t = new TranDau({ ben: ['aurelion', 'borg', 'valerius', 'elara'].map(id => ({ id, cap: 11, khongCan: true, tinhDau: { trung: true } })), dieuKhien: [() => Y, im, im, im], san: BAI, hat: 5, doi2: true }); let Y = {}; t.t = 9; const [u, d, b, e] = t.tuong; dat(u, 0, 0); dat(d, 2, 0.3); dat(b, -1.5, 1); dat(e, 3, -1); chay(t, 0.1); u.nho.chon = null; u.mana = 1e4; for (const k in u.hoi) u.hoi[k] = 0; Y = { chieu: 's4', ngam: Math.PI / 2 }; chay(t, 1.2); const trong = !!d.vq; Y = {}; t.satThuong(d, u, 1e7, 'chuan'); chay(t, 0.3);
+  bai('Vương Quốc của Aurelion: chủ gục thì mọi người bên trong ra ngoài, lại thấy nhau', trong && u.mau <= 0 && !d.vq && !b.vq && t.thay(d, b) && t.thay(b, d), `${trong} ${u.mau} ${!!d.vq} ${!!b.vq}`);
 });
 //<<THÊM TÍNH>>
 }

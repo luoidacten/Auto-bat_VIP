@@ -18,11 +18,15 @@ const vungTa = (tran, u, d) => tran.vat.find(v => !v.het && (v.u - u.ben) % 2 ==
 const soDay = (u, c, k) => Array.isArray(c.day) ? c.day[Math.max(0, u.capC[k] - 1)] : c.day || 0;
 /** Chỗ hồi máu nhặt được ngay: bông hoa kiểu cũ, hoặc quả xanh đang nằm mà phe mình thấy */
 const hoaCua = (tran, u) => (tran.monSan ? tran.monSan.quaCua(u.phe) : tran.doi.hoa);
+/** Hướng đi của đội có trí nhớ riêng (m.mT). Dùng chung với hướng tướng tự nghĩ thì hướng cũ bị giữ 0,4 giây, lệnh của đội mất hiệu lực gần nửa thời gian */
+const huongDoi = chon => (tran, u, d, m, o) => { const q = m.mT ??= Object.assign(Object.create(m), { h: null, giuHuong: 0, luc: tran.t }), dt = tran.t - q.luc; q.luc = tran.t; q.giuHuong -= dt; if (o.lao || dt > 0.35) q.giuHuong = 0; if (dt > 0.35) q.h = null; return chon(tran, u, d, q, o); };
 export function doiNgu(tran, u, d, m, y, chonHuong) {
   if (tran.phoiHop?.[u.phe] === 'cu') return doiNguCu(tran, u, d, m, y, chonHuong);
+  if (!tran.phoiHop || tran.phoiHop[u.phe] !== 'chung') chonHuong = huongDoi(chonHuong);
   const n = layNao(tran, u.phe), S = tran.doi, [b] = tran.bans(u), pU = phanMau(u), ds = tran.dichs(u), ganNhat = p => ds.reduce((x, e) => Math.min(x, kc(e, p)), 99), ran = !u.gay || u.gay.ten === 'danh', lenh = m.lenh;
   if (!n) return viecChung(tran, u, d, m, y, chonHuong);
   n.cap(); if (m.hoiD !== n.hoiD) { m.hoiD = n.hoiD; m.hoi = n.hoiCua(d); }                                      // chiêu địch đã lộ: nhớ chung một sổ
+  if (u.gay?.pha === 'tich' && u.gt.danh.xa && n.lenh?.k === 'cungRut') { y.giu = false; return; }                // đang kéo cung mà có lệnh rút: bắn luôn rồi rút
   if (u.gay?.pha === 'tich' || lenh === 'rutLui' || lenh === 'veGiua') return;
   const v = n.viec[u.ben] || {}, L = n.lenh, ct = n.ct, the = n.the, k = kc(u, d), xa = u.gt.danh.xa, keuU = n.keu[u.ben] || 0, keuB = b ? n.keu[b.ben] || 0 : 0, thu = n.thu || {};
   const di = (p, o = {}) => { Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: p, ...o })); if (y.chieu && u.gt.chieu[y.chieu]?.luotDi && kc(u, p) < 2) delete y.chieu; }, xaDich = (cuLy, vong = 0) => Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy, vong }));
@@ -39,6 +43,7 @@ export function doiNgu(tran, u, d, m, y, chonHuong) {
     }
   }
   // 2. vòng hồn, hoa, Ấn
+  if (b && ran && (L?.k === 'cungRut' || L?.k === 'baoVe') && lamLenh(tran, u, d, b, n, m, y, v, L, di, xaDich)) { delete y.mon; u.viec = the; return; }      // lệnh rút, lệnh bảo vệ đứng trên mọi việc vặt trong sân
   if (viecChung(tran, u, d, m, y, chonHuong, n) || y.mon) return; if (!ran || !b) return;
   u.viec = the;
   // 3. mình đang được cứu: chạy về phía bạn, vòng ra sau lưng bạn, vẫn bắn khi lùi
@@ -116,7 +121,10 @@ function choDung(u, h, ds, che) {
 }
 /** Không thấy địch nào: vẫn cứu bạn, hái hoa, giữ Ấn; còn lại thì đi tìm cùng nhau, không tách quá 7 đv */
 export function doiNguKhuat(tran, u, d, m, y, chonHuong) {
-  const n = layNao(tran, u.phe), [b] = tran.bans(u); if (n) { n.cap(); if (m.hoiD !== n.hoiD) { m.hoiD = n.hoiD; m.hoi = n.hoiCua(d); } } if (viecChung(tran, u, d, m, y, chonHuong, n) || y.mon) return;
+  chonHuong = huongDoi(chonHuong);
+  const n = layNao(tran, u.phe), [b] = tran.bans(u); if (n) { n.cap(); if (m.hoiD !== n.hoiD) { m.hoiD = n.hoiD; m.hoi = n.hoiCua(d); } }
+  const L = n?.lenh; if (b && (L?.k === 'cungRut' || (L?.k === 'baoVe' && L.b === b))) { delete y.chieu; delete y.mon; Object.assign(y, { mx: 0, mz: 0 }, kc(u, b) > 3.2 ? chonHuong(tran, u, d, m, { cuLy: 0, toi: b }) : {}); return; }      // không thấy địch cũng phải nghe lệnh đội
+  if (viecChung(tran, u, d, m, y, chonHuong, n) || y.mon) return;
   if (b && !y.chieu && kc(u, b) > 7) Object.assign(y, { mx: 0, mz: 0 }, chonHuong(tran, u, d, m, { cuLy: 0, toi: b }));
 }
 /** Vòng hồn, hoa, Ấn: việc ai cũng làm, có bộ não thì biết nhường nhau. Trả về true nếu đã lo xong đường đi */
